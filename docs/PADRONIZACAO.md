@@ -1,12 +1,12 @@
 # Padronização do código — Bora Viajar!
 
-Guia para quem der continuidade ao projeto (desenvolvedor sênior ou novo contribuidor). Leia **`SPEC.md`** e **`PRODUCT.md`** antes deste arquivo.
+Guia para quem der continuidade ao projeto (desenvolvedor sênior ou novo contribuidor). Leia **`.claude/specs/tuctour-v1/spec.md`** e **`PRODUCT.md`** antes deste arquivo.
 
 ## 1. Documentos mestres (ordem de leitura)
 
 | Ordem | Arquivo | Uso |
 |------|---------|-----|
-| 1 | `SPEC.md` | Negócio, cores, banco, algoritmos — **inviolável** |
+| 1 | `.claude/specs/tuctour-v1/spec.md` | Negócio, cores, banco, algoritmos — **inviolável** |
 | 2 | `PRODUCT.md` | O que é demo vs produção; escopo do guia/@handle |
 | 3 | `docs/PADRONIZACAO.md` | Este guia técnico |
 | 4 | `.cursorrules` / `AGENTS.md` | Comportamento do agente e notas do Next.js 16 |
@@ -111,7 +111,7 @@ npm run lint     # eslint, se configurado
 
 ## 12. Checklist antes de abrir PR
 
-- [ ] Li `SPEC.md` para a feature tocada
+- [ ] Li `.claude/specs/tuctour-v1/spec.md` para a feature tocada
 - [ ] TypeScript sem erros (`tsc --noEmit`)
 - [ ] Sem `new Date()` em estado inicial de Server/Client compartilhado
 - [ ] Cores e cartões do design system

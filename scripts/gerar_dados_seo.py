@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-GERADOR DOS DADOS PÚBLICOS DE SEO LOCAL (SPEC.md, Seção 2, Tabela 6)
+GERADOR DOS DADOS PÚBLICOS DE SEO LOCAL (.claude/specs/tuctour-v1/spec.md, Seção 2, Tabela 6)
 
 Lê o CSV das 216 palavras-chave (importacao_supabase/planejador_seo_keywords.csv, que veio da planilha
 Planejador_Palavras_Chave_e_Polos_BoraViajar_2026.xlsx) e grava src/data/palavras-chave-seo.json,

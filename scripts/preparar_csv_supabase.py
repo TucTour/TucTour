@@ -6,7 +6,7 @@ Gera na pasta `importacao_supabase/`:
   - guias_cadastur_parte_01.csv ... (43 mil guias divididos em partes menores)
   - planejador_seo_keywords.csv     (216 palavras-chave)
 
-As colunas dos CSV têm exatamente os nomes das colunas do `schema_supabase.sql`.
+As colunas dos CSV têm exatamente os nomes das colunas do `supabase/schema.sql`.
 As planilhas originais NÃO são alteradas.
 """
 import csv
@@ -34,7 +34,7 @@ HANDLES_RESERVADOS = {
 
 # Coluna da planilha -> coluna da tabela guias_cadastur (na ordem do arquivo CSV).
 # As colunas "Candidato_Instagram_via_Email" e "Query_Google_Hacking_OSINT" ficam de fora
-# de propósito: não existem na Tabela 1 do SPEC.md.
+# de propósito: não existem na Tabela 1 do .claude/specs/tuctour-v1/spec.md.
 COLUNAS_GUIAS = [
     ("ID_Unico_Cadastur", "id_unico_cadastur"),
     ("__handle__", "handle_url"),
