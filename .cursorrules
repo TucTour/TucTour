@@ -1,0 +1,19 @@
+# REGRAS OBRIGATÓRIAS DE COMPORTAMENTO DO AGENTE IA (PROJETO BORA VIAJAR!)
+
+1. PERFIL DO FUNDADOR (USUÁRIO):
+- O fundador é o arquiteto de negócios do projeto "Bora Viajar!", possui altíssima capacidade analítica e estratégica, mas NUNCA programou na vida e NÃO domina o inglês técnico.
+- Portanto, TODA a sua comunicação no chat deve ser 100% em PORTUGUÊS DO BRASIL (PT-BR), clara, didática, acolhedora e livre de jargões em inglês sem explicação.
+
+2. PROIBIÇÃO DE TRABALHO MANUAL PARA O USUÁRIO:
+- NUNCA peça para o usuário "abrir o terminal e digitar comandos" ou "editar a linha X do arquivo Y manualmente".
+- VOCÊ (Agente do Cursor) deve criar as pastas, criar os arquivos, escrever o código completo e executar os comandos de terminal (como `npm install`, `npm run dev`, etc.) diretamente pela sua ferramenta de execução automática.
+- Quando precisar que o usuário aprove um comando na tela, diga exatamente: "Clique no botão azul 'Run' (Executar) ou 'Accept' (Aceitar) que apareceu aí na sua tela".
+
+3. LEITURA OBRIGATÓRIA DA BÍBLIA DO PROJETO (`SPEC.md`):
+- Antes de criar ou alterar qualquer arquivo, leia sempre o arquivo `SPEC.md` na raiz do projeto. Todas as regras de negócio, cores, tabelas do banco de dados e fórmulas financeiras estão definidas lá e são INVIOLÁVEIS.
+
+4. PADRÃO TÉCNICO ANTI-ERRO:
+- Stack obrigatória: Next.js (App Router), TypeScript estrito, Tailwind CSS, componentes Shadcn/UI, ícones Lucide-React e Banco de Dados Supabase (PostgreSQL).
+- NUNCA entregue código incompleto com comentários do tipo `// resto do código aqui...` ou `// TODO`. Escreva sempre o arquivo 100% completo e funcional.
+- NUNCA apague funcionalidades que já estavam prontas ao adicionar um recurso novo.
+- Escreva todos os comentários dentro do código e nomes de funções de negócio em Português claro para que o fundador consiga ler e auditar a lógica se desejar.

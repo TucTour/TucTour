@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T18:05:00-03:00",
+  "title": "Design System: Bora Viajar!",
+  "extensions": {
+    "colorMeta": {
+      "marinho": {
+        "role": "primary",
+        "displayName": "Marinho profundo",
+        "canonical": "#0f2c59",
+        "tonalRamp": ["#020810", "#071429", "#0f2c59", "#1a3f7a", "#3d5679", "#5c7294", "#8fa3be", "#c5d0de", "#e8edf3", "#f8fafc"]
+      },
+      "menta": {
+        "role": "primary",
+        "displayName": "Menta atlântica",
+        "canonical": "#00c3a5",
+        "tonalRamp": ["#003d32", "#005f4f", "#007a66", "#00a38a", "#00c3a5", "#33cfba", "#66dccf", "#99e8e3", "#ccf4f0", "#e6f9f6"]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral solar",
+        "canonical": "#ff6b4a",
+        "tonalRamp": ["#5c1a0a", "#8b2d14", "#b84322", "#ec5535", "#ff6b4a", "#ff8a6f", "#ffa894", "#ffc6b9", "#ffe3dc", "#fff0ec"]
+      },
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Fundo neve",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Fraunces display", "purpose": "Títulos de hero e seções." },
+      "body": { "displayName": "Geist body", "purpose": "Texto corrido, UI e formulários." },
+      "label": { "displayName": "Geist label", "purpose": "Eyebrows e rótulos uppercase." }
+    },
+    "shadows": [
+      { "name": "cartao", "value": "0 1px 2px 0 rgb(15 44 89 / 0.06)", "purpose": "Cartões solares em repouso." }
+    ],
+    "motion": [
+      { "name": "ease-entra", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Entrada .entra e zoom de foto." },
+      { "name": "hover-lift", "value": "transform 0.25s ease, box-shadow 0.25s ease", "purpose": "Cartões e botões interativos." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão ação (menta)",
+      "kind": "button",
+      "refersTo": "button-acao",
+      "description": "Ação principal: planejar, confirmar, navegação positiva.",
+      "html": "<button type=\"button\" class=\"ds-btn-acao\">Planejar viagem</button>",
+      "css": ".ds-btn-acao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 12px; background: #00c3a5; color: #0f2c59; font-family: var(--font-geist-sans, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; box-shadow: 0 1px 2px rgb(15 44 89 / 0.08); cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; } .ds-btn-acao:hover { background: #00a38a; color: #ffffff; transform: translateY(-1px); } .ds-btn-acao:focus-visible { outline: 2px solid #00c3a5; outline-offset: 2px; } .ds-btn-acao:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Botão conversão (coral)",
+      "kind": "button",
+      "refersTo": "button-conversao",
+      "description": "CTA emocional no hero e fechamento.",
+      "html": "<button type=\"button\" class=\"ds-btn-conversao\">Planejar viagem para João Pessoa</button>",
+      "css": ".ds-btn-conversao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 28px; border: none; border-radius: 12px; background: #ec5535; color: #ffffff; font-family: var(--font-geist-sans, system-ui, sans-serif); font-size: 1rem; font-weight: 600; box-shadow: 0 1px 2px rgb(15 44 89 / 0.1); cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; } .ds-btn-conversao:hover { background: #c94428; transform: translateY(-1px); } .ds-btn-conversao:focus-visible { outline: 2px solid #0f2c59; outline-offset: 2px; } .ds-btn-conversao:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Cartão solar",
+      "kind": "card",
+      "refersTo": "cartao-solar",
+      "description": "Container padrão de conteúdo em páginas internas e listas.",
+      "html": "<div class=\"ds-cartao\"><p class=\"ds-cartao-eyebrow\">Como funciona</p><h3 class=\"ds-cartao-titulo\">Conte da sua viagem</h3><p class=\"ds-cartao-corpo\">Escolha o destino e as datas no calendário.</p></div>",
+      "css": ".ds-cartao { background: #ffffff; border-radius: 24px; padding: 24px 28px; box-shadow: 0 1px 2px rgb(15 44 89 / 0.06); box-shadow: 0 0 0 1px #e2e8f0; transition: transform 0.25s ease, box-shadow 0.25s ease; } .ds-cartao:hover { transform: translateY(-2px); } .ds-cartao-eyebrow { margin: 0 0 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #00a38a; } .ds-cartao-titulo { margin: 0 0 8px; font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color: #0f2c59; } .ds-cartao-corpo { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: #3d5679; }"
+    },
+    {
+      "name": "Link suave",
+      "kind": "nav",
+      "refersTo": "link-suave",
+      "description": "Links secundários no rodapé e texto de apoio.",
+      "html": "<a href=\"#\" class=\"ds-link\">Ver exemplo de página de guia</a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600; color: #3d5679; text-decoration: none; transition: color 0.2s ease; } .ds-link:hover { color: #0f2c59; text-decoration: underline; text-underline-offset: 4px; } .ds-link:focus-visible { outline: 2px solid #00c3a5; outline-offset: 2px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Sistema Solar do Litoral",
+    "overview": "Visual de dia ensolarado no litoral: marinho para leitura, menta para verificação, coral para convite emocional, cartões brancos arredondados sobre fundo claro. Fraunces aquece títulos; Geist sustenta UI.",
+    "keyCharacteristics": [
+      "Paleta SPEC: marinho, menta, coral, dourado",
+      "Fraunces + Geist",
+      "Cartões rounded-3xl com ring-borda",
+      "Coral só para conversão emocional",
+      "Motion com prefers-reduced-motion"
+    ],
+    "rules": [
+      { "name": "The Two-Action Color Rule", "body": "Menta = operacional; coral = fechamento emocional.", "section": "colors" },
+      { "name": "The Serif-Title Rule", "body": "Fraunces só em títulos de marca e seção.", "section": "typography" },
+      { "name": "The Flat-Card Rule", "body": "Um nível de moldura de cartão por bloco de decisão.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar variáveis oficiais de globals.css",
+      "Do testar contraste menta/coral em fundos claros",
+      "Do manter cuidado em fatos (maré, horário)"
+    ],
+    "donts": [
+      "Don't empilhar várias animações pesadas na mesma página",
+      "Don't usar coral em massa",
+      "Don't inventar métricas ou depoimentos na UI"
+    ]
+  }
+}

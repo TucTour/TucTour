@@ -1,0 +1,15 @@
+Demonstração em vídeo — página do guia Zeno (rolagem + interações)
+
+Arquivos:
+- demo-pagina-guia-zeno-mobile.mp4  (390×844, celular)
+- demo-pagina-guia-zeno-desktop.mp4 (1280×720, computador)
+
+O que aparece: capa com fotos em rotação, perfil, montar roteiro, galeria, passeios e toque no seletor de data.
+
+Para gravar de novo (com o servidor `npm run dev` rodando):
+  npm run gravar:demo-guia:mobile
+  npm run gravar:demo-guia:desktop
+
+Abrir no navegador (com dev):
+  http://localhost:3000/demos/demo-pagina-guia-zeno-mobile.mp4
+  http://localhost:3000/demos/demo-pagina-guia-zeno-desktop.mp4
