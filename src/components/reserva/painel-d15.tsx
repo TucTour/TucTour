@@ -235,7 +235,7 @@ export function PainelD15({ reserva }: { reserva: Reserva }) {
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <div>
             <p>
-              Alguns links são de afiliados: o Bora Viajar! pode ganhar uma pequena comissão, sem custo extra para você.
+              Alguns links são de afiliados: o TucTour pode ganhar uma pequena comissão, sem custo extra para você.
             </p>
             {!configurado && (
               <p className="mt-1 font-semibold">

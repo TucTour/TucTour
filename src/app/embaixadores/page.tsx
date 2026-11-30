@@ -18,7 +18,7 @@ import { formatarMoeda } from "@/lib/precos";
 import { CAMINHO_DO_ESPECIALISTA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Embaixadores: Cofre de Férias para Nano-Viajantes | Bora Viajar!",
+  title: "Embaixadores: Cofre de Férias para Nano-Viajantes | TucTour",
   description: `Criadores de conteúdo de ${TEXTO_DA_FAIXA} ganham ${formatarMoeda(BONUS_DE_ENTRADA)} de bônus e cashback de ${TAXA_DO_CASHBACK * 100}% nas viagens que indicam.`,
   alternates: { canonical: "/embaixadores" },
 };
@@ -100,7 +100,7 @@ export default function PaginaDeEmbaixadores() {
                 </dd>
               </div>
               <div>
-                <dt className="font-extrabold text-marinho">Como o Bora Viajar! cuida dos seus seguidores?</dt>
+                <dt className="font-extrabold text-marinho">Como o TucTour cuida dos seus seguidores?</dt>
                 <dd className="mt-1 text-marinho-suave">
                   Quem compra com o seu cupom recebe os mesmos cuidados de qualquer cliente: guias verificados no
                   Cadastur, agenda confirmada e plano B às 06:30. Veja as nossas{" "}

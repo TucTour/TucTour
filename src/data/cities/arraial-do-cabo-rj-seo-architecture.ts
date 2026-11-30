@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_AC: SeoArchitectureLayer[] = [
       {
         routeId: 'AC-SEO-R10',
         canonicalPath: '/arraial-do-cabo/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs guia Bora Viajar',
+        h1Title: 'Agência vs guia TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('AC-L2-C12', 'agência ou guia arraial', 'COMPARATIVO'),
           cluster('AC-L2-C13', 'preço justo barco farol', 'COMPARATIVO'),
-          cluster('AC-L2-C14', 'bora viajar arraial', 'COMPARATIVO'),
+          cluster('AC-L2-C14', 'tuctour arraial', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_AC: SeoArchitectureLayer[] = [
           cluster('AC-L8-C05', 'preço justo lancha vip', 'INFORMATIVO'),
           cluster('AC-L8-C06', 'passaporte vip 1586', 'INFORMATIVO'),
           cluster('AC-L8-C07', 'comparar agência 2350', 'COMPARATIVO'),
-          cluster('AC-L8-C08', 'taxa bora viajar arraial', 'INFORMATIVO'),
+          cluster('AC-L8-C08', 'taxa tuctour arraial', 'INFORMATIVO'),
           cluster('AC-L8-C09', 'escassez guias arraial', 'INFORMATIVO'),
           cluster('AC-L8-C10', 'som alto escuna golpe', 'INFORMATIVO'),
         ],

@@ -124,12 +124,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_JP: SeoArchitectureLayer[] = [
       {
         routeId: 'JP-SEO-R10',
         canonicalPath: '/joao-pessoa/comparativo-agencia-vs-guia-direto',
-        h1Title: 'Agência tradicional vs reserva direta com guia Bora Viajar!',
+        h1Title: 'Agência tradicional vs reserva direta com guia TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('L2-C12', 'agência ou guia local joão pessoa', 'COMPARATIVO'),
           cluster('L2-C13', 'passeio na areia ou online', 'COMPARATIVO'),
-          cluster('L2-C14', 'bora viajar ou receptivo hotel', 'COMPARATIVO'),
+          cluster('L2-C14', 'tuctour ou receptivo hotel', 'COMPARATIVO'),
         ],
       },
     ],
@@ -165,7 +165,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_JP: SeoArchitectureLayer[] = [
           cluster('L3-C09', 'abril maio turismo pb', 'INFORMATIVO'),
           cluster('L3-C10', 'city tour histórico chuva', 'INFORMATIVO'),
           cluster('L3-C11', 'areia brejo dia nublado', 'INFORMATIVO'),
-          cluster('L3-C12', 'selo seguro climático bora viajar', 'INFORMATIVO'),
+          cluster('L3-C12', 'selo seguro climático tuctour', 'INFORMATIVO'),
         ],
       },
       {
@@ -366,7 +366,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_JP: SeoArchitectureLayer[] = [
           cluster('L8-C06', 'tabela preço cadastur jp', 'INFORMATIVO'),
           cluster('L8-C07', 'economia passaporte vip', 'INFORMATIVO'),
           cluster('L8-C08', 'comparar agência 1650', 'COMPARATIVO'),
-          cluster('L8-C09', 'taxa plataforma bora viajar', 'INFORMATIVO'),
+          cluster('L8-C09', 'taxa plataforma tuctour', 'INFORMATIVO'),
           cluster('L8-C10', 'micro alta temporada 1.45', 'INFORMATIVO'),
         ],
       },

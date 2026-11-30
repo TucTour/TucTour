@@ -8,7 +8,7 @@ web
 
 ## Users
 
-O refinamento do site começa pelo guia de turismo. A página dele (`boraviajar.com.br/@nome-do-guia`) é o núcleo do produto e atende três leituras ao mesmo tempo:
+O refinamento do site começa pelo guia de turismo. A página dele (`tuctour.com.br/@nome-do-guia`) é o núcleo do produto e atende três leituras ao mesmo tempo:
 
 - O guia, dono da página, quando entra pelo link seguro do WhatsApp dele. Essa leitura se chama Modo Dono.
 - O casal de turistas, quando chega pela bio do Instagram ou pela busca do portal. É quem decide e paga.
@@ -30,13 +30,13 @@ O guia nunca perde o valor que cadastrou. Nas agências tradicionais, o argument
 
 A mesma página muda conforme a origem do turista.
 
-No link da bio (`boraviajar.com.br/@zeno` é o exemplo de João Pessoa):
+No link da bio (`tuctour.com.br/@zeno` é o exemplo de João Pessoa):
 
 - Não aparece busca nem guia concorrente da mesma categoria.
 - No dia operado pelo próprio dono do link, o turista paga 12% a mais.
 - Os dias de um modal que o dono não faz vão para os parceiros que ele mesmo indicou.
 
-No portal (`boraviajar.com.br`):
+No portal (`tuctour.com.br`):
 
 - A busca da cidade continua visível, no espírito de uma lista de especialistas.
 - O turista paga 22% a mais.

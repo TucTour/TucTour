@@ -11,7 +11,7 @@ import { SecaoPlanejar } from "@/components/secao-planejar";
 import { VitrineTiposTurismo } from "@/components/vitrine-tipos-turismo";
 
 /*
-  Vitrine institucional de Guias de Turismo do Bora Viajar! (Onda 2027)
+  Vitrine institucional de Guias de Turismo do TucTour (Onda 2027)
 */
 export default function PaginaDeGuias() {
   return (

@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_BZ: SeoArchitectureLayer[] = [
       {
         routeId: 'BZ-SEO-R10',
         canonicalPath: '/buzios/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar',
+        h1Title: 'Agência vs TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('BZ-L2-C12', 'agência ou guia buzios', 'COMPARATIVO'),
           cluster('BZ-L2-C13', 'preço justo barco boutique', 'COMPARATIVO'),
-          cluster('BZ-L2-C14', 'bora viajar buzios', 'COMPARATIVO'),
+          cluster('BZ-L2-C14', 'tuctour buzios', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_BZ: SeoArchitectureLayer[] = [
           cluster('BZ-L8-C05', 'preço justo lancha vip', 'INFORMATIVO'),
           cluster('BZ-L8-C06', 'passaporte vip 1342', 'INFORMATIVO'),
           cluster('BZ-L8-C07', 'comparar agência 2000', 'COMPARATIVO'),
-          cluster('BZ-L8-C08', 'taxa bora viajar buzios', 'INFORMATIVO'),
+          cluster('BZ-L8-C08', 'taxa tuctour buzios', 'INFORMATIVO'),
           cluster('BZ-L8-C09', 'anti escuna som alto', 'INFORMATIVO'),
           cluster('BZ-L8-C10', 'barco boutique lotação', 'INFORMATIVO'),
         ],

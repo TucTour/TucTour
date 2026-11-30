@@ -65,7 +65,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_FZ: SeoArchitectureLayer[] = [
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('FZ-L1-C12', 'pacote 4 dias foz cataratas', 'TRANSACIONAL'),
-          cluster('FZ-L1-C13', 'roteiro br ar py bora viajar', 'TRANSACIONAL'),
+          cluster('FZ-L1-C13', 'roteiro br ar py tuctour', 'TRANSACIONAL'),
           cluster('FZ-L1-C14', 'guia cadastur foz', 'TRANSACIONAL'),
         ],
       },
@@ -123,12 +123,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_FZ: SeoArchitectureLayer[] = [
       {
         routeId: 'FZ-SEO-R10',
         canonicalPath: '/foz/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar',
+        h1Title: 'Agência vs TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('FZ-L2-C12', 'agência ou guia foz', 'COMPARATIVO'),
           cluster('FZ-L2-C13', 'guia pirata ciudad este', 'COMPARATIVO'),
-          cluster('FZ-L2-C14', 'bora viajar foz', 'COMPARATIVO'),
+          cluster('FZ-L2-C14', 'tuctour foz', 'COMPARATIVO'),
         ],
       },
       {
@@ -392,7 +392,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_FZ: SeoArchitectureLayer[] = [
           cluster('FZ-L8-C07', 'comparar agência 2265', 'COMPARATIVO'),
           cluster('FZ-L8-C08', 'black friday ciudad este', 'INFORMATIVO'),
           cluster('FZ-L8-C09', '12 passeios foz catalogo', 'INFORMATIVO'),
-          cluster('FZ-L8-C10', 'taxa bora viajar foz', 'INFORMATIVO'),
+          cluster('FZ-L8-C10', 'taxa tuctour foz', 'INFORMATIVO'),
         ],
       },
     ],

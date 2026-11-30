@@ -386,7 +386,7 @@ export const GRAMADO_CANELA_MASTER_CONFIG = {
     winterFrostWindowMonths: [6, 7, 8],
     vindimaGrapeHarvestWindowMonths: [1, 2, 3],
     antiCommissionShopStopNotice:
-      'Garantia contratual Bora Viajar!: nenhum passeio privativo faz paradas forçadas em lojas de malhas, couros ou chocolates comissionados.',
+      'Garantia contratual TucTour: nenhum passeio privativo faz paradas forçadas em lojas de malhas, couros ou chocolates comissionados.',
   },
   decoyBundleBenchmark4Days: {
     tourIdsIncluded: ['GR-01', 'GR-02', 'GR-03', 'GR-07'],

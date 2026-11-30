@@ -12,7 +12,7 @@ const city = JOAO_PESSOA_MASTER_CONFIG as CityMasterConfigBase;
 const canonicalPath = city.anchorPageUrl;
 
 export function generateMetadata(): Metadata {
-  const titulo = `Guia em ${city.cityName} (${city.stateCode}) — Roteiro Privativo & Viajômetro | Bora Viajar!`;
+  const titulo = `Guia em ${city.cityName} (${city.stateCode}) — Roteiro Privativo & Viajômetro | TucTour`;
   const descricao = `Monte seu roteiro em ${city.cityName} com guias Cadastur, Viajômetro mês a mês, Escudo Climático e Passaporte VIP com preço transparente.`;
   const url = `${URL_DO_SITE}${canonicalPath}`;
   return {

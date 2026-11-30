@@ -7,7 +7,7 @@ import { CarregandoPagina } from "@/components/layout/carregando-pagina";
 import { GUIAS, buscarGuiaPorHandle, listarPasseiosDoGuia } from "@/lib/guias-demo";
 
 /*
-  PÁGINA EXCLUSIVA DO GUIA: boraviajar.com.br/@handle
+  PÁGINA EXCLUSIVA DO GUIA: tuctour.com.br/@handle
   MODO LINK DA BIO BLINDADO (SPEC.md, Seção 3.1, Regra 1):
   - Sem barra de busca, sem lista de outros guias, sem menu de destinos.
   - O turista só vê o guia dono do link e os parceiros de confiança dele.
@@ -26,9 +26,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Propriedades): Promise<Metadata> {
   const { handle } = await params;
   const guia = buscarGuiaPorHandle(handle);
-  if (!guia) return { title: "Guia não encontrado | Bora Viajar!" };
+  if (!guia) return { title: "Guia não encontrado | TucTour" };
   return {
-    title: `${guia.nomeFantasia}, guia de turismo em ${guia.municipioBase}/${guia.uf} | Bora Viajar!`,
+    title: `${guia.nomeFantasia}, guia de turismo em ${guia.municipioBase}/${guia.uf} | TucTour`,
     description: `Passeios com ${guia.nomeFantasia}, guia com Cadastur verificado. Preços automáticos por temporada e roteiro dia a dia.`,
     // O Link da Bio é privado do guia: não precisa aparecer nas buscas do Google.
     robots: { index: false, follow: false },

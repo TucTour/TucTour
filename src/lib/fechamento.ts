@@ -8,7 +8,7 @@
   - Guia Anfitrião (dono do link):
       · nos dias em que ele mesmo executa .. recebe os 100% do líquido (taxa de 12% toda da plataforma);
       · nos dias de Parceiros Complementares .. recebe 8% de comissão passiva de indicação.
-  - Plataforma Bora Viajar! ...... 12% (dia próprio via Link da Bio), 14% (dia de parceiro) ou 22% (portal).
+  - Plataforma TucTour ...... 12% (dia próprio via Link da Bio), 14% (dia de parceiro) ou 22% (portal).
 
   As contas de cada dia vêm de `calcularDivisaoDoDia` (src/lib/precos.ts). Aqui só juntamos tudo.
   Nesta demonstração o pagamento é simulado: o gateway Asaas ainda não está conectado.
@@ -277,7 +277,7 @@ export function calcularRepasses(
 
   const linhaDaPlataforma: LinhaDeRepasse = {
     destinatarioId: "plataforma",
-    nome: "Bora Viajar!",
+    nome: "TucTour",
     papel: "plataforma",
     valorDosDiasExecutados: 0,
     comissaoDeIndicacao: 0,

@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_RE: SeoArchitectureLayer[] = [
       {
         routeId: 'RE-SEO-R10',
         canonicalPath: '/recife-olinda/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs guia Bora Viajar! em Recife',
+        h1Title: 'Agência vs guia TucTour em Recife',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('RE-L2-C12', 'agência ou guia recife', 'COMPARATIVO'),
           cluster('RE-L2-C13', 'receptivo hotel vs guia cadastur', 'COMPARATIVO'),
-          cluster('RE-L2-C14', 'bora viajar recife olinda', 'COMPARATIVO'),
+          cluster('RE-L2-C14', 'tuctour recife olinda', 'COMPARATIVO'),
         ],
       },
     ],
@@ -162,7 +162,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_RE: SeoArchitectureLayer[] = [
           cluster('RE-L3-C09', 'abril maio museus recife', 'INFORMATIVO'),
           cluster('RE-L3-C10', 'brennand dia nublado', 'INFORMATIVO'),
           cluster('RE-L3-C11', 'rota sacra chuva', 'INFORMATIVO'),
-          cluster('RE-L3-C12', 'seguro climático bora viajar recife', 'INFORMATIVO'),
+          cluster('RE-L3-C12', 'seguro climático tuctour recife', 'INFORMATIVO'),
         ],
       },
       {
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_RE: SeoArchitectureLayer[] = [
           cluster('RE-L8-C05', 'preço justo brennand com guia', 'INFORMATIVO'),
           cluster('RE-L8-C06', 'passaporte vip 1281 portal', 'INFORMATIVO'),
           cluster('RE-L8-C07', 'comparar agência 1890', 'COMPARATIVO'),
-          cluster('RE-L8-C08', 'taxa bora viajar recife', 'INFORMATIVO'),
+          cluster('RE-L8-C08', 'taxa tuctour recife', 'INFORMATIVO'),
           cluster('RE-L8-C09', 'micro surge carnaval 1.45', 'INFORMATIVO'),
           cluster('RE-L8-C10', 'tabela cadastur recife', 'INFORMATIVO'),
         ],

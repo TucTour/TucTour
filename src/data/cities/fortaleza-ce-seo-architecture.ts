@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_FO: SeoArchitectureLayer[] = [
       {
         routeId: 'FO-SEO-R10',
         canonicalPath: '/fortaleza/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs guia Bora Viajar',
+        h1Title: 'Agência vs guia TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('FO-L2-C12', 'agência ou guia fortaleza', 'COMPARATIVO'),
           cluster('FO-L2-C13', 'preço justo cumbuco', 'COMPARATIVO'),
-          cluster('FO-L2-C14', 'bora viajar fortaleza', 'COMPARATIVO'),
+          cluster('FO-L2-C14', 'tuctour fortaleza', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_FO: SeoArchitectureLayer[] = [
           cluster('FO-L8-C05', 'preço justo canoa quebrada', 'INFORMATIVO'),
           cluster('FO-L8-C06', 'passaporte vip 1488', 'INFORMATIVO'),
           cluster('FO-L8-C07', 'comparar agência 2200', 'COMPARATIVO'),
-          cluster('FO-L8-C08', 'taxa bora viajar fortaleza', 'INFORMATIVO'),
+          cluster('FO-L8-C08', 'taxa tuctour fortaleza', 'INFORMATIVO'),
           cluster('FO-L8-C09', 'micro surge fortal 1.45', 'INFORMATIVO'),
           cluster('FO-L8-C10', 'abberc buggy abbc', 'INFORMATIVO'),
         ],

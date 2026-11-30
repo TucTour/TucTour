@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_MG: SeoArchitectureLayer[] = [
       {
         routeId: 'MG-SEO-R10',
         canonicalPath: '/maragogi/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar! em Maragogi',
+        h1Title: 'Agência vs TucTour em Maragogi',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('MG-L2-C12', 'agência ou guia maragogi', 'COMPARATIVO'),
           cluster('MG-L2-C13', 'vendedor praia galés golpe', 'COMPARATIVO'),
-          cluster('MG-L2-C14', 'bora viajar maragogi', 'COMPARATIVO'),
+          cluster('MG-L2-C14', 'tuctour maragogi', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_MG: SeoArchitectureLayer[] = [
           cluster('MG-L8-C05', 'preço justo lancha 3 piscinas', 'INFORMATIVO'),
           cluster('MG-L8-C06', 'passaporte vip 1464', 'INFORMATIVO'),
           cluster('MG-L8-C07', 'comparar agência 2180', 'COMPARATIVO'),
-          cluster('MG-L8-C08', 'taxa bora viajar maragogi', 'INFORMATIVO'),
+          cluster('MG-L8-C08', 'taxa tuctour maragogi', 'INFORMATIVO'),
           cluster('MG-L8-C09', 'micro surge réveillon 1.45', 'INFORMATIVO'),
           cluster('MG-L8-C10', 'cota icmbio preço', 'INFORMATIVO'),
         ],

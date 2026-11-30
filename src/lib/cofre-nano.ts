@@ -112,7 +112,7 @@ export function gerarCupom(instagram: string): string {
   return `${letras.slice(0, 6) || "BORA"}10`;
 }
 
-/** Página da vitrine do criador: boraviajar.com.br/roteiro/<slug>. */
+/** Página da vitrine do criador: tuctour.com.br/roteiro/<slug>. */
 export function gerarSlugDaVitrine(instagram: string): string {
   return limparInstagram(instagram).replace(/[._]+/g, "-").replace(/^-|-$/g, "");
 }

@@ -282,7 +282,7 @@ export function SimuladorWhatsApp({ guia }: { guia: Guia }) {
             className="size-10 shrink-0 rounded-full ring-1 ring-dourado/50"
           />
           <div className="flex-1">
-            <p className="text-sm font-extrabold leading-tight">Secretária Bora Viajar!</p>
+            <p className="text-sm font-extrabold leading-tight">Secretária TucTour</p>
             <p className="text-xs text-white/80">{digitando ? "digitando..." : "online · conta oficial"}</p>
           </div>
           <button

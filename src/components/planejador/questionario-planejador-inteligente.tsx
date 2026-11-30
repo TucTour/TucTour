@@ -17,7 +17,7 @@ import {
 import { BarraProgressoPassos } from "@/components/layout/barra-progresso-passos";
 import { CalendarioViagem } from "@/components/calendario-viagem";
 import { Button } from "@/components/ui/button";
-import { BORAVIAJAR_SMART_DB } from "@/lib/planejador-inteligente-db";
+import { TUCTOUR_SMART_DB } from "@/lib/planejador-inteligente-db";
 import {
   INTERESSES_PLANEJADOR,
   MOBILIDADE_PLANEJADOR,
@@ -64,7 +64,7 @@ export function QuestionarioPlanejadorInteligente({
     criarRespostasVazias(slugAtual || SLUG_PADRAO_PLANEJADOR),
   );
   const [buscaCidade, setBuscaCidade] = useState(
-    () => BORAVIAJAR_SMART_DB.destinations[slugAtual]?.cityName ?? "",
+    () => TUCTOUR_SMART_DB.destinations[slugAtual]?.cityName ?? "",
   );
   const [abaDatas, setAbaDatas] = useState<"exatas" | "flex">("exatas");
 
@@ -105,7 +105,7 @@ export function QuestionarioPlanejadorInteligente({
   }, [aoMudarRespostas, respostas]);
 
   function escolherSlug(slug: string) {
-    const nome = BORAVIAJAR_SMART_DB.destinations[slug]?.cityName ?? "";
+    const nome = TUCTOUR_SMART_DB.destinations[slug]?.cityName ?? "";
     setBuscaCidade(nome);
     atualizar({ slugCidade: slug });
   }

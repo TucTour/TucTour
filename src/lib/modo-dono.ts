@@ -152,7 +152,7 @@ export function montarCobrancaExpress(
 
 /* ---------------- Extrato dos 8% ---------------- */
 
-const PREFIXO_DAS_RESERVAS = "bora-viajar:reserva:";
+const PREFIXO_DAS_RESERVAS = "tuctour:reserva:";
 
 function assinarArmazenamento(aoMudar: () => void) {
   window.addEventListener("storage", aoMudar);

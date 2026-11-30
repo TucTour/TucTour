@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_RN: SeoArchitectureLayer[] = [
       {
         routeId: 'RN-SEO-R10',
         canonicalPath: '/natal-pipa/comparativo-agencia-vs-guia',
-        h1Title: 'Agência de praia vs Bora Viajar! em Natal',
+        h1Title: 'Agência de praia vs TucTour em Natal',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('RN-L2-C12', 'agência ou guia natal', 'COMPARATIVO'),
           cluster('RN-L2-C13', 'bugueiro clandestino risco', 'COMPARATIVO'),
-          cluster('RN-L2-C14', 'bora viajar natal pipa', 'COMPARATIVO'),
+          cluster('RN-L2-C14', 'tuctour natal pipa', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_RN: SeoArchitectureLayer[] = [
           cluster('RN-L8-C05', 'preço justo buggy credenciado', 'INFORMATIVO'),
           cluster('RN-L8-C06', 'passaporte vip 1464', 'INFORMATIVO'),
           cluster('RN-L8-C07', 'comparar agência 2140', 'COMPARATIVO'),
-          cluster('RN-L8-C08', 'taxa bora viajar rn', 'INFORMATIVO'),
+          cluster('RN-L8-C08', 'taxa tuctour rn', 'INFORMATIVO'),
           cluster('RN-L8-C09', 'micro surge réveillon 1.45', 'INFORMATIVO'),
           cluster('RN-L8-C10', 'tabela cadastur natal', 'INFORMATIVO'),
         ],

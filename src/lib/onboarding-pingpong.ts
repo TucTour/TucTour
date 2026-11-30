@@ -701,7 +701,7 @@ export function perguntaDoPasso(passo: Passo, rascunho: Rascunho, guia: Guia): s
     case "valorMedia": {
       const sugestao = sugestaoDoRascunho(rascunho, guia);
       const base =
-        "Agora o preço. 💰 Quanto você quer *receber* por esse passeio na *média temporada*? Esse valor é *100% seu*: a taxa do Bora Viajar! é paga pelo turista, por cima.";
+        "Agora o preço. 💰 Quanto você quer *receber* por esse passeio na *média temporada*? Esse valor é *100% seu*: a taxa do TucTour é paga pelo turista, por cima.";
       if (!sugestao) return `${base}\n\nMe diga só o valor. (Ex.: 350)`;
       return `${base}\n\nGuias de ${sugestao.escopo} costumam receber cerca de *${formatarMoeda(sugestao.media)}* na média temporada (média de ${sugestao.amostra} ${sugestao.amostra === 1 ? "passeio" : "passeios"}; números de demonstração). Responda *sim* para usar esse valor ou me diga o seu.`;
     }
@@ -744,7 +744,7 @@ export function iniciarConversa(guia: Guia): SaidaDoMotor {
     estado,
     concluido: false,
     mensagens: [
-      "Oi! 👋 Aqui é a secretária do *Bora Viajar!*.",
+      "Oi! 👋 Aqui é a secretária do *TucTour*.",
       `Achei o seu cadastro no *Cadastur* ✅ (guia em ${guia.municipioBase}/${guia.uf}, certificado válido até ${guia.validadeCertificado}). Vou montar a sua página conversando com você, em poucos minutos.`,
       "Só faço *uma pergunta por vez*, prometo! Você pode responder escrevendo, colando um texto ou mandando áudio. 🎤",
       perguntaDoPasso("apelido", estado.rascunho, guia),

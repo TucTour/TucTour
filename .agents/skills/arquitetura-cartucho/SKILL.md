@@ -1,12 +1,12 @@
 ---
 name: arquitetura-cartucho
-description: Garante isolamento do módulo Viajômetro nas 4 pastas oficiais dentro do BoraViajar, elimina jargões internos na interface e proíbe métricas fictícias ou itens fora do escopo congelado.
+description: Garante isolamento do módulo Viajômetro nas 4 pastas oficiais dentro do TucTour, elimina jargões internos na interface e proíbe métricas fictícias ou itens fora do escopo congelado.
 ---
 
 # Arquitetura de Cartucho — Isolamento, Veracidade e Escopo Limpo
 
 ## Quando usar
-Consulte este checklist antes de criar ou editar qualquer arquivo, dado de cidade, texto de interface ou integração do Viajômetro dentro do `bora-viajar-antigravity`.
+Consulte este checklist antes de criar ou editar qualquer arquivo, dado de cidade, texto de interface ou integração do Viajômetro dentro do `tuctour-antigravity`.
 
 ## 1. Isolamento Obrigatório nas 4 Pastas `viajometro`
 Todo código específico do Viajômetro deve residir exclusivamente em:

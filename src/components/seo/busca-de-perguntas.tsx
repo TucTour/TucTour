@@ -79,7 +79,7 @@ export function BuscaDePerguntas({ corredores }: { corredores: CorredorDoIndice[
                     </span>
                     {destino.emOperacao && (
                       <span className="rounded-full bg-menta-claro px-2 py-0.5 text-xs font-bold text-menta-escuro">
-                        Bora Viajar! em operação
+                        TucTour em operação
                       </span>
                     )}
                     {destino.viajometroHref && (

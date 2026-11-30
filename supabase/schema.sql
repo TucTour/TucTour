@@ -1,5 +1,5 @@
 -- =====================================================================================
--- BORA VIAJAR! — supabase/schema.sql
+-- TUCTOUR — supabase/schema.sql
 -- Cria as 6 tabelas da Seção 2 do SPEC.md no banco Supabase (PostgreSQL).
 --
 -- COMO USAR: cole este arquivo INTEIRO no "SQL Editor" do Supabase e clique em "Run".
@@ -16,11 +16,11 @@
 
 -- =====================================================================================
 -- TABELA 1: guias_cadastur
--- Espelho da planilha Cadastur_Lote4_Completo_BoraViajar_2026.xlsx (43.335 guias).
+-- Espelho da planilha Cadastur_Lote4_Completo_TucTour_2026.xlsx (43.335 guias).
 -- =====================================================================================
 CREATE TABLE IF NOT EXISTS public.guias_cadastur (
     id_unico_cadastur             TEXT PRIMARY KEY,                     -- Número oficial do certificado Cadastur
-    handle_url                    TEXT UNIQUE,                          -- Nome na URL: boraviajar.com.br/@handle
+    handle_url                    TEXT UNIQUE,                          -- Nome na URL: tuctour.com.br/@handle
     tipo_cadastro                 TEXT NOT NULL
         CHECK (tipo_cadastro IN ('PF - Guia Autônomo', 'PJ - MEI/Agência')),
     nota_score_0_100              INTEGER
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS public.guias_cadastur (
     calendario_sync_url           TEXT                                  -- Opcional. Google Calendar / Apple (.ics)
 );
 
-COMMENT ON TABLE public.guias_cadastur IS 'Tabela 1 do SPEC: espelho da planilha Cadastur_Lote4_Completo_BoraViajar_2026.xlsx';
+COMMENT ON TABLE public.guias_cadastur IS 'Tabela 1 do SPEC: espelho da planilha Cadastur_Lote4_Completo_TucTour_2026.xlsx';
 
 -- Índices para as buscas mais comuns da vitrine (por estado, cidade, categoria e qualidade)
 CREATE INDEX IF NOT EXISTS idx_guias_uf_municipio ON public.guias_cadastur (uf, municipio_base);
@@ -148,7 +148,7 @@ CREATE TABLE IF NOT EXISTS public.cofre_nano_viajantes (
     ddd_origem                    TEXT,
     numero_seguidores             INTEGER CHECK (numero_seguidores >= 0),  -- Foco: 2.000 a 10.000 (micro seletivo até 50k)
     codigo_cupom_exclusivo        TEXT UNIQUE,                          -- Ex.: 'MIS10'
-    slug_vitrine_viagem           TEXT UNIQUE,                          -- Página boraviajar.com.br/roteiro/apenasmis
+    slug_vitrine_viagem           TEXT UNIQUE,                          -- Página tuctour.com.br/roteiro/apenasmis
     saldo_bonus_entrada_bloqueado NUMERIC(12,2) NOT NULL DEFAULT 150.00
         CHECK (saldo_bonus_entrada_bloqueado >= 0),                     -- Bônus de R$ 150 (desbloqueia com 2 vendas ou pacote de 4+ dias)
     saldo_cashback_disponivel     NUMERIC(12,2) NOT NULL DEFAULT 0.00
@@ -200,7 +200,7 @@ CREATE INDEX IF NOT EXISTS idx_reservas_nano       ON public.reservas_e_pacotes 
 
 -- =====================================================================================
 -- TABELA 6: planejador_seo_keywords
--- Espelho da planilha Planejador_Palavras_Chave_e_Polos_BoraViajar_2026.xlsx
+-- Espelho da planilha Planejador_Palavras_Chave_e_Polos_TucTour_2026.xlsx
 -- (aba Matriz_Palavras_Chave_Google, 216 palavras-chave) para as páginas públicas de SEO.
 -- =====================================================================================
 CREATE TABLE IF NOT EXISTS public.planejador_seo_keywords (
@@ -225,10 +225,10 @@ CREATE TABLE IF NOT EXISTS public.planejador_seo_keywords (
     score_oportunidade_roi_0_100  INTEGER CHECK (score_oportunidade_roi_0_100 BETWEEN 0 AND 100),
     guias_cadastur_no_destino     INTEGER,
     guias_elite_diamante_ouro     INTEGER,
-    estrategia_captura_boraviajar TEXT
+    estrategia_captura_tuctour TEXT
 );
 
-COMMENT ON TABLE public.planejador_seo_keywords IS 'Tabela 6 do SPEC: espelho da planilha Planejador_Palavras_Chave_e_Polos_BoraViajar_2026.xlsx';
+COMMENT ON TABLE public.planejador_seo_keywords IS 'Tabela 6 do SPEC: espelho da planilha Planejador_Palavras_Chave_e_Polos_TucTour_2026.xlsx';
 
 CREATE INDEX IF NOT EXISTS idx_keywords_destino ON public.planejador_seo_keywords (uf_destino, destino_turistico);
 

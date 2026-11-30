@@ -11,7 +11,7 @@ import { CAMINHO_DO_ESPECIALISTA } from "@/lib/site";
 import { resolveViajometroLinkForSeoDestination } from "@/lib/viajometro/seo-viajometro";
 
 export const metadata: Metadata = {
-  title: "Pergunte ao Especialista: dicas de passeios e guias por destino | Bora Viajar!",
+  title: "Pergunte ao Especialista: dicas de passeios e guias por destino | TucTour",
   description:
     "Respostas claras sobre guias, passeios, maré, preços, transfer e roteiros nos principais destinos do Brasil, com guias verificados no Cadastur.",
   alternates: { canonical: CAMINHO_DO_ESPECIALISTA },
@@ -59,7 +59,7 @@ export default function PaginaDoEspecialista() {
               </p>
             </div>
             <Button asChild variant="acao" size="padrao" className="shrink-0">
-              <Link href="/">Abrir Viajômetro BoraViajar!</Link>
+              <Link href="/">Abrir Viajômetro TucTour</Link>
             </Button>
           </div>
           <BuscaDePerguntas corredores={corredores} />

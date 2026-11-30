@@ -5,7 +5,7 @@ import { PaginaDePergunta } from "@/components/seo/pagina-de-pergunta";
 import { PALAVRAS_CHAVE, buscarPalavraPorSlug, enderecoDaPalavra, montarPaginaDeSeo } from "@/lib/seo-local";
 
 /*
-  PÁGINAS DE SEO LOCAL: boraviajar.com.br/pergunte-ao-especialista/<palavra-chave>
+  PÁGINAS DE SEO LOCAL: tuctour.com.br/pergunte-ao-especialista/<palavra-chave>
   São geradas uma vez, na hora de publicar o site, para as 216 palavras-chave da planilha do Google
   (SPEC.md, Tabela 6). Endereços que não existem na planilha mostram a página "não encontrada" (404).
 */
@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Propriedades): Promise<Metadata> {
   const { slug } = await params;
   const palavra = buscarPalavraPorSlug(slug);
-  if (!palavra) return { title: "Página não encontrada | Bora Viajar!", robots: { index: false, follow: false } };
+  if (!palavra) return { title: "Página não encontrada | TucTour", robots: { index: false, follow: false } };
 
   const pagina = montarPaginaDeSeo(palavra);
   const endereco = enderecoDaPalavra(palavra);

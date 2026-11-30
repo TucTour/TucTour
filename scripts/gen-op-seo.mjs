@@ -12,7 +12,7 @@ const layers = [
       ['reservar guia ouro preto privativo', 'passeio suv minas cadastur', 'contratar guia tiradentes'],
       ['lancha capitolio credenciada delfurnas', 'passeio cânions furnas 2 pessoas', 'expedição 4x4 canastra'],
       ['ingresso inhotim com transfer', 'roteiro barroco ouro preto mariana', 'combo maria fumaça tiradentes'],
-      ['passaporte vip 4 dias barroco', 'pacote circuito minas bora viajar'],
+      ['passaporte vip 4 dias barroco', 'pacote circuito minas tuctour'],
       ['transfer confins ouro preto', 'guia elite minas gerais', '12 passeios op catalogo'],
     ],
     paths: [
@@ -41,7 +41,7 @@ const layers = [
       ['mariana ou ouro preto passeio', 'mina passagem ou chico rei', 'congonhas ou caraça'],
       ['lancha capitolio ou 4x4 mirante', 'trilha do sol ou lagoa azul', 'casca danta ou cânions'],
       ['ficar ouro preto ou tiradentes', 'ficar capitolio ou bh', 'belo horizonte hub inhotim'],
-      ['agência ou guia minas', 'bora viajar ouro preto'],
+      ['agência ou guia minas', 'tuctour ouro preto'],
       ['semana chuva capitolio ou barroco', 'op04 mirante ou igrejas segunda'],
     ],
     paths: [

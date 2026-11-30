@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Converte as planilhas Excel do Bora Viajar! em arquivos CSV prontos para importar no Supabase.
+Converte as planilhas Excel do TucTour em arquivos CSV prontos para importar no Supabase.
 
 Gera na pasta `importacao_supabase/`:
   - guias_cadastur_parte_01.csv ... (43 mil guias divididos em partes menores)
@@ -20,8 +20,8 @@ import openpyxl
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-CAMINHO_CADASTUR = r"C:\Users\mathe\Downloads\Cadastur_Lote4_Completo_BoraViajar_2026.xlsx"
-CAMINHO_KEYWORDS = r"C:\Users\mathe\Downloads\Planejador_Palavras_Chave_e_Polos_BoraViajar_2026.xlsx"
+CAMINHO_CADASTUR = r"C:\Users\mathe\Downloads\Cadastur_Lote4_Completo_TucTour_2026.xlsx"
+CAMINHO_KEYWORDS = r"C:\Users\mathe\Downloads\Planejador_Palavras_Chave_e_Polos_TucTour_2026.xlsx"
 PASTA_SAIDA = Path(__file__).resolve().parent.parent / "importacao_supabase"
 LINHAS_POR_PARTE = 9000
 
@@ -29,7 +29,7 @@ LINHAS_POR_PARTE = 9000
 HANDLES_RESERVADOS = {
     "admin", "api", "app", "guia", "guias", "roteiro", "login", "entrar", "cadastro",
     "painel", "suporte", "ajuda", "contato", "sobre", "termos", "privacidade",
-    "boraviajar", "bora", "viajar", "www", "blog", "destinos", "polos",
+    "tuctour", "bora", "viajar", "www", "blog", "destinos", "polos",
 }
 
 # Coluna da planilha -> coluna da tabela guias_cadastur (na ordem do arquivo CSV).
@@ -86,7 +86,7 @@ COLUNAS_KEYWORDS = [
     ("Score_Oportunidade_ROI_0_100", "score_oportunidade_roi_0_100"),
     ("Guias_Cadastur_no_Destino", "guias_cadastur_no_destino"),
     ("Guias_Elite_Diamante_Ouro", "guias_elite_diamante_ouro"),
-    ("Estrategia_Captura_BoraViajar", "estrategia_captura_boraviajar"),
+    ("Estrategia_Captura_TucTour", "estrategia_captura_tuctour"),
 ]
 
 

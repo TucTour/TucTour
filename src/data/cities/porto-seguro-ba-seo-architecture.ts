@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_PS: SeoArchitectureLayer[] = [
       {
         routeId: 'PS-SEO-R10',
         canonicalPath: '/porto-seguro/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs guia Bora Viajar',
+        h1Title: 'Agência vs guia TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('PS-L2-C12', 'agência ou guia porto seguro', 'COMPARATIVO'),
           cluster('PS-L2-C13', 'preço justo recife de fora', 'COMPARATIVO'),
-          cluster('PS-L2-C14', 'bora viajar porto seguro', 'COMPARATIVO'),
+          cluster('PS-L2-C14', 'tuctour porto seguro', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_PS: SeoArchitectureLayer[] = [
           cluster('PS-L8-C05', 'preço justo espelho 4x4', 'INFORMATIVO'),
           cluster('PS-L8-C06', 'passaporte vip 1586', 'INFORMATIVO'),
           cluster('PS-L8-C07', 'comparar agência 2340', 'COMPARATIVO'),
-          cluster('PS-L8-C08', 'taxa bora viajar porto seguro', 'INFORMATIVO'),
+          cluster('PS-L8-C08', 'taxa tuctour porto seguro', 'INFORMATIVO'),
           cluster('PS-L8-C09', 'micro surge réveillon 1.45', 'INFORMATIVO'),
           cluster('PS-L8-C10', 'escuna lotada recife golpe', 'INFORMATIVO'),
         ],

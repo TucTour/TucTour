@@ -5,7 +5,7 @@
   são chamados de "Polos Emissores de Alta Renda": gente que costuma viajar de avião e
   gastar mais em passeios. Os 67 DDDs do Brasil estão listados abaixo.
 
-  CLASSIFICAÇÃO INICIAL: a lista de "alta renda" é uma hipótese de negócio do Bora Viajar!
+  CLASSIFICAÇÃO INICIAL: a lista de "alta renda" é uma hipótese de negócio do TucTour
   (capitais e grandes centros). Ela pode ser ajustada aqui, em um único lugar,
   quando tivermos dados reais de vendas.
 */

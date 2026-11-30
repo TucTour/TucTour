@@ -292,7 +292,7 @@ function CartaoDoDia({
       {estado.etapa === "sem-substituto" && (
         <p role="alert" className="mt-4 flex gap-2 rounded-xl bg-coral-claro p-3 text-sm font-semibold text-marinho">
           <Headset className="mt-0.5 size-5 shrink-0 text-coral" aria-hidden />
-          Ninguém da fila aceitou o dia. O atendimento humano do Bora Viajar! assume agora para resolver com você
+          Ninguém da fila aceitou o dia. O atendimento humano do TucTour assume agora para resolver com você
           (nova data, novo guia ou reembolso).
         </p>
       )}

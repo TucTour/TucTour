@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  PALETA OFICIAL DO BORA VIAJAR! (SPEC.md, Seção 1.1)
+  PALETA OFICIAL DO TUCTOUR (SPEC.md, Seção 1.1)
   Marinho  = confiança, textos e títulos
   Menta    = ação principal e selos verificados
   Coral    = botões de conversão emocional e destaques
@@ -278,7 +278,7 @@ header[data-enter] {
 /*
   ============================================================================
   CARTUCHO VIAJÔMETRO — VARIÁVEIS E UTILITÁRIOS ISOLADOS (--bv-* / .bv-*)
-  Mantém as páginas principais do Bora Viajar! 100% inalteradas.
+  Mantém as páginas principais do TucTour 100% inalteradas.
   ============================================================================
 */
 :root {

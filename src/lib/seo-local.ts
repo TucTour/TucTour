@@ -77,7 +77,7 @@ const POLO_POR_DESTINO: Record<string, string> = {
   "Tiradentes, Ouro Preto & Capitólio": "rota-do-ouro",
 };
 
-/** Polo do Bora Viajar! que atende o destino, ou null se ainda não operamos lá. */
+/** Polo do TucTour que atende o destino, ou null se ainda não operamos lá. */
 export function poloDoDestino(destino: string): Polo | null {
   const id = POLO_POR_DESTINO[destino];
   return POLOS.find((polo) => polo.id === id) ?? null;
@@ -174,7 +174,7 @@ function montarFatos(item: PalavraChave, polo: Polo | null): FatoRapido[] {
     { rotulo: "Meses de mais procura por passeios", valor: item.mesesPico },
     { rotulo: "Meses mais tranquilos", valor: item.mesesBaixa },
     {
-      rotulo: "Bora Viajar! neste destino",
+      rotulo: "TucTour neste destino",
       valor: polo ? `Em operação a partir de ${polo.textoInicioDaOperacao}` : "Ainda não operamos aqui (em breve)",
     },
   ];
@@ -192,7 +192,7 @@ function montarChamada(item: PalavraChave, polo: Polo | null): ChamadaParaAcao {
     };
   }
   return {
-    titulo: `${nome} ainda não está aberto no Bora Viajar!`,
+    titulo: `${nome} ainda não está aberto no TucTour`,
     texto:
       "Começamos por três polos: Grande João Pessoa (PB), Serra Gaúcha (RS) e Minas Gerais (MG). Enquanto a sua região não abre, as dicas desta página valem para qualquer guia que você contratar.",
     botao: "Ver os destinos que já abrimos",
@@ -229,9 +229,9 @@ function textoDeGuia(item: PalavraChave, nome: string, polo: Polo | null): { sec
     });
   }
   secoes.push({
-    titulo: "O que o Bora Viajar! faz de diferente",
+    titulo: "O que o TucTour faz de diferente",
     paragrafos: [
-      `A nossa base reúne ${formatarNumero(item.guiasNoDestino)} guias com Cadastur na região de ${nome}. Dentro do Bora Viajar! cada guia recebe 100% do valor combinado para o passeio e você ganha uma agenda confirmada.`,
+      `A nossa base reúne ${formatarNumero(item.guiasNoDestino)} guias com Cadastur na região de ${nome}. Dentro do TucTour cada guia recebe 100% do valor combinado para o passeio e você ganha uma agenda confirmada.`,
     ],
     itens: [
       "Selo de Cadastur verificado e validade do certificado conferida.",
@@ -244,7 +244,7 @@ function textoDeGuia(item: PalavraChave, nome: string, polo: Polo | null): { sec
     {
       pergunta: `Como saber se um guia em ${nome} é credenciado?`,
       resposta:
-        "Peça o número do Cadastur e consulte no site oficial do Ministério do Turismo. No Bora Viajar! essa conferência já é feita e o selo aparece na página do guia.",
+        "Peça o número do Cadastur e consulte no site oficial do Ministério do Turismo. No TucTour essa conferência já é feita e o selo aparece na página do guia.",
     },
     {
       pergunta: "Posso contratar guias diferentes para dias diferentes?",
@@ -254,18 +254,18 @@ function textoDeGuia(item: PalavraChave, nome: string, polo: Polo | null): { sec
     {
       pergunta: "E se o guia não aparecer no dia?",
       resposta:
-        "No Bora Viajar! existe a substituição automática: até as 06:30 oferecemos o seu passeio, com o mesmo roteiro e preço, para os parceiros de confiança do guia e para os melhores guias da cidade em confiabilidade de agenda. Você aprova o substituto com um toque.",
+        "No TucTour existe a substituição automática: até as 06:30 oferecemos o seu passeio, com o mesmo roteiro e preço, para os parceiros de confiança do guia e para os melhores guias da cidade em confiabilidade de agenda. Você aprova o substituto com um toque.",
     },
   ];
   const resumo = polo
-    ? `Como escolher um guia credenciado em ${nome} e como o Bora Viajar! garante o seu passeio, com agenda confirmada e plano B.`
+    ? `Como escolher um guia credenciado em ${nome} e como o TucTour garante o seu passeio, com agenda confirmada e plano B.`
     : `Como escolher um guia credenciado no Cadastur em ${nome}, com os cuidados que evitam dor de cabeça no dia do passeio.`;
   return { secoes, perguntas, resumo };
 }
 
 function textoDeMare(item: PalavraChave, nome: string): { secoes: SecaoDaPagina[]; perguntas: PerguntaEResposta[]; resumo: string } {
   return {
-    resumo: `Piscinas naturais dependem da maré. Entenda a melhor maré para o passeio em ${nome} e como o Bora Viajar! encaixa o passeio no dia certo.`,
+    resumo: `Piscinas naturais dependem da maré. Entenda a melhor maré para o passeio em ${nome} e como o TucTour encaixa o passeio no dia certo.`,
     secoes: [
       {
         titulo: "Por que a maré decide o passeio",
@@ -275,7 +275,7 @@ function textoDeMare(item: PalavraChave, nome: string): { secoes: SecaoDaPagina[
         ],
       },
       {
-        titulo: "Como o Bora Viajar! cuida disso",
+        titulo: "Como o TucTour cuida disso",
         paragrafos: [
           "Nos destinos em operação, o motor de roteiro coloca os passeios de piscinas naturais nos dias de maré baixa, de 0,0 m a 0,3 m. Quando o melhor horário cai mais tarde, deixamos a manhã livre para vocês dormirem mais.",
           "Para conferir por conta própria, consulte a tábua de marés oficial da Marinha do Brasil (Diretoria de Hidrografia e Navegação) para o porto mais próximo de " + nome + ".",
@@ -297,7 +297,7 @@ function textoDeMare(item: PalavraChave, nome: string): { secoes: SecaoDaPagina[
       {
         pergunta: `Qual a melhor maré para as piscinas naturais em ${nome}?`,
         resposta:
-          "A maré baixa. No Bora Viajar! usamos como referência dias com maré de até 0,3 m. Confirme sempre o horário no dia, porque ele varia de acordo com a lua e o local.",
+          "A maré baixa. No TucTour usamos como referência dias com maré de até 0,3 m. Confirme sempre o horário no dia, porque ele varia de acordo com a lua e o local.",
       },
       {
         pergunta: "Dá para fazer o passeio na maré cheia?",
@@ -332,7 +332,7 @@ function textoDeChecklist(nome: string): { secoes: SecaoDaPagina[]; perguntas: P
       {
         titulo: "Checklist de bagagem 15 dias antes (Vídeo D-15)",
         paragrafos: [
-          "Quem fecha o roteiro pelo Bora Viajar! recebe no WhatsApp, 15 dias antes do check-in, um vídeo com o checklist oficial do destino e links de compra para o Mercado Livre e a Amazon. Dá tempo de comprar com calma e de receber em casa.",
+          "Quem fecha o roteiro pelo TucTour recebe no WhatsApp, 15 dias antes do check-in, um vídeo com o checklist oficial do destino e links de compra para o Mercado Livre e a Amazon. Dá tempo de comprar com calma e de receber em casa.",
         ],
       },
     ],
@@ -424,7 +424,7 @@ function textoDeRoteiro(item: PalavraChave, nome: string, polo: Polo | null): { 
       {
         titulo: "A regra da Gangorra Fisiológica",
         paragrafos: [
-          "No Bora Viajar! nunca agendamos dois passeios de desgaste alto em dias seguidos quando o pacote tem um passeio náutico ou cultural para equilibrar. Depois de um dia de buggy sob o sol, o dia seguinte é mais leve.",
+          "No TucTour nunca agendamos dois passeios de desgaste alto em dias seguidos quando o pacote tem um passeio náutico ou cultural para equilibrar. Depois de um dia de buggy sob o sol, o dia seguinte é mais leve.",
           ...(experiencias.length > 0 && polo
             ? [`Em ${polo.titulo}, as experiências que combinamos são: ${experiencias.join(", ")}.`]
             : []),
@@ -440,7 +440,7 @@ function textoDeRoteiro(item: PalavraChave, nome: string, polo: Polo | null): { 
       {
         pergunta: "Posso montar um roteiro com guias diferentes em cada dia?",
         resposta:
-          "Sim. No Bora Viajar! você informa as datas e as experiências desejadas, e o sistema monta o roteiro dia a dia com o guia mais indicado para cada passeio.",
+          "Sim. No TucTour você informa as datas e as experiências desejadas, e o sistema monta o roteiro dia a dia com o guia mais indicado para cada passeio.",
       },
       {
         pergunta: "Qual o melhor mês para viajar?",
@@ -501,9 +501,9 @@ function textoDeDescoberta(item: PalavraChave, nome: string, polo: Polo | null):
 function textoDePreco(item: PalavraChave, nome: string, polo: Polo | null): { secoes: SecaoDaPagina[]; perguntas: PerguntaEResposta[]; resumo: string } {
   const tema = temaDoPreco(item.palavra);
   const descricaoDoTema: Record<TemaDePreco, string> = {
-    viagem: `O orçamento de uma viagem a ${nome} soma hospedagem, passagem, alimentação e passeios. Aqui falamos da parte dos passeios, que é a que o Bora Viajar! organiza.`,
+    viagem: `O orçamento de uma viagem a ${nome} soma hospedagem, passagem, alimentação e passeios. Aqui falamos da parte dos passeios, que é a que o TucTour organiza.`,
     canions: `Passeios de cânions e balão dependem muito do tempo: em dias de neblina ou vento a vista pode ficar comprometida. Deixe folga no roteiro para remarcar o passeio se for preciso.`,
-    buggy: `O passeio de buggy costuma ser privativo, em geral para até 4 pessoas por veículo, e é um dia de esforço alto, com muito sol. No Bora Viajar! o dia seguinte ao buggy é sempre mais leve.`,
+    buggy: `O passeio de buggy costuma ser privativo, em geral para até 4 pessoas por veículo, e é um dia de esforço alto, com muito sol. No TucTour o dia seguinte ao buggy é sempre mais leve.`,
     quadriciclo: `O passeio de quadriciclo é de esforço alto, sob sol, e costuma ter regras de segurança como idade mínima e uso de equipamento. Pergunte o que está incluso antes de fechar.`,
     nautico: `Passeios de barco e lancha são dias de esforço menor e podem ser compartilhados (preço por pessoa) ou privativos. Confira o que está incluso: bebidas, paradas, taxas e seguro.`,
     "quatro-por-quatro": `Passeios 4x4 percorrem estradas de terra e mirantes, com embarque no hotel ou em ponto de encontro. Veja o tempo de passeio e as paradas inclusas.`,
@@ -529,7 +529,7 @@ function textoDePreco(item: PalavraChave, nome: string, polo: Polo | null): { se
         ],
       },
       {
-        titulo: "Como o Bora Viajar! mostra o preço",
+        titulo: "Como o TucTour mostra o preço",
         paragrafos: [
           "Cada guia define o valor líquido do próprio passeio para a alta, a média e a baixa temporada, e o guia recebe 100% desse valor. O preço final que você vê já traz uma taxa de tecnologia, que cobre a agenda confirmada, o plano B automático às 06:30 e o roteiro inteligente. Você vê o total antes de pagar, sem surpresa.",
           polo
@@ -542,7 +542,7 @@ function textoDePreco(item: PalavraChave, nome: string, polo: Polo | null): { se
       {
         pergunta: tema === "viagem" ? `Quanto custa viajar para ${nome}?` : `Quanto custa ${item.palavra.replace(/\s(preço|valor)$/, "")}?`,
         resposta:
-          "O valor depende da temporada, do tipo de passeio (privativo ou compartilhado) e do que está incluso. Para ver o preço exato da sua data, monte o roteiro no Bora Viajar! nos destinos em operação, ou peça sempre o valor fechado por escrito.",
+          "O valor depende da temporada, do tipo de passeio (privativo ou compartilhado) e do que está incluso. Para ver o preço exato da sua data, monte o roteiro no TucTour nos destinos em operação, ou peça sempre o valor fechado por escrito.",
       },
       {
         pergunta: "O que perguntar antes de fechar um passeio?",
@@ -573,7 +573,7 @@ function enriquecerAncoraJoaoPessoa(pagina: PaginaDeSeo): PaginaDeSeo {
   return {
     ...pagina,
     titulo: tituloArgon,
-    tituloDaAba: `${tituloArgon} | Bora Viajar!`,
+    tituloDaAba: `${tituloArgon} | TucTour`,
     descricao: descricaoArgon,
     resumo: descricaoArgon,
     secoes: [],
@@ -620,7 +620,7 @@ export function montarPaginaDeSeo(item: PalavraChave): PaginaDeSeo {
   const base: PaginaDeSeo = {
     palavra: item,
     titulo,
-    tituloDaAba: `${titulo} | Bora Viajar!`,
+    tituloDaAba: `${titulo} | TucTour`,
     descricao: texto.resumo,
     resumo: texto.resumo,
     fatos: montarFatos(item, polo),

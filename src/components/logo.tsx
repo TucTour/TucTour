@@ -28,7 +28,7 @@ const DIMENSAO_QUADRADA: Record<NonNullable<PropriedadesDaLogo["tamanho"]>, stri
   grande: "size-16",
 };
 
-/** Logotipo oficial do Bora Viajar! (horizontal por padrão, ou quadrada). */
+/** Logotipo oficial do TucTour (horizontal por padrão, ou quadrada). */
 export function Logo({
   formato = "horizontal",
   tamanho = "padrao",
@@ -41,7 +41,7 @@ export function Logo({
     return (
       <Image
         src="/marca/logo-quadrada-oficial.svg"
-        alt={decorativa ? "" : "Bora Viajar!"}
+        alt={decorativa ? "" : "TucTour"}
         aria-hidden={decorativa || undefined}
         width={1000}
         height={1000}
@@ -59,7 +59,7 @@ export function Logo({
   return (
     <Image
       src={arquivoHorizontal}
-      alt={decorativa ? "" : "Bora Viajar!"}
+      alt={decorativa ? "" : "TucTour"}
       aria-hidden={decorativa || undefined}
       width={2663}
       height={611}

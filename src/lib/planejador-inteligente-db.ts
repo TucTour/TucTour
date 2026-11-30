@@ -1,5 +1,5 @@
 /**
- * BORAVIAJAR! — BANCO DE DADOS RELACIONAL COMPACTO & MOTOR ASTRONÔMICO ATEMPORAL DE MARÉS (NEXT.JS)
+ * TUCTOUR — BANCO DE DADOS RELACIONAL COMPACTO & MOTOR ASTRONÔMICO ATEMPORAL DE MARÉS (NEXT.JS)
  * Versão: 2026.1 | Compatível com Next.js App Router & Pages Router (Server & Client Components)
  *
  * FONTES OFICIAIS E CONFORMIDADE LEGAL:
@@ -63,7 +63,7 @@ export interface TouristDestination {
   scienceSchedulingRule: string;
 }
 
-export const BORAVIAJAR_SMART_DB: {
+export const TUCTOUR_SMART_DB: {
   metadata: Record<string, unknown>;
   tideStations: Record<string, TideStation>;
   climateZones: Record<string, ClimateZone>;
@@ -2943,7 +2943,7 @@ export const BORAVIAJAR_SMART_DB: {
  * e o horário exato do pico da baixa-mar ajustado pelo offset de minutos da praia específica.
  */
 export function predictDailyTideForCity(citySlug: string, targetDate: Date) {
-  const city = BORAVIAJAR_SMART_DB.destinations[citySlug];
+  const city = TUCTOUR_SMART_DB.destinations[citySlug];
   if (!city || !city.isCoastal || !city.tideStationId) {
     return {
       hasTide: false,
@@ -2953,7 +2953,7 @@ export function predictDailyTideForCity(citySlug: string, targetDate: Date) {
     };
   }
 
-  const station = BORAVIAJAR_SMART_DB.tideStations[city.tideStationId];
+  const station = TUCTOUR_SMART_DB.tideStations[city.tideStationId];
   // Época astronômica de referência de Lua Nova conhecida: 18 de Maio de 2026 às 20:00 UTC
   const KNOWN_NEW_MOON_MS = Date.UTC(2026, 4, 18, 20, 0, 0);
   const SYNODIC_MONTH_DAYS = 29.530588853;
@@ -3020,10 +3020,10 @@ export function predictDailyTideForCity(citySlug: string, targetDate: Date) {
  * Helper pronto para buscar todos os dados consolidados de uma cidade no Next.js
  */
 export function getCitySmartPlannerProfile(citySlug: string) {
-  const city = BORAVIAJAR_SMART_DB.destinations[citySlug];
+  const city = TUCTOUR_SMART_DB.destinations[citySlug];
   if (!city) return null;
-  const climate = BORAVIAJAR_SMART_DB.climateZones[city.climateZoneId];
-  const tideStation = city.tideStationId ? BORAVIAJAR_SMART_DB.tideStations[city.tideStationId] : null;
+  const climate = TUCTOUR_SMART_DB.climateZones[city.climateZoneId];
+  const tideStation = city.tideStationId ? TUCTOUR_SMART_DB.tideStations[city.tideStationId] : null;
   return {
     ...city,
     climateZone: climate,

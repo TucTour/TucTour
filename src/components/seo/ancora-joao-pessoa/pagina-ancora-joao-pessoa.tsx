@@ -164,7 +164,7 @@ export function PaginaAncoraJoaoPessoa({ pagina }: { pagina: PaginaDeSeo }) {
             </div>
 
             <p className="mt-8 border-t border-borda pt-4 text-[11px] leading-relaxed text-marinho-suave">
-              Fotos do herói: arquivo do Bora Viajar! e bancos públicos (Wikimedia Commons e Unsplash), com crédito
+              Fotos do herói: arquivo do TucTour e bancos públicos (Wikimedia Commons e Unsplash), com crédito
               registrado no projeto.
             </p>
           </div>
@@ -177,7 +177,7 @@ export function PaginaAncoraJoaoPessoa({ pagina }: { pagina: PaginaDeSeo }) {
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-menta-escuro">
                   <Waves className="size-4" aria-hidden />
-                  Viajômetro BoraViajar! · João Pessoa
+                  Viajômetro TucTour · João Pessoa
                 </p>
                 <h2 className="mt-1 font-titulo text-lg font-bold text-marinho sm:text-xl">
                   Quer descobrir a melhor semana de maré seca e simular o custo da sua viagem?

@@ -16,7 +16,7 @@ export function SeloClimaAguaJp({ mesCalendario, className }: Propriedades) {
     >
       <CloudSun className="mt-0.5 size-4 shrink-0 text-menta-escuro" aria-hidden />
       <span>
-        <strong className="text-marinho">Selo Seguro Climático Bora Viajar!</strong> incluído — índice histórico de sol e
+        <strong className="text-marinho">Selo Seguro Climático TucTour</strong> incluído — índice histórico de sol e
         água cristalina em {clima.monthName}:{" "}
         <strong>{clima.clearWaterProbabilityPct.toLocaleString("pt-BR")}%</strong>. {clima.weatherAlertCopy}
       </span>

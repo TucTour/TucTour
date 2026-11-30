@@ -51,7 +51,7 @@ export type EdicoesDoGuia = {
 
 export type ResultadoDoSalvamento = { ok: true } | { ok: false; erro: string };
 
-const PREFIXO = "bora-viajar:edicoes:";
+const PREFIXO = "tuctour:edicoes:";
 const EDICOES_VAZIAS: EdicoesDoGuia = Object.freeze({});
 const ouvintes = new Set<() => void>();
 

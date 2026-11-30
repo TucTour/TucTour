@@ -223,7 +223,7 @@ export function montarEventos(
     }
 
     eventos.push({
-      uid: `${reserva.codigoVoucher}-dia${item.numero}-${dono.tipo === "turista" ? "turista" : dono.guiaId}@boraviajar.com.br`,
+      uid: `${reserva.codigoVoucher}-dia${item.numero}-${dono.tipo === "turista" ? "turista" : dono.guiaId}@tuctour.com.br`,
       numeroDoDia: item.numero,
       titulo,
       descricao,
@@ -290,12 +290,12 @@ export function gerarArquivoIcs(
   const eventos = montarEventos(reserva, dono, substituicoes);
   const carimbo = carimboDeCriacao(reserva.criadaEmIso);
   const nomeDaAgenda =
-    dono.tipo === "turista" ? `Bora Viajar! - Viagem ${reserva.poloNome}` : `Bora Viajar! - Passeios ${reserva.codigoVoucher}`;
+    dono.tipo === "turista" ? `TucTour - Viagem ${reserva.poloNome}` : `TucTour - Passeios ${reserva.codigoVoucher}`;
 
   const linhas: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Bora Viajar//Agenda Espelhada//PT-BR",
+    "PRODID:-//TucTour//Agenda Espelhada//PT-BR",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${protegerTexto(nomeDaAgenda)}`,
@@ -345,7 +345,7 @@ export function linkDoGoogleAgenda(evento: EventoDeAgenda): string {
 
 export function nomeDoArquivoIcs(reserva: Reserva, dono: DonoDaAgenda): string {
   const quem = dono.tipo === "turista" ? "turista" : `guia-${dono.guiaId}`;
-  return `bora-viajar-${reserva.codigoVoucher}-${quem}.ics`;
+  return `tuctour-${reserva.codigoVoucher}-${quem}.ics`;
 }
 
 /** Baixa o arquivo no aparelho (só funciona em um clique, no navegador). */
