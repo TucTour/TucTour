@@ -115,7 +115,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_JE: SeoArchitectureLayer[] = [
         clusters: [
           cluster('JE-L2-C09', 'agência ou guia jericoacoara', 'COMPARATIVO'),
           cluster('JE-L2-C10', 'passeio oficial parna jeri', 'COMPARATIVO'),
-          cluster('JE-L2-C11', 'bora viajar jeri', 'COMPARATIVO'),
+          cluster('JE-L2-C11', 'tuctour jeri', 'COMPARATIVO'),
         ],
       },
       {
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_JE: SeoArchitectureLayer[] = [
           cluster('JE-L8-C05', 'preço justo hilux leste', 'INFORMATIVO'),
           cluster('JE-L8-C06', 'passaporte vip 1732', 'INFORMATIVO'),
           cluster('JE-L8-C07', 'comparar agência 2550', 'COMPARATIVO'),
-          cluster('JE-L8-C08', 'taxa bora viajar jeri', 'INFORMATIVO'),
+          cluster('JE-L8-C08', 'taxa tuctour jeri', 'INFORMATIVO'),
           cluster('JE-L8-C09', 'escassez guias cadastur', 'INFORMATIVO'),
           cluster('JE-L8-C10', 'icmbio credencial buggy', 'INFORMATIVO'),
         ],

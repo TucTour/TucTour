@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_CF: SeoArchitectureLayer[] = [
       {
         routeId: 'CF-SEO-R10',
         canonicalPath: '/cabo-frio/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar',
+        h1Title: 'Agência vs TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('CF-L2-C12', 'agência ou guia cabo frio', 'COMPARATIVO'),
           cluster('CF-L2-C13', 'preço justo barco seletivo', 'COMPARATIVO'),
-          cluster('CF-L2-C14', 'bora viajar cabo frio', 'COMPARATIVO'),
+          cluster('CF-L2-C14', 'tuctour cabo frio', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_CF: SeoArchitectureLayer[] = [
           cluster('CF-L8-C05', 'preço justo lancha vip', 'INFORMATIVO'),
           cluster('CF-L8-C06', 'passaporte vip 1366', 'INFORMATIVO'),
           cluster('CF-L8-C07', 'comparar agência 2020', 'COMPARATIVO'),
-          cluster('CF-L8-C08', 'taxa bora viajar cabo frio', 'INFORMATIVO'),
+          cluster('CF-L8-C08', 'taxa tuctour cabo frio', 'INFORMATIVO'),
           cluster('CF-L8-C09', 'barco seletivo sem som', 'INFORMATIVO'),
           cluster('CF-L8-C10', 'bate volta arraial 14 km', 'INFORMATIVO'),
         ],

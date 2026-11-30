@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Link da Bio do guia: boraviajar.com.br/@zeno abre a página interna /guia/zeno.
+  // Link da Bio do guia: tuctour.com.br/@zeno abre a página interna /guia/zeno.
   async rewrites() {
     return [
       {

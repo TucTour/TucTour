@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_PI: SeoArchitectureLayer[] = [
       {
         routeId: 'PI-SEO-R10',
         canonicalPath: '/paraty-ilha-grande/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar',
+        h1Title: 'Agência vs TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('PI-L2-C12', 'agência ou guia paraty', 'COMPARATIVO'),
           cluster('PI-L2-C13', 'preço justo lancha seleta', 'COMPARATIVO'),
-          cluster('PI-L2-C14', 'bora viajar paraty ilha grande', 'COMPARATIVO'),
+          cluster('PI-L2-C14', 'tuctour paraty ilha grande', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_PI: SeoArchitectureLayer[] = [
           cluster('PI-L8-C05', 'preço justo mamanguá', 'INFORMATIVO'),
           cluster('PI-L8-C06', 'passaporte vip 1561', 'INFORMATIVO'),
           cluster('PI-L8-C07', 'comparar agência 2310', 'COMPARATIVO'),
-          cluster('PI-L8-C08', 'taxa bora viajar paraty', 'INFORMATIVO'),
+          cluster('PI-L8-C08', 'taxa tuctour paraty', 'INFORMATIVO'),
           cluster('PI-L8-C09', 'lancha seleta 09h', 'INFORMATIVO'),
           cluster('PI-L8-C10', 'cota inea aventureiro', 'INFORMATIVO'),
         ],

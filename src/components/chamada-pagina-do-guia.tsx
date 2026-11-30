@@ -14,7 +14,7 @@ export function ChamadaPaginaDoGuia() {
       icone: Link2,
       titulo: "Link com o seu nome",
       texto:
-        "No Instagram, a bio aponta para boraviajar.com.br/@seu-nome. O turista vê só você — sem lista de concorrente na mesma tela.",
+        "No Instagram, a bio aponta para tuctour.com.br/@seu-nome. O turista vê só você — sem lista de concorrente na mesma tela.",
     },
     {
       icone: CalendarCheck,
@@ -45,7 +45,7 @@ export function ChamadaPaginaDoGuia() {
             Sua página na internet, com o seu nome.
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-marinho-suave">
-            O Bora Viajar! nasce na página do guia — não só no portal da cidade. Veja
+            O TucTour nasce na página do guia — não só no portal da cidade. Veja
             como fica o exemplo do <strong className="font-semibold text-marinho">Zeno</strong>{" "}
             em João Pessoa: buggy na foto, roteiros e agenda prontos para quem vem da bio.
           </p>
@@ -77,7 +77,7 @@ export function ChamadaPaginaDoGuia() {
           </div>
           <p className="mt-3 text-sm text-marinho-suave">
             O endereço de demonstração é{" "}
-            <span className="font-mono text-xs text-marinho sm:text-sm">boraviajar.com.br/@zeno</span>
+            <span className="font-mono text-xs text-marinho sm:text-sm">tuctour.com.br/@zeno</span>
             . No ar, cada guia usa o próprio @.
           </p>
         </div>

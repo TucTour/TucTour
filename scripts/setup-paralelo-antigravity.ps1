@@ -1,5 +1,5 @@
 ﻿# Configura Git + worktree para desenvolvimento paralelo (Cursor / Antigravity)
-# Execute no PowerShell, na pasta BoraViajar, após instalar Git for Windows.
+# Execute no PowerShell, na pasta TucTour, após instalar Git for Windows.
 
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -39,11 +39,11 @@ if ($status) {
 }
 
 $worktreePai = Split-Path -Parent $raiz
-$worktreeDir = Join-Path $worktreePai "bora-viajar-antigravity"
+$worktreeDir = Join-Path $worktreePai "tuctour-antigravity"
 $branch = "feat/antigravity"
 
 $list = & $git worktree list
-if ($list -match "bora-viajar-antigravity") {
+if ($list -match "tuctour-antigravity") {
   Write-Host "Worktree ja existe: $worktreeDir" -ForegroundColor Cyan
 } elseif (Test-Path $worktreeDir) {
   Write-Host "Pasta existe mas worktree nao registrado. Ajuste manualmente ou remova a pasta vazia." -ForegroundColor Yellow

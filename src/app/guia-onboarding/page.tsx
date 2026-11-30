@@ -12,14 +12,14 @@ import { GUIAS, buscarGuiaPorHandle } from "@/lib/guias-demo";
 
 /*
   ONBOARDING PING-PONG (simulação do WhatsApp)
-  O guia conversa com a secretária do Bora Viajar!, que faz UMA pergunta por vez e monta a página dele.
+  O guia conversa com a secretária do TucTour, que faz UMA pergunta por vez e monta a página dele.
   Endereço de teste: /guia-onboarding  (ou /guia-onboarding?guia=carla para testar com outro guia de demonstração).
 */
 
 export const metadata: Metadata = {
-  title: "Cadastro do seu passeio pelo WhatsApp | Bora Viajar!",
+  title: "Cadastro do seu passeio pelo WhatsApp | TucTour",
   description:
-    "Simulação: converse com a secretária do Bora Viajar! e cadastre o seu passeio respondendo uma pergunta por vez.",
+    "Simulação: converse com a secretária do TucTour e cadastre o seu passeio respondendo uma pergunta por vez.",
   robots: { index: false, follow: false },
 };
 

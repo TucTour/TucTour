@@ -209,7 +209,7 @@ export function buildWhatsAppHandoffUrl(
   const valorFinal = payload.activeTotal ?? payload.totalVip;
   const rotuloPlano = payload.degrauLabel ?? 'Passaporte VIP';
   const linhas = [
-    'Olá! Quero fechar meu roteiro com guia credenciado no Bora Viajar!',
+    'Olá! Quero fechar meu roteiro com guia credenciado no TucTour',
     '',
     `📍 Destino: ${payload.cityName}`,
     `📅 Mês previsto: ${payload.monthLabel}`,

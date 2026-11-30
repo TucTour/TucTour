@@ -174,7 +174,7 @@ export function PainelDeAgenda({ reserva, substituicoes }: Propriedades) {
       )}
 
       <p className="rounded-2xl bg-dourado/20 p-4 text-sm leading-relaxed text-marinho">
-        <strong>Demonstração:</strong> aqui você baixa os arquivos na mão. Na versão final, o Bora Viajar! cria e atualiza
+        <strong>Demonstração:</strong> aqui você baixa os arquivos na mão. Na versão final, o TucTour cria e atualiza
         os eventos sozinho no Google Calendar e no Apple Calendar do turista e do guia, sem ninguém precisar baixar nada.
       </p>
     </div>

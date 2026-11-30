@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_SA: SeoArchitectureLayer[] = [
       {
         routeId: 'SA-SEO-R10',
         canonicalPath: '/salvador/comparativo-agencia-vs-guia',
-        h1Title: 'Agência tradicional vs guia Bora Viajar',
+        h1Title: 'Agência tradicional vs guia TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('SA-L2-C12', 'agência ou guia salvador', 'COMPARATIVO'),
           cluster('SA-L2-C13', 'preço justo passeio salvador', 'COMPARATIVO'),
-          cluster('SA-L2-C14', 'bora viajar salvador', 'COMPARATIVO'),
+          cluster('SA-L2-C14', 'tuctour salvador', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_SA: SeoArchitectureLayer[] = [
           cluster('SA-L8-C05', 'preço justo praia do forte', 'INFORMATIVO'),
           cluster('SA-L8-C06', 'passaporte vip 1342', 'INFORMATIVO'),
           cluster('SA-L8-C07', 'comparar agência 1980', 'COMPARATIVO'),
-          cluster('SA-L8-C08', 'taxa bora viajar salvador', 'INFORMATIVO'),
+          cluster('SA-L8-C08', 'taxa tuctour salvador', 'INFORMATIVO'),
           cluster('SA-L8-C09', 'micro surge carnaval 1.45', 'INFORMATIVO'),
           cluster('SA-L8-C10', 'pintura tribal golpe', 'INFORMATIVO'),
         ],

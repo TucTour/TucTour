@@ -4,17 +4,17 @@ interface ViajometroBrandMarkProps {
   /** 'light' para fundos claros (azul #011E69 + sol dourado); 'dark' para fundos escuros */
   variant?: "light" | "dark";
   size?: "sm" | "md" | "lg";
-  /** Exibe o subtítulo 'por Bora Viajar!' abaixo (ideal para selos isolados) */
+  /** Exibe o subtítulo 'por TucTour' abaixo (ideal para selos isolados) */
   showByline?: boolean;
 }
 
 /**
- * MARCA PRÓPRIA DO VIAJÔMETRO — SUB-MARCA OFICIAL DO BORA VIAJAR!
+ * MARCA PRÓPRIA DO VIAJÔMETRO — SUB-MARCA OFICIAL DO TUCTOUR
  * Desenhada em harmonia direta com a identidade oficial:
  * - Mesmo Azul Royal (#011E69 / #0137A1) e Sol Dourado (#E6D2A4 -> #C4A068);
  * - Símbolo autoral: mostrador solar/medidor de viagem com raios arredondados
  *   do Sol oficial e ponteiro apontando para a janela "Data Ouro";
- * - Wordmark serifado elegante acompanhando a tipografia de Bora Viajar!.
+ * - Wordmark serifado elegante acompanhando a tipografia de TucTour.
  */
 export function ViajometroBrandMark({
   variant = "light",
@@ -57,7 +57,7 @@ export function ViajometroBrandMark({
           </linearGradient>
         </defs>
 
-        {/* Raios solares arredondados inspirados no Sol oficial Bora Viajar! */}
+        {/* Raios solares arredondados inspirados no Sol oficial TucTour */}
         <path
           d="M22 4.5V8.5M9.8 9.8L12.6 12.6M34.2 9.8L31.4 12.6M4.8 22H8.6M35.4 22H39.2"
           stroke={`url(#${gradId})`}

@@ -74,7 +74,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_GR: SeoArchitectureLayer[] = [
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('GR-L1-C13', 'pacote 4 dias gramado canela', 'TRANSACIONAL'),
-          cluster('GR-L1-C14', 'roteiro 16 experiências bora viajar', 'TRANSACIONAL'),
+          cluster('GR-L1-C14', 'roteiro 16 experiências tuctour', 'TRANSACIONAL'),
           cluster('GR-L1-C15', 'guia cadastur gramado', 'TRANSACIONAL'),
         ],
       },
@@ -133,7 +133,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_GR: SeoArchitectureLayer[] = [
       {
         routeId: 'GR-SEO-R11',
         canonicalPath: '/gramado-canela/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar',
+        h1Title: 'Agência vs TucTour',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('GR-L2-C13', 'agência ou guia gramado', 'COMPARATIVO'),
@@ -406,7 +406,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_GR: SeoArchitectureLayer[] = [
           cluster('GR-L8-C07', 'comparar agência 2870', 'COMPARATIVO'),
           cluster('GR-L8-C08', 'escassez guias gramado', 'INFORMATIVO'),
           cluster('GR-L8-C09', '16 experiências catálogo', 'INFORMATIVO'),
-          cluster('GR-L8-C10', 'bora viajar gramado', 'INFORMATIVO'),
+          cluster('GR-L8-C10', 'tuctour gramado', 'INFORMATIVO'),
         ],
       },
     ],

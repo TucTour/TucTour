@@ -1,8 +1,8 @@
 # spec — DOCUMENTO MESTRE DE ENGENHARIA E REGRAS DE NEGÓCIO
-# PROJETO: BORA VIAJAR! (O "AVEC + DOCTORALIA" DOS PASSEIOS TURÍSTICOS)
+# PROJETO: TUCTOUR (O "AVEC + DOCTORALIA" DOS PASSEIOS TURÍSTICOS)
 
 ## 1. VISÃO GERAL E IDENTIDADE VISUAL DO PRODUTO
-O **Bora Viajar!** é uma plataforma híbrida (SaaS de Agendamento com IA 24h para Guias de Turismo + Marketplace de Pacotes Multi-Guia para Turistas), construída sobre a base oficial higienizada de 43.335 guias do Ministério do Turismo (Cadastur).
+O **TucTour** é uma plataforma híbrida (SaaS de Agendamento com IA 24h para Guias de Turismo + Marketplace de Pacotes Multi-Guia para Turistas), construída sobre a base oficial higienizada de 43.335 guias do Ministério do Turismo (Cadastur).
 
 ### 1.1. Padrão Visual e Design System (Inspirado no Doctoralia)
 - **Estética:** Minimalista, limpa, alegre, solar, com amplo espaço em branco e foco em fotografia vibrante de alta resolução (praias com coqueiros, buggys nas dunas, quadriciclos, piscinas naturais na maré 0.1m, serra gaúcha em Gramado-RS, igrejas históricas barrocas de Minas Gerais e lanchas).
@@ -18,9 +18,9 @@ O **Bora Viajar!** é uma plataforma híbrida (SaaS de Agendamento com IA 24h pa
 ## 2. ARQUITETURA DO BANCO DE DADOS (SUPABASE POSTGRESQL)
 O banco de dados possui 6 tabelas centrais. As Tabelas 1 e 2 refletem exatamente as colunas das nossas planilhas Excel oficiais para permitir importação direta sem erros:
 
-### Tabela 1: `guias_cadastur` (Espelho exato da planilha `Cadastur_Lote4_Completo_BoraViajar_2026.xlsx`)
+### Tabela 1: `guias_cadastur` (Espelho exato da planilha `Cadastur_Lote4_Completo_TucTour_2026.xlsx`)
 - `id_unico_cadastur` (TEXT, Chave Primária) — Número oficial do certificado Cadastur.
-- `handle_url` (TEXT, Único) — Nome de usuário na URL (ex: `boraviajar.com.br/@zeno`).
+- `handle_url` (TEXT, Único) — Nome de usuário na URL (ex: `tuctour.com.br/@zeno`).
 - `tipo_cadastro` (TEXT) — `PF - Guia Autônomo` ou `PJ - MEI/Agência`.
 - `nota_score_0_100` (INTEGER) — Pontuação inicial de completude e potencial (0 a 100).
 - `score_confiabilidade_agenda` (INTEGER, Padrão: 100) — Pontuação dinâmica interna para o ranking de substituição às 06:30.
@@ -40,7 +40,7 @@ O banco de dados possui 6 tabelas centrais. As Tabelas 1 e 2 refletem exatamente
 - `guia_motorista` (TEXT) — `Sim` ou `Não`.
 - `modelo_placa_veiculo` (TEXT, Opcional) — Ex: `Buggy Amarelo Placa XXX-0000` ou `Spin Executiva Prata`.
 - `foto_veiculo_url` (TEXT, Opcional)
-- `video_boas_vindas_perfil_url` (TEXT, Opcional) — Vídeo vertical de 15 segundos do guia apresentando o trabalho e o veículo. Aparece no anel do perfil da página `boraviajar.com.br/@handle`.
+- `video_boas_vindas_perfil_url` (TEXT, Opcional) — Vídeo vertical de 15 segundos do guia apresentando o trabalho e o veículo. Aparece no anel do perfil da página `tuctour.com.br/@handle`.
 - `idiomas_atendimento` (TEXT)
 - `telefone_padronizado` (TEXT)
 - `link_whatsapp_direto` (TEXT) — Formato `https://wa.me/55...`
@@ -96,7 +96,7 @@ O banco de dados possui 6 tabelas centrais. As Tabelas 1 e 2 refletem exatamente
 - `itens_roteiro_json` (JSONB) — Lista dos dias agendados, cada um com: `data`, `horario`, `id_passeio`, `id_guia_executor`, `valor_liquido_guia`, `taxa_plataforma`, `comissao_8pct_anfitriao`, `status_checkin_19h`, `status_confirmacao_06h`.
 - `valor_liquido_total_guias` (NUMERIC) — Soma que vai 100% para os guias executores (ex: R$ 990,00 no pacote compacto de 4 dias).
 - `valor_taxa_total_plataforma` (NUMERIC) — Sinal pago pelo turista, conforme o canal. No pacote compacto de R$ 990,00: R$ 217,80 no Portal (+22% nos 4 dias) ou R$ 182,80 no Link da Bio (+12% no dia do titular e +22% nos 3 dias dos parceiros). Desses R$ 182,80 da bio, R$ 42,00 são a taxa do dia do titular, R$ 51,20 são a comissão de 8% do anfitrião e R$ 89,60 são a margem de 14% da plataforma.
-- `valor_total_pago_turista` (NUMERIC) — Soma final do mesmo pacote compacto: R$ 1.207,80 no Portal Público (`boraviajar.com.br`) e R$ 1.172,80 no Link Privado da Bio (`boraviajar.com.br/@guia`). A diferença de R$ 35,00 é a vantagem de quem compra pelo link do guia.
+- `valor_total_pago_turista` (NUMERIC) — Soma final do mesmo pacote compacto: R$ 1.207,80 no Portal Público (`tuctour.com.br`) e R$ 1.172,80 no Link Privado da Bio (`tuctour.com.br/@guia`). A diferença de R$ 35,00 é a vantagem de quem compra pelo link do guia.
 - `video_pre_venda_url` (TEXT) — Link do vídeo emocional de 40s gerado para enviar à esposa/cônjuge.
 - `video_d15_checklist_enviado` (BOOLEAN, Padrão: FALSE) — Disparo automático 15 dias antes do check-in com links de afiliados Mercado Livre / Amazon.
 
@@ -107,12 +107,12 @@ O banco de dados possui 6 tabelas centrais. As Tabelas 1 e 2 refletem exatamente
 - `whatsapp_criador` (TEXT) e `ddd_origem` (TEXT)
 - `numero_seguidores` (INTEGER) — Foco prioritário na faixa de 2.000 a 10.000 seguidores (e micro seletivo até 50k).
 - `codigo_cupom_exclusivo` (TEXT) — Ex: `MIS10`.
-- `slug_vitrine_viagem` (TEXT) — Gera a página `boraviajar.com.br/roteiro/apenasmis` listando todos os guias que atenderam o criador na viagem.
+- `slug_vitrine_viagem` (TEXT) — Gera a página `tuctour.com.br/roteiro/apenasmis` listando todos os guias que atenderam o criador na viagem.
 - `saldo_bonus_entrada_bloqueado` (NUMERIC, Padrão: 150.00) — Bônus de R$ 150,00 creditado no cadastro (Custo D1 Zero para o caixa da plataforma), desbloqueado ao gerar 2 vendas indicadas ou reservar pacote próprio de 4+ dias.
 - `saldo_cashback_disponivel` (NUMERIC, Padrão: 0.00) — Acumula 8% do valor dos pacotes comprados pelos seguidores.
 - `data_expiracao_18_meses` (DATE) — Validade estrita de 18 meses a partir do crédito.
 
-### Tabela 6: `planejador_seo_keywords` (Espelho da planilha `Planejador_Palavras_Chave_e_Polos_BoraViajar_2026.xlsx`)
+### Tabela 6: `planejador_seo_keywords` (Espelho da planilha `Planejador_Palavras_Chave_e_Polos_TucTour_2026.xlsx`)
 - Contém as 216 palavras-chave auditadas (`guia em joão pessoa`, `piscinas naturais... tábua de marés`, `melhores praias de recife`, `melhores lugares para passear em porto seguro`, etc.) para geração automática de páginas públicas de SEO Local (estilo "Pergunte ao Especialista" do Doctoralia).
 
 ---
@@ -122,17 +122,17 @@ O banco de dados possui 6 tabelas centrais. As Tabelas 1 e 2 refletem exatamente
 ### 3.1. Algoritmo de Arbitragem e Split Financeiro (Etapa 1 e Etapa 2)
 1. **Regra Sagrada do Guia:** O guia SEMPRE recebe 100% integral do valor líquido sazonal (`Alta`, `Média` ou `Baixa` temporada) configurado para o passeio dele. Nenhuma comissão é descontada do valor base do guia.
 2. **Quem Paga a Comissão é o Turista (Embutida no Preço Final da Vitrine):**
-   - **No Portal Principal (`boraviajar.com.br`):** O preço exibido ao turista é `Valor_Liquido_Guia * 1.22` (+22% de taxa de tecnologia, seguro de substituição às 06:30 e roteiro inteligente). Sem opção de pechincha no chat da IA.
-   - **No Link Privado da Bio do Guia (`boraviajar.com.br/@guia`):**
+   - **No Portal Principal (`tuctour.com.br`):** O preço exibido ao turista é `Valor_Liquido_Guia * 1.22` (+22% de taxa de tecnologia, seguro de substituição às 06:30 e roteiro inteligente). Sem opção de pechincha no chat da IA.
+   - **No Link Privado da Bio do Guia (`tuctour.com.br/@guia`):**
      - **Regra 1 (Ambiente Blindado):** É proibido exibir barra de busca para outros guias concorrentes quando o turista entra pelo link privado da bio de um guia.
      - **Regra 2 (Monopólio do Anfitrião):** Para um roteiro de vários dias, o Guia Anfitrião (dono do link) recebe 100% dos dias em que ele possui modal habilitado (ex: se ele é bugueiro, faz o Dia 2 Buggy Litoral Sul e o Dia 4 Buggy Extremo Norte). Nesses dias executados por ele mesmo vindos do link da bio dele, a taxa de conveniência para o turista é reduzida (+12%).
      - **Regra 3 (Split de 8% nos Dias dos Parceiros Complementares — Opção 3A):** Nos dias do pacote em que o turista precisa de modais que o Guia Anfitrião NÃO possui (ex: Catamarã nos Seixas, Quadriciclo ou Van de Transfer), o sistema aloca os **Parceiros de Confiança Complementares** cadastrados pelo Guia Anfitrião. Sobre esses dias de parceiros, aplica-se a taxa de +22% paga pelo turista, dividida automaticamente no gateway Asaas da seguinte forma:
        - **100% do Valor Líquido** -> Vai para o Guia Parceiro Executor;
        - **8% de Comissão Passiva de Indicação** -> Cai automaticamente no Pix do Guia Anfitrião dono do link da bio;
-       - **14% Líquidos** -> Ficam no caixa da plataforma Bora Viajar!.
+       - **14% Líquidos** -> Ficam no caixa da plataforma TucTour.
 3. **Exemplo Oficial do Pacote Compacto de 4 Dias (líquido R$ 990,00):** um dia do Guia Titular a R$ 350,00 e três dias de parceiros somando R$ 640,00. O preço muda só conforme o canal de entrada. O líquido dos executores não muda. Os **três degraus de exibição** (avulso R$ 1.480,00 → combo R$ 1.268,50 → Passaporte VIP R$ 1.207,80 / R$ 1.172,80) estão na **§3.7.3** (Regra C4).
-   - **Portal Público (`boraviajar.com.br`):** +22% sobre os 4 dias no **Degrau 3 — Passaporte VIP** (4+ passeios no roteiro). Sinal/taxa de R$ 217,80. Total do casal: **R$ 1.207,80**.
-   - **Link Privado da Bio (`boraviajar.com.br/@zeno`):** +12% no dia do próprio titular no Passaporte VIP (R$ 350,00 × 12% = R$ 42,00) e +22% nos 3 dias dos parceiros (R$ 640,00 × 22% = R$ 140,80, sendo R$ 51,20 de comissão de 8% para o anfitrião e R$ 89,60 de margem de 14% para a plataforma). Sinal/taxa total de R$ 182,80. Total do casal: **R$ 1.172,80**.
+   - **Portal Público (`tuctour.com.br`):** +22% sobre os 4 dias no **Degrau 3 — Passaporte VIP** (4+ passeios no roteiro). Sinal/taxa de R$ 217,80. Total do casal: **R$ 1.207,80**.
+   - **Link Privado da Bio (`tuctour.com.br/@zeno`):** +12% no dia do próprio titular no Passaporte VIP (R$ 350,00 × 12% = R$ 42,00) e +22% nos 3 dias dos parceiros (R$ 640,00 × 22% = R$ 140,80, sendo R$ 51,20 de comissão de 8% para o anfitrião e R$ 89,60 de margem de 14% para a plataforma). Sinal/taxa total de R$ 182,80. Total do casal: **R$ 1.172,80**.
    - Quem compra pelo link da bio paga R$ 35,00 a menos do que no portal (R$ 1.207,80 − R$ 1.172,80), porque só o dia do titular muda de 22% para 12% no Passaporte VIP. Os dias dos parceiros permanecem a 22% nos dois canais.
    - **Passeios avulsos (1 dia solto):** taxas do Portal na faixa base e taxa **dinâmica** na Bio conforme dia da semana (§3.7.2 — Regras C2 e C3). Não usar +22% / +12% fixos da linha acima no avulso.
 
@@ -230,7 +230,7 @@ O Bot chama os guias para atualizar preços de Alta, Média e Baixa temporada se
 - `ouro-preto` / `tiradentes` → `rota-do-ouro`
 
 ### 3.5. Página Oficial do Guia: Vídeo de Boas-Vindas e Barra do Modo Dono
-1. **Vídeo de Boas-Vindas do Perfil (15 segundos):** Na página `boraviajar.com.br/@handle`, o perfil do guia exibe um anel com o vídeo vertical curto gravado por ele (`video_boas_vindas_perfil_url`), apresentando o trabalho e o veículo. Esse vídeo é a apresentação fixa do perfil. Ele não substitui o Vídeo Emocional de 35 a 40 segundos de antes do pagamento, nem o vídeo de preparação enviado 15 dias antes da viagem.
+1. **Vídeo de Boas-Vindas do Perfil (15 segundos):** Na página `tuctour.com.br/@handle`, o perfil do guia exibe um anel com o vídeo vertical curto gravado por ele (`video_boas_vindas_perfil_url`), apresentando o trabalho e o veículo. Esse vídeo é a apresentação fixa do perfil. Ele não substitui o Vídeo Emocional de 35 a 40 segundos de antes do pagamento, nem o vídeo de preparação enviado 15 dias antes da viagem.
 2. **Barra do Modo Dono (visão exclusiva do próprio guia):** Quando o guia abre a própria página autenticado pelo link seguro do WhatsApp dele, o topo mostra uma barra de controle de bolso, sem digitação. O turista não vê essa barra. As cinco funções são:
    - **Venda na areia:** `[ Bloquear Amanhã ]` trava a data privativa. `[ -1 Vaga ]` e `[ +1 Vaga ]` abatem ou devolvem assentos vendidos presencialmente.
    - **Cobrança express:** `[ Gerar Cobrança Express para Cliente do Meu WhatsApp ]` monta o card oficial do passeio, com o valor líquido definido pelo guia, e envia no chat daquele cliente. O pagamento, o voucher com horário, a foto do veículo e os eventos na agenda do casal e do guia seguem as mesmas regras da venda feita na página.
@@ -278,7 +278,7 @@ Esta seção governa **quem executa cada passeio**, **em qual ordem o sistema of
 
   `Tau = Vendas_Pagas_na_Plataforma / (Vendas_Pagas_na_Plataforma + Bloqueios_Externos_Manuais)`
 
-  onde **Vendas_Pagas_na_Plataforma** são reservas com pagamento confirmado via Bora Viajar! e **Bloqueios_Externos_Manuais** são bloqueios de data/vaga registrados pelo guia no Modo Dono sem venda correspondente na plataforma (proxy de venda na areia).
+  onde **Vendas_Pagas_na_Plataforma** são reservas com pagamento confirmado via TucTour e **Bloqueios_Externos_Manuais** são bloqueios de data/vaga registrados pelo guia no Modo Dono sem venda correspondente na plataforma (proxy de venda na areia).
 
 - **Piso mínimo de Tau por fase da praça** (na cidade/modal do guia):
   - Fase Escassez: **0,15**
@@ -476,7 +476,7 @@ Aplica-se somente a **compras avulsas** (**1 único passeio solto**, sem Passapo
 
 **No momento da reserva (checkout / fechamento):**
 1. Passeios que dependem de **mar aberto**, **limpidez de corais** ou **visibilidade de cânions** (`depende_mare_baixa` = TRUE ou flag `sensivel_clima_mar` no passeio) exibem o **Índice Histórico de Sol e Água Cristalina** daquele mês na praça (ex.: Outubro/Novembro no Nordeste = **94% a 95%**; Abril a Junho = **45% a 58%**). Fonte: série histórica municipal (INEA/CHM/Marinha + observações locais), atualizada na revisão sazonal.
-2. Toda reserva nesses passeios inclui **gratuitamente** o **Selo Seguro Climático Bora Viajar!** no voucher e no checkout (sem custo extra ao turista).
+2. Toda reserva nesses passeios inclui **gratuitamente** o **Selo Seguro Climático TucTour** no voucher e no checkout (sem custo extra ao turista).
 
 **Às 19:00 da véspera (§3.2):**
 1. A **API meteorológica/marítima** integrada avalia chuva forte, vento impeditivo da Marinha ou água turva pós-temporal **impeditivos** para aquele passeio.

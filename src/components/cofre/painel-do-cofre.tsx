@@ -258,7 +258,7 @@ function CofreAberto({ cofre }: { cofre: Cofre }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-menta">
-              <BadgeCheck className="size-4" aria-hidden /> Embaixador Bora Viajar!
+              <BadgeCheck className="size-4" aria-hidden /> Embaixador TucTour
             </p>
             <h2 className="mt-3 text-3xl font-extrabold">{cofre.nomeCriador}</h2>
             <p className="text-white/80">
@@ -285,7 +285,7 @@ function CofreAberto({ cofre }: { cofre: Cofre }) {
             </p>
             <p className="mt-1 font-mono text-3xl font-extrabold">{cofre.cupom}</p>
             <p className="mt-2 text-white/75">
-              Sua vitrine: boraviajar.com.br/roteiro/{cofre.slugDaVitrine}
+              Sua vitrine: tuctour.com.br/roteiro/{cofre.slugDaVitrine}
               <span className="block text-xs text-white/60">(a página da vitrine chega na próxima etapa)</span>
             </p>
           </div>

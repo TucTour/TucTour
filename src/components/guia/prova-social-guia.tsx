@@ -74,7 +74,7 @@ export function ProvaSocialGuia({
                   <span className="font-bold tabular-nums text-white">
                     {formatarNumeroPt(passeios)}
                   </span>{" "}
-                  passeios já realizados via Bora Viajar!
+                  passeios já realizados via TucTour
                 </span>
               </li>
             )}

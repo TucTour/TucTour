@@ -362,7 +362,7 @@ export const SEASONAL_TRAVEL_COST_INDEX: Record<string, TravelCostBaseline> = {
 };
 
 /**
- * Liquidez oficial de guias (Cadastur MTur 1º Sem/2026 vs. buscas Google BoraViajar)
+ * Liquidez oficial de guias (Cadastur MTur 1º Sem/2026 vs. buscas Google TucTour)
  * espelhando `src/data/polos-receptivos-wave1.json`.
  */
 export const SCARCITY_OVERRIDE_BY_SLUG: Record<string, number> = {

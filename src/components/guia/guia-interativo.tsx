@@ -61,7 +61,7 @@ function Conteudo({ guiaOriginal, passeiosOriginais }: { guiaOriginal: Guia; pas
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
           <Logo />
           <p className="text-xs text-marinho-suave">
-            Reserva protegida pelo Bora Viajar! · Guia com cadastro oficial no Cadastur (Ministério
+            Reserva protegida pelo TucTour · Guia com cadastro oficial no Cadastur (Ministério
             do Turismo) · Dados tratados conforme a LGPD
           </p>
           {!ativo && (

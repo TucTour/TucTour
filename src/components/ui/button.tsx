@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /*
-  Botão padrão do Bora Viajar! (estilo Shadcn/UI com as cores oficiais)
+  Botão padrão do TucTour (estilo Shadcn/UI com as cores oficiais)
   - acao:      Verde Menta (ação principal)
   - conversao: Coral Solar (conversão emocional)
   - contorno:  borda marinho, fundo branco

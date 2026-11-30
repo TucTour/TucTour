@@ -171,7 +171,7 @@ export function mensagemDoD15(reserva: Reserva, checklist: ChecklistDoDestino): 
     `Oi, ${primeiroNome}! 🌴 Faltam *${DIAS_DE_ANTECEDENCIA_DO_D15} dias* para a viagem a ${reserva.poloNome}!\n` +
     `Preparamos um vídeo com o checklist do que levar (${checklist.titulo.toLowerCase()}):\n\n${lista}\n\n` +
     `▶️ Veja o vídeo e onde comprar (Mercado Livre e Amazon): ${enderecoDoD15(reserva)}\n` +
-    `Dá tempo de comprar com calma e receber em casa. Alguns links são de afiliados: o Bora Viajar! pode ganhar uma ` +
+    `Dá tempo de comprar com calma e receber em casa. Alguns links são de afiliados: o TucTour pode ganhar uma ` +
     `pequena comissão, sem custo extra para você.`
   );
 }

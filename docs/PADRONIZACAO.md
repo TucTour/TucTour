@@ -1,4 +1,4 @@
-# Padronização do código — Bora Viajar!
+# Padronização do código — TucTour
 
 Guia para quem der continuidade ao projeto (desenvolvedor sênior ou novo contribuidor). Leia **`.claude/specs/tuctour-v1/spec.md`** e **`PRODUCT.md`** antes deste arquivo.
 

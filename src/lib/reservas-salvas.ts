@@ -12,7 +12,7 @@ import { useMemo, useSyncExternalStore } from "react";
 
 import type { Reserva } from "@/lib/fechamento";
 
-const PREFIXO = "bora-viajar:reserva:";
+const PREFIXO = "tuctour:reserva:";
 const ouvintes = new Set<() => void>();
 
 function avisarOuvintes() {
@@ -68,7 +68,7 @@ export function salvarReserva(reserva: Reserva): ResultadoDoSalvamentoDaReserva 
 
 /* ---------------- Simulação da Linha do Tempo Anti-Furo ---------------- */
 
-const PREFIXO_DA_SIMULACAO = "bora-viajar:antifuro:";
+const PREFIXO_DA_SIMULACAO = "tuctour:antifuro:";
 
 /** Lê o que já foi simulado nesta reserva (só chame no navegador, depois da página abrir). */
 export function lerSimulacaoSalva<T extends object>(codigo: string): T | null {
@@ -93,7 +93,7 @@ export function salvarSimulacao(codigo: string, estados: object) {
 
 /* ---------------- Vídeo D-15 (checklist de bagagem) ---------------- */
 
-const PREFIXO_DO_D15 = "bora-viajar:d15:";
+const PREFIXO_DO_D15 = "tuctour:d15:";
 
 /** O que guardamos do Vídeo D-15 de cada reserva (espelha `video_d15_checklist_enviado`). */
 export type EstadoSalvoDoD15 = {

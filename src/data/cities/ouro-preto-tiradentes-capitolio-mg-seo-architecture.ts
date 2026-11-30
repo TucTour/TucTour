@@ -55,7 +55,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_OP: SeoArchitectureLayer[] = [
         jsonLdTypes: ['TouristDestination', 'FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('OP-L1-C10', 'passaporte vip 4 dias barroco', 'TRANSACIONAL'),
-          cluster('OP-L1-C11', 'pacote circuito minas bora viajar', 'TRANSACIONAL'),
+          cluster('OP-L1-C11', 'pacote circuito minas tuctour', 'TRANSACIONAL'),
         ],
       },
       {
@@ -128,7 +128,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_OP: SeoArchitectureLayer[] = [
         jsonLdTypes: ['TouristDestination', 'FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('OP-L2-C13', 'agência ou guia minas', 'COMPARATIVO'),
-          cluster('OP-L2-C14', 'bora viajar ouro preto', 'COMPARATIVO'),
+          cluster('OP-L2-C14', 'tuctour ouro preto', 'COMPARATIVO'),
         ],
       },
       {

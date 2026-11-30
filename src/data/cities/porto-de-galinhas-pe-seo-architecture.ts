@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_PG: SeoArchitectureLayer[] = [
       {
         routeId: 'PG-SEO-R10',
         canonicalPath: '/porto-de-galinhas/comparativo-agencia-vs-guia',
-        h1Title: 'Agência de praia vs guia Bora Viajar! em Porto de Galinhas',
+        h1Title: 'Agência de praia vs guia TucTour em Porto de Galinhas',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('PG-L2-C12', 'agência ou guia porto de galinhas', 'COMPARATIVO'),
           cluster('PG-L2-C13', 'vendedor de praia golpe pe', 'COMPARATIVO'),
-          cluster('PG-L2-C14', 'bora viajar porto de galinhas', 'COMPARATIVO'),
+          cluster('PG-L2-C14', 'tuctour porto de galinhas', 'COMPARATIVO'),
         ],
       },
     ],
@@ -363,7 +363,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_PG: SeoArchitectureLayer[] = [
           cluster('PG-L8-C06', 'tabela cadastur porto de galinhas', 'INFORMATIVO'),
           cluster('PG-L8-C07', 'passaporte vip 1403 portal', 'INFORMATIVO'),
           cluster('PG-L8-C08', 'comparar agência 2020 pacote', 'COMPARATIVO'),
-          cluster('PG-L8-C09', 'taxa bora viajar passeio', 'INFORMATIVO'),
+          cluster('PG-L8-C09', 'taxa tuctour passeio', 'INFORMATIVO'),
           cluster('PG-L8-C10', 'micro surge teto 1.45 pe', 'INFORMATIVO'),
         ],
       },

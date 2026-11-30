@@ -6,11 +6,11 @@ description: Aplica autonomia contínua sem micro-permissões no Antigravity, pa
 # Guardião Equilibrado — Autonomia Contínua & Mínimo de Permissões
 
 ## Quando usar
-Aplique esta skill em **todas** as tarefas de planejamento, implementação, depuração e manutenção no repositório `bora-viajar-antigravity`.
+Aplique esta skill em **todas** as tarefas de planejamento, implementação, depuração e manutenção no repositório `tuctour-antigravity`.
 
 ## 1. Protocolo Anti-Micro-Permissões
 Depois que o fundador aprovar um plano ou autorizar a execução de uma etapa:
-- **Confira o workspace ativo primeiro:** se o chat foi aberto em outra pasta que não `bora-viajar-antigravity`, avise em 1 frase para abrir o projeto correto antes de executar entregas grandes (editar arquivos fora do workspace ativo dispara confirmações individuais no Antigravity).
+- **Confira o workspace ativo primeiro:** se o chat foi aberto em outra pasta que não `tuctour-antigravity`, avise em 1 frase para abrir o projeto correto antes de executar entregas grandes (editar arquivos fora do workspace ativo dispara confirmações individuais no Antigravity).
 - **Consolide escritas por arquivo:** faça 1 planejamento sólido e execute 1 criação/edição completa por arquivo, evitando dezenas de edições picadas em sequência.
 - **Comandos simples e compatíveis com prefixo (`Always Allow`):**
   - Prefira binários e subcomandos limpos: `npx tsc --noEmit`, `npm run build`, `npx next start -p 3001`, `git status`, `git add`, `git commit`.

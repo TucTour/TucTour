@@ -12,13 +12,13 @@
   },
   "auditoriaCampos": {
     "id": {
-      "fonte": "Arquitetura Interna Bora Viajar! (Sincronizado com polos.ts)",
+      "fonte": "Arquitetura Interna TucTour (Sincronizado com polos.ts)",
       "dataReferencia": "2026-11",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Identificador técnico (slug) de URL e banco de dados."
     },
     "nomeExibicao": {
-      "fonte": "IBGE / Nomenclatura Comercial Turística Bora Viajar!",
+      "fonte": "IBGE / Nomenclatura Comercial Turística TucTour",
       "dataReferencia": "2026-11",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Livre para exibição pública."
@@ -36,19 +36,19 @@
       "notaLegalOuDisclaimer": "Exibir com tooltip ou rodapé: 'Total de guias com certificado Cadastur ativo habilitados para atuação no município/região (Base Oficial MTur 1º Sem/2026).'"
     },
     "scienceRule": {
-      "fonte": "Curadoria Técnica Bora Viajar! cruzando Normas da Marinha (DHN/CHM), ICMBio e Climatologia INMET",
+      "fonte": "Curadoria Técnica TucTour cruzando Normas da Marinha (DHN/CHM), ICMBio e Climatologia INMET",
       "dataReferencia": "2026-11",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Informação orientativa de planejamento turístico; não substitui a tábua de navegação oficial da Marinha do Brasil."
     },
     "months": {
-      "fonte": "Temperaturas e precipitação baseadas nas Normais Climatológicas INMET (1991-2020); selos de temporada e variação média de preços baseados na Curadoria de Mercado Bora Viajar!",
+      "fonte": "Temperaturas e precipitação baseadas nas Normais Climatológicas INMET (1991-2020); selos de temporada e variação média de preços baseados na Curadoria de Mercado TucTour",
       "dataReferencia": "1991-2020 (INMET) / 2026 (Sazonalidade)",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Recomendação editorial baseada em médias climáticas históricas (INMET) e variações médias estimadas entre alta e baixa temporada. Condições meteorológicas e tarifas podem variar."
     },
     "itinerary": {
-      "fonte": "Template Editorial Padrão Bora Viajar! estruturado sobre rotas turísticas reais de cada polo",
+      "fonte": "Template Editorial Padrão TucTour estruturado sobre rotas turísticas reais de cada polo",
       "dataReferencia": "2026-11",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Roteiro e estabelecimentos gastronômicos sugeridos a título de referência editorial. Horários exatos e paradas são confirmados no fechamento do pacote conforme a maré e disponibilidade."

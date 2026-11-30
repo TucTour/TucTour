@@ -5,7 +5,7 @@ import { CarregandoPagina } from "@/components/layout/carregando-pagina";
 import { ResultadoRoteiro } from "@/components/roteiro/resultado-roteiro";
 
 export const metadata: Metadata = {
-  title: "Seu roteiro | Bora Viajar!",
+  title: "Seu roteiro | TucTour",
   description:
     "Veja o roteiro dia a dia da sua viagem, o vídeo para compartilhar e os valores por temporada.",
   robots: { index: false, follow: false },

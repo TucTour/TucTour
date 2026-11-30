@@ -121,12 +121,12 @@ export const SEO_ARCHITECTURE_10_LAYERS_MC: SeoArchitectureLayer[] = [
       {
         routeId: 'MC-SEO-R10',
         canonicalPath: '/maceio/comparativo-agencia-vs-guia',
-        h1Title: 'Agência vs Bora Viajar! em Maceió',
+        h1Title: 'Agência vs TucTour em Maceió',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('MC-L2-C12', 'agência ou guia maceio', 'COMPARATIVO'),
           cluster('MC-L2-C13', 'vendedor praia alagoas golpe', 'COMPARATIVO'),
-          cluster('MC-L2-C14', 'bora viajar maceio', 'COMPARATIVO'),
+          cluster('MC-L2-C14', 'tuctour maceio', 'COMPARATIVO'),
         ],
       },
     ],
@@ -362,7 +362,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_MC: SeoArchitectureLayer[] = [
           cluster('MC-L8-C05', 'preço justo gunga privativo', 'INFORMATIVO'),
           cluster('MC-L8-C06', 'passaporte vip 1439', 'INFORMATIVO'),
           cluster('MC-L8-C07', 'comparar agência 2130', 'COMPARATIVO'),
-          cluster('MC-L8-C08', 'taxa bora viajar al', 'INFORMATIVO'),
+          cluster('MC-L8-C08', 'taxa tuctour al', 'INFORMATIVO'),
           cluster('MC-L8-C09', 'micro surge réveillon 1.45', 'INFORMATIVO'),
           cluster('MC-L8-C10', '1634 guias elite cadastur', 'INFORMATIVO'),
         ],

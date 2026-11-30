@@ -1,4 +1,4 @@
-# TucTour (Bora Viajar!)
+# TucTour (TucTour)
 
 Plataforma que conecta turistas a guias credenciados no Cadastur, com roteiros privativos, preço transparente e o **Viajômetro**: um comparador que cruza clima, marés, feriados e orçamento para sugerir a melhor data de viagem entre 18 cidades. Regras de negócio: [`.claude/specs/tuctour-v1/spec.md`](.claude/specs/tuctour-v1/spec.md). Contexto para agentes: [`docs/CONTEXTO_PROJETO.md`](docs/CONTEXTO_PROJETO.md).
 

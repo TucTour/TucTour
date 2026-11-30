@@ -60,7 +60,7 @@ interface PdfWhatsAppCaptureSectionProps {
   weatherProofPlans?: string[];
 }
 
-const LEADS_LOCAL_BACKUP_KEY = "boraviajar_viajometro_pdf_leads_v1";
+const LEADS_LOCAL_BACKUP_KEY = "tuctour_viajometro_pdf_leads_v1";
 
 function formatWhatsAppMask(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 11);

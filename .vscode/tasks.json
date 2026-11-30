@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Bora Viajar: servidor local (npm run dev)",
+      "label": "TucTour: servidor local (npm run dev)",
       "type": "npm",
       "script": "dev",
       "isBackground": true,

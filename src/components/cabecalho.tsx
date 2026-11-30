@@ -21,7 +21,7 @@ export function Cabecalho() {
   return (
     <header className="sticky top-0 z-40 border-b border-borda bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Bora Viajar! - página inicial" className="shrink-0 whitespace-nowrap">
+        <Link href="/" aria-label="TucTour - página inicial" className="shrink-0 whitespace-nowrap">
           <Logo decorativa prioridade />
         </Link>
 

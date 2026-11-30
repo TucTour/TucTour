@@ -12,7 +12,7 @@ type Propriedades = {
   aoRemoverChip?: (id: string) => void;
 };
 
-/** Painel “Seu roteiro em construção” (inspirado no protótipo v6, paleta Bora Viajar). */
+/** Painel “Seu roteiro em construção” (inspirado no protótipo v6, paleta TucTour). */
 export function TrilhaRoteiroConstrucao({ chips, aoLimpar, aoRemoverChip }: Propriedades) {
   return (
     <div className="cartao-solar ring-2 ring-dourado/40 bg-gradient-to-br from-white to-menta-claro/40 p-5">

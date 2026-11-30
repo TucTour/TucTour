@@ -1,4 +1,4 @@
-# Prompt para Gemini Argon — Página âncora João Pessoa (Bora Viajar!)
+# Prompt para Gemini Argon — Página âncora João Pessoa (TucTour)
 
 Copie tudo a partir da linha **“INÍCIO DO PROMPT”** até **“FIM DO PROMPT”** e cole na conversa com o Gemini Argon.
 
@@ -6,7 +6,7 @@ Copie tudo a partir da linha **“INÍCIO DO PROMPT”** até **“FIM DO PROMPT
 
 ## INÍCIO DO PROMPT
 
-Você me ajudou a definir o escopo estratégico do **Bora Viajar!** — plataforma híbrida no modelo “Doctoralia + AVEC” para **passeios turísticos com guias do Cadastur** (Ministério do Turismo), com:
+Você me ajudou a definir o escopo estratégico do **TucTour** — plataforma híbrida no modelo “Doctoralia + AVEC” para **passeios turísticos com guias do Cadastur** (Ministério do Turismo), com:
 
 - **Turista:** planejador com datas reais, roteiro dia a dia, vitrine de experiências, substituição de guia às 06h30 sem mudar roteiro/preço, vídeo emocional pré-pagamento.
 - **Guia:** página `@handle`, 100% do valor líquido do passeio, link da bio com taxa menor no dia do titular, comissão 8% em dias de parceiro.
@@ -17,7 +17,7 @@ Você me ajudou a definir o escopo estratégico do **Bora Viajar!** — platafor
 ### Situação atual (implementação técnica já feita)
 
 1. **URL da página âncora (piloto):**  
-   `https://boraviajar.com.br/pergunte-ao-especialista/guia-em-joao-pessoa`  
+   `https://tuctour.com.br/pergunte-ao-especialista/guia-em-joao-pessoa`  
    (em desenvolvimento local: `http://localhost:3000/pergunte-ao-especialista/guia-em-joao-pessoa`)
 
 2. **Título principal (H1):** “Guia em João Pessoa (PB) — passeios com Cadastur”
@@ -59,7 +59,7 @@ Você me ajudou a definir o escopo estratégico do **Bora Viajar!** — platafor
 - passeio quadriciclo e lancha joão pessoa  
 - transfer aeroporto joão pessoa hotel valor  
 
-### O que o Bora Viajar! precisa decidir com sua orientação
+### O que o TucTour precisa decidir com sua orientação
 
 Queremos que você atue como **arquiteto de produto + SEO + copy para conversão** e nos devolva um **brief executável** (não só ideias genéricas) para lapidarmos a **página âncora-mestre de João Pessoa**, que será o molde das outras 16 praças.
 
@@ -130,6 +130,6 @@ Liste **5–8 critérios mensuráveis** para o fundador dizer “pode replicar e
 6. Checklist de aprovação do molde.  
 7. Próximos passos em ordem para o time de implementação (Cursor).
 
-Obrigado — use todo o conhecimento do escopo Bora Viajar! que construímos juntos e pense como se fosse lançar esta página em **30 dias** para capturar demanda real de “guia em João Pessoa” sem afastar o turista.
+Obrigado — use todo o conhecimento do escopo TucTour que construímos juntos e pense como se fosse lançar esta página em **30 dias** para capturar demanda real de “guia em João Pessoa” sem afastar o turista.
 
 ## FIM DO PROMPT

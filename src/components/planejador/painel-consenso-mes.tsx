@@ -52,7 +52,7 @@ export function PainelConsensoMes({
             <strong>
               {indiceAguaCristalinaPct.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}%
             </strong>
-            . Inclui o Selo Seguro Climático Bora Viajar! no checkout.
+            . Inclui o Selo Seguro Climático TucTour no checkout.
             {alertaClimaSeed ? ` ${alertaClimaSeed}` : null}
           </p>
         )}

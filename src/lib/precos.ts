@@ -12,7 +12,7 @@ import { JOAO_PESSOA_MASTER_CONFIG } from "@/data/cities/joao-pessoa-pb.seed";
        Complementar:                            +22% pagos pelo turista, divididos assim:
          100% do líquido -> Guia Parceiro Executor
          8% do líquido   -> Guia Anfitrião (comissão passiva de indicação)
-         14% do líquido  -> caixa da plataforma Bora Viajar!
+         14% do líquido  -> caixa da plataforma TucTour
 */
 
 export const TAXA_PORTAL = 0.22;

@@ -1,10 +1,10 @@
-# CONTEXTO_PROJETO.md — Bora Viajar!
+# CONTEXTO_PROJETO.md — TucTour
 
 Documento neutro (vale para **Cursor**, **Google Antigravity** ou qualquer outro assistente). Leia antes de alterar código.
 
 ---
 
-## O que é o Bora Viajar!
+## O que é o TucTour
 
 Plataforma **Next.js (App Router) + TypeScript** que conecta **turistas** a **guias credenciados Cadastur**, com:
 
@@ -74,8 +74,8 @@ Paleta oficial completa também em `.claude/specs/tuctour-v1/spec.md` §1.1.
 
 | Ambiente | Pasta | Branch sugerida | Servidor local |
 |----------|--------|-------------------|----------------|
-| **Cursor (principal)** | `BoraViajar` | `main` | `npm run dev` → porta **3000** |
-| **Antigravity** | `../bora-viajar-antigravity` | `feat/antigravity` | `npm run dev:antigravity` → porta **3001** |
+| **Cursor (principal)** | `TucTour` | `main` | `npm run dev` → porta **3000** |
+| **Antigravity** | `../tuctour-antigravity` | `feat/antigravity` | `npm run dev:antigravity` → porta **3001** |
 
 Cada ferramenta trabalha na **sua pasta (worktree)** e **sua branch**. Integre mudanças com `git merge` ou PR depois de validar.
 

@@ -1,4 +1,4 @@
-# TucTour (Bora Viajar!)
+# TucTour (TucTour)
 
 ## Contexto no Obsidian
 

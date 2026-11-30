@@ -2,14 +2,14 @@
   LINKS DE AFILIADOS: MERCADO LIVRE E AMAZON (SPEC.md, Seção 3.3, item 4)
 
   Os links do checklist do Vídeo D-15 levam para a busca do produto em cada loja. Quando o
-  Bora Viajar! tiver as contas de afiliado, os identificadores entram AQUI (ou nas variáveis de
+  TucTour tiver as contas de afiliado, os identificadores entram AQUI (ou nas variáveis de
   ambiente abaixo) e todos os links passam a gerar comissão automaticamente.
 
   Enquanto os identificadores estão vazios, os links funcionam como uma busca normal na loja,
   sem nenhum rastreio. Nada é inventado: não existe "ID de teste".
 
   Variáveis de ambiente (opcionais):
-    NEXT_PUBLIC_AFILIADO_AMAZON_TAG   -> a "tag" da Amazon Associados (ex.: boraviajar-20)
+    NEXT_PUBLIC_AFILIADO_AMAZON_TAG   -> a "tag" da Amazon Associados (ex.: tuctour-20)
     NEXT_PUBLIC_AFILIADO_ML_TOOL      -> identificador da ferramenta do programa de afiliados do Mercado Livre
     NEXT_PUBLIC_AFILIADO_ML_WORD      -> a palavra/apelido de afiliado no Mercado Livre
   Confirme os nomes exatos dos parâmetros no painel dos programas de afiliados quando abrir as contas.

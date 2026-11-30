@@ -1,6 +1,6 @@
 ---
 name: qa-visual-375
-description: Checklist obrigatório de qualidade técnica e visual antes de concluir qualquer entrega do Viajômetro no BoraViajar: TypeScript sem erros, build de produção limpo e validação visual em 1440px e 375px na porta 3001.
+description: Checklist obrigatório de qualidade técnica e visual antes de concluir qualquer entrega do Viajômetro no TucTour: TypeScript sem erros, build de produção limpo e validação visual em 1440px e 375px na porta 3001.
 ---
 
 # QA Visual 375px + 1440px — Verificação Obrigatória na Porta 3001
@@ -9,9 +9,9 @@ description: Checklist obrigatório de qualidade técnica e visual antes de conc
 Execute este protocolo ao final de cada fase funcional antes do commit final na branch `feat/antigravity`.
 
 ## 1. Portão Técnico Obrigatório
-Rode em sequência no repositório `bora-viajar-antigravity` e garanta saída sem erros:
+Rode em sequência no repositório `tuctour-antigravity` e garanta saída sem erros:
 1. `npx tsc --noEmit` — zero erros de tipagem TypeScript.
-2. `npm run build` — build de produção completo (`Cache Components` + rotas estáticas `/viajometro`, `/viajometro/[citySlug]` e demais rotas do BoraViajar) sem falhas.
+2. `npm run build` — build de produção completo (`Cache Components` + rotas estáticas `/viajometro`, `/viajometro/[citySlug]` e demais rotas do TucTour) sem falhas.
 
 ## 2. Subida Limpa na Porta Exclusiva do Antigravity
 - Antes de rodar `npm run build` no Windows, encerre qualquer processo anterior na porta `3001` para não travar `.next`.

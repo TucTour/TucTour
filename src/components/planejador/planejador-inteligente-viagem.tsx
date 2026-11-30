@@ -34,7 +34,7 @@ import {
   type RespostasQuestionarioPlanejador,
 } from "@/lib/planejador-questionario";
 import {
-  BORAVIAJAR_SMART_DB,
+  TUCTOUR_SMART_DB,
   getCitySmartPlannerProfile,
   predictDailyTideForCity,
 } from "@/lib/planejador-inteligente-db";
@@ -86,13 +86,13 @@ function formatarDataParaInput(data: Date): string {
 }
 
 /*
-  Planejador Inteligente de Viagem — consome BORAVIAJAR_SMART_DB + previsão astronômica de marés.
+  Planejador Inteligente de Viagem — consome TUCTOUR_SMART_DB + previsão astronômica de marés.
   A data padrão do calendário só é definida no navegador (evita new Date() na pré-renderização do Next 16).
 */
 export function PlanejadorInteligenteViagem() {
   const parametrosUrl = useSearchParams();
   const [slug, setSlug] = useState(SLUG_PADRAO_PLANEJADOR);
-  const nomePadrao = BORAVIAJAR_SMART_DB.destinations[SLUG_PADRAO_PLANEJADOR]?.cityName ?? "";
+  const nomePadrao = TUCTOUR_SMART_DB.destinations[SLUG_PADRAO_PLANEJADOR]?.cityName ?? "";
   const [busca, setBusca] = useState(nomePadrao);
   const [filtroUf, setFiltroUf] = useState("");
   const [filtroBioma, setFiltroBioma] = useState("");
@@ -123,12 +123,12 @@ export function PlanejadorInteligenteViagem() {
     if (polo && SLUG_CIDADE_POR_POLO[polo]) {
       const ancora = SLUG_CIDADE_POR_POLO[polo];
       setSlug(ancora);
-      setBusca(BORAVIAJAR_SMART_DB.destinations[ancora]?.cityName ?? busca);
+      setBusca(TUCTOUR_SMART_DB.destinations[ancora]?.cityName ?? busca);
       return;
     }
-    if (cidade && BORAVIAJAR_SMART_DB.destinations[cidade]) {
+    if (cidade && TUCTOUR_SMART_DB.destinations[cidade]) {
       setSlug(cidade);
-      setBusca(BORAVIAJAR_SMART_DB.destinations[cidade].cityName);
+      setBusca(TUCTOUR_SMART_DB.destinations[cidade].cityName);
     }
   }, [parametrosUrl]);
 
@@ -151,7 +151,7 @@ export function PlanejadorInteligenteViagem() {
     return predictDailyTideForCity(slug, new Date(ano, mes - 1, dia));
   }, [dataIso, slug]);
 
-  const destinoAtual = BORAVIAJAR_SMART_DB.destinations[slug];
+  const destinoAtual = TUCTOUR_SMART_DB.destinations[slug];
   const poloMvp = buscarPoloMvpPorSlugCidade(slug);
   const viajometroSlug = resolveViajometroSlugFromPlannerSlug(slug);
 
@@ -200,7 +200,7 @@ export function PlanejadorInteligenteViagem() {
       return lista;
     }
     const nome =
-      BORAVIAJAR_SMART_DB.destinations[respostasQuestionario.slugCidade]?.cityName ?? destinoAtual?.cityName ?? "";
+      TUCTOUR_SMART_DB.destinations[respostasQuestionario.slugCidade]?.cityName ?? destinoAtual?.cityName ?? "";
     return chipsDaTrilhaQuestionario(respostasQuestionario, nome);
   }, [
     dataIso,
@@ -218,13 +218,13 @@ export function PlanejadorInteligenteViagem() {
   const regraCiencia = poloMvp?.scienceRule ?? destinoAtual?.scienceSchedulingRule ?? "";
 
   const avisoLegal =
-    typeof BORAVIAJAR_SMART_DB.metadata.legalDisclaimer === "string"
-      ? BORAVIAJAR_SMART_DB.metadata.legalDisclaimer
+    typeof TUCTOUR_SMART_DB.metadata.legalDisclaimer === "string"
+      ? TUCTOUR_SMART_DB.metadata.legalDisclaimer
       : "Previsões maregráficas e climáticas destinadas exclusivamente ao planejamento turístico de lazer. Não utilizar para navegação oficial.";
 
   function escolherDestino(novoSlug: string) {
     setSlug(novoSlug);
-    const nome = BORAVIAJAR_SMART_DB.destinations[novoSlug]?.cityName ?? "";
+    const nome = TUCTOUR_SMART_DB.destinations[novoSlug]?.cityName ?? "";
     setBusca(nome);
   }
 
@@ -285,7 +285,7 @@ export function PlanejadorInteligenteViagem() {
 
   function aoConcluirQuestionario(respostas: RespostasQuestionarioPlanejador) {
     setSlug(respostas.slugCidade);
-    const nome = BORAVIAJAR_SMART_DB.destinations[respostas.slugCidade]?.cityName ?? "";
+    const nome = TUCTOUR_SMART_DB.destinations[respostas.slugCidade]?.cityName ?? "";
     setBusca(nome);
     setRespostasQuestionario(respostas);
     setModoEntrada("oraculo");
@@ -307,7 +307,7 @@ export function PlanejadorInteligenteViagem() {
   const sincronizarRespostasQuestionario = useCallback((r: RespostasQuestionarioPlanejador) => {
     setRespostasQuestionario(r);
     setSlug(r.slugCidade);
-    const nome = BORAVIAJAR_SMART_DB.destinations[r.slugCidade]?.cityName ?? "";
+    const nome = TUCTOUR_SMART_DB.destinations[r.slugCidade]?.cityName ?? "";
     if (nome) setBusca(nome);
   }, []);
 

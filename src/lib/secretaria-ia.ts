@@ -500,7 +500,7 @@ function respostaDeConfianca(pedido: Pedido): RespostaDaSecretaria {
   return responder(
     pedido,
     `${ctx.guia.nomeFantasia} é *guia com Cadastur verificado* (Ministério do Turismo), certificado nº ${ctx.guia.numeroCadastur}, válido até ${ctx.guia.validadeCertificado}. ` +
-      `Sua reserva é protegida pelo Bora Viajar!: pagamento só depois de ver o roteiro completo, e substituição automática às 06h30 se houver imprevisto.`,
+      `Sua reserva é protegida pelo TucTour: pagamento só depois de ver o roteiro completo, e substituição automática às 06h30 se houver imprevisto.`,
     { sugestoes: ["E se o guia não aparecer?", "Quanto custa o passeio?"] },
   );
 }

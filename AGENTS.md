@@ -41,8 +41,8 @@ Após **cada funcionalidade testada e aprovada** pelo fundador:
 
 | Ferramenta | Pasta | Branch | Dev local |
 |------------|--------|--------|-----------|
-| Cursor | `BoraViajar` (esta cópia na pasta Documentos) | `main` | `npm run dev` → **3000** |
-| Antigravity | `../bora-viajar-antigravity` | `feat/antigravity` | `npm run dev:antigravity` → **3001** |
+| Cursor | `TucTour` (esta cópia na pasta Documentos) | `main` | `npm run dev` → **3000** |
+| Antigravity | `../tuctour-antigravity` | `feat/antigravity` | `npm run dev:antigravity` → **3001** |
 
 Regras:
 
@@ -75,7 +75,7 @@ Só entregar como concluído com **zero erro** nos dois comandos (ou explicar o 
 
 ## Autonomia Contínua e Mínimo de Permissões (Antigravity)
 
-1. **Conferência de workspace antes de grandes entregas:** sempre confirmar se o workspace ativo aberto no Antigravity é `bora-viajar-antigravity`. Se outro diretório estiver aberto por engano, avisar o fundador em 1 frase antes de fazer várias edições em caminho externo.
+1. **Conferência de workspace antes de grandes entregas:** sempre confirmar se o workspace ativo aberto no Antigravity é `tuctour-antigravity`. Se outro diretório estiver aberto por engano, avisar o fundador em 1 frase antes de fazer várias edições em caminho externo.
 2. **Consolidação por arquivo:** planejar primeiro e escrever/editar cada arquivo de forma consolidada (evitar várias edições picadas no mesmo arquivo durante uma entrega).
 3. **Comandos amigáveis à Allowlist:** usar comandos simples com prefixo direto (`npx tsc --noEmit`, `npm run build`, `npx next start -p 3001`, `git status`, `git add`, `git commit`), evitando substituições `$(...)` ou envoltórios complexos que impedem o *"Always Allow"* por prefixo.
 4. **Build travado no OneDrive (`.next` com `ReparsePoint`):** se o `next build` no Windows retornar `EPERM` ao limpar `.next`, mover `.next` de forma não destrutiva para `$env:TEMP` antes de rodar o build novamente — **nunca** apagar dados com `rm -rf`.

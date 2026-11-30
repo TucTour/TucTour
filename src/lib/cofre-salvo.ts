@@ -12,7 +12,7 @@ import { useMemo, useSyncExternalStore } from "react";
 
 import type { Cofre } from "@/lib/cofre-nano";
 
-const CHAVE = "bora-viajar:cofre";
+const CHAVE = "tuctour:cofre";
 const ouvintes = new Set<() => void>();
 
 function avisarOuvintes() {

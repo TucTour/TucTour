@@ -163,7 +163,7 @@ function Fechamento({ entrada, roteiro }: { entrada: EntradaDoRoteiro; roteiro: 
   }
 
   const codigoPixDeDemonstracao = codigoDoVoucher
-    ? `BORAVIAJAR-PIX-DEMONSTRACAO-${codigoDoVoucher}-${Math.round(total * 100)}`
+    ? `TUCTOUR-PIX-DEMONSTRACAO-${codigoDoVoucher}-${Math.round(total * 100)}`
     : "";
 
   return (
