@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TucTour (Bora Viajar!)
 
-## Getting Started
+Plataforma que conecta turistas a guias credenciados no Cadastur, com roteiros privativos, preço transparente e o **Viajômetro**: um comparador que cruza clima, marés, feriados e orçamento para sugerir a melhor data de viagem entre 18 cidades. Regras de negócio: [`.claude/specs/tuctour-v1/spec.md`](.claude/specs/tuctour-v1/spec.md). Contexto para agentes: [`CONTEXTO_PROJETO.md`](CONTEXTO_PROJETO.md).
 
-First, run the development server:
+## O que já faz
+
+- Viajômetro: nota diária por cinco pilares (clima, fenômenos, bolso, logística, perfil), pódio ouro/prata/bronze, comparação 1x1 de destinos, roteiro em PDF.
+- Páginas de cidade e guia, planejador, reserva e área do guia (dados demo).
+- Páginas `/conheca-o-tuc`, `/privacidade` e `/termos`, sitemap, robots e Open Graph.
+
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.example .env.local   # preencha o que for usar
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node 22. `npm run dev:antigravity` sobe na porta 3001.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variáveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todas listadas e comentadas em [`.env.example`](.env.example). As `NEXT_PUBLIC_*` vão para o navegador; `SUPABASE_SERVICE_ROLE_KEY` é só de servidor.
 
-## Learn More
+## Testes
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run check   # lint + typecheck + vitest
+npm run e2e     # Playwright (smoke das rotas principais)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+CI (`.github/workflows/ci.yml`) roda o mesmo gate, o build e o e2e em cada PR. Hook local: `pre-commit install`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Como funciona
 
-## Deploy on Vercel
+Next.js (App Router) + TypeScript + Tailwind. Os motores do Viajômetro são funções puras em `src/lib/viajometro/` (testáveis sem navegador); os dados das cidades ficam em `src/data/`. Leads vão para o Supabase (`supabase/schema.sql`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Limites conhecidos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Cobertura de testes inicial: só o motor de nota diária e o smoke e2e.
+- Guias, preços e vídeos de demonstração são dados de exemplo.
+- Deploy ainda não configurado neste repositório (sem `vercel.json`).

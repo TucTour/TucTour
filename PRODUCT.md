@@ -95,7 +95,7 @@ A marca principal do ecossistema é **TucTour**, e o **Viajômetro** atua como m
 
 ## Evidence on Hand
 
-As regras de dinheiro, o relógio, as tabelas e as praças estão no `SPEC.md`. O texto da página do guia, entregue pelo fundador, detalha o exemplo de João Pessoa e o Modo Dono. As logos oficiais estão em `marca/oficiais`. Não há depoimento real de cliente para inventar na tela. Nomes como Zeno, Bruno, Félix, Matheus e Milena são o exemplo de trabalho já usado no plano, não um cadastro publicado.
+As regras de dinheiro, o relógio, as tabelas e as praças estão no `.claude/specs/tuctour-v1/spec.md`. O texto da página do guia, entregue pelo fundador, detalha o exemplo de João Pessoa e o Modo Dono. As logos oficiais estão em `marca/oficiais`. Não há depoimento real de cliente para inventar na tela. Nomes como Zeno, Bruno, Félix, Matheus e Milena são o exemplo de trabalho já usado no plano, não um cadastro publicado.
 
 ## Product Principles
 

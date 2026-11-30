@@ -1,0 +1,17 @@
+name: Feature
+description: Nova funcionalidade ou melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que precisa existir
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Critério de pronto
+      description: Como saber que terminou (testável).
+    validations:
+      required: true

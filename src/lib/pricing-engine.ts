@@ -140,7 +140,7 @@ export function calcularPrecificacaoRoteiro(opcoes: {
     );
   }
 
-  let activeTotal =
+  const activeTotal =
     degrau === 1 ? standaloneAvulsoTotal : degrau === 2 ? comboPartialTotal : vipPassportTotal;
 
   let marginalCostToUnlockVip: number | null = null;

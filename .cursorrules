@@ -9,8 +9,8 @@
 - VOCÊ (Agente do Cursor) deve criar as pastas, criar os arquivos, escrever o código completo e executar os comandos de terminal (como `npm install`, `npm run dev`, etc.) diretamente pela sua ferramenta de execução automática.
 - Quando precisar que o usuário aprove um comando na tela, diga exatamente: "Clique no botão azul 'Run' (Executar) ou 'Accept' (Aceitar) que apareceu aí na sua tela".
 
-3. LEITURA OBRIGATÓRIA DA BÍBLIA DO PROJETO (`SPEC.md`):
-- Antes de criar ou alterar qualquer arquivo, leia sempre o arquivo `SPEC.md` na raiz do projeto. Todas as regras de negócio, cores, tabelas do banco de dados e fórmulas financeiras estão definidas lá e são INVIOLÁVEIS.
+3. LEITURA OBRIGATÓRIA DA BÍBLIA DO PROJETO (`.claude/specs/tuctour-v1/spec.md`):
+- Antes de criar ou alterar qualquer arquivo, leia sempre o arquivo `.claude/specs/tuctour-v1/spec.md` na raiz do projeto. Todas as regras de negócio, cores, tabelas do banco de dados e fórmulas financeiras estão definidas lá e são INVIOLÁVEIS.
 
 4. PADRÃO TÉCNICO ANTI-ERRO:
 - Stack obrigatória: Next.js (App Router), TypeScript estrito, Tailwind CSS, componentes Shadcn/UI, ícones Lucide-React e Banco de Dados Supabase (PostgreSQL).

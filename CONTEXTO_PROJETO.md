@@ -12,7 +12,7 @@ Plataforma **Next.js (App Router) + TypeScript** que conecta **turistas** a **gu
 - Inteligência climática e operacional (**Viajômetro**, **Escudo Climático**, cuidados locais)
 - Marketplace multi-guia com handoff para reserva (ex.: WhatsApp)
 
-Fonte de regras de negócio detalhadas: **`SPEC.md`** (na raiz).
+Fonte de regras de negócio detalhadas: **`.claude/specs/tuctour-v1/spec.md`** (na raiz).
 
 ---
 
@@ -59,7 +59,7 @@ Motor de preços: `src/lib/pricing-engine.ts` · Clima: `src/lib/biome-adapter.t
 | **Números** | Sempre `tabular-nums` |
 | **Layout** | Mobile-first a partir de **375px** |
 
-Paleta oficial completa também em `SPEC.md` §1.1.
+Paleta oficial completa também em `.claude/specs/tuctour-v1/spec.md` §1.1.
 
 ---
 

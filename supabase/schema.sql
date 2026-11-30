@@ -1,5 +1,5 @@
 -- =====================================================================================
--- BORA VIAJAR! — schema_supabase.sql
+-- BORA VIAJAR! — supabase/schema.sql
 -- Cria as 6 tabelas da Seção 2 do SPEC.md no banco Supabase (PostgreSQL).
 --
 -- COMO USAR: cole este arquivo INTEIRO no "SQL Editor" do Supabase e clique em "Run".
