@@ -157,15 +157,15 @@ export function ShareSimulationBar({
   return (
     <section
       aria-label="Compartilhar simulação pronta"
-      className="rounded-3xl border bv-border-subtle bg-bv-surface p-4 shadow-xs sm:px-5 sm:py-4"
+      className="rounded-3xl border tt-border-subtle bg-tt-surface p-4 shadow-xs sm:px-5 sm:py-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-sm font-extrabold text-bv-primary">
-            <Share2 className="h-4 w-4 shrink-0 text-bv-accent" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 text-sm font-extrabold text-tt-primary">
+            <Share2 className="h-4 w-4 shrink-0 text-tt-accent" aria-hidden="true" />
             Vai decidir em dupla ou família?
           </p>
-          <p className="mt-0.5 text-xs leading-relaxed bv-muted-text">
+          <p className="mt-0.5 text-xs leading-relaxed tt-muted-text">
             Link pronto com {summaryParts.join(" · ")}.
           </p>
         </div>
@@ -177,7 +177,7 @@ export function ShareSimulationBar({
             className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-extrabold transition-colors ${
               copied
                 ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
             }`}
           >
             {copied ? (
@@ -187,7 +187,7 @@ export function ShareSimulationBar({
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                 <span>Copiar link pronto</span>
               </>
             )}

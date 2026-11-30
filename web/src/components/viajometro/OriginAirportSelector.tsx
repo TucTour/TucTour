@@ -32,18 +32,18 @@ export function OriginAirportSelector({
 
   return (
     <div
-      className={`relative flex items-center rounded-xl border bv-border-subtle bg-bv-surface transition-colors focus-within:border-bv-accent ${
+      className={`relative flex items-center rounded-xl border tt-border-subtle bg-tt-surface transition-colors focus-within:border-tt-accent ${
         variant === "compact" ? "min-h-9 px-2.5 py-1" : "min-h-11 px-3 py-1.5"
       }`}
     >
       {isRoad ? (
         <Car
-          className="mr-2 h-4 w-4 shrink-0 text-bv-success"
+          className="mr-2 h-4 w-4 shrink-0 text-tt-success"
           aria-hidden="true"
         />
       ) : (
         <PlaneTakeoff
-          className="mr-2 h-4 w-4 shrink-0 text-bv-accent"
+          className="mr-2 h-4 w-4 shrink-0 text-tt-accent"
           aria-hidden="true"
         />
       )}
@@ -52,7 +52,7 @@ export function OriginAirportSelector({
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value ? e.target.value : null)}
         aria-label={ariaLabel}
-        className={`w-full min-w-0 cursor-pointer bg-transparent font-bold text-bv-primary focus:outline-none ${
+        className={`w-full min-w-0 cursor-pointer bg-transparent font-bold text-tt-primary focus:outline-none ${
           variant === "compact" ? "text-xs" : "text-xs sm:text-sm"
         }`}
       >

@@ -439,12 +439,12 @@ export function DailyScoreCalendar({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bv-tint-accent px-3 py-1 text-xs font-bold text-bv-accent">
+            <span className="inline-flex items-center gap-1.5 rounded-full tt-tint-accent px-3 py-1 text-xs font-bold text-tt-accent">
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
               Calendário Inteligente Dia a Dia
             </span>
             {liveForecastCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bv-tint-success border bv-border-success px-2.5 py-1 text-[11px] font-bold text-bv-success">
+              <span className="inline-flex items-center gap-1 rounded-full tt-tint-success border tt-border-success px-2.5 py-1 text-[11px] font-bold text-tt-success">
                 <Radio className="h-3 w-3" aria-hidden="true" />
                 Previsão real 14d conectada
               </span>
@@ -452,11 +452,11 @@ export function DailyScoreCalendar({
           </div>
           <h2
             id="daily-calendar-heading"
-            className="mt-2 text-2xl font-extrabold tracking-tight text-bv-primary sm:text-3xl"
+            className="mt-2 text-2xl font-extrabold tracking-tight text-tt-primary sm:text-3xl"
           >
             Escolha seus dias em {city.name}
           </h2>
-          <p className="mt-1 text-sm bv-muted-text">
+          <p className="mt-1 text-sm tt-muted-text">
             {isReefCoast
               ? "Veja a altura da maré em metros direto em cada dia do mês, compare as melhores datas e toque para montar sua viagem."
               : isFloodAlertCoast
@@ -467,16 +467,16 @@ export function DailyScoreCalendar({
 
         {/* Legenda colorida de Pódio */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-          <span className="inline-flex items-center gap-1 rounded-full bv-podium-ouro px-2.5 py-1">
+          <span className="inline-flex items-center gap-1 rounded-full tt-podium-ouro px-2.5 py-1">
             🥇 Ouro 88+
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bv-podium-prata px-2.5 py-1">
+          <span className="inline-flex items-center gap-1 rounded-full tt-podium-prata px-2.5 py-1">
             🥈 Prata 75–87
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bv-podium-bronze px-2.5 py-1">
+          <span className="inline-flex items-center gap-1 rounded-full tt-podium-bronze px-2.5 py-1">
             🥉 Bronze 62–74
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bv-podium-economico px-2.5 py-1">
+          <span className="inline-flex items-center gap-1 rounded-full tt-podium-economico px-2.5 py-1">
             🛡️ Mais tranquilo &lt;62
           </span>
         </div>
@@ -486,20 +486,20 @@ export function DailyScoreCalendar({
       <div className="grid items-start gap-6 lg:grid-cols-[1.08fr_0.92fr]">
         {/* LADO ESQUERDO — CALENDÁRIO MODERNO + GUIAS COMPLEMENTARES */}
         <div className="space-y-4">
-          <div className="rounded-3xl border bv-border-subtle bg-bv-surface p-2.5 shadow-sm sm:p-6">
+          <div className="rounded-3xl border tt-border-subtle bg-tt-surface p-2.5 shadow-sm sm:p-6">
           {/* Mobile: campos nativos que abrem diretamente o calendário do smartphone */}
-          <div className="mb-4 space-y-2.5 rounded-2xl border bv-border-subtle bg-bv-bg p-3 md:hidden">
+          <div className="mb-4 space-y-2.5 rounded-2xl border tt-border-subtle bg-tt-bg p-3 md:hidden">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-bv-primary">
+              <span className="text-xs font-extrabold text-tt-primary">
                 Selecionar datas no celular
               </span>
-              <span className="text-[11px] font-semibold bv-muted-text">
+              <span className="text-[11px] font-semibold tt-muted-text">
                 Calendário nativo
               </span>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <label className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold bv-muted-text">
+                <span className="mb-1 block text-[11px] font-bold tt-muted-text">
                   Data de ida
                 </span>
                 <input
@@ -514,11 +514,11 @@ export function DailyScoreCalendar({
                     } catch {}
                   }}
                   aria-label="Data de ida"
-                  className="min-h-11 min-w-0 w-full rounded-xl border bv-border-subtle bg-bv-surface px-3 py-2 text-sm font-bold text-bv-primary focus:border-bv-accent focus:outline-none"
+                  className="min-h-11 min-w-0 w-full rounded-xl border tt-border-subtle bg-tt-surface px-3 py-2 text-sm font-bold text-tt-primary focus:border-tt-accent focus:outline-none"
                 />
               </label>
               <label className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold bv-muted-text">
+                <span className="mb-1 block text-[11px] font-bold tt-muted-text">
                   Data de volta (opcional)
                 </span>
                 <input
@@ -533,7 +533,7 @@ export function DailyScoreCalendar({
                     } catch {}
                   }}
                   aria-label="Data de volta (opcional)"
-                  className="min-h-11 min-w-0 w-full rounded-xl border bv-border-subtle bg-bv-surface px-3 py-2 text-sm font-bold text-bv-primary focus:border-bv-accent focus:outline-none"
+                  className="min-h-11 min-w-0 w-full rounded-xl border tt-border-subtle bg-tt-surface px-3 py-2 text-sm font-bold text-tt-primary focus:border-tt-accent focus:outline-none"
                 />
               </label>
             </div>
@@ -546,16 +546,16 @@ export function DailyScoreCalendar({
               onClick={handlePrevMonth}
               disabled={!canGoPrev}
               aria-label="Mês anterior"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border bv-border-subtle bg-bv-bg text-bv-primary transition-colors hover:bv-border-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border tt-border-subtle bg-tt-bg text-tt-primary transition-colors hover:tt-border-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
             <div className="text-center">
-              <h3 className="text-base font-extrabold text-bv-primary sm:text-xl">
+              <h3 className="text-base font-extrabold text-tt-primary sm:text-xl">
                 {MONTH_NAMES_FULL[viewMonth]} de {viewYear}
               </h3>
-              <p className="text-xs bv-muted-text">
+              <p className="text-xs tt-muted-text">
                 {!rangeSummary
                   ? "Toque em um dia para ver os detalhes ou compare os meses ao lado"
                   : !selectedEndIso
@@ -569,7 +569,7 @@ export function DailyScoreCalendar({
               onClick={handleNextMonth}
               disabled={!canGoNext}
               aria-label="Próximo mês"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border bv-border-subtle bg-bv-bg text-bv-primary transition-colors hover:bv-border-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border tt-border-subtle bg-tt-bg text-tt-primary transition-colors hover:tt-border-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -579,7 +579,7 @@ export function DailyScoreCalendar({
           {hasTideData && (
             <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
               <div
-                className="inline-flex rounded-xl border bv-border-subtle bg-bv-bg p-1"
+                className="inline-flex rounded-xl border tt-border-subtle bg-tt-bg p-1"
                 role="tablist"
                 aria-label="Visualização das datas no calendário"
               >
@@ -590,8 +590,8 @@ export function DailyScoreCalendar({
                   onClick={() => setCalendarMetric("tide")}
                   className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-extrabold transition-all sm:px-3 ${
                     effectiveMetric === "tide"
-                      ? "bg-bv-surface text-teal-800 shadow-2xs ring-1 ring-teal-200"
-                      : "bv-muted-text hover:text-bv-primary"
+                      ? "bg-tt-surface text-teal-800 shadow-2xs ring-1 ring-teal-200"
+                      : "tt-muted-text hover:text-tt-primary"
                   }`}
                 >
                   <Waves className="h-3.5 w-3.5" aria-hidden="true" />
@@ -604,8 +604,8 @@ export function DailyScoreCalendar({
                   onClick={() => setCalendarMetric("score")}
                   className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-extrabold transition-all sm:px-3 ${
                     effectiveMetric === "score"
-                      ? "bg-bv-surface text-bv-primary shadow-2xs ring-1 ring-bv-primary/15"
-                      : "bv-muted-text hover:text-bv-primary"
+                      ? "bg-tt-surface text-tt-primary shadow-2xs ring-1 ring-tt-primary/15"
+                      : "tt-muted-text hover:text-tt-primary"
                   }`}
                 >
                   <span aria-hidden="true">★</span>
@@ -636,7 +636,7 @@ export function DailyScoreCalendar({
             {WEEKDAYS_PT.map((wd) => (
               <span
                 key={wd}
-                className="py-1 text-[11px] font-bold uppercase tracking-wide bv-muted-text"
+                className="py-1 text-[11px] font-bold uppercase tracking-wide tt-muted-text"
               >
                 {wd}
               </span>
@@ -670,7 +670,7 @@ export function DailyScoreCalendar({
                     disabled
                     aria-disabled="true"
                     aria-label={`${data.day} de ${MONTH_NAMES_FULL[data.month]} (data passada indisponível)`}
-                    className="flex h-[62px] cursor-not-allowed flex-col items-center justify-center rounded-xl border border-transparent bg-bv-bg/50 text-xs text-bv-primary/50 line-through sm:h-[78px]"
+                    className="flex h-[62px] cursor-not-allowed flex-col items-center justify-center rounded-xl border border-transparent bg-tt-bg/50 text-xs text-tt-primary/50 line-through sm:h-[78px]"
                   >
                     <span>{data.day}</span>
                   </button>
@@ -684,27 +684,27 @@ export function DailyScoreCalendar({
               const isFloodPeak = Boolean(pt && isFloodAlertCoast && pt.floodAlert);
 
               let cellSurfaceClass =
-                "border-bv-primary/12 bg-white text-bv-primary hover:border-bv-accent/60 hover:shadow-2xs";
+                "border-tt-primary/12 bg-white text-tt-primary hover:border-tt-accent/60 hover:shadow-2xs";
 
               if (isSelectedEdge) {
                 cellSurfaceClass =
-                  "border-bv-primary bg-bv-primary text-white shadow-md ring-2 ring-bv-primary/20 z-10";
+                  "border-tt-primary bg-tt-primary text-white shadow-md ring-2 ring-tt-primary/20 z-10";
               } else if (isInRange) {
-                cellSurfaceClass = "border-bv-accent/50 bg-bv-accent/10 text-bv-primary";
+                cellSurfaceClass = "border-tt-accent/50 bg-tt-accent/10 text-tt-primary";
               } else if (effectiveMetric === "tide" && pt) {
                 if (isDryPeak) {
                   cellSurfaceClass =
-                    "border-teal-300/90 bg-teal-50/85 text-bv-primary hover:border-teal-500";
+                    "border-teal-300/90 bg-teal-50/85 text-tt-primary hover:border-teal-500";
                 } else if (isGoodLowTide) {
                   cellSurfaceClass =
-                    "border-sky-200/90 bg-sky-50/55 text-bv-primary hover:border-sky-400";
+                    "border-sky-200/90 bg-sky-50/55 text-tt-primary hover:border-sky-400";
                 } else if (isFloodPeak) {
                   cellSurfaceClass =
-                    "border-amber-300 bg-amber-50/85 text-bv-primary hover:border-amber-500";
+                    "border-amber-300 bg-amber-50/85 text-tt-primary hover:border-amber-500";
                 }
               } else if (data.tier === "ouro") {
                 cellSurfaceClass =
-                  "border-amber-200/80 bg-amber-50/35 text-bv-primary hover:border-amber-400";
+                  "border-amber-200/80 bg-amber-50/35 text-tt-primary hover:border-amber-400";
               }
 
               const dimmedClass =
@@ -747,7 +747,7 @@ export function DailyScoreCalendar({
                     <span
                       className={`text-xs leading-none font-extrabold tabular-nums sm:text-sm ${
                         isToday && !isSelectedEdge
-                          ? "underline decoration-bv-accent decoration-2 underline-offset-2"
+                          ? "underline decoration-tt-accent decoration-2 underline-offset-2"
                           : ""
                       }`}
                     >
@@ -780,14 +780,14 @@ export function DailyScoreCalendar({
                                 ? "bg-white/20 font-extrabold text-white"
                                 : isFloodPeak
                                   ? "bg-amber-700 font-extrabold text-white"
-                                  : "font-medium text-bv-primary/75"
+                                  : "font-medium text-tt-primary/75"
                             }`}
                           >
                             {formatMetersPt(pt.dailyHighM)}
                           </span>
                           <span
                             className={`mt-0.5 hidden text-[10px] leading-none font-semibold sm:block ${
-                              isSelectedEdge ? "text-white/90" : "bv-muted-text"
+                              isSelectedEdge ? "text-white/90" : "tt-muted-text"
                             }`}
                           >
                             {pt.dailyHighTime}
@@ -803,7 +803,7 @@ export function DailyScoreCalendar({
                                   ? "bg-teal-700 font-extrabold text-white"
                                   : isGoodLowTide
                                     ? "bg-sky-100 font-bold text-sky-900"
-                                    : "font-medium text-bv-primary/75"
+                                    : "font-medium text-tt-primary/75"
                             }`}
                           >
                             {formatMetersPt(pt.daytimeLowM)}
@@ -814,7 +814,7 @@ export function DailyScoreCalendar({
                                 ? "text-white/90"
                                 : isAnyGoodLowTide
                                   ? "text-teal-900/90"
-                                  : "text-bv-primary/70"
+                                  : "text-tt-primary/70"
                             }`}
                           >
                             {pt.daytimeLowTime}
@@ -849,11 +849,11 @@ export function DailyScoreCalendar({
           </div>
 
           {/* Legenda moderna e objetiva no rodapé do calendário */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-bv-bg px-3.5 py-2.5 text-[11px]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-tt-bg px-3.5 py-2.5 text-[11px]">
             {effectiveMetric === "tide" && hasTideData ? (
               isFloodAlertCoast ? (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 bv-muted-text">
-                  <span className="inline-flex items-center gap-1 font-semibold text-bv-primary">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tt-muted-text">
+                  <span className="inline-flex items-center gap-1 font-semibold text-tt-primary">
                     <span className="rounded bg-amber-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                       {floodThresholdLabel}+
                     </span>
@@ -862,14 +862,14 @@ export function DailyScoreCalendar({
                   <span>Demais alturas = dia tranquilo · Barra na base = classificação</span>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 bv-muted-text">
-                  <span className="inline-flex items-center gap-1 font-semibold text-bv-primary">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 tt-muted-text">
+                  <span className="inline-flex items-center gap-1 font-semibold text-tt-primary">
                     <span className="rounded bg-teal-700 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                       0,0–0,2m
                     </span>
                     Maré seca excelente
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-bv-primary">
+                  <span className="inline-flex items-center gap-1 font-semibold text-tt-primary">
                     <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-bold text-sky-900">
                       até {tideLimitLabel}
                     </span>
@@ -879,7 +879,7 @@ export function DailyScoreCalendar({
                 </div>
               )
             ) : (
-              <p className="bv-muted-text">
+              <p className="tt-muted-text">
                 ★ = Nota do dia (0–100) · Barra na base = classificação · 🎉 Feriado · 🎪 Evento
               </p>
             )}
@@ -888,7 +888,7 @@ export function DailyScoreCalendar({
               <button
                 type="button"
                 onClick={() => onSelectRange(null, null)}
-                className="inline-flex items-center gap-1 rounded-lg border bv-border-subtle bg-bv-surface px-2.5 py-1 text-xs font-bold text-bv-primary hover:bv-border-accent"
+                className="inline-flex items-center gap-1 rounded-lg border tt-border-subtle bg-tt-surface px-2.5 py-1 text-xs font-bold text-tt-primary hover:tt-border-accent"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Limpar datas
@@ -899,7 +899,7 @@ export function DailyScoreCalendar({
 
         {/* GUIA DEDICADO DAS MELHORES MARÉS DO MÊS (logo abaixo do calendário p/ equilibrar colunas) */}
         {isTidePrimaryCity && !isFloodAlertCoast && (
-          <div className="rounded-3xl border border-teal-200/90 bg-bv-surface p-4 shadow-xs sm:p-5">
+          <div className="rounded-3xl border border-teal-200/90 bg-tt-surface p-4 shadow-xs sm:p-5">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="flex items-center gap-1.5 text-sm font-extrabold text-teal-950">
@@ -954,7 +954,7 @@ export function DailyScoreCalendar({
         )}
 
         {isFloodAlertCoast && (
-          <div className="rounded-3xl border border-amber-200/90 bg-bv-surface p-4 shadow-xs sm:p-5">
+          <div className="rounded-3xl border border-amber-200/90 bg-tt-surface p-4 shadow-xs sm:p-5">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="flex items-center gap-1.5 text-sm font-extrabold text-amber-950">
@@ -1005,8 +1005,8 @@ export function DailyScoreCalendar({
             rangeSummary.holidays.length > 0 ||
             rangeSummary.weekdayAlerts.length > 0 ||
             (rangeSummary.needsPlanB && primaryMonthRecord.climateShield)) && (
-            <div className="rounded-3xl border bv-border-subtle bg-bv-surface p-4 text-xs shadow-xs sm:p-5">
-              <p className="text-[11px] font-extrabold uppercase tracking-wide text-bv-primary">
+            <div className="rounded-3xl border tt-border-subtle bg-tt-surface p-4 text-xs shadow-xs sm:p-5">
+              <p className="text-[11px] font-extrabold uppercase tracking-wide text-tt-primary">
                 Destaques &amp; alertas do período
               </p>
 
@@ -1020,7 +1020,7 @@ export function DailyScoreCalendar({
                       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
                         isEvent
                           ? "border-indigo-200 bg-indigo-50 text-indigo-950"
-                          : "bv-tint-gold bv-border-gold text-bv-primary"
+                          : "tt-tint-gold tt-border-gold text-tt-primary"
                       }`}
                     >
                       {ph.shortTag}
@@ -1049,7 +1049,7 @@ export function DailyScoreCalendar({
                     title={rangeSummary.weekdayAlerts
                       .map((r) => r.friendlyNote)
                       .join(" | ")}
-                    className="inline-flex items-center rounded-full border bv-border-subtle bg-bv-bg px-2.5 py-0.5 text-[11px] font-bold text-bv-primary"
+                    className="inline-flex items-center rounded-full border tt-border-subtle bg-tt-bg px-2.5 py-0.5 text-[11px] font-bold text-tt-primary"
                   >
                     🏛️ {rangeSummary.weekdayAlerts.length}{" "}
                     {rangeSummary.weekdayAlerts.length === 1
@@ -1075,7 +1075,7 @@ export function DailyScoreCalendar({
                       ?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }
                 }}
-                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-extrabold text-bv-accent hover:underline"
+                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-extrabold text-tt-accent hover:underline"
               >
                 <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Ver mapa dia a dia, horários exatos e alertas completos no PDF grátis →
@@ -1095,13 +1095,13 @@ export function DailyScoreCalendar({
                 <button
                   type="button"
                   onClick={() => onSelectRange(null, null)}
-                  className="inline-flex items-center gap-1.5 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1 text-xs font-bold text-bv-primary shadow-2xs transition-colors hover:bv-border-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1 text-xs font-bold text-tt-primary shadow-2xs transition-colors hover:tt-border-accent"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                  <ArrowLeft className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                   Ver nota dos 12 meses
                 </button>
                 {rangeSummary.liveWeatherSummary && (
-                  <span className="inline-flex items-center gap-1 rounded-full bv-tint-success px-2.5 py-1 text-[10px] font-bold text-bv-success">
+                  <span className="inline-flex items-center gap-1 rounded-full tt-tint-success px-2.5 py-1 text-[10px] font-bold text-tt-success">
                     <Radio className="h-3 w-3" aria-hidden="true" />
                     Previsão real (Open-Meteo)
                   </span>
@@ -1111,13 +1111,13 @@ export function DailyScoreCalendar({
               {isAutoSuggestedRange ? (
                 <div
                   title={autoSuggestionReason ?? undefined}
-                  className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border bv-border-gold bg-amber-50/75 px-3 py-1.5 text-xs text-bv-primary"
+                  className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border tt-border-gold bg-amber-50/75 px-3 py-1.5 text-xs text-tt-primary"
                 >
-                  <span className="inline-flex items-center gap-1.5 font-extrabold text-bv-primary">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-bv-warning" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-extrabold text-tt-primary">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-tt-warning" aria-hidden="true" />
                     Indicação inteligente do Viajômetro ({rangeSummary.daysCount} dias)
                   </span>
-                  <span className="text-[11px] font-bold bv-muted-text">
+                  <span className="text-[11px] font-bold tt-muted-text">
                     Melhor janela do mês
                   </span>
                 </div>
@@ -1127,9 +1127,9 @@ export function DailyScoreCalendar({
                     <button
                       type="button"
                       onClick={onSuggestBestWeek}
-                      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border bv-border-gold bg-amber-50/85 px-3 py-1 text-xs font-extrabold text-bv-primary transition-colors hover:bg-amber-100"
+                      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border tt-border-gold bg-amber-50/85 px-3 py-1 text-xs font-extrabold text-tt-primary transition-colors hover:bg-amber-100"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-bv-warning" aria-hidden="true" />
+                      <Sparkles className="h-3.5 w-3.5 text-tt-warning" aria-hidden="true" />
                       Sugerir melhor semana em {MONTH_NAMES_FULL[viewMonth]}
                     </button>
                   </div>
@@ -1145,23 +1145,23 @@ export function DailyScoreCalendar({
                     {panelClasses.medal} {rangeSummary.tierLabel} · Score{" "}
                     {rangeSummary.averageScore}/100
                   </span>
-                  <p className="mt-2.5 text-xs font-bold uppercase tracking-wide bv-muted-text">
+                  <p className="mt-2.5 text-xs font-bold uppercase tracking-wide tt-muted-text">
                     {rangeSummary.nightsCount > 0
                       ? `${dateRangeLabel} (${rangeSummary.nightsCount} ${rangeSummary.nightsCount === 1 ? "noite" : "noites"})`
                       : `Dia escolhido: ${dateRangeLabel}`}
                   </p>
-                  <h3 className="mt-1 text-lg font-extrabold leading-snug text-bv-primary sm:text-xl">
+                  <h3 className="mt-1 text-lg font-extrabold leading-snug text-tt-primary sm:text-xl">
                     {rangeSummary.headline}
                   </h3>
                 </div>
 
-                <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border bv-border-subtle bg-bv-surface shadow-xs">
+                <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border tt-border-subtle bg-tt-surface shadow-xs">
                   <span
                     className={`text-2xl font-black leading-none ${panelClasses.scoreText}`}
                   >
                     {rangeSummary.averageScore}
                   </span>
-                  <span className="mt-0.5 text-[10px] font-bold uppercase bv-muted-text">
+                  <span className="mt-0.5 text-[10px] font-bold uppercase tt-muted-text">
                     Score
                   </span>
                 </div>
@@ -1169,17 +1169,17 @@ export function DailyScoreCalendar({
 
               {/* 2 Cartões-chave instantâneos (Clima / Previsão + Maré / Bioma) */}
               <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div className="rounded-2xl border bv-border-subtle bg-bv-surface p-3 shadow-2xs">
-                  <p className="flex items-center gap-1 text-[11px] font-bold bv-muted-text">
-                    <Sun className="h-3.5 w-3.5 text-bv-warning" aria-hidden="true" />
+                <div className="rounded-2xl border tt-border-subtle bg-tt-surface p-3 shadow-2xs">
+                  <p className="flex items-center gap-1 text-[11px] font-bold tt-muted-text">
+                    <Sun className="h-3.5 w-3.5 text-tt-warning" aria-hidden="true" />
                     {rangeSummary.liveWeatherSummary
                       ? "Previsão real dos próximos dias"
                       : "Clima esperado (INMET)"}
                   </p>
-                  <p className="mt-1 text-sm font-extrabold text-bv-primary">
+                  <p className="mt-1 text-sm font-extrabold text-tt-primary">
                     {rangeSummary.tempMinC}° a {rangeSummary.tempMaxC}°C
                   </p>
-                  <p className="text-[11px] bv-muted-text">
+                  <p className="text-[11px] tt-muted-text">
                     {rangeSummary.liveWeatherSummary
                       ? `${rangeSummary.liveWeatherSummary.dominantCondition} · chuva ~${rangeSummary.liveWeatherSummary.totalPrecipitationMm.toString().replace(".", ",")}mm`
                       : `Chuva média: ${rangeSummary.rainfallMm}mm/mês`}
@@ -1187,10 +1187,10 @@ export function DailyScoreCalendar({
                 </div>
 
                 {city.tideProfile && rangeSummary.bestPreciseTide ? (
-                  <div className="rounded-2xl border bv-border-subtle bg-bv-surface p-3 shadow-2xs">
+                  <div className="rounded-2xl border tt-border-subtle bg-tt-surface p-3 shadow-2xs">
                     <div className="flex flex-wrap items-center justify-between gap-1">
-                      <p className="flex items-center gap-1 text-[11px] font-bold bv-muted-text">
-                        <Waves className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                      <p className="flex items-center gap-1 text-[11px] font-bold tt-muted-text">
+                        <Waves className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                         {isFloodAlertCoast
                           ? "Maré alta prevista"
                           : rangeSummary.nightsCount > 0
@@ -1213,25 +1213,25 @@ export function DailyScoreCalendar({
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm font-extrabold text-bv-primary">
+                    <p className="mt-1 text-sm font-extrabold text-tt-primary">
                       {isFloodAlertCoast
                         ? `${formatMetersPt(rangeSummary.bestPreciseTide.dailyHighM)} às ${rangeSummary.bestPreciseTide.dailyHighTime}`
                         : `${formatMetersPt(rangeSummary.bestPreciseTide.daytimeLowM)} às ${rangeSummary.bestPreciseTide.daytimeLowTime}`}
                     </p>
-                    <p className="text-[11px] bv-muted-text">
+                    <p className="text-[11px] tt-muted-text">
                       {rangeSummary.bestPreciseTide.stationName}
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border bv-border-subtle bg-bv-surface p-3 shadow-2xs">
-                    <p className="flex items-center gap-1 text-[11px] font-bold bv-muted-text">
+                  <div className="rounded-2xl border tt-border-subtle bg-tt-surface p-3 shadow-2xs">
+                    <p className="flex items-center gap-1 text-[11px] font-bold tt-muted-text">
                       <BiomeIcon
                         iconName={biome.iconName}
-                        className="h-3.5 w-3.5 text-bv-accent"
+                        className="h-3.5 w-3.5 text-tt-accent"
                       />
                       {biome.metricLabel}
                     </p>
-                    <p className="mt-1 text-sm font-extrabold leading-tight text-bv-primary">
+                    <p className="mt-1 text-sm font-extrabold leading-tight text-tt-primary">
                       {primaryMonthRecord.biomeConditionLabel}
                     </p>
                   </div>
@@ -1240,7 +1240,7 @@ export function DailyScoreCalendar({
 
               {/* Faixa extra de vento, ondas e UV quando há previsão real 14d (Open-Meteo) */}
               {rangeSummary.liveWeatherSummary && (
-                <div className="mt-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-3 text-xs text-bv-primary">
+                <div className="mt-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-3 text-xs text-tt-primary">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 font-extrabold text-emerald-900">
                       <Wind className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1295,13 +1295,13 @@ export function DailyScoreCalendar({
             <>
               {/* VISÃO INICIAL: NOTA DE CADA MÊS (ATÉ 24 MESES) */}
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bv-tint-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-bv-accent">
+                <span className="inline-flex items-center gap-1.5 rounded-full tt-tint-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-tt-accent">
                   📊 Resumo de cada mês
                 </span>
-                <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-bv-primary sm:text-xl">
+                <h3 className="mt-2.5 text-lg font-extrabold leading-snug text-tt-primary sm:text-xl">
                   Nota de cada mês em {city.name}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed bv-muted-text">
+                <p className="mt-1 text-xs leading-relaxed tt-muted-text">
                   {hasTideData
                     ? "Compare os meses do ano abaixo ou toque em qualquer dia ao lado para conferir a altura exata da maré, eventos e feriados."
                     : "Compare os meses do ano abaixo ou toque em qualquer dia do calendário ao lado para ver detalhes, eventos e feriados exatos."}
@@ -1310,9 +1310,9 @@ export function DailyScoreCalendar({
                   <button
                     type="button"
                     onClick={onSuggestBestWeek}
-                    className="mt-2.5 inline-flex min-h-8 items-center gap-1.5 rounded-full border bv-border-gold bg-amber-50/85 px-3 py-1 text-xs font-extrabold text-bv-primary transition-colors hover:bg-amber-100"
+                    className="mt-2.5 inline-flex min-h-8 items-center gap-1.5 rounded-full border tt-border-gold bg-amber-50/85 px-3 py-1 text-xs font-extrabold text-tt-primary transition-colors hover:bg-amber-100"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-bv-warning" aria-hidden="true" />
+                    <Sparkles className="h-3.5 w-3.5 text-tt-warning" aria-hidden="true" />
                     Sugerir melhor semana (7 dias) em {MONTH_NAMES_FULL[viewMonth]}
                   </button>
                 )}
@@ -1328,7 +1328,7 @@ export function DailyScoreCalendar({
                       type="button"
                       onClick={() => onChangeView(displayYear, record.month)}
                       className={`flex flex-col items-start rounded-2xl border px-2.5 py-2 text-left transition-all ${podium.pillOutlineClass} ${
-                        isFocused ? "ring-2 ring-bv-primary ring-offset-1" : ""
+                        isFocused ? "ring-2 ring-tt-primary ring-offset-1" : ""
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-1">
@@ -1348,9 +1348,9 @@ export function DailyScoreCalendar({
               </div>
 
               {/* Destaque rápido do mês exibido */}
-              <div className="mt-4 rounded-2xl border bv-border-subtle bg-bv-surface p-3.5 shadow-2xs">
+              <div className="mt-4 rounded-2xl border tt-border-subtle bg-tt-surface p-3.5 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wide text-bv-primary">
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-tt-primary">
                     {MONTH_NAMES_FULL[viewMonth]} de {viewYear}
                   </span>
                   <span
@@ -1362,21 +1362,21 @@ export function DailyScoreCalendar({
                 </div>
 
                 <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-xl bg-bv-bg px-2.5 py-2">
-                    <p className="text-[10px] font-bold bv-muted-text">Clima esperado</p>
-                    <p className="mt-0.5 font-extrabold text-bv-primary">
+                  <div className="rounded-xl bg-tt-bg px-2.5 py-2">
+                    <p className="text-[10px] font-bold tt-muted-text">Clima esperado</p>
+                    <p className="mt-0.5 font-extrabold text-tt-primary">
                       {viewedMonthItem.record.tempMinC}° a {viewedMonthItem.record.tempMaxC}°C
                     </p>
-                    <p className="text-[10px] bv-muted-text">
+                    <p className="text-[10px] tt-muted-text">
                       Chuva: {viewedMonthItem.record.rainfallMm}mm
                       {typeof viewedMonthItem.record.meanSeaWaterTempC === "number"
                         ? ` · Mar ${viewedMonthItem.record.meanSeaWaterTempC}°C`
                         : ""}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-bv-bg px-2.5 py-2">
-                    <p className="text-[10px] font-bold bv-muted-text">{biome.metricLabel}</p>
-                    <p className="mt-0.5 font-extrabold leading-tight text-bv-primary">
+                  <div className="rounded-xl bg-tt-bg px-2.5 py-2">
+                    <p className="text-[10px] font-bold tt-muted-text">{biome.metricLabel}</p>
+                    <p className="mt-0.5 font-extrabold leading-tight text-tt-primary">
                       {viewedMonthItem.record.biomeConditionLabel}
                     </p>
                   </div>
@@ -1392,7 +1392,7 @@ export function DailyScoreCalendar({
                           className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
                             isEvent
                               ? "border-indigo-200 bg-indigo-50 text-indigo-950"
-                              : "bv-tint-gold bv-border-gold text-bv-primary"
+                              : "tt-tint-gold tt-border-gold text-tt-primary"
                           }`}
                         >
                           {ph.shortTag}
@@ -1402,7 +1402,7 @@ export function DailyScoreCalendar({
                   </div>
                 )}
 
-                <p className="mt-2.5 text-xs leading-relaxed text-bv-primary">
+                <p className="mt-2.5 text-xs leading-relaxed text-tt-primary">
                   {viewedMonthItem.record.summary}
                 </p>
                 {viewedMonthItem.record.climateShield && (
@@ -1454,7 +1454,7 @@ export function DailyScoreCalendar({
                 href={decolarPackageUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="flex min-h-12 w-full flex-col items-center justify-center rounded-2xl bg-bv-primary px-4 py-2.5 text-center text-bv-surface shadow-sm transition-opacity hover:opacity-95"
+                className="flex min-h-12 w-full flex-col items-center justify-center rounded-2xl bg-tt-primary px-4 py-2.5 text-center text-tt-surface shadow-sm transition-opacity hover:opacity-95"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-extrabold">
                   <Luggage className="h-4 w-4 text-[#E6D2A4]" aria-hidden="true" />
@@ -1473,7 +1473,7 @@ export function DailyScoreCalendar({
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="flex min-h-12 w-full flex-col items-center justify-center rounded-2xl bg-bv-primary px-4 py-2.5 text-center text-bv-surface shadow-xs transition-opacity hover:opacity-95"
+                className="flex min-h-12 w-full flex-col items-center justify-center rounded-2xl bg-tt-primary px-4 py-2.5 text-center text-tt-surface shadow-xs transition-opacity hover:opacity-95"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-extrabold">
                   <BedDouble className="h-4 w-4 text-[#E6D2A4]" aria-hidden="true" />
@@ -1502,15 +1502,15 @@ export function DailyScoreCalendar({
                       ?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }
                 }}
-                className="flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border bv-border-subtle bg-bv-surface px-3 py-2 text-xs font-bold text-bv-primary transition-colors hover:bv-border-accent"
+                className="flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border tt-border-subtle bg-tt-surface px-3 py-2 text-xs font-bold text-tt-primary transition-colors hover:tt-border-accent"
               >
-                <FileDown className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                <FileDown className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                 Cronograma em PDF
               </button>
 
               <Link
                 href={duelCompareHref}
-                className="flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border bv-border-toucan bv-tint-toucan px-3 py-2 text-xs font-extrabold text-bv-toucan-deep transition-colors hover:bg-bv-toucan-deep hover:text-white"
+                className="flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border tt-border-toucan tt-tint-toucan px-3 py-2 text-xs font-extrabold text-tt-toucan-deep transition-colors hover:bg-tt-toucan-deep hover:text-white"
               >
                 <Swords className="h-3.5 w-3.5" aria-hidden="true" />
                 Duelo 1×1 com outro destino

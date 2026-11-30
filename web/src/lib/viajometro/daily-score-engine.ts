@@ -736,7 +736,7 @@ export function getPodiumBadgeMeta(score: number): PodiumBadgeMeta {
       medal: "🥇",
       label: "Ouro",
       shortAction: "Época de ouro para ir!",
-      badgeClass: "bv-podium-ouro shadow-sm",
+      badgeClass: "tt-podium-ouro shadow-sm",
       calendarCellClass:
         "bg-amber-50 text-amber-950 border-amber-300/90 hover:bg-amber-100 hover:border-amber-500",
       calendarRangeClass: "bg-amber-200/85 text-amber-950 border-amber-400",
@@ -756,7 +756,7 @@ export function getPodiumBadgeMeta(score: number): PodiumBadgeMeta {
       medal: "🥈",
       label: "Prata",
       shortAction: "Ótima escolha para viajar",
-      badgeClass: "bv-podium-prata shadow-sm",
+      badgeClass: "tt-podium-prata shadow-sm",
       calendarCellClass:
         "bg-slate-50 text-slate-900 border-slate-300/90 hover:bg-slate-100 hover:border-slate-500",
       calendarRangeClass: "bg-slate-200/90 text-slate-950 border-slate-400",
@@ -776,7 +776,7 @@ export function getPodiumBadgeMeta(score: number): PodiumBadgeMeta {
       medal: "🥉",
       label: "Bronze",
       shortAction: "Boa data com pequenos ajustes",
-      badgeClass: "bv-podium-bronze shadow-sm",
+      badgeClass: "tt-podium-bronze shadow-sm",
       calendarCellClass:
         "bg-orange-50 text-orange-950 border-orange-200/95 hover:bg-orange-100 hover:border-orange-400",
       calendarRangeClass: "bg-orange-200/85 text-orange-950 border-orange-400",
@@ -795,13 +795,13 @@ export function getPodiumBadgeMeta(score: number): PodiumBadgeMeta {
     medal: "🛡️",
     label: "Mais tranquilo",
     shortAction: "Tarifas mais baixas + Plano B",
-    badgeClass: "bv-podium-economico shadow-sm",
+    badgeClass: "tt-podium-economico shadow-sm",
     calendarCellClass:
       "bg-sky-50 text-sky-950 border-sky-200/90 hover:bg-sky-100 hover:border-sky-400",
     calendarRangeClass: "bg-sky-200/85 text-sky-950 border-sky-400",
     panelWrapperClass:
       "border-sky-200 bg-gradient-to-b from-sky-50/90 to-white",
-    scoreTextClass: "bv-text-cool",
+    scoreTextClass: "tt-text-cool",
     pillOutlineClass:
       "border-sky-200 bg-sky-50 text-sky-950 hover:border-sky-400",
     dotClass: "bg-blue-600",

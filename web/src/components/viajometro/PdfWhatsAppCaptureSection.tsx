@@ -348,7 +348,7 @@ export function PdfWhatsAppCaptureSection({
             className="text-2xl font-black leading-[1.15] tracking-tight text-white sm:text-3xl"
           >
             Baixe o Roteiro Inteligente de {city.name}{" "}
-            <span className="bv-brand-serif text-[#E6D2A4]">em PDF grátis</span>
+            <span className="tt-brand-serif text-[#E6D2A4]">em PDF grátis</span>
           </h2>
 
           <p className="text-sm leading-relaxed text-white/90">
@@ -429,17 +429,17 @@ export function PdfWhatsAppCaptureSection({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/25 bg-bv-surface p-4 text-bv-primary shadow-md sm:p-5">
+        <div className="rounded-2xl border border-white/25 bg-tt-surface p-4 text-tt-primary shadow-md sm:p-5">
           {generatedInput ? (
             <div className="space-y-4">
-              <div className="rounded-2xl border bv-border-success bg-bv-bg p-4">
-                <p className="flex items-center gap-2 text-sm font-extrabold text-bv-success">
+              <div className="rounded-2xl border tt-border-success bg-tt-bg p-4">
+                <p className="flex items-center gap-2 text-sm font-extrabold text-tt-success">
                   <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                   Cronograma em PDF baixado com sucesso!
                 </p>
-                <p className="mt-1 text-xs bv-muted-text">
+                <p className="mt-1 text-xs tt-muted-text">
                   Arquivo gerado para{" "}
-                  <strong className="text-bv-primary">{generatedInput.travelerName}</strong>
+                  <strong className="text-tt-primary">{generatedInput.travelerName}</strong>
                   {downloadedFilename ? ` (${downloadedFilename})` : ""}.
                 </p>
               </div>
@@ -449,7 +449,7 @@ export function PdfWhatsAppCaptureSection({
                   href={privateWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-bv-success px-4 py-3 text-sm font-extrabold text-white shadow-xs transition-opacity hover:opacity-95"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-tt-success px-4 py-3 text-sm font-extrabold text-white shadow-xs transition-opacity hover:opacity-95"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Salvar / Compartilhar no meu WhatsApp
@@ -458,9 +458,9 @@ export function PdfWhatsAppCaptureSection({
                 <button
                   type="button"
                   onClick={() => downloadViajometroItineraryPdf(generatedInput)}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border bv-border-subtle bg-bv-bg px-4 py-2.5 text-xs font-extrabold text-bv-primary transition-colors hover:bv-border-accent"
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border tt-border-subtle bg-tt-bg px-4 py-2.5 text-xs font-extrabold text-tt-primary transition-colors hover:tt-border-accent"
                 >
-                  <FileDown className="h-4 w-4 text-bv-accent" aria-hidden="true" />
+                  <FileDown className="h-4 w-4 text-tt-accent" aria-hidden="true" />
                   Baixar PDF novamente
                 </button>
 
@@ -470,7 +470,7 @@ export function PdfWhatsAppCaptureSection({
                     setGeneratedInput(null);
                     setDownloadedFilename(null);
                   }}
-                  className="flex min-h-9 w-full items-center justify-center gap-1.5 text-xs font-bold bv-muted-text hover:text-bv-primary"
+                  className="flex min-h-9 w-full items-center justify-center gap-1.5 text-xs font-bold tt-muted-text hover:text-tt-primary"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Editar nome ou WhatsApp
@@ -480,10 +480,10 @@ export function PdfWhatsAppCaptureSection({
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
               <div>
-                <p className="text-sm font-extrabold text-bv-primary">
+                <p className="text-sm font-extrabold text-tt-primary">
                   Gere seu PDF + alertas em segundos
                 </p>
-                <p className="mt-0.5 text-xs bv-muted-text">
+                <p className="mt-0.5 text-xs tt-muted-text">
                   O download começa na hora após o aceite dos termos.
                 </p>
               </div>
@@ -491,7 +491,7 @@ export function PdfWhatsAppCaptureSection({
               <div>
                 <label
                   htmlFor="lead-nome"
-                  className="mb-1 block text-xs font-extrabold text-bv-primary"
+                  className="mb-1 block text-xs font-extrabold text-tt-primary"
                 >
                   Seu nome
                 </label>
@@ -504,14 +504,14 @@ export function PdfWhatsAppCaptureSection({
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   placeholder="Ex.: Mariana Silva"
-                  className="min-h-11 w-full rounded-xl border bv-border-subtle bg-bv-bg px-3.5 py-2 text-sm text-bv-primary placeholder:text-bv-primary/65 focus:border-bv-accent focus:bg-white focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border tt-border-subtle bg-tt-bg px-3.5 py-2 text-sm text-tt-primary placeholder:text-tt-primary/65 focus:border-tt-accent focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="lead-whatsapp"
-                  className="mb-1 block text-xs font-extrabold text-bv-primary"
+                  className="mb-1 block text-xs font-extrabold text-tt-primary"
                 >
                   Seu WhatsApp (com DDD)
                 </label>
@@ -525,15 +525,15 @@ export function PdfWhatsAppCaptureSection({
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(formatWhatsAppMask(e.target.value))}
                   placeholder="(11) 99999-9999"
-                  className="min-h-11 w-full rounded-xl border bv-border-subtle bg-bv-bg px-3.5 py-2 text-sm text-bv-primary placeholder:text-bv-primary/65 focus:border-bv-accent focus:bg-white focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border tt-border-subtle bg-tt-bg px-3.5 py-2 text-sm text-tt-primary placeholder:text-tt-primary/65 focus:border-tt-accent focus:bg-white focus:outline-none"
                 />
               </div>
 
               <label
                 className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed transition-colors ${
                   lgpdOptIn
-                    ? "border-emerald-300 bg-emerald-50/85 text-bv-primary"
-                    : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                    ? "border-emerald-300 bg-emerald-50/85 text-tt-primary"
+                    : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                 }`}
               >
                 <input
@@ -552,7 +552,7 @@ export function PdfWhatsAppCaptureSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="font-bold underline hover:text-bv-accent"
+                    className="font-bold underline hover:text-tt-accent"
                   >
                     Política de Privacidade
                   </Link>{" "}
@@ -575,13 +575,13 @@ export function PdfWhatsAppCaptureSection({
                   disabled={isSubmitDisabled}
                   className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-center text-sm font-extrabold transition-colors ${
                     !lgpdOptIn
-                      ? "cursor-pointer border-slate-300 bg-slate-100 text-bv-primary shadow-none hover:border-bv-accent"
-                      : "cursor-pointer border-[#011E69] bg-bv-primary text-white shadow-sm hover:opacity-95 disabled:cursor-wait disabled:opacity-70"
+                      ? "cursor-pointer border-slate-300 bg-slate-100 text-tt-primary shadow-none hover:border-tt-accent"
+                      : "cursor-pointer border-[#011E69] bg-tt-primary text-white shadow-sm hover:opacity-95 disabled:cursor-wait disabled:opacity-70"
                   }`}
                 >
                   <FileDown
                     className={`h-4 w-4 shrink-0 ${
-                      !lgpdOptIn ? "text-bv-primary/75" : "text-[#E6D2A4]"
+                      !lgpdOptIn ? "text-tt-primary/75" : "text-[#E6D2A4]"
                     }`}
                     aria-hidden="true"
                   />

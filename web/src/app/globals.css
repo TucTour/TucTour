@@ -277,160 +277,160 @@ header[data-enter] {
 
 /*
   ============================================================================
-  CARTUCHO VIAJÔMETRO — VARIÁVEIS E UTILITÁRIOS ISOLADOS (--bv-* / .bv-*)
+  CARTUCHO VIAJÔMETRO — VARIÁVEIS E UTILITÁRIOS ISOLADOS (--tt-* / .tt-*)
   Mantém as páginas principais do TucTour 100% inalteradas.
   ============================================================================
 */
 :root {
-  --bv-primary: #011e69;
-  --bv-accent: #0137a1;
-  --bv-surface: #ffffff;
-  --bv-bg: #fcf9f2;
-  --bv-success: #047857;
-  --bv-warning: #8f5c0c;
-  --bv-gold-light: #e6d2a4;
-  --bv-gold-mid: #dabb8a;
-  --bv-gold: #c4a068;
-  --bv-toucan: #f97316;
-  --bv-toucan-deep: #b84209;
-  --bv-mango: #f59e0b;
+  --tt-primary: #011e69;
+  --tt-accent: #0137a1;
+  --tt-surface: #ffffff;
+  --tt-bg: #fcf9f2;
+  --tt-success: #047857;
+  --tt-warning: #8f5c0c;
+  --tt-gold-light: #e6d2a4;
+  --tt-gold-mid: #dabb8a;
+  --tt-gold: #c4a068;
+  --tt-toucan: #f97316;
+  --tt-toucan-deep: #b84209;
+  --tt-mango: #f59e0b;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--bv-toucan) 24%, transparent);
-  color: var(--bv-primary);
+  background-color: color-mix(in srgb, var(--tt-toucan) 24%, transparent);
+  color: var(--tt-primary);
 }
 
 @theme inline {
-  --color-bv-primary: var(--bv-primary);
-  --color-bv-accent: var(--bv-accent);
-  --color-bv-surface: var(--bv-surface);
-  --color-bv-bg: var(--bv-bg);
-  --color-bv-success: var(--bv-success);
-  --color-bv-warning: var(--bv-warning);
-  --color-bv-gold: var(--bv-gold);
-  --color-bv-toucan: var(--bv-toucan);
-  --color-bv-toucan-deep: var(--bv-toucan-deep);
-  --color-bv-mango: var(--bv-mango);
+  --color-tt-primary: var(--tt-primary);
+  --color-tt-accent: var(--tt-accent);
+  --color-tt-surface: var(--tt-surface);
+  --color-tt-bg: var(--tt-bg);
+  --color-tt-success: var(--tt-success);
+  --color-tt-warning: var(--tt-warning);
+  --color-tt-gold: var(--tt-gold);
+  --color-tt-toucan: var(--tt-toucan);
+  --color-tt-toucan-deep: var(--tt-toucan-deep);
+  --color-tt-mango: var(--tt-mango);
 }
 
-.bv-brand-serif {
+.tt-brand-serif {
   font-family: var(--font-titulos), Georgia, "Times New Roman", serif;
 }
 
-.bv-solar-hero {
+.tt-solar-hero {
   background: radial-gradient(
       circle at 14% 8%,
-      color-mix(in srgb, var(--bv-gold-light) 46%, transparent) 0%,
+      color-mix(in srgb, var(--tt-gold-light) 46%, transparent) 0%,
       transparent 48%
     ),
     radial-gradient(
       circle at 88% 16%,
-      color-mix(in srgb, var(--bv-toucan) 10%, transparent) 0%,
+      color-mix(in srgb, var(--tt-toucan) 10%, transparent) 0%,
       transparent 44%
     ),
     radial-gradient(
       circle at 76% 24%,
-      color-mix(in srgb, var(--bv-accent) 9%, transparent) 0%,
+      color-mix(in srgb, var(--tt-accent) 9%, transparent) 0%,
       transparent 52%
     ),
-    var(--bv-bg);
+    var(--tt-bg);
 }
 
-.bv-tint-gold {
-  background-color: color-mix(in srgb, var(--bv-gold-light) 30%, var(--bv-surface));
+.tt-tint-gold {
+  background-color: color-mix(in srgb, var(--tt-gold-light) 30%, var(--tt-surface));
 }
 
-.bv-border-gold {
-  border-color: color-mix(in srgb, var(--bv-gold) 45%, transparent);
+.tt-border-gold {
+  border-color: color-mix(in srgb, var(--tt-gold) 45%, transparent);
 }
 
-.bv-tint-toucan {
-  background-color: color-mix(in srgb, var(--bv-toucan) 11%, var(--bv-surface));
+.tt-tint-toucan {
+  background-color: color-mix(in srgb, var(--tt-toucan) 11%, var(--tt-surface));
 }
 
-.bv-border-toucan {
-  border-color: color-mix(in srgb, var(--bv-toucan) 36%, transparent);
+.tt-border-toucan {
+  border-color: color-mix(in srgb, var(--tt-toucan) 36%, transparent);
 }
 
-.bv-tint-primary {
-  background-color: color-mix(in srgb, var(--bv-primary) 6%, var(--bv-surface));
+.tt-tint-primary {
+  background-color: color-mix(in srgb, var(--tt-primary) 6%, var(--tt-surface));
 }
 
-.bv-tint-accent {
-  background-color: color-mix(in srgb, var(--bv-accent) 9%, var(--bv-surface));
+.tt-tint-accent {
+  background-color: color-mix(in srgb, var(--tt-accent) 9%, var(--tt-surface));
 }
 
-.bv-border-accent {
-  border-color: color-mix(in srgb, var(--bv-accent) 30%, transparent);
+.tt-border-accent {
+  border-color: color-mix(in srgb, var(--tt-accent) 30%, transparent);
 }
 
-.bv-tint-success {
-  background-color: color-mix(in srgb, var(--bv-success) 11%, var(--bv-surface));
+.tt-tint-success {
+  background-color: color-mix(in srgb, var(--tt-success) 11%, var(--tt-surface));
 }
 
-.bv-border-success {
-  border-color: color-mix(in srgb, var(--bv-success) 32%, transparent);
+.tt-border-success {
+  border-color: color-mix(in srgb, var(--tt-success) 32%, transparent);
 }
 
-.bv-tint-warning {
-  background-color: color-mix(in srgb, var(--bv-gold-light) 34%, var(--bv-surface));
+.tt-tint-warning {
+  background-color: color-mix(in srgb, var(--tt-gold-light) 34%, var(--tt-surface));
 }
 
-.bv-border-warning {
-  border-color: color-mix(in srgb, var(--bv-gold) 45%, transparent);
+.tt-border-warning {
+  border-color: color-mix(in srgb, var(--tt-gold) 45%, transparent);
 }
 
-.bv-tint-cool {
+.tt-tint-cool {
   background-color: #eef5ff;
 }
 
-.bv-border-cool {
+.tt-border-cool {
   border-color: #bfdbfe;
 }
 
-.bv-text-cool {
+.tt-text-cool {
   color: #1d4ed8;
 }
 
-.bv-badge-cool {
+.tt-badge-cool {
   background-color: #2563eb;
   color: #ffffff;
 }
 
-.bv-podium-ouro {
+.tt-podium-ouro {
   background: linear-gradient(135deg, #6e4904 0%, #835806 52%, #613f03 100%);
   color: #ffffff;
   border: 1px solid rgba(230, 210, 164, 0.8);
   text-shadow: 0 1px 2px rgba(48, 30, 0, 0.35);
 }
 
-.bv-podium-prata {
+.tt-podium-prata {
   background: linear-gradient(135deg, #434f60 0%, #526074 52%, #394454 100%);
   color: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.72);
   text-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
 }
 
-.bv-podium-bronze {
+.tt-podium-bronze {
   background: linear-gradient(135deg, #743915 0%, #8a461c 52%, #663111 100%);
   color: #ffffff;
   border: 1px solid rgba(254, 215, 170, 0.6);
   text-shadow: 0 1px 2px rgba(67, 20, 7, 0.3);
 }
 
-.bv-podium-economico {
+.tt-podium-economico {
   background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #1e40af 100%);
   color: #ffffff;
   border: 1px solid rgba(191, 219, 254, 0.65);
 }
 
-.bv-border-subtle {
-  border-color: color-mix(in srgb, var(--bv-primary) 12%, transparent);
+.tt-border-subtle {
+  border-color: color-mix(in srgb, var(--tt-primary) 12%, transparent);
 }
 
-.bv-muted-text {
-  color: color-mix(in srgb, var(--bv-primary) 76%, transparent);
+.tt-muted-text {
+  color: color-mix(in srgb, var(--tt-primary) 76%, transparent);
 }
 
 /* ============================================================

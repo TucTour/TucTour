@@ -104,7 +104,7 @@ export function trackViajometroEvent(
   if (typeof window === "undefined") return;
 
   if (isAnalyticsDebugEnabled()) {
-    console.info("[bv-analytics]", name, params);
+    console.info("[tt-analytics]", name, params);
   }
 
   if (typeof window.gtag === "function") {

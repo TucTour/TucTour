@@ -382,22 +382,22 @@ export function ConhecaOTucPage() {
         setActiveStoryTarget((id as TucStoryTargetId | null) ?? "tuc-especies")
       }
     >
-      <div className="min-h-screen overflow-x-clip bg-bv-bg text-bv-primary">
+      <div className="min-h-screen overflow-x-clip bg-tt-bg text-tt-primary">
         {/* CABEÇALHO LIMPO E COMPACTO NO MOBILE */}
-        <header className="sticky top-0 z-30 border-b bv-border-subtle bg-bv-surface/94 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b tt-border-subtle bg-tt-surface/94 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
             <BrandLogoSlot href="/" />
             <div className="flex shrink-0 items-center gap-2">
               <a
                 href="#especies-do-brasil"
-                className="hidden min-h-9 items-center gap-1.5 rounded-full border bv-border-toucan bv-tint-toucan px-3.5 py-1.5 text-xs font-bold text-bv-toucan-deep transition-colors hover:bg-bv-toucan/15 sm:inline-flex"
+                className="hidden min-h-9 items-center gap-1.5 rounded-full border tt-border-toucan tt-tint-toucan px-3.5 py-1.5 text-xs font-bold text-tt-toucan-deep transition-colors hover:bg-tt-toucan/15 sm:inline-flex"
               >
                 <Feather className="h-3.5 w-3.5" aria-hidden="true" />
                 Ver espécies
               </a>
               <Link
                 href="/"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-bv-primary px-3 py-1.5 text-[11px] font-bold whitespace-nowrap text-bv-surface shadow-2xs transition-opacity hover:opacity-95 sm:px-4 sm:text-xs"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tt-primary px-3 py-1.5 text-[11px] font-bold whitespace-nowrap text-tt-surface shadow-2xs transition-opacity hover:opacity-95 sm:px-4 sm:text-xs"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="sm:hidden">Viajômetro</span>
@@ -408,23 +408,23 @@ export function ConhecaOTucPage() {
         </header>
 
         {/* HERO EDITORIAL + PALCO INTERATIVO DO TUC */}
-        <section className="bv-solar-hero border-b bv-border-subtle">
+        <section className="tt-solar-hero border-b tt-border-subtle">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
             <div className="grid items-center gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border bv-border-toucan bg-bv-surface/95 px-3 py-1 text-xs font-bold text-bv-toucan-deep shadow-2xs">
-                  <Sparkles className="h-3.5 w-3.5 text-bv-toucan" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border tt-border-toucan bg-tt-surface/95 px-3 py-1 text-xs font-bold text-tt-toucan-deep shadow-2xs">
+                  <Sparkles className="h-3.5 w-3.5 text-tt-toucan" aria-hidden="true" />
                   Mascote oficial TucTour
                 </span>
 
-                <h1 className="mt-4 text-3xl leading-[1.08] font-black tracking-tight text-bv-primary sm:text-5xl">
+                <h1 className="mt-4 text-3xl leading-[1.08] font-black tracking-tight text-tt-primary sm:text-5xl">
                   Por que um tucano{" "}
-                  <span className="bv-brand-serif italic text-bv-toucan-deep">
+                  <span className="tt-brand-serif italic text-tt-toucan-deep">
                     dá asas à TucTour
                   </span>
                 </h1>
 
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed bv-muted-text sm:text-base">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed tt-muted-text sm:text-base">
                   Escolhemos o <strong>Tuc</strong> para representar o espírito das viagens pelo
                   Brasil: cores vibrantes, alegria natural, beleza exuberante e a presença calorosa
                   de quem conhece nossas matas, praias e serras de ponta a ponta. Enquanto você
@@ -435,14 +435,14 @@ export function ConhecaOTucPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href="#especies-do-brasil"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-bv-toucan-deep px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition-opacity hover:opacity-95"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-tt-toucan-deep px-5 py-2.5 text-sm font-extrabold text-white shadow-sm transition-opacity hover:opacity-95"
                   >
                     Explorar espécies do Brasil
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl border bv-border-subtle bg-bv-surface px-5 py-2.5 text-sm font-bold text-bv-primary shadow-2xs transition-colors hover:bv-border-accent"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl border tt-border-subtle bg-tt-surface px-5 py-2.5 text-sm font-bold text-tt-primary shadow-2xs transition-colors hover:tt-border-accent"
                   >
                     Planejar viagem no Viajômetro
                   </Link>
@@ -455,13 +455,13 @@ export function ConhecaOTucPage() {
                 data-tuc-facing={stageFacingLeft ? "left" : "right"}
                 data-tuc-gaze-x={stageGaze.x.toFixed(2)}
                 data-tuc-gaze-y={stageGaze.y.toFixed(2)}
-                className="rounded-3xl border bv-border-toucan bg-bv-surface p-5 shadow-sm sm:p-6"
+                className="rounded-3xl border tt-border-toucan bg-tt-surface p-5 shadow-sm sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="whitespace-nowrap text-[11px] font-extrabold tracking-wide text-bv-toucan-deep uppercase">
+                  <span className="whitespace-nowrap text-[11px] font-extrabold tracking-wide text-tt-toucan-deep uppercase">
                     Palco interativo do Tuc
                   </span>
-                  <span className="shrink-0 whitespace-nowrap rounded-full bv-tint-gold border bv-border-gold px-2.5 py-0.5 text-[11px] font-bold text-bv-primary">
+                  <span className="shrink-0 whitespace-nowrap rounded-full tt-tint-gold border tt-border-gold px-2.5 py-0.5 text-[11px] font-bold text-tt-primary">
                     Interaja ao vivo
                   </span>
                 </div>
@@ -485,7 +485,7 @@ export function ConhecaOTucPage() {
                   onPointerMove={handleArenaPointerMove}
                   onPointerUp={handleArenaPointerUp}
                   onPointerCancel={handleArenaPointerCancel}
-                  className="bv-solar-hero relative mt-3 flex min-h-[236px] touch-pan-y flex-col items-center justify-end overflow-hidden rounded-2xl border bv-border-subtle px-4 pt-7 pb-4 select-none focus:outline-none focus:ring-2 focus:ring-bv-accent/40 sm:min-h-[250px]"
+                  className="tt-solar-hero relative mt-3 flex min-h-[236px] touch-pan-y flex-col items-center justify-end overflow-hidden rounded-2xl border tt-border-subtle px-4 pt-7 pb-4 select-none focus:outline-none focus:ring-2 focus:ring-tt-accent/40 sm:min-h-[250px]"
                 >
                   {/* Brilho solar sutil que acompanha o dedo (mobile) ou mouse (desktop) dentro do palco */}
                   <span
@@ -494,7 +494,7 @@ export function ConhecaOTucPage() {
                       left: `${pointerSpot.leftPct}%`,
                       top: `${pointerSpot.topPct}%`,
                     }}
-                    className={`pointer-events-none absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bv-mango/25 blur-xl transition-opacity duration-200 ${
+                    className={`pointer-events-none absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-tt-mango/25 blur-xl transition-opacity duration-200 ${
                       pointerSpot.active ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -518,13 +518,13 @@ export function ConhecaOTucPage() {
                     />
                   </div>
 
-                  <p className="relative z-10 mt-2 text-center text-xs font-semibold text-bv-primary/85">
+                  <p className="relative z-10 mt-2 text-center text-xs font-semibold text-tt-primary/85">
                     {activeStageMeta.caption}
                   </p>
                 </div>
 
                 {stageBehavior !== "look_at_user" && (
-                  <p className="mt-2.5 text-center text-[11px] font-semibold bv-muted-text">
+                  <p className="mt-2.5 text-center text-[11px] font-semibold tt-muted-text">
                     <span className="hidden sm:inline">
                       Mova o mouse pela tela para o Tuc acompanhar · toque nele para pular
                     </span>
@@ -550,8 +550,8 @@ export function ConhecaOTucPage() {
                         onClick={() => handleSelectStageBehavior(item.id)}
                         className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold transition-colors ${
                           isSelected
-                            ? "border-bv-toucan-deep bg-bv-toucan-deep text-white shadow-2xs"
-                            : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-toucan"
+                            ? "border-tt-toucan-deep bg-tt-toucan-deep text-white shadow-2xs"
+                            : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-toucan"
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -568,15 +568,15 @@ export function ConhecaOTucPage() {
               {BRAZIL_TOUCAN_STATS.map((stat) => (
                 <div
                   key={stat.value}
-                  className="rounded-2xl border bv-border-subtle bg-bv-surface/95 p-4 shadow-2xs"
+                  className="rounded-2xl border tt-border-subtle bg-tt-surface/95 p-4 shadow-2xs"
                 >
-                  <p className="text-base font-black text-bv-toucan-deep sm:text-lg">
+                  <p className="text-base font-black text-tt-toucan-deep sm:text-lg">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 text-xs font-extrabold text-bv-primary">
+                  <p className="mt-0.5 text-xs font-extrabold text-tt-primary">
                     {stat.label}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed bv-muted-text">
+                  <p className="mt-1 text-xs leading-relaxed tt-muted-text">
                     {stat.detail}
                   </p>
                 </div>
@@ -589,10 +589,10 @@ export function ConhecaOTucPage() {
           {/* SEÇÃO 2: MANIFESTO DA ADOÇÃO DO MASCOTE */}
           <section
             aria-labelledby="titulo-manifesto-tuc"
-            className="relative overflow-hidden rounded-3xl border border-bv-gold/30 bg-bv-primary p-6 text-bv-surface shadow-sm sm:p-10"
+            className="relative overflow-hidden rounded-3xl border border-tt-gold/30 bg-tt-primary p-6 text-tt-surface shadow-sm sm:p-10"
           >
             <div className="max-w-3xl">
-              <p className="text-[11px] font-extrabold tracking-widest text-bv-mango uppercase">
+              <p className="text-[11px] font-extrabold tracking-widest text-tt-mango uppercase">
                 Identidade TucTour
               </p>
               <h2
@@ -601,7 +601,7 @@ export function ConhecaOTucPage() {
               >
                 Por que o tucano é a cara da nossa forma de viajar?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-bv-surface/85 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-tt-surface/85 sm:text-base">
                 Mais do que um desenho simpático, o tucano simboliza a natureza viva do país em cada
                 detalhe — da plumagem contrastante ao hábito de explorar o alto das copas antes de
                 descer para aproveitar os frutos da estação.
@@ -616,13 +616,13 @@ export function ConhecaOTucPage() {
                     key={pillar.id}
                     className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-xs"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bv-toucan/20 text-bv-mango">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-tt-toucan/20 text-tt-mango">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="mt-3 text-sm font-extrabold text-white">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-bv-surface/80">
+                    <p className="mt-1.5 text-xs leading-relaxed text-tt-surface/80">
                       {pillar.description}
                     </p>
                   </article>
@@ -642,17 +642,17 @@ export function ConhecaOTucPage() {
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-bv-toucan-deep uppercase">
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-tt-toucan-deep uppercase">
                   <Binoculars className="h-3.5 w-3.5" aria-hidden="true" />
                   Guia de campo no Brasil
                 </p>
                 <h2
                   id="titulo-especies-brasil"
-                  className="mt-1 text-2xl font-black tracking-tight text-bv-primary sm:text-3xl"
+                  className="mt-1 text-2xl font-black tracking-tight text-tt-primary sm:text-3xl"
                 >
                   Tucanos e araçaris que dão cor aos biomas brasileiros
                 </h2>
-                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed bv-muted-text sm:text-sm">
+                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed tt-muted-text sm:text-sm">
                   Conheça 6 espécies reais registradas em território nacional, seus hábitos, status
                   de conservação na IUCN e os destinos do Viajômetro onde habitam.
                 </p>
@@ -676,8 +676,8 @@ export function ConhecaOTucPage() {
                     onClick={() => setSelectedBiome(filter.id)}
                     className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 text-xs font-extrabold transition-colors ${
                       isSelected
-                        ? "border-bv-primary bg-bv-primary text-bv-surface shadow-2xs"
-                        : "bv-border-subtle bg-bv-surface text-bv-primary hover:bv-border-toucan"
+                        ? "border-tt-primary bg-tt-primary text-tt-surface shadow-2xs"
+                        : "tt-border-subtle bg-tt-surface text-tt-primary hover:tt-border-toucan"
                     }`}
                   >
                     {filter.label} ({count})
@@ -695,9 +695,9 @@ export function ConhecaOTucPage() {
                 <article
                   key={species.id}
                   data-species-card={species.id}
-                  className="group flex flex-col overflow-hidden rounded-3xl border bv-border-subtle bg-bv-surface shadow-sm transition-shadow hover:shadow-md"
+                  className="group flex flex-col overflow-hidden rounded-3xl border tt-border-subtle bg-tt-surface shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <div className="foto-zoom relative aspect-[4/3] w-full overflow-hidden bg-bv-bg">
+                  <div className="foto-zoom relative aspect-[4/3] w-full overflow-hidden bg-tt-bg">
                     <img
                       src={species.imageSrc}
                       alt={`${species.popularName} (${species.scientificName}) em ambiente natural`}
@@ -717,46 +717,46 @@ export function ConhecaOTucPage() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-lg font-black tracking-tight text-bv-primary">
+                        <h3 className="text-lg font-black tracking-tight text-tt-primary">
                           {species.popularName}
                         </h3>
-                        <p className="bv-brand-serif text-sm italic text-bv-toucan-deep">
+                        <p className="tt-brand-serif text-sm italic text-tt-toucan-deep">
                           {species.scientificName}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-1 text-xs font-bold text-bv-accent">
+                    <p className="mt-1 text-xs font-bold text-tt-accent">
                       {species.nickname}
                     </p>
 
-                    <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold text-bv-primary/85">
-                      <span className="inline-flex items-center gap-1 rounded-full bv-tint-gold border bv-border-gold px-2.5 py-0.5">
-                        <Ruler className="h-3 w-3 text-bv-toucan-deep" aria-hidden="true" />
+                    <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold text-tt-primary/85">
+                      <span className="inline-flex items-center gap-1 rounded-full tt-tint-gold border tt-border-gold px-2.5 py-0.5">
+                        <Ruler className="h-3 w-3 text-tt-toucan-deep" aria-hidden="true" />
                         {species.sizeLabel} · {species.weightLabel}
                       </span>
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed text-bv-primary/85">
-                      <strong className="text-bv-primary">Biomas:</strong> {species.biomesLabel}.
+                    <p className="mt-3 text-xs leading-relaxed text-tt-primary/85">
+                      <strong className="text-tt-primary">Biomas:</strong> {species.biomesLabel}.
                     </p>
 
-                    <p className="mt-2 text-xs leading-relaxed bv-muted-text">
-                      <strong className="text-bv-primary">Como reconhecer:</strong>{" "}
+                    <p className="mt-2 text-xs leading-relaxed tt-muted-text">
+                      <strong className="text-tt-primary">Como reconhecer:</strong>{" "}
                       {species.visualSignature}
                     </p>
 
-                    <div className="mt-3 rounded-xl bv-tint-toucan px-3 py-2.5">
-                      <p className="text-xs leading-relaxed text-bv-primary/90">
-                        <strong className="text-bv-toucan-deep">Sabia?</strong> {species.curiosity}
+                    <div className="mt-3 rounded-xl tt-tint-toucan px-3 py-2.5">
+                      <p className="text-xs leading-relaxed text-tt-primary/90">
+                        <strong className="text-tt-toucan-deep">Sabia?</strong> {species.curiosity}
                       </p>
                     </div>
 
-                    <div className="mt-4 border-t bv-border-subtle pt-3">
+                    <div className="mt-4 border-t tt-border-subtle pt-3">
                       {species.relatedDestinations.length > 0 ? (
                         <div>
-                          <p className="mb-2 flex items-center gap-1 text-[11px] font-extrabold text-bv-primary uppercase">
-                            <MapPin className="h-3 w-3 text-bv-toucan-deep" aria-hidden="true" />
+                          <p className="mb-2 flex items-center gap-1 text-[11px] font-extrabold text-tt-primary uppercase">
+                            <MapPin className="h-3 w-3 text-tt-toucan-deep" aria-hidden="true" />
                             Onde planejar no Viajômetro
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -764,7 +764,7 @@ export function ConhecaOTucPage() {
                               <Link
                                 key={dest.slug}
                                 href={`/viajometro/${dest.slug}`}
-                                className="inline-flex items-center gap-1 rounded-full border bv-border-accent bv-tint-accent px-2.5 py-1 text-[11px] font-bold text-bv-accent transition-colors hover:bg-bv-accent hover:text-white"
+                                className="inline-flex items-center gap-1 rounded-full border tt-border-accent tt-tint-accent px-2.5 py-1 text-[11px] font-bold text-tt-accent transition-colors hover:bg-tt-accent hover:text-white"
                               >
                                 {dest.label}
                                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -774,19 +774,19 @@ export function ConhecaOTucPage() {
                         </div>
                       ) : (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold bv-muted-text">
+                          <span className="text-[11px] font-semibold tt-muted-text">
                             Região amazônica (em expansão no guia)
                           </span>
                           <Link
                             href="/"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-bv-accent hover:underline"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-tt-accent hover:underline"
                           >
                             Ver destinos ativos
                             <ArrowRight className="h-3 w-3" aria-hidden="true" />
                           </Link>
                         </div>
                       )}
-                      <p className="mt-2.5 text-[11px] bv-muted-text">
+                      <p className="mt-2.5 text-[11px] tt-muted-text">
                         Foto: {species.photoCredit}
                       </p>
                     </div>
@@ -806,13 +806,13 @@ export function ConhecaOTucPage() {
             <TucSectionPerchBar perchId="tuc-ciencia" />
 
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-bv-accent uppercase">
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-tt-accent uppercase">
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 Ciência brasileira e curiosidades
               </p>
               <h2
                 id="titulo-ciencia-tuc"
-                className="mt-1 text-2xl font-black tracking-tight text-bv-primary sm:text-3xl"
+                className="mt-1 text-2xl font-black tracking-tight text-tt-primary sm:text-3xl"
               >
                 Muito além de um bico colorido
               </h2>
@@ -822,20 +822,20 @@ export function ConhecaOTucPage() {
               {TUC_SCIENCE_FACTS.map((fact) => (
                 <article
                   key={fact.id}
-                  className="flex flex-col justify-between rounded-3xl border bv-border-subtle bg-bv-surface p-5 shadow-sm"
+                  className="flex flex-col justify-between rounded-3xl border tt-border-subtle bg-tt-surface p-5 shadow-sm"
                 >
                   <div>
-                    <span className="inline-flex rounded-full bv-tint-accent border bv-border-accent px-2.5 py-0.5 text-[11px] font-extrabold text-bv-accent">
+                    <span className="inline-flex rounded-full tt-tint-accent border tt-border-accent px-2.5 py-0.5 text-[11px] font-extrabold text-tt-accent">
                       {fact.kicker}
                     </span>
-                    <h3 className="mt-3 text-base font-black text-bv-primary">
+                    <h3 className="mt-3 text-base font-black text-tt-primary">
                       {fact.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed bv-muted-text sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed tt-muted-text sm:text-sm">
                       {fact.summary}
                     </p>
                   </div>
-                  <p className="mt-4 border-t bv-border-subtle pt-3 text-[11px] font-bold text-bv-primary/75">
+                  <p className="mt-4 border-t tt-border-subtle pt-3 text-[11px] font-bold text-tt-primary/75">
                     Fonte: {fact.sourceLabel}
                   </p>
                 </article>
@@ -853,14 +853,14 @@ export function ConhecaOTucPage() {
             <TucSectionPerchBar perchId="tuc-conservacao" />
 
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="rounded-3xl border bv-border-subtle bg-bv-surface p-6 shadow-sm">
-                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-bv-success uppercase">
+              <div className="rounded-3xl border tt-border-subtle bg-tt-surface p-6 shadow-sm">
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-tt-success uppercase">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   Turismo de natureza responsável
                 </p>
                 <h2
                   id="titulo-conservacao-tuc"
-                  className="mt-1.5 text-2xl font-black tracking-tight text-bv-primary"
+                  className="mt-1.5 text-2xl font-black tracking-tight text-tt-primary"
                 >
                   Como observar tucanos em liberdade sem perturbar a mata
                 </h2>
@@ -869,16 +869,16 @@ export function ConhecaOTucPage() {
                   {TUC_CONSERVATION_TIPS.map((tip) => (
                     <div
                       key={tip.title}
-                      className="rounded-2xl border bv-border-subtle bg-bv-bg p-4"
+                      className="rounded-2xl border tt-border-subtle bg-tt-bg p-4"
                     >
-                      <h3 className="flex items-start gap-2 text-xs font-extrabold text-bv-primary sm:text-sm">
+                      <h3 className="flex items-start gap-2 text-xs font-extrabold text-tt-primary sm:text-sm">
                         <Leaf
-                          className="mt-0.5 h-4 w-4 shrink-0 text-bv-success"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-tt-success"
                           aria-hidden="true"
                         />
                         <span>{tip.title}</span>
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed bv-muted-text">
+                      <p className="mt-1.5 text-xs leading-relaxed tt-muted-text">
                         {tip.description}
                       </p>
                     </div>
@@ -886,16 +886,16 @@ export function ConhecaOTucPage() {
                 </div>
               </div>
 
-              <div className="bv-solar-hero flex flex-col justify-between rounded-3xl border bv-border-toucan p-6 shadow-sm">
+              <div className="tt-solar-hero flex flex-col justify-between rounded-3xl border tt-border-toucan p-6 shadow-sm">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-bv-surface px-3 py-1 text-xs font-extrabold text-bv-toucan-deep shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-tt-surface px-3 py-1 text-xs font-extrabold text-tt-toucan-deep shadow-2xs">
                     <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
                     Pronto para escolher sua próxima data?
                   </span>
-                  <h3 className="mt-3 text-2xl font-black tracking-tight text-bv-primary">
+                  <h3 className="mt-3 text-2xl font-black tracking-tight text-tt-primary">
                     Deixe o Tuc guiar sua escolha no Viajômetro
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed bv-muted-text sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed tt-muted-text sm:text-sm">
                     Compare 18 destinos brasileiros por época, previsão climática, tábua de marés e
                     orçamento completo por cidade de saída.
                   </p>
@@ -904,32 +904,32 @@ export function ConhecaOTucPage() {
                 <div className="mt-6 space-y-3">
                   <Link
                     href="/"
-                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-bv-primary px-5 py-3 text-sm font-extrabold text-bv-surface shadow-sm transition-opacity hover:opacity-95"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-tt-primary px-5 py-3 text-sm font-extrabold text-tt-surface shadow-sm transition-opacity hover:opacity-95"
                   >
                     Abrir planejador Viajômetro
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
 
                   <div>
-                    <p className="mb-2 text-[11px] font-bold bv-muted-text uppercase">
+                    <p className="mb-2 text-[11px] font-bold tt-muted-text uppercase">
                       Atalhos para destinos com presença de tucanos
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href="/viajometro/foz-do-iguacu-pr"
-                        className="inline-flex items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1.5 text-xs font-bold text-bv-primary hover:bv-border-accent"
+                        className="inline-flex items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1.5 text-xs font-bold text-tt-primary hover:tt-border-accent"
                       >
                         Foz do Iguaçu (PR)
                       </Link>
                       <Link
                         href="/viajometro/bonito-ms"
-                        className="inline-flex items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1.5 text-xs font-bold text-bv-primary hover:bv-border-accent"
+                        className="inline-flex items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1.5 text-xs font-bold text-tt-primary hover:tt-border-accent"
                       >
                         Bonito (MS)
                       </Link>
                       <Link
                         href="/viajometro/gramado-canela-rs"
-                        className="inline-flex items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1.5 text-xs font-bold text-bv-primary hover:bv-border-accent"
+                        className="inline-flex items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1.5 text-xs font-bold text-tt-primary hover:tt-border-accent"
                       >
                         Gramado & Canela (RS)
                       </Link>
@@ -942,10 +942,10 @@ export function ConhecaOTucPage() {
         </main>
 
         {/* RODAPÉ LEVE COM CRÉDITOS REAIS */}
-        <footer className="mt-10 border-t bv-border-subtle bg-bv-surface">
+        <footer className="mt-10 border-t tt-border-subtle bg-tt-surface">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
             <BrandLogoSlot href="/" />
-            <p className="mx-auto max-w-xl text-xs leading-relaxed bv-muted-text">
+            <p className="mx-auto max-w-xl text-xs leading-relaxed tt-muted-text">
               Informações ornitológicas baseadas em registros do CBRO, WikiAves, Lista Vermelha da
               IUCN e estudos científicos da UNESP publicados na revista Science. Fotografias em
               licenças abertas (CC0 / CC BY-SA) via Wikimedia Commons.
@@ -953,7 +953,7 @@ export function ConhecaOTucPage() {
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
               <Link
                 href="/"
-                className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+                className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
               >
                 Viajômetro
               </Link>
@@ -962,7 +962,7 @@ export function ConhecaOTucPage() {
               </span>
               <Link
                 href="/privacidade"
-                className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+                className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
               >
                 Política de Privacidade
               </Link>
@@ -971,7 +971,7 @@ export function ConhecaOTucPage() {
               </span>
               <Link
                 href="/termos"
-                className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+                className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
               >
                 Termos de Uso
               </Link>

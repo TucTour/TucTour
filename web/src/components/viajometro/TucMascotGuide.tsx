@@ -584,7 +584,7 @@ export function TucMascotProvider({
           {windWisps.map((wisp) => (
             <span
               key={wisp.id}
-              className="tuc-wind-wisp pointer-events-none fixed h-0.5 w-5 rounded-full bg-gradient-to-r from-bv-mango/80 to-transparent"
+              className="tuc-wind-wisp pointer-events-none fixed h-0.5 w-5 rounded-full bg-gradient-to-r from-tt-mango/80 to-transparent"
               style={{ left: `${wisp.x}px`, top: `${wisp.y}px` }}
             />
           ))}
@@ -645,12 +645,12 @@ function TucSpeechBubbleCard({
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       } ${align === "right" ? "sm:ml-auto" : ""}`}
     >
-      <div className="flex items-start gap-2 rounded-2xl border bv-border-toucan bg-bv-surface/98 px-3 py-2 text-left text-bv-primary shadow-sm">
+      <div className="flex items-start gap-2 rounded-2xl border tt-border-toucan bg-tt-surface/98 px-3 py-2 text-left text-tt-primary shadow-sm">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold tracking-wide text-bv-toucan-deep uppercase">
+          <p className="text-[10px] font-extrabold tracking-wide text-tt-toucan-deep uppercase">
             {speech.badge}
           </p>
-          <p className="mt-0.5 text-[11px] leading-snug font-semibold text-bv-primary/90 sm:text-xs">
+          <p className="mt-0.5 text-[11px] leading-snug font-semibold text-tt-primary/90 sm:text-xs">
             {speech.text}
           </p>
         </div>
@@ -658,7 +658,7 @@ function TucSpeechBubbleCard({
           type="button"
           onClick={onClose}
           aria-label="Minimizar mensagem do Tuc"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-bv-primary/70 transition-colors hover:bg-bv-bg hover:text-bv-primary"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-tt-primary/70 transition-colors hover:bg-tt-bg hover:text-tt-primary"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -740,7 +740,7 @@ function TucAnchorButton({
           onMouseLeave={() => setIsHovered(false)}
           title={bubbleOpen ? "Conversar com o Tuc" : "Abrir dica do Tuc"}
           aria-label={`Mascote Tuc: ${displayedSpeech.text}`}
-          className="cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bv-toucan"
+          className="cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tt-toucan"
         >
           <TucAnimatedRig
             mode={rigMode === "flying" ? "perched" : rigMode}

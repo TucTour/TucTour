@@ -22,7 +22,7 @@ export function ViajometroBrandMark({
   showByline = false,
 }: ViajometroBrandMarkProps) {
   const uid = useId().replace(/:/g, "");
-  const gradId = `bv-viajometro-gold-${uid}`;
+  const gradId = `tt-viajometro-gold-${uid}`;
   const isDark = variant === "dark";
 
   const iconSize =
@@ -101,8 +101,8 @@ export function ViajometroBrandMark({
 
       <span className="flex flex-col leading-none">
         <span
-          className={`bv-brand-serif font-bold tracking-tight ${textSize} ${
-            isDark ? "text-[#E6D2A4]" : "text-bv-primary"
+          className={`tt-brand-serif font-bold tracking-tight ${textSize} ${
+            isDark ? "text-[#E6D2A4]" : "text-tt-primary"
           }`}
         >
           Viajômetro
@@ -110,7 +110,7 @@ export function ViajometroBrandMark({
         {showByline && (
           <span
             className={`mt-0.5 text-[10px] font-semibold tracking-wider uppercase ${
-              isDark ? "text-white/80" : "bv-muted-text"
+              isDark ? "text-white/80" : "tt-muted-text"
             }`}
           >
             por TucTour

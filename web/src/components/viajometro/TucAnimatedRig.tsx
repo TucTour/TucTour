@@ -694,7 +694,7 @@ export function TucAnimatedRig({
       <span
         ref={shadowRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-bv-primary/18 blur-[1.5px] transition-all duration-300 ${
+        className={`pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-tt-primary/18 blur-[1.5px] transition-all duration-300 ${
           mode === "flying" ? "h-1 w-5 opacity-25" : "h-1.5 w-10 opacity-75"
         }`}
       />
