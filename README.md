@@ -11,6 +11,7 @@ Plataforma que conecta turistas a guias credenciados no Cadastur, com roteiros p
 ## Como rodar
 
 ```bash
+cd web
 npm ci
 cp .env.example .env.local   # preencha o que for usar
 npm run dev                  # http://localhost:3000
@@ -20,7 +21,7 @@ Node 22. `npm run dev:antigravity` sobe na porta 3001.
 
 ### Variáveis de ambiente
 
-Todas listadas e comentadas em [`.env.example`](.env.example). As `NEXT_PUBLIC_*` vão para o navegador; `SUPABASE_SERVICE_ROLE_KEY` é só de servidor.
+Todas listadas e comentadas em [`web/.env.example`](web/.env.example). As `NEXT_PUBLIC_*` vão para o navegador; `SUPABASE_SERVICE_ROLE_KEY` é só de servidor.
 
 ## Testes
 
@@ -33,7 +34,7 @@ CI (`.github/workflows/ci.yml`) roda o mesmo gate, o build e o e2e em cada PR. H
 
 ## Como funciona
 
-Next.js (App Router) + TypeScript + Tailwind. Os motores do Viajômetro são funções puras em `src/lib/viajometro/` (testáveis sem navegador); os dados das cidades ficam em `src/data/`. Leads vão para o Supabase (`supabase/schema.sql`).
+Next.js (App Router) + TypeScript + Tailwind. Os motores do Viajômetro são funções puras em `web/src/lib/viajometro/` (testáveis sem navegador); os dados das cidades ficam em `web/src/data/`. Leads vão para o Supabase (`supabase/schema.sql`).
 
 ## Limites conhecidos
 
