@@ -9,8 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "e2e": "playwright test",
+    "test": "vitest run --config config/vitest.config.mts",
+    "e2e": "playwright test --config config/playwright.config.ts",
     "check": "npm run lint && npm run typecheck && npm test",
     "gravar:demo-guia:mobile": "node scripts/gravar-demo-pagina-guia.mjs mobile",
     "gravar:demo-guia:desktop": "node scripts/gravar-demo-pagina-guia.mjs desktop"
