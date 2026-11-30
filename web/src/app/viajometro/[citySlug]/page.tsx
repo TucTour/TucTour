@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serializarJsonLd } from "@/lib/seo-jsonld";
 import { notFound } from "next/navigation";
 import { CityDestinationView } from "@/components/viajometro/CityDestinationView";
 import type { DestinationSearchOption } from "@/components/viajometro/DestinationSearchBar";
@@ -57,7 +58,7 @@ export default async function ViajometroCityPage({ params }: CityPageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializarJsonLd(jsonLd) }}
       />
       <CityDestinationView city={city} allDestinations={allDestinations} />
     </>

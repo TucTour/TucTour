@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serializarJsonLd } from "@/lib/seo-jsonld";
 import { ConhecaOTucPage } from "@/components/viajometro/ConhecaOTucPage";
 import {
   buildTucStoryJsonLd,
@@ -16,7 +17,7 @@ export default function ViajometroConhecaOTucRoutePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializarJsonLd(jsonLd) }}
       />
       <ConhecaOTucPage />
     </>
