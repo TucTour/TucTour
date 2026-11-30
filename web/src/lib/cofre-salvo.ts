@@ -10,9 +10,10 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
+import { ehCofre, lerJson } from "@/lib/armazenamento";
 import type { Cofre } from "@/lib/cofre-nano";
 
-const CHAVE = "tuctour:cofre";
+const CHAVE = "tuctour:cofre:v1";
 const ouvintes = new Set<() => void>();
 
 function avisarOuvintes() {
@@ -39,18 +40,8 @@ function lerTexto(): string {
   }
 }
 
-/** Confere o mínimo para não quebrar a tela se o texto salvo estiver corrompido. */
 function interpretar(texto: string): Cofre | null {
-  if (!texto) return null;
-  try {
-    const lido = JSON.parse(texto) as Cofre;
-    if (lido && typeof lido.cupom === "string" && typeof lido.hojeIso === "string" && Array.isArray(lido.lancamentos)) {
-      return lido;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  return lerJson(texto, ehCofre);
 }
 
 export function salvarCofre(cofre: Cofre): boolean {

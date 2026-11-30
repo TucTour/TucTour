@@ -10,9 +10,10 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
+import { ehObjeto, ehReserva, lerJson } from "@/lib/armazenamento";
 import type { Reserva } from "@/lib/fechamento";
 
-const PREFIXO = "tuctour:reserva:";
+const PREFIXO = "tuctour:reserva:v1:";
 const ouvintes = new Set<() => void>();
 
 function avisarOuvintes() {
@@ -39,16 +40,8 @@ function lerTexto(codigo: string): string {
   }
 }
 
-/** Confere o mínimo para não quebrar a tela se o texto salvo estiver corrompido. */
 function interpretar(texto: string): Reserva | null {
-  if (!texto) return null;
-  try {
-    const lida = JSON.parse(texto) as Reserva;
-    if (lida && typeof lida.codigoVoucher === "string" && Array.isArray(lida.itens)) return lida;
-    return null;
-  } catch {
-    return null;
-  }
+  return lerJson(texto, ehReserva);
 }
 
 export type ResultadoDoSalvamentoDaReserva = { ok: true } | { ok: false; erro: string };
@@ -68,15 +61,14 @@ export function salvarReserva(reserva: Reserva): ResultadoDoSalvamentoDaReserva 
 
 /* ---------------- Simulação da Linha do Tempo Anti-Furo ---------------- */
 
-const PREFIXO_DA_SIMULACAO = "tuctour:antifuro:";
+const PREFIXO_DA_SIMULACAO = "tuctour:antifuro:v1:";
 
 /** Lê o que já foi simulado nesta reserva (só chame no navegador, depois da página abrir). */
 export function lerSimulacaoSalva<T extends object>(codigo: string): T | null {
   try {
     const texto = window.localStorage.getItem(`${PREFIXO_DA_SIMULACAO}${codigo}`);
     if (!texto) return null;
-    const lido = JSON.parse(texto) as unknown;
-    return lido && typeof lido === "object" && !Array.isArray(lido) ? (lido as T) : null;
+    return lerJson(texto, (v): v is T => ehObjeto(v));
   } catch {
     return null;
   }
@@ -93,7 +85,7 @@ export function salvarSimulacao(codigo: string, estados: object) {
 
 /* ---------------- Vídeo D-15 (checklist de bagagem) ---------------- */
 
-const PREFIXO_DO_D15 = "tuctour:d15:";
+const PREFIXO_DO_D15 = "tuctour:d15:v1:";
 
 /** O que guardamos do Vídeo D-15 de cada reserva (espelha `video_d15_checklist_enviado`). */
 export type EstadoSalvoDoD15 = {
