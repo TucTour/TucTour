@@ -2,7 +2,7 @@
 
 ## Contexto no Obsidian
 
-Hub ainda não criado no vault E_Mind (nome a definir). Até lá, a fonte de contexto é `CONTEXTO_PROJETO.md` e `.claude/specs/tuctour-v1/spec.md`.
+Hub ainda não criado no vault E_Mind (nome a definir). Até lá, a fonte de contexto é `docs/CONTEXTO_PROJETO.md` e `.claude/specs/tuctour-v1/spec.md`.
 
 Ver `README.md` na raiz para stack e setup local. Regras para agentes (Cursor, Antigravity, Claude): `AGENTS.md` e `.cursorrules`.
 
@@ -31,7 +31,7 @@ Instalar o hook uma vez por clone: `pre-commit install` (config em `.pre-commit-
 
 - `src/app` rotas (App Router), `src/components`, `src/lib` (motores puros, com testes em `__tests__/`), `src/data` (seeds das cidades).
 - `.claude/specs/tuctour-v1/spec.md` regras de negócio (antigo `SPEC.md`). `docs/` documentos e ADRs (`docs/adr/`).
-- `supabase/schema.sql` schema do banco. `scripts/` utilitários de dados e gravação de demo (o ffmpeg vem de `@ffmpeg-installer/ffmpeg`).
+- `config/` configs do Vitest e do Playwright (rodar via `npm test` / `npm run e2e`). `supabase/schema.sql` schema do banco. `scripts/` utilitários de dados e gravação de demo (o ffmpeg vem de `@ffmpeg-installer/ffmpeg`).
 - `.cursor/`, `.agents/`, `.impeccable/`, `.vscode/` mantidos para o fluxo do Matheus (Cursor/Antigravity); não duplicar regras aqui.
 
 ## Skills e automação

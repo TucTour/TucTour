@@ -221,7 +221,7 @@ export function extrairTemposDeslocamentoPod(pod: HotelPickupPod): { destino: st
 
 /**
  * Remove códigos técnicos internos (ex.: "JP-08", "LOCK-02") de textos exibidos ao turista,
- * mantendo a linguagem 100% humana conforme CONTEXTO_PROJETO.md.
+ * mantendo a linguagem 100% humana conforme docs/CONTEXTO_PROJETO.md.
  */
 export function limparSiglasInternasParaTurista(texto: string): string {
   return texto

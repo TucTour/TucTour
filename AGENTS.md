@@ -23,7 +23,7 @@ Exceção: correções pequenas, óbvias e isoladas (typo, uma linha, ajuste ped
 ## Fonte da verdade
 
 1. Ler **`.claude/specs/tuctour-v1/spec.md`** antes de mudar regras de negócio, preços, cores ou banco.
-2. Ler **`CONTEXTO_PROJETO.md`** para visão geral e limites de escopo.
+2. Ler **`docs/CONTEXTO_PROJETO.md`** para visão geral e limites de escopo.
 3. Cidades Onda 1: **`src/data/cities/`** + **`.claude/specs/tuctour-v1/spec.md`** — não inventar tabelas ou fórmulas fora da spec.
 
 ---
