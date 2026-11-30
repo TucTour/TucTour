@@ -30,6 +30,7 @@ Instalar o hook uma vez por clone: `pre-commit install` (config em `.pre-commit-
 ## Estrutura
 
 - `src/app` rotas (App Router), `src/components`, `src/lib` (motores puros, com testes em `__tests__/`), `src/data` (seeds das cidades).
+- `api/` backend FastAPI (Poetry, Python 3.12): `app/main.py`, `app/routes/`, `app/core/`, `app/tests/`. Gate: `poetry run pytest && ruff check . && mypy && lint-imports` (ver `api/README.md`).
 - `.claude/specs/tuctour-v1/spec.md` regras de negócio (antigo `SPEC.md`). `docs/` documentos e ADRs (`docs/adr/`).
 - `config/` configs do Vitest e do Playwright (rodar via `npm test` / `npm run e2e`). `supabase/schema.sql` schema do banco. `scripts/` utilitários de dados e gravação de demo (o ffmpeg vem de `@ffmpeg-installer/ffmpeg`).
 - `.cursor/`, `.agents/`, `.impeccable/`, `.vscode/` mantidos para o fluxo do Matheus (Cursor/Antigravity); não duplicar regras aqui.
