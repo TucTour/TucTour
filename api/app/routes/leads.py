@@ -26,8 +26,8 @@ def salvar_lead(lead: LeadIn) -> uuid.UUID:
         ).fetchone()  # fmt: skip
         assert row is not None
         conn.execute(
-            "INSERT INTO consentimentos (lead_id, versao_texto) VALUES (%s, %s)",
-            (row[0], settings.consent_text_version),
+            "INSERT INTO consentimentos (lead_id, versao_texto, origem) VALUES (%s, %s, %s)",
+            (row[0], settings.consent_text_version, "viajometro_pdf"),
         )
     return uuid.UUID(str(row[0]))
 
