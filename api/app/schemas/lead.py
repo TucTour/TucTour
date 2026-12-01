@@ -9,6 +9,15 @@ from app.core.cidades import CIDADE_SLUGS
 Nome = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)]
 
 
+def normalizar_whatsapp(value: str) -> str:
+    digits = re.sub(r"\D", "", value)
+    if 10 <= len(digits) <= 11:
+        return f"55{digits}"
+    if 12 <= len(digits) <= 13 and digits.startswith("55"):
+        return digits
+    raise ValueError("WhatsApp inválido: informe DDD e número")
+
+
 class LeadIn(BaseModel):
     nome: Nome
     whatsapp: str
@@ -25,12 +34,7 @@ class LeadIn(BaseModel):
     @field_validator("whatsapp")
     @classmethod
     def normalize_whatsapp(cls, value: str) -> str:
-        digits = re.sub(r"\D", "", value)
-        if 10 <= len(digits) <= 11:
-            return f"55{digits}"
-        if 12 <= len(digits) <= 13 and digits.startswith("55"):
-            return digits
-        raise ValueError("WhatsApp inválido: informe DDD e número")
+        return normalizar_whatsapp(value)
 
     @field_validator("lgpd_opt_in")
     @classmethod
