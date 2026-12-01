@@ -60,14 +60,14 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
       heading: "4. Compartilhamento e sites de parceiros",
       paragraphs: [
         "Não vendemos, alugamos ou trocamos seus dados pessoais com terceiros.",
-        "Para guardar os pedidos do cronograma com segurança e medir o uso do site após seu aceite, utilizamos provedores especializados de tecnologia (como Supabase para armazenamento e Google Analytics / Microsoft Clarity para medição).",
+        "Para guardar os pedidos do cronograma com segurança e medir o uso do site após seu aceite, utilizamos provedores especializados de tecnologia (como Supabase para o banco de dados e Google Analytics / Microsoft Clarity para medição).",
         "Ao clicar em links de hospedagem, passagens, pacotes, aluguel de carros, passeios ou seguro viagem (como Booking, Decolar, Civitatis, GetYourGuide, Rentcars ou Seguros Promo), você sai da TucTour e passa a navegar no ambiente desses parceiros, que possuem políticas de privacidade próprias.",
       ],
     },
     {
       heading: "5. Por quanto tempo guardamos os dados",
       paragraphs: [
-        "Mantemos seu nome, WhatsApp e parâmetros do cronograma apenas enquanto forem necessários para entregar os alertas da viagem solicitada ou até você pedir o cancelamento — respeitando o prazo máximo de 24 meses sem interação, após o qual os registros são excluídos ou anonimizados.",
+        "Guardamos seu nome, WhatsApp, os parâmetros do cronograma e o registro do seu consentimento (versão do texto aceito e data) por até 12 meses a partir do pedido do PDF. Depois desse prazo, uma rotina automática apaga esses registros. Você pode pedir a exclusão antes disso a qualquer momento (veja a seção 6). Mantemos um registro interno das exclusões, sem o seu número de WhatsApp, apenas com uma identificação irreversível dele.",
       ],
     },
     {
@@ -75,8 +75,8 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
       paragraphs: [
         "De acordo com o art. 18 da LGPD, você pode a qualquer momento confirmar a existência de tratamento, acessar, corrigir ou solicitar a exclusão dos seus dados, bem como revogar seu consentimento.",
         cfg.contactEmail
-          ? `Para parar de receber mensagens ou pedir a exclusão imediata dos seus dados, basta responder "SAIR" no nosso WhatsApp ou escrever para ${cfg.contactEmail}.`
-          : 'Para parar de receber mensagens ou pedir a exclusão imediata dos seus dados, basta responder "SAIR" diretamente no nosso WhatsApp.',
+          ? `Para pedir a exclusão dos seus dados ou revogar seu consentimento, escreva para ${cfg.contactEmail} informando o WhatsApp usado no pedido. Apagamos o seu cadastro e o registro de consentimento em até 15 dias.`
+          : "Para pedir a exclusão dos seus dados ou revogar seu consentimento, use o canal de atendimento do site informando o WhatsApp usado no pedido. Apagamos o seu cadastro e o registro de consentimento em até 15 dias.",
       ],
     },
     {

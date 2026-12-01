@@ -61,7 +61,6 @@ interface PdfWhatsAppCaptureSectionProps {
   weatherProofPlans?: string[];
 }
 
-const LEADS_LOCAL_BACKUP_KEY = "tuctour_viajometro_pdf_leads_v1";
 
 function formatWhatsAppMask(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -273,22 +272,8 @@ export function PdfWhatsAppCaptureSection({
       try {
         await postLead(leadBody);
       } catch (error) {
-        // O PDF já foi entregue. Só dado inválido (422) é mostrado; o resto cai no backup local abaixo.
+        // O PDF já foi entregue. Só dado inválido (422) é mostrado; falha de rede ou da API não bloqueia o download.
         if (error instanceof ApiError && error.status === 422) setErrorMessage(error.message);
-      }
-
-      try {
-        const existingRaw = window.localStorage.getItem(LEADS_LOCAL_BACKUP_KEY);
-        const existingList = existingRaw ? JSON.parse(existingRaw) : [];
-        const nextList = Array.isArray(existingList)
-          ? [...existingList.slice(-9), leadBody]
-          : [leadBody];
-        window.localStorage.setItem(
-          LEADS_LOCAL_BACKUP_KEY,
-          JSON.stringify(nextList)
-        );
-      } catch {
-        // Ignora indisponibilidade de storage
       }
 
       setGeneratedInput(pdfInput);
