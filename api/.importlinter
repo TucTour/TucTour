@@ -1,0 +1,8 @@
+[importlinter]
+root_package = app
+
+[importlinter:contract:routes-not-imported-by-core]
+name = core must not import routes
+type = forbidden
+source_modules = app.core
+forbidden_modules = app.routes
