@@ -20,6 +20,11 @@ import { MONTH_NAMES_FULL } from "./city-adapter";
  * - NEXT_PUBLIC_LIVE_GUIDES_CITIES (opcional: slugs separados por vírgula ou "*" para ativar testes com guias locais Cadastur)
  */
 
+/** Sem conta de afiliado o parâmetro é omitido: o link vira uma busca normal, sem ID inventado. */
+function setAffiliateId(params: URLSearchParams, key: string, id: string) {
+  if (id) params.set(key, id);
+}
+
 export interface DateSelectionContext {
   checkInIso?: string | null;
   checkOutIso?: string | null;
@@ -29,12 +34,10 @@ export interface DateSelectionContext {
 }
 
 const AFFILIATE_ENV = {
-  bookingAid: process.env.NEXT_PUBLIC_BOOKING_AID ?? "tuctour-viajometro",
+  bookingAid: process.env.NEXT_PUBLIC_BOOKING_AID ?? "",
   toursPartner: process.env.NEXT_PUBLIC_TOURS_PARTNER ?? "civitatis",
-  toursAffiliateId:
-    process.env.NEXT_PUBLIC_TOURS_AFFILIATE_ID ?? "tuctour-viajometro",
-  rentcarsAffiliateId:
-    process.env.NEXT_PUBLIC_RENTCARS_AFFILIATE_ID ?? "tuctour-viajometro",
+  toursAffiliateId: process.env.NEXT_PUBLIC_TOURS_AFFILIATE_ID ?? "",
+  rentcarsAffiliateId: process.env.NEXT_PUBLIC_RENTCARS_AFFILIATE_ID ?? "",
   insuranceBaseUrl:
     process.env.NEXT_PUBLIC_INSURANCE_AFFILIATE_URL ??
     "https://www.segurospromo.com.br/",
@@ -158,12 +161,12 @@ export function buildBookingAffiliateUrl(
 ): string {
   const params = new URLSearchParams({
     ss: query,
-    aid: AFFILIATE_ENV.bookingAid,
     lang: "pt-br",
     utm_source: "tuctour",
     utm_medium: "viajometro",
     utm_campaign: "hospedagem",
   });
+  setAffiliateId(params, "aid", AFFILIATE_ENV.bookingAid);
 
   if (dates?.checkInIso || dates?.month) {
     const resolved = resolveSuggestedDateWindow(dates, 3);
@@ -184,19 +187,19 @@ export function buildToursAffiliateUrl(query: string): string {
   if (AFFILIATE_ENV.toursPartner.toLowerCase() === "getyourguide") {
     const params = new URLSearchParams({
       q: query,
-      partner_id: AFFILIATE_ENV.toursAffiliateId,
       utm_source: "tuctour",
       utm_medium: "viajometro",
     });
+    setAffiliateId(params, "partner_id", AFFILIATE_ENV.toursAffiliateId);
     return `https://www.getyourguide.com/s/?${params.toString()}`;
   }
 
   const params = new URLSearchParams({
     q: query,
-    aid: AFFILIATE_ENV.toursAffiliateId,
     utm_source: "tuctour",
     utm_medium: "viajometro",
   });
+  setAffiliateId(params, "aid", AFFILIATE_ENV.toursAffiliateId);
   return `https://www.civitatis.com/br/buscar/?${params.toString()}&destino=${encodedQuery}`;
 }
 
@@ -272,11 +275,11 @@ export function buildCarRentalAffiliateUrl(
 ): string {
   const params = new URLSearchParams({
     search: pickupLabel,
-    aff: AFFILIATE_ENV.rentcarsAffiliateId,
     utm_source: "tuctour",
     utm_medium: "viajometro",
     utm_campaign: "carro",
   });
+  setAffiliateId(params, "aff", AFFILIATE_ENV.rentcarsAffiliateId);
 
   if (dates?.checkInIso || dates?.month) {
     const resolved = resolveSuggestedDateWindow(dates, 3);

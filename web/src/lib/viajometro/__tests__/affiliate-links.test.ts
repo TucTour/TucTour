@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { NO_FLIGHT_ORIGIN_CODE } from "@/data/viajometro/airports-and-routes";
 import { getAllViajometroCities } from "@/data/viajometro/registry";
 import {
@@ -83,5 +83,35 @@ describe("affiliate URLs", () => {
 describe("formatIsoToBr", () => {
   it("turns ISO into dd/mm/aaaa", () => {
     expect(formatIsoToBr("2027-07-10")).toBe("10/07/2027");
+  });
+});
+
+describe("affiliate ids", () => {
+  const load = async () => {
+    vi.resetModules();
+    return import("../affiliate-links");
+  };
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("omits the id parameter when no affiliate account is configured", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BOOKING_AID", "");
+    vi.stubEnv("NEXT_PUBLIC_TOURS_AFFILIATE_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_RENTCARS_AFFILIATE_ID", "");
+    const m = await load();
+    expect(m.buildBookingAffiliateUrl("João Pessoa")).not.toContain("aid=");
+    expect(m.buildToursAffiliateUrl("buggy")).not.toContain("aid=");
+    expect(m.buildCarRentalAffiliateUrl("JPA")).not.toContain("aff=");
+    expect(m.buildBookingAffiliateUrl("João Pessoa")).toContain("utm_source=tuctour");
+  });
+
+  it("adds the ids once they are configured", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BOOKING_AID", "123456");
+    vi.stubEnv("NEXT_PUBLIC_TOURS_AFFILIATE_ID", "tours-9");
+    vi.stubEnv("NEXT_PUBLIC_RENTCARS_AFFILIATE_ID", "rc-7");
+    const m = await load();
+    expect(m.buildBookingAffiliateUrl("João Pessoa")).toContain("aid=123456");
+    expect(m.buildToursAffiliateUrl("buggy")).toContain("aid=tours-9");
+    expect(m.buildCarRentalAffiliateUrl("JPA")).toContain("aff=rc-7");
   });
 });
