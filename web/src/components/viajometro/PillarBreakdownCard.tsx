@@ -31,14 +31,14 @@ interface PillarBreakdownCardProps {
 
 function getBarColorClass(score: number): string {
   if (score >= 86) return "bg-amber-500";
-  if (score >= 74) return "bg-bv-accent";
+  if (score >= 74) return "bg-tt-accent";
   if (score >= 62) return "bg-orange-500";
   return "bg-sky-600";
 }
 
 function getScoreTextColor(score: number): string {
   if (score >= 86) return "text-amber-700";
-  if (score >= 74) return "text-bv-accent";
+  if (score >= 74) return "text-tt-accent";
   if (score >= 62) return "text-orange-700";
   return "text-sky-700";
 }
@@ -120,17 +120,17 @@ export function PillarBreakdownCard({
     <div
       className={
         compact
-          ? "mt-4 min-w-0 border-t bv-border-subtle pt-4"
-          : "mt-4 min-w-0 rounded-2xl border bv-border-subtle bg-bv-surface p-3.5 shadow-2xs sm:p-4"
+          ? "mt-4 min-w-0 border-t tt-border-subtle pt-4"
+          : "mt-4 min-w-0 rounded-2xl border tt-border-subtle bg-tt-surface p-3.5 shadow-2xs sm:p-4"
       }
     >
       <div className="flex flex-wrap items-center justify-between gap-1.5">
-        <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-bv-primary">
-          <Info className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+        <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-tt-primary">
+          <Info className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
           Por que essa nota?
         </p>
         {breakdown.weightsLabel && (
-          <span className="rounded-full bv-tint-accent px-2.5 py-0.5 text-[11px] font-bold text-bv-accent">
+          <span className="rounded-full tt-tint-accent px-2.5 py-0.5 text-[11px] font-bold text-tt-accent">
             {breakdown.weightsLabel}
           </span>
         )}
@@ -156,8 +156,8 @@ export function PillarBreakdownCard({
               title={`${pillar.label}: ${pillar.shortReason}`}
               className={`rounded-xl border px-2 py-1.5 text-left transition-colors ${
                 isSelected
-                  ? "border-bv-accent bg-bv-surface ring-1 ring-bv-accent/30"
-                  : "bv-border-subtle bg-bv-bg hover:bv-border-accent"
+                  ? "border-tt-accent bg-tt-surface ring-1 ring-tt-accent/30"
+                  : "tt-border-subtle bg-tt-bg hover:tt-border-accent"
               }`}
             >
               <div className="flex items-center justify-between gap-1 text-xs">
@@ -168,10 +168,10 @@ export function PillarBreakdownCard({
                   {pillar.score}
                 </span>
               </div>
-              <p className="mt-0.5 text-[11px] font-bold leading-tight text-bv-primary">
+              <p className="mt-0.5 text-[11px] font-bold leading-tight text-tt-primary">
                 {shortTitle}
               </p>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-bv-surface">
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-tt-surface">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${getBarColorClass(pillar.score)}`}
                   style={{ width: `${Math.max(8, Math.min(100, pillar.score))}%` }}
@@ -186,7 +186,7 @@ export function PillarBreakdownCard({
         <div
           role="region"
           aria-label={`Detalhe do pilar ${selectedPillar.label}`}
-          className="mt-2 flex items-start justify-between gap-2 rounded-xl border bv-border-accent bv-tint-accent px-3 py-2 text-xs text-bv-primary"
+          className="mt-2 flex items-start justify-between gap-2 rounded-xl border tt-border-accent tt-tint-accent px-3 py-2 text-xs text-tt-primary"
         >
           <p className="leading-snug">
             <span className="font-extrabold">
@@ -198,13 +198,13 @@ export function PillarBreakdownCard({
             type="button"
             onClick={() => setSelectedPillarId(null)}
             aria-label="Fechar explicação do pilar"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-bv-primary/70 hover:bg-bv-surface hover:text-bv-primary"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-tt-primary/70 hover:bg-tt-surface hover:text-tt-primary"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       ) : (
-        <p className="mt-1.5 text-[11px] font-medium bv-muted-text">
+        <p className="mt-1.5 text-[11px] font-medium tt-muted-text">
           Toque em um pilar acima para ver o motivo da nota.
         </p>
       )}
@@ -212,23 +212,23 @@ export function PillarBreakdownCard({
       {/* Simulador Dinâmico de Orçamento por Origem, Noites e Viajantes */}
       <div
         data-tuc-section="city-budget"
-        className="mt-3.5 space-y-2.5 border-t bv-border-subtle pt-3 text-[11px]"
+        className="mt-3.5 space-y-2.5 border-t tt-border-subtle pt-3 text-[11px]"
       >
         <div
           className={
             compact
-              ? "space-y-2.5 rounded-xl bg-bv-bg/75 p-3"
-              : "space-y-2.5 rounded-xl border bv-border-subtle bg-bv-bg p-3"
+              ? "space-y-2.5 rounded-xl bg-tt-bg/75 p-3"
+              : "space-y-2.5 rounded-xl border tt-border-subtle bg-tt-bg p-3"
           }
         >
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <div className="flex items-center gap-1.5">
-              <Wallet className="h-3.5 w-3.5 shrink-0 text-bv-accent" aria-hidden="true" />
-              <p className="text-xs font-extrabold text-bv-primary">
+              <Wallet className="h-3.5 w-3.5 shrink-0 text-tt-accent" aria-hidden="true" />
+              <p className="text-xs font-extrabold text-tt-primary">
                 Estimativa para {dynamicBudget.daysCount}{" "}
                 {dynamicBudget.daysCount === 1 ? "dia" : "dias"} (
                 {formatTravelersLabel(dynamicBudget.travelersCount)}):{" "}
-                <span className="inline-block whitespace-nowrap font-black text-bv-accent tabular-nums">
+                <span className="inline-block whitespace-nowrap font-black text-tt-accent tabular-nums">
                   {formatBrlApprox(displayTotalBRL)}
                 </span>
               </p>
@@ -246,7 +246,7 @@ export function PillarBreakdownCard({
           {onChangeOrigin && (
             <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
               <div className="min-w-0">
-                <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide bv-muted-text">
+                <label className="mb-1 block text-[11px] font-extrabold uppercase tracking-wide tt-muted-text">
                   Saindo de
                 </label>
                 <OriginAirportSelector
@@ -259,11 +259,11 @@ export function PillarBreakdownCard({
 
               {onChangeTravelers && (
                 <div>
-                  <span className="mb-1 flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide bv-muted-text">
+                  <span className="mb-1 flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide tt-muted-text">
                     <Users className="h-3 w-3" aria-hidden="true" />
                     Pessoas
                   </span>
-                  <div className="inline-flex items-center gap-1 rounded-xl border bv-border-subtle bg-bv-surface p-0.5 shadow-2xs">
+                  <div className="inline-flex items-center gap-1 rounded-xl border tt-border-subtle bg-tt-surface p-0.5 shadow-2xs">
                     <button
                       type="button"
                       aria-label="Diminuir número de pessoas"
@@ -273,7 +273,7 @@ export function PillarBreakdownCard({
                         onChangeTravelers(next);
                         onFocusBudgetNest?.();
                       }}
-                      className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg text-bv-primary transition-colors hover:bg-bv-bg disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
+                      className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg text-tt-primary transition-colors hover:bg-tt-bg disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -281,7 +281,7 @@ export function PillarBreakdownCard({
                     <span
                       data-testid="travelers-count-value"
                       aria-live="polite"
-                      className="inline-flex min-h-10 min-w-9 items-center justify-center rounded-lg bg-bv-primary px-2.5 text-xs font-black text-white tabular-nums sm:min-h-9"
+                      className="inline-flex min-h-10 min-w-9 items-center justify-center rounded-lg bg-tt-primary px-2.5 text-xs font-black text-white tabular-nums sm:min-h-9"
                     >
                       {dynamicBudget.travelersCount}
                     </span>
@@ -295,7 +295,7 @@ export function PillarBreakdownCard({
                         onChangeTravelers(next);
                         onFocusBudgetNest?.();
                       }}
-                      className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg text-bv-primary transition-colors hover:bg-bv-bg disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
+                      className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg text-tt-primary transition-colors hover:bg-tt-bg disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -308,10 +308,10 @@ export function PillarBreakdownCard({
           {/* Seletor rápido de categoria da hospedagem (diferencia o valor por destino) */}
           {onChangeBudgetTier && (
             <div>
-              <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-wide bv-muted-text">
+              <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-wide tt-muted-text">
                 Categoria da hospedagem em {city.name}
               </span>
-              <div className="grid grid-cols-3 gap-1 rounded-xl border bv-border-subtle bg-bv-surface p-0.5">
+              <div className="grid grid-cols-3 gap-1 rounded-xl border tt-border-subtle bg-tt-surface p-0.5">
                 {BUDGET_TIER_OPTIONS.map((tierOpt) => {
                   const isActive = dynamicBudget.activeTier === tierOpt.id;
                   return (
@@ -322,8 +322,8 @@ export function PillarBreakdownCard({
                       onClick={() => onChangeBudgetTier(tierOpt.id)}
                       className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-extrabold transition-all sm:min-h-9 ${
                         isActive
-                          ? "bg-bv-primary text-white shadow-2xs"
-                          : "bv-muted-text hover:text-bv-primary"
+                          ? "bg-tt-primary text-white shadow-2xs"
+                          : "tt-muted-text hover:text-tt-primary"
                       }`}
                     >
                       <span aria-hidden="true">{tierOpt.emoji}</span>
@@ -353,12 +353,12 @@ export function PillarBreakdownCard({
           )}
 
           {/* Quebra transparente em 3 linhas: Aéreo / Hotel / Passeios */}
-          <div className="space-y-1.5 border-t bv-border-subtle pt-2">
+          <div className="space-y-1.5 border-t tt-border-subtle pt-2">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="flex min-w-0 items-center gap-1 leading-snug bv-muted-text">
+              <span className="flex min-w-0 items-center gap-1 leading-snug tt-muted-text">
                 {dynamicBudget.isRoadTrip || dynamicBudget.sameAirportAsDest ? (
                   <>
-                    <Car className="h-3 w-3 shrink-0 text-bv-success" aria-hidden="true" />
+                    <Car className="h-3 w-3 shrink-0 text-tt-success" aria-hidden="true" />
                     <span className="min-w-0">
                       {dynamicBudget.sameAirportAsDest
                         ? `Saída do mesmo polo (${dynamicBudget.destAirport.iata})`
@@ -367,7 +367,7 @@ export function PillarBreakdownCard({
                   </>
                 ) : dynamicBudget.originAirport ? (
                   <>
-                    <PlaneTakeoff className="h-3 w-3 shrink-0 text-bv-accent" aria-hidden="true" />
+                    <PlaneTakeoff className="h-3 w-3 shrink-0 text-tt-accent" aria-hidden="true" />
                     <span className="min-w-0">
                       Aéreo est. ({dynamicBudget.originAirport.code} →{" "}
                       {dynamicBudget.destAirport.iata} · {dynamicBudget.travelersCount}x)
@@ -375,14 +375,14 @@ export function PillarBreakdownCard({
                   </>
                 ) : (
                   <>
-                    <PlaneTakeoff className="h-3 w-3 shrink-0 text-bv-accent" aria-hidden="true" />
+                    <PlaneTakeoff className="h-3 w-3 shrink-0 text-tt-accent" aria-hidden="true" />
                     <span className="min-w-0">
                       Aéreo nacional médio ({dynamicBudget.travelersCount}x)
                     </span>
                   </>
                 )}
               </span>
-              <span className="shrink-0 whitespace-nowrap font-bold text-bv-primary tabular-nums">
+              <span className="shrink-0 whitespace-nowrap font-bold text-tt-primary tabular-nums">
                 {dynamicBudget.flightTotalBRL === 0
                   ? "R$\u00A00"
                   : formatBrlApprox(dynamicBudget.flightTotalBRL)}
@@ -390,7 +390,7 @@ export function PillarBreakdownCard({
             </div>
 
             <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 leading-snug bv-muted-text">
+              <span className="min-w-0 leading-snug tt-muted-text">
                 🏨 Hotel ({dynamicBudget.nightsCount}{" "}
                 {dynamicBudget.nightsCount === 1 ? "noite" : "noites"} · {budgetTierLabel} ·{" "}
                 <span className="whitespace-nowrap">
@@ -398,18 +398,18 @@ export function PillarBreakdownCard({
                 </span>
                 )
               </span>
-              <span className="shrink-0 whitespace-nowrap font-bold text-bv-primary tabular-nums">
+              <span className="shrink-0 whitespace-nowrap font-bold text-tt-primary tabular-nums">
                 {formatBrlApprox(dynamicBudget.hotelTotalBRL)}
               </span>
             </div>
 
             <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 leading-snug bv-muted-text">
+              <span className="min-w-0 leading-snug tt-muted-text">
                 🧭 Passeios ({dynamicBudget.daysCount}{" "}
                 {dynamicBudget.daysCount === 1 ? "dia" : "dias"}
                 {savingsPct > 5 ? ` · até ${savingsPct}% abaixo de agências` : ""})
               </span>
-              <span className="shrink-0 whitespace-nowrap font-bold text-bv-primary tabular-nums">
+              <span className="shrink-0 whitespace-nowrap font-bold text-tt-primary tabular-nums">
                 {formatBrlApprox(dynamicBudget.toursTotalBRL)}
               </span>
             </div>
@@ -418,24 +418,24 @@ export function PillarBreakdownCard({
           {!dynamicBudget.isRoadTrip &&
             !dynamicBudget.sameAirportAsDest &&
             dynamicBudget.destAirport.transferNote && (
-              <p className="text-[10px] leading-snug bv-muted-text">
+              <p className="text-[10px] leading-snug tt-muted-text">
                 ✈️ {dynamicBudget.destAirport.transferNote}
               </p>
             )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-bv-bg px-3 py-2 text-[11px] bv-muted-text">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-tt-bg px-3 py-2 text-[11px] tt-muted-text">
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck
-              className="h-3.5 w-3.5 shrink-0 text-bv-success"
+              className="h-3.5 w-3.5 shrink-0 text-tt-success"
               aria-hidden="true"
             />
-            <strong className="text-bv-primary">Conforto:</strong>{" "}
+            <strong className="text-tt-primary">Conforto:</strong>{" "}
             {acc.airConditionedCount}/{acc.totalTours} climatizados
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CalendarClock
-              className="h-3.5 w-3.5 shrink-0 text-bv-warning"
+              className="h-3.5 w-3.5 shrink-0 text-tt-warning"
               aria-hidden="true"
             />
             {city.scarcityProfile.advanceBookingLabel}

@@ -573,31 +573,31 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
       scrollTargets={HOME_SCROLL_TARGETS}
       onScrollTargetChange={(id) => setScrollTucTarget(id as HomeTucTargetId | null)}
     >
-      <div className="min-h-screen overflow-x-clip bg-bv-bg text-bv-primary">
+      <div className="min-h-screen overflow-x-clip bg-tt-bg text-tt-primary">
       {/* CABEÇALHO LUMINOSO */}
-      <header className="sticky top-0 z-30 border-b bv-border-subtle bg-bv-surface/94 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b tt-border-subtle bg-tt-surface/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
           <BrandLogoSlot href="/" />
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/viajometro/comparar"
-              className="hidden items-center gap-1.5 rounded-full border bv-border-accent bv-tint-accent px-3 py-1.5 text-xs font-bold text-bv-accent transition-colors hover:bg-bv-accent hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border tt-border-accent tt-tint-accent px-3 py-1.5 text-xs font-bold text-tt-accent transition-colors hover:bg-tt-accent hover:text-white md:inline-flex"
             >
               <Swords className="h-3.5 w-3.5" aria-hidden="true" />
               Duelo 1×1
             </Link>
             <Link
               href="/conheca-o-tuc"
-              className="hidden items-center gap-1.5 rounded-full border bv-border-toucan bv-tint-toucan px-3 py-1.5 text-xs font-bold text-bv-toucan-deep transition-colors hover:bg-bv-toucan/15 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border tt-border-toucan tt-tint-toucan px-3 py-1.5 text-xs font-bold text-tt-toucan-deep transition-colors hover:bg-tt-toucan/15 md:inline-flex"
             >
               Conheça o Tuc
             </Link>
-            <span className="hidden rounded-full bv-tint-gold border bv-border-gold px-3 py-1 text-xs font-bold text-bv-primary md:inline-flex">
+            <span className="hidden rounded-full tt-tint-gold border tt-border-gold px-3 py-1 text-xs font-bold text-tt-primary md:inline-flex">
               ☀️ {cities.length} destinos pelo Brasil
             </span>
             <a
               href="#explorar-destinos"
-              className="inline-flex min-h-10 items-center gap-1 rounded-full bg-bv-primary px-3 py-1.5 text-[11px] font-bold text-bv-surface shadow-2xs transition-opacity hover:opacity-95 sm:min-h-9 sm:px-4 sm:text-xs"
+              className="inline-flex min-h-10 items-center gap-1 rounded-full bg-tt-primary px-3 py-1.5 text-[11px] font-bold text-tt-surface shadow-2xs transition-opacity hover:opacity-95 sm:min-h-9 sm:px-4 sm:text-xs"
             >
               <span className="hidden sm:inline">Ver destinos</span>
               <span className="sm:hidden">Destinos</span>
@@ -608,25 +608,25 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
       </header>
 
       {/* HERO SOLAR & MOTOR DE DESCOBERTA */}
-      <section className="bv-solar-hero border-b bv-border-subtle">
+      <section className="tt-solar-hero border-b tt-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border bv-border-toucan bg-bv-surface/95 px-3 py-1 shadow-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border tt-border-toucan bg-tt-surface/95 px-3 py-1 shadow-xs">
               <ViajometroBrandMark size="sm" variant="light" />
-              <span className="h-4 w-[1px] bg-bv-gold/60" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-bv-toucan-deep sm:text-xs">
-                <Sun className="h-3.5 w-3.5 shrink-0 text-bv-toucan" aria-hidden="true" />
+              <span className="h-4 w-[1px] bg-tt-gold/60" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-tt-toucan-deep sm:text-xs">
+                <Sun className="h-3.5 w-3.5 shrink-0 text-tt-toucan" aria-hidden="true" />
                 <span className="sm:hidden">Planejador de viagens</span>
                 <span className="hidden sm:inline">Seu planejador inteligente de viagens</span>
               </span>
             </div>
 
-            <h1 className="mt-2.5 text-2xl leading-[1.12] font-black tracking-tight text-bv-primary sm:text-4xl">
+            <h1 className="mt-2.5 text-2xl leading-[1.12] font-black tracking-tight text-tt-primary sm:text-4xl">
               Descubra o destino perfeito para os dias das suas{" "}
-              <span className="bv-brand-serif italic text-bv-toucan-deep">férias</span>
+              <span className="tt-brand-serif italic text-tt-toucan-deep">férias</span>
             </h1>
 
-            <p className="mx-auto mt-2 max-w-2xl text-xs leading-snug bv-muted-text sm:text-sm">
+            <p className="mx-auto mt-2 max-w-2xl text-xs leading-snug tt-muted-text sm:text-sm">
               Cruzamos clima histórico, marés, fenômenos naturais, eventos da época e orçamento
               para indicar quando e para onde ir no Brasil sem surpresas.
             </p>
@@ -651,21 +651,21 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
 
             <div
               data-tuc-wizard-rail
-              className="overflow-hidden rounded-3xl border bv-border-subtle bg-bv-surface shadow-md"
+              className="overflow-hidden rounded-3xl border tt-border-subtle bg-tt-surface shadow-md"
             >
             {/* Barra de progresso contínua no topo */}
             <div
-              className="h-1.5 w-full overflow-hidden rounded-t-3xl bg-bv-bg"
+              className="h-1.5 w-full overflow-hidden rounded-t-3xl bg-tt-bg"
               aria-hidden="true"
             >
               <div
-                className="h-full bg-gradient-to-r from-bv-accent via-bv-toucan to-bv-mango transition-all duration-300"
+                className="h-full bg-gradient-to-r from-tt-accent via-tt-toucan to-tt-mango transition-all duration-300"
                 style={{ width: `${(activeStep / 4) * 100}%` }}
               />
             </div>
 
             {/* Navegação pelos 4 passos */}
-            <div className="border-b bv-border-subtle bg-bv-bg/60 px-3 pt-2.5 pb-2 sm:px-5">
+            <div className="border-b tt-border-subtle bg-tt-bg/60 px-3 pt-2.5 pb-2 sm:px-5">
               <div className="flex items-center justify-between gap-2">
                 <div
                   className="grid flex-1 grid-cols-2 gap-1.5 sm:grid-cols-4"
@@ -695,19 +695,19 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                         onClick={() => goToWizardStep(step.id)}
                         className={`flex min-h-10 items-center justify-start gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition-all sm:px-3 ${
                           isCurrent
-                            ? "border-bv-accent bg-bv-surface text-bv-primary shadow-2xs ring-1 ring-bv-accent/25"
+                            ? "border-tt-accent bg-tt-surface text-tt-primary shadow-2xs ring-1 ring-tt-accent/25"
                             : isCompleted
-                              ? "bv-border-subtle bg-bv-surface/80 text-bv-primary hover:bv-border-accent"
-                              : "border-transparent bg-transparent bv-muted-text hover:bg-bv-surface/60 hover:text-bv-primary"
+                              ? "tt-border-subtle bg-tt-surface/80 text-tt-primary hover:tt-border-accent"
+                              : "border-transparent bg-transparent tt-muted-text hover:bg-tt-surface/60 hover:text-tt-primary"
                         }`}
                       >
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black ${
                             isCurrent
-                              ? "bg-bv-accent text-white"
+                              ? "bg-tt-accent text-white"
                               : isCompleted
                                 ? "bg-emerald-600 text-white"
-                                : "bg-bv-primary/10 text-bv-primary"
+                                : "bg-tt-primary/10 text-tt-primary"
                           }`}
                         >
                           {isCompleted && !isCurrent ? (
@@ -729,9 +729,9 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     type="button"
                     onClick={resetAllFilters}
                     title="Limpar filtros ativos"
-                    className="hidden min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl border bv-border-subtle bg-bv-surface px-2.5 py-1 text-[11px] font-bold text-bv-primary transition-colors hover:bv-border-accent sm:inline-flex"
+                    className="hidden min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl border tt-border-subtle bg-tt-surface px-2.5 py-1 text-[11px] font-bold text-tt-primary transition-colors hover:tt-border-accent sm:inline-flex"
                   >
-                    <RotateCcw className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                    <RotateCcw className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                     <span>Limpar</span>
                   </button>
                 )}
@@ -742,9 +742,9 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                 <button
                   type="button"
                   onClick={() => setActiveStep(1)}
-                  className="inline-flex min-h-8 items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1 font-bold text-bv-primary hover:bv-border-accent"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1 font-bold text-tt-primary hover:tt-border-accent"
                 >
-                  <CalendarDays className="h-3 w-3 text-bv-accent" aria-hidden="true" />
+                  <CalendarDays className="h-3 w-3 text-tt-accent" aria-hidden="true" />
                   {periodHeadline}
                 </button>
 
@@ -757,7 +757,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       type="button"
                       onClick={() => toggleTripType(typeId)}
                       title="Remover estilo"
-                      className="inline-flex min-h-8 items-center gap-1 rounded-full bg-bv-primary px-3 py-1 font-bold text-white"
+                      className="inline-flex min-h-8 items-center gap-1 rounded-full bg-tt-primary px-3 py-1 font-bold text-white"
                     >
                       {meta.emoji} {meta.label}
                       <span aria-hidden="true" className="opacity-75">
@@ -771,7 +771,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   <button
                     type="button"
                     onClick={() => setActiveStep(3)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-full bv-tint-accent border bv-border-accent px-3 py-1 font-bold text-bv-accent"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-full tt-tint-accent border tt-border-accent px-3 py-1 font-bold text-tt-accent"
                   >
                     {activeCompanionLabel.emoji} {activeCompanionLabel.label}
                   </button>
@@ -781,7 +781,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   <button
                     type="button"
                     onClick={() => setActiveStep(4)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-full bv-tint-gold border bv-border-gold px-3 py-1 font-bold text-bv-primary"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-full tt-tint-gold border tt-border-gold px-3 py-1 font-bold text-tt-primary"
                   >
                     {activeBudgetLabel.emoji} {activeBudgetLabel.label}
                   </button>
@@ -791,7 +791,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   <button
                     type="button"
                     onClick={() => setActiveStep(4)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-full bv-tint-accent border bv-border-accent px-3 py-1 font-bold text-bv-accent"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-full tt-tint-accent border tt-border-accent px-3 py-1 font-bold text-tt-accent"
                   >
                     {activeComfortLabel.emoji} {activeComfortLabel.label}
                   </button>
@@ -801,7 +801,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   <button
                     type="button"
                     onClick={() => setActiveStep(4)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1 font-bold text-bv-primary hover:bv-border-accent"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1 font-bold text-tt-primary hover:tt-border-accent"
                   >
                     {isRoadOrigin
                       ? "🚗 Sem aéreo"
@@ -814,9 +814,9 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     type="button"
                     onClick={resetAllFilters}
                     title="Limpar filtros ativos"
-                    className="inline-flex min-h-8 items-center gap-1 rounded-full border bv-border-subtle bg-bv-surface px-3 py-1 font-bold text-bv-primary hover:bv-border-accent sm:hidden"
+                    className="inline-flex min-h-8 items-center gap-1 rounded-full border tt-border-subtle bg-tt-surface px-3 py-1 font-bold text-tt-primary hover:tt-border-accent sm:hidden"
                   >
-                    <RotateCcw className="h-3 w-3 text-bv-accent" aria-hidden="true" />
+                    <RotateCcw className="h-3 w-3 text-tt-accent" aria-hidden="true" />
                     Limpar
                   </button>
                 )}
@@ -832,17 +832,17 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
             >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bv-tint-accent px-2.5 text-[11px] font-extrabold text-bv-accent">
+                  <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full tt-tint-accent px-2.5 text-[11px] font-extrabold text-tt-accent">
                     Passo {activeStep} de 4
                   </span>
-                  <h2 className="text-sm font-extrabold text-bv-primary sm:text-lg">
+                  <h2 className="text-sm font-extrabold text-tt-primary sm:text-lg">
                     {currentWizardStep.question}
                   </h2>
                 </div>
 
                 {activeStep === 1 && (
                   <div
-                    className="grid grid-cols-2 gap-1 rounded-xl bv-tint-primary p-1 sm:w-auto"
+                    className="grid grid-cols-2 gap-1 rounded-xl tt-tint-primary p-1 sm:w-auto"
                     role="tablist"
                     aria-label="Modo de escolha da data"
                   >
@@ -853,8 +853,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       onClick={() => setDateMode("flexible")}
                       className={`min-h-8 rounded-lg px-3 py-1 text-xs font-bold transition-all ${
                         dateMode === "flexible"
-                          ? "bg-bv-surface text-bv-primary shadow-2xs"
-                          : "bv-muted-text hover:text-bv-primary"
+                          ? "bg-tt-surface text-tt-primary shadow-2xs"
+                          : "tt-muted-text hover:text-tt-primary"
                       }`}
                     >
                       Mês flexível (24m)
@@ -866,8 +866,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       onClick={() => setDateMode("exact")}
                       className={`min-h-8 rounded-lg px-3 py-1 text-xs font-bold transition-all ${
                         dateMode === "exact"
-                          ? "bg-bv-surface text-bv-primary shadow-2xs"
-                          : "bv-muted-text hover:text-bv-primary"
+                          ? "bg-tt-surface text-tt-primary shadow-2xs"
+                          : "tt-muted-text hover:text-tt-primary"
                       }`}
                     >
                       Datas exatas
@@ -881,14 +881,14 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                 <div className="mt-2.5">
                   {dateMode === "flexible" ? (
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border bv-border-subtle bg-bv-bg/70 px-3 py-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border tt-border-subtle bg-tt-bg/70 px-3 py-1.5">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="font-extrabold text-bv-primary">
+                          <span className="font-extrabold text-tt-primary">
                             {monthWindowPage === 0
                               ? "Próximos 12 meses"
                               : "De 13 a 24 meses à frente"}
                           </span>
-                          <span className="rounded-full bg-bv-surface px-2 py-0.5 text-[11px] font-bold bv-muted-text">
+                          <span className="rounded-full bg-tt-surface px-2 py-0.5 text-[11px] font-bold tt-muted-text">
                             {visibleWindowLabel}
                           </span>
                         </div>
@@ -899,7 +899,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                             disabled={monthWindowPage === 0}
                             onClick={() => setMonthWindowPage(0)}
                             aria-label="Ver primeiros 12 meses"
-                            className="inline-flex h-8 items-center gap-1 rounded-xl border bv-border-subtle bg-bv-surface px-2.5 text-xs font-bold text-bv-primary transition-colors hover:bv-border-accent disabled:cursor-not-allowed disabled:opacity-35"
+                            className="inline-flex h-8 items-center gap-1 rounded-xl border tt-border-subtle bg-tt-surface px-2.5 text-xs font-bold text-tt-primary transition-colors hover:tt-border-accent disabled:cursor-not-allowed disabled:opacity-35"
                           >
                             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                             <span className="hidden sm:inline">12m atuais</span>
@@ -910,7 +910,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                             disabled={monthWindowPage === 1}
                             onClick={() => setMonthWindowPage(1)}
                             aria-label="Avançar para planejar até 24 meses à frente"
-                            className="inline-flex h-8 items-center gap-1 rounded-xl border bv-border-accent bg-bv-surface px-2.5 text-xs font-extrabold text-bv-accent shadow-2xs transition-colors hover:bg-bv-accent hover:text-white disabled:cursor-not-allowed disabled:border-transparent disabled:opacity-40"
+                            className="inline-flex h-8 items-center gap-1 rounded-xl border tt-border-accent bg-tt-surface px-2.5 text-xs font-extrabold text-tt-accent shadow-2xs transition-colors hover:bg-tt-accent hover:text-white disabled:cursor-not-allowed disabled:border-transparent disabled:opacity-40"
                           >
                             <span>+12 meses (até 24m)</span>
                             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -932,8 +932,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                               }}
                               className={`flex min-h-11 flex-col items-center justify-center rounded-xl border px-1.5 py-1 text-center transition-all ${
                                 isActive
-                                  ? "border-bv-accent bg-bv-accent text-white shadow-sm"
-                                  : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent hover:bg-white"
+                                  ? "border-tt-accent bg-tt-accent text-white shadow-sm"
+                                  : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent hover:bg-white"
                               }`}
                             >
                               <span className="text-xs font-extrabold sm:text-sm">
@@ -941,7 +941,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                               </span>
                               <span
                                 className={`text-[10px] font-semibold ${
-                                  isActive ? "text-white/90" : "bv-muted-text"
+                                  isActive ? "text-white/90" : "tt-muted-text"
                                 }`}
                               >
                                 {item.year}
@@ -954,18 +954,18 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   ) : (
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-[310px_1fr] md:items-center">
                       {/* Mobile: calendário nativo do smartphone */}
-                      <div className="min-w-0 space-y-3 rounded-2xl border bv-border-subtle bg-bv-bg p-3.5 md:hidden">
+                      <div className="min-w-0 space-y-3 rounded-2xl border tt-border-subtle bg-tt-bg p-3.5 md:hidden">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-extrabold text-bv-primary">
+                          <span className="text-xs font-extrabold text-tt-primary">
                             Escolha suas datas (até 24m)
                           </span>
-                          <span className="text-[11px] font-semibold bv-muted-text">
+                          <span className="text-[11px] font-semibold tt-muted-text">
                             Calendário do celular
                           </span>
                         </div>
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                           <label className="block min-w-0">
-                            <span className="mb-1 block text-[11px] font-bold bv-muted-text">
+                            <span className="mb-1 block text-[11px] font-bold tt-muted-text">
                               Data de ida
                             </span>
                             <input
@@ -980,11 +980,11 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 } catch {}
                               }}
                               aria-label="Data de ida"
-                              className="min-h-11 w-full min-w-0 rounded-xl border bv-border-subtle bg-bv-surface px-3 py-2 text-sm font-bold text-bv-primary focus:border-bv-accent focus:outline-none"
+                              className="min-h-11 w-full min-w-0 rounded-xl border tt-border-subtle bg-tt-surface px-3 py-2 text-sm font-bold text-tt-primary focus:border-tt-accent focus:outline-none"
                             />
                           </label>
                           <label className="block min-w-0">
-                            <span className="mb-1 block text-[11px] font-bold bv-muted-text">
+                            <span className="mb-1 block text-[11px] font-bold tt-muted-text">
                               Data de volta (opcional)
                             </span>
                             <input
@@ -999,14 +999,14 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 } catch {}
                               }}
                               aria-label="Data de volta (opcional)"
-                              className="min-h-11 w-full min-w-0 rounded-xl border bv-border-subtle bg-bv-surface px-3 py-2 text-sm font-bold text-bv-primary focus:border-bv-accent focus:outline-none"
+                              className="min-h-11 w-full min-w-0 rounded-xl border tt-border-subtle bg-tt-surface px-3 py-2 text-sm font-bold text-tt-primary focus:border-tt-accent focus:outline-none"
                             />
                           </label>
                         </div>
                       </div>
 
                       {/* Desktop: calendário visual */}
-                      <div className="hidden rounded-2xl border bv-border-subtle bg-bv-bg p-3.5 md:block">
+                      <div className="hidden rounded-2xl border tt-border-subtle bg-tt-bg p-3.5 md:block">
                         <div className="flex items-center justify-between">
                           <button
                             type="button"
@@ -1017,11 +1017,11 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 : setCalViewMonth((m) => (m - 1) as MonthNumber)
                             }
                             aria-label="Mês anterior"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border bv-border-subtle bg-bv-surface disabled:opacity-30"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border tt-border-subtle bg-tt-surface disabled:opacity-30"
                           >
                             <ChevronLeft className="h-4 w-4" />
                           </button>
-                          <span className="text-xs font-extrabold text-bv-primary">
+                          <span className="text-xs font-extrabold text-tt-primary">
                             {MONTH_NAMES_FULL[calViewMonth]} {calViewYear}
                           </span>
                           <button
@@ -1033,13 +1033,13 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 : setCalViewMonth((m) => (m + 1) as MonthNumber)
                             }
                             aria-label="Próximo mês"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border bv-border-subtle bg-bv-surface disabled:opacity-30"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border tt-border-subtle bg-tt-surface disabled:opacity-30"
                           >
                             <ChevronRight className="h-4 w-4" />
                           </button>
                         </div>
 
-                        <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[10px] font-bold bv-muted-text">
+                        <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[10px] font-bold tt-muted-text">
                           {WEEKDAYS_SHORT.map((d, i) => (
                             <span key={`${d}-${i}`}>{d}</span>
                           ))}
@@ -1062,12 +1062,12 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 onClick={() => handleExactDayClick(cell.iso, cell.isPast)}
                                 className={`flex h-8 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                                   cell.isPast
-                                    ? "cursor-not-allowed text-bv-primary/25 line-through"
+                                    ? "cursor-not-allowed text-tt-primary/25 line-through"
                                     : isEdge
-                                      ? "bg-bv-accent text-white"
+                                      ? "bg-tt-accent text-white"
                                       : inRange
-                                        ? "bv-tint-accent text-bv-primary"
-                                        : "bg-bv-surface text-bv-primary hover:bv-tint-accent"
+                                        ? "tt-tint-accent text-tt-primary"
+                                        : "bg-tt-surface text-tt-primary hover:tt-tint-accent"
                                 }`}
                               >
                                 {cell.day}
@@ -1077,15 +1077,15 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                         </div>
                       </div>
 
-                      <div className="min-w-0 space-y-2.5 rounded-2xl bg-bv-bg p-4">
+                      <div className="min-w-0 space-y-2.5 rounded-2xl bg-tt-bg p-4">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-xs font-bold uppercase tracking-wide text-bv-accent">
+                            <p className="text-xs font-bold uppercase tracking-wide text-tt-accent">
                               {checkInIso
                                 ? "Campeões para suas datas"
                                 : "Campeões do período"}
                             </p>
-                            <p className="mt-0.5 text-sm font-extrabold text-bv-primary">
+                            <p className="mt-0.5 text-sm font-extrabold text-tt-primary">
                               {checkInIso
                                 ? checkOutIso
                                   ? `Ida ${formatIsoToBr(checkInIso)} → Volta ${formatIsoToBr(checkOutIso)}`
@@ -1100,7 +1100,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 setCheckInIso(null);
                                 setCheckOutIso(null);
                               }}
-                              className="inline-flex shrink-0 items-center gap-1 rounded-lg border bv-border-subtle bg-bv-surface px-2.5 py-1 text-xs font-bold text-bv-primary hover:bv-border-accent"
+                              className="inline-flex shrink-0 items-center gap-1 rounded-lg border tt-border-subtle bg-tt-surface px-2.5 py-1 text-xs font-bold text-tt-primary hover:tt-border-accent"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                               Limpar
@@ -1114,10 +1114,10 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                               <Link
                                 key={item.city.slug}
                                 href={buildCityHref(item.city.slug)}
-                                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border bv-border-subtle bg-bv-surface px-3 py-2 hover:bv-border-accent"
+                                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border tt-border-subtle bg-tt-surface px-3 py-2 hover:tt-border-accent"
                               >
-                                <span className="truncate text-xs font-bold text-bv-primary">
-                                  <strong className="mr-1.5 text-bv-accent">{idx + 1}º</strong>
+                                <span className="truncate text-xs font-bold text-tt-primary">
+                                  <strong className="mr-1.5 text-tt-accent">{idx + 1}º</strong>
                                   {item.city.name} ({item.city.state})
                                 </span>
                                 <span
@@ -1138,7 +1138,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
               {/* ETAPA 2 — ESTILOS DE VIAGEM (10 OPÇÕES COM SELEÇÃO MÚLTIPLA) */}
               {activeStep === 2 && (
                 <div className="mt-4 space-y-3">
-                  <p className="text-xs bv-muted-text">
+                  <p className="text-xs tt-muted-text">
                     Marque um ou mais interesses — priorizamos os destinos que reúnem tudo o que
                     você selecionou.
                   </p>
@@ -1149,8 +1149,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       onClick={() => setSelectedTripTypes([])}
                       className={`min-h-10 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                         selectedTripTypes.length === 0
-                          ? "bg-bv-primary text-white shadow-xs"
-                          : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                          ? "bg-tt-primary text-white shadow-xs"
+                          : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                       }`}
                     >
                       ✨ Todos os estilos ({cities.length})
@@ -1166,8 +1166,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           onClick={() => toggleTripType(opt.id)}
                           className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                             active
-                              ? "bg-bv-primary text-white shadow-xs ring-2 ring-bv-primary/20"
-                              : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                              ? "bg-tt-primary text-white shadow-xs ring-2 ring-tt-primary/20"
+                              : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                           }`}
                         >
                           {active && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -1184,7 +1184,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
               {/* ETAPA 3 — QUEM VAI */}
               {activeStep === 3 && (
                 <div className="mt-4 space-y-3">
-                  <p className="text-xs bv-muted-text">
+                  <p className="text-xs tt-muted-text">
                     Cada companhia valoriza critérios diferentes — desde conforto para famílias até
                     clima romântico ou vida noturna.
                   </p>
@@ -1194,8 +1194,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       onClick={() => setCompanionFilter("todos")}
                       className={`flex min-h-12 items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all ${
                         companionFilter === "todos"
-                          ? "border-bv-accent bg-bv-accent text-white shadow-xs"
-                          : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                          ? "border-tt-accent bg-tt-accent text-white shadow-xs"
+                          : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                       }`}
                     >
                       <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1211,8 +1211,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           onClick={() => setCompanionFilter(opt.id)}
                           className={`flex min-h-12 items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all ${
                             active
-                              ? "border-bv-accent bg-bv-accent text-white shadow-xs"
-                              : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                              ? "border-tt-accent bg-tt-accent text-white shadow-xs"
+                              : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                           }`}
                         >
                           <span className="text-base">{opt.emoji}</span>
@@ -1229,8 +1229,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                 <div className="mt-4 space-y-4">
                   <div className="grid gap-4 md:grid-cols-2 md:items-start">
                     <div>
-                      <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-bv-primary">
-                        <PlaneTakeoff className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                      <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-tt-primary">
+                        <PlaneTakeoff className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                         De onde você vai sair? (para estimar aéreo e pacote)
                       </p>
                       <OriginAirportSelector
@@ -1241,8 +1241,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     </div>
 
                     <div>
-                      <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-bv-primary">
-                        <Wallet className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                      <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-tt-primary">
+                        <Wallet className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                         Faixa de investimento na viagem
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -1251,8 +1251,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           onClick={() => setBudgetFilter("todos")}
                           className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                             budgetFilter === "todos"
-                              ? "bg-bv-primary text-white"
-                              : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                              ? "bg-tt-primary text-white"
+                              : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                           }`}
                         >
                           ✨ Todos
@@ -1264,8 +1264,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                             onClick={() => setBudgetFilter(opt.id)}
                             className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                               budgetFilter === opt.id
-                                ? "bg-bv-primary text-white shadow-2xs"
-                                : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                                ? "bg-tt-primary text-white shadow-2xs"
+                                : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                             }`}
                           >
                             {opt.emoji} {opt.label}
@@ -1275,9 +1275,9 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     </div>
                   </div>
 
-                  <div className="border-t bv-border-subtle pt-3">
-                    <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-bv-primary">
-                      <Compass className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                  <div className="border-t tt-border-subtle pt-3">
+                    <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-tt-primary">
+                      <Compass className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                       Conforto & acessibilidade nos passeios
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -1286,8 +1286,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                         onClick={() => setComfortFilter("todos")}
                         className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                           comfortFilter === "todos"
-                            ? "bg-bv-accent text-white"
-                            : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                            ? "bg-tt-accent text-white"
+                            : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                         }`}
                       >
                         ✨ Qualquer
@@ -1299,8 +1299,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           onClick={() => setComfortFilter(opt.id)}
                           className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                             comfortFilter === opt.id
-                              ? "bg-bv-accent text-white shadow-2xs"
-                              : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                              ? "bg-tt-accent text-white shadow-2xs"
+                              : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                           }`}
                         >
                           {opt.emoji} {opt.label}
@@ -1312,19 +1312,19 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
               )}
 
               {/* Rodapé do Questionário Sequencial */}
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t bv-border-subtle pt-2.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t tt-border-subtle pt-2.5">
                 <div className="flex items-center gap-2">
                   {activeStep > 1 && (
                     <button
                       type="button"
                       onClick={() => goToWizardStep((activeStep - 1) as WizardStepId)}
-                      className="inline-flex min-h-11 items-center gap-1 rounded-xl border bv-border-subtle bg-bv-bg px-3 py-2 text-xs font-bold text-bv-primary hover:bv-border-accent sm:min-h-10"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-xl border tt-border-subtle bg-tt-bg px-3 py-2 text-xs font-bold text-tt-primary hover:tt-border-accent sm:min-h-10"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       Voltar
                     </button>
                   )}
-                  <span className="text-xs font-semibold bv-muted-text">
+                  <span className="text-xs font-semibold tt-muted-text">
                     {rankedCards.length}{" "}
                     {rankedCards.length === 1 ? "destino encontrado" : "destinos encontrados"}
                   </span>
@@ -1336,14 +1336,14 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                       <button
                         type="button"
                         onClick={scrollToResults}
-                        className="hidden min-h-10 items-center rounded-xl px-3 py-2 text-xs font-bold text-bv-accent hover:underline sm:inline-flex"
+                        className="hidden min-h-10 items-center rounded-xl px-3 py-2 text-xs font-bold text-tt-accent hover:underline sm:inline-flex"
                       >
                         Ver ranking agora
                       </button>
                       <button
                         type="button"
                         onClick={() => goToWizardStep((activeStep + 1) as WizardStepId)}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-bv-primary px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-opacity hover:opacity-95 sm:min-h-10"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-tt-primary px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-opacity hover:opacity-95 sm:min-h-10"
                       >
                         Próximo passo
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1353,7 +1353,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     <button
                       type="button"
                       onClick={scrollToResults}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-bv-accent px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-opacity hover:opacity-95 sm:min-h-10"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-tt-accent px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-opacity hover:opacity-95 sm:min-h-10"
                     >
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                       Ver {rankedCards.length} destinos recomendados
@@ -1377,28 +1377,28 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
         <TucSectionPerchBar perchId="home-results" />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-black tracking-tight text-bv-primary sm:text-2xl">
+            <h2 className="text-xl font-black tracking-tight text-tt-primary sm:text-2xl">
               Melhores destinos para {periodHeadline}
             </h2>
-            <p className="mt-1 text-xs font-medium bv-muted-text sm:text-sm">
+            <p className="mt-1 text-xs font-medium tt-muted-text sm:text-sm">
               Clima, marés, fenômenos naturais, eventos da época e estimativa de orçamento para a
               sua escolha.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="rounded-full bv-podium-ouro px-2.5 py-0.5">🥇 Ouro 88+</span>
-            <span className="rounded-full bv-podium-prata px-2.5 py-0.5">🥈 Prata 75–87</span>
-            <span className="rounded-full bv-podium-bronze px-2.5 py-0.5">🥉 Bronze 62–74</span>
-            <span className="rounded-full bv-podium-economico px-2.5 py-0.5">
+            <span className="rounded-full tt-podium-ouro px-2.5 py-0.5">🥇 Ouro 88+</span>
+            <span className="rounded-full tt-podium-prata px-2.5 py-0.5">🥈 Prata 75–87</span>
+            <span className="rounded-full tt-podium-bronze px-2.5 py-0.5">🥉 Bronze 62–74</span>
+            <span className="rounded-full tt-podium-economico px-2.5 py-0.5">
               🛡️ Mais tranquilo &lt;62
             </span>
-            <span className="ml-1 text-xs font-semibold bv-muted-text">
+            <span className="ml-1 text-xs font-semibold tt-muted-text">
               · {rankedCards.length} {rankedCards.length === 1 ? "destino" : "destinos"}
             </span>
             <Link
               href="/viajometro/comparar"
-              className="inline-flex min-h-8 items-center gap-1 rounded-full border bv-border-toucan bv-tint-toucan px-3 py-1 text-[11px] font-extrabold text-bv-toucan-deep transition-colors hover:bg-bv-toucan-deep hover:text-white md:hidden"
+              className="inline-flex min-h-8 items-center gap-1 rounded-full border tt-border-toucan tt-tint-toucan px-3 py-1 text-[11px] font-extrabold text-tt-toucan-deep transition-colors hover:bg-tt-toucan-deep hover:text-white md:hidden"
             >
               <Swords className="h-3 w-3" aria-hidden="true" />
               Duelo 1×1
@@ -1407,17 +1407,17 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
         </div>
 
         {rankedCards.length === 0 ? (
-          <div className="mt-4 rounded-3xl border bv-border-subtle bg-bv-surface p-8 text-center shadow-xs">
-            <p className="text-base font-bold text-bv-primary">
+          <div className="mt-4 rounded-3xl border tt-border-subtle bg-tt-surface p-8 text-center shadow-xs">
+            <p className="text-base font-bold text-tt-primary">
               Nenhum destino combina todos esses filtros ao mesmo tempo.
             </p>
-            <p className="mt-1 text-xs bv-muted-text">
+            <p className="mt-1 text-xs tt-muted-text">
               Tente ampliar a faixa de orçamento ou remover algum filtro para ver mais opções!
             </p>
             <button
               type="button"
               onClick={resetAllFilters}
-              className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-bv-accent px-4 py-2 text-xs font-bold text-white"
+              className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-tt-accent px-4 py-2 text-xs font-bold text-white"
             >
               Mostrar todos os {cities.length} destinos
             </button>
@@ -1447,7 +1447,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                   <Link
                     key={city.slug}
                     href={buildCityHref(city.slug)}
-                    className="group flex flex-col overflow-hidden rounded-3xl border bv-border-subtle bg-bv-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    className="group flex flex-col overflow-hidden rounded-3xl border tt-border-subtle bg-tt-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                   >
                     {/* Foto vibrante do destino */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -1471,7 +1471,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           {podium.medal} {podium.label} · {score}
                         </span>
                         {heroBadge && (
-                          <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-bv-primary shadow-xs">
+                          <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-tt-primary shadow-xs">
                             {heroBadge}
                           </span>
                         )}
@@ -1487,20 +1487,20 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wide text-bv-accent">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-tt-accent">
                             {biome.badgeLabel}
                           </span>
-                          <span className="text-xs font-bold bv-muted-text">
+                          <span className="text-xs font-bold tt-muted-text">
                             {record.tempMinC}°–{record.tempMaxC}°C
                           </span>
                         </div>
 
-                        <h3 className="mt-1 text-lg font-extrabold tracking-tight text-bv-primary transition-colors group-hover:text-bv-accent">
+                        <h3 className="mt-1 text-lg font-extrabold tracking-tight text-tt-primary transition-colors group-hover:text-tt-accent">
                           {city.name}{" "}
-                          <span className="font-semibold bv-muted-text">({city.state})</span>
+                          <span className="font-semibold tt-muted-text">({city.state})</span>
                         </h3>
 
-                        <p className="mt-1.5 text-sm font-medium text-bv-primary/80">
+                        <p className="mt-1.5 text-sm font-medium text-tt-primary/80">
                           {record.biomeConditionLabel}
                         </p>
 
@@ -1508,7 +1508,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                         {(naturalChip || eventChip) && (
                           <div className="mt-2.5 flex flex-wrap gap-1.5">
                             {naturalChip && naturalChip.shortTag !== heroBadge && (
-                              <span className="inline-flex items-center rounded-full bv-tint-gold border bv-border-gold px-2.5 py-0.5 text-[11px] font-bold text-bv-primary">
+                              <span className="inline-flex items-center rounded-full tt-tint-gold border tt-border-gold px-2.5 py-0.5 text-[11px] font-bold text-tt-primary">
                                 {naturalChip.shortTag}
                               </span>
                             )}
@@ -1520,7 +1520,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                           </div>
                         )}
 
-                        <p className="mt-2 text-[11px] font-semibold bv-muted-text">
+                        <p className="mt-2 text-[11px] font-semibold tt-muted-text">
                           Est. {budgetDays}d (
                           {budgetTravelers === 1
                             ? "1 pessoa"
@@ -1533,7 +1533,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                               ? ` · de ${activeOriginAirport.code}`
                               : ""}
                           ):{" "}
-                          <strong className="whitespace-nowrap text-bv-primary">
+                          <strong className="whitespace-nowrap text-tt-primary">
                             ~R${"\u00A0"}{estimatedTripTotalBRL.toLocaleString("pt-BR")}
                           </strong>
                           {city.scarcityProfile.advanceBookingTier === "alta"
@@ -1542,8 +1542,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between gap-2 border-t bv-border-subtle pt-3 text-xs font-bold">
-                        <span className="truncate bv-muted-text">
+                      <div className="mt-4 flex items-center justify-between gap-2 border-t tt-border-subtle pt-3 text-xs font-bold">
+                        <span className="truncate tt-muted-text">
                           {matchReason
                             ? matchReason
                             : city.budgetTier === "economico"
@@ -1552,7 +1552,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
                                 ? "👑 Faixa Conforto"
                                 : "💎 Faixa Padrão"}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-bv-accent transition-transform group-hover:translate-x-0.5">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-tt-accent transition-transform group-hover:translate-x-0.5">
                           Ver detalhes
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
@@ -1568,19 +1568,19 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
 
       {/* BANNER EDITORIAL: CONHEÇA O TUC E AS ESPÉCIES DO BRASIL */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
-        <div className="bv-solar-hero flex flex-col justify-between gap-4 rounded-3xl border bv-border-toucan p-5 shadow-2xs sm:flex-row sm:items-center sm:p-6">
+        <div className="tt-solar-hero flex flex-col justify-between gap-4 rounded-3xl border tt-border-toucan p-5 shadow-2xs sm:flex-row sm:items-center sm:p-6">
           <div className="flex items-start gap-3.5 sm:items-center">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border bv-border-toucan bg-bv-surface shadow-2xs">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border tt-border-toucan bg-tt-surface shadow-2xs">
               <TucTourEmblem className="h-8 w-9" />
             </div>
             <div>
-              <p className="text-[11px] font-extrabold tracking-wide text-bv-toucan-deep uppercase">
+              <p className="text-[11px] font-extrabold tracking-wide text-tt-toucan-deep uppercase">
                 Nosso mascote brasileiro
               </p>
-              <h2 className="mt-0.5 text-base font-black text-bv-primary sm:text-lg">
+              <h2 className="mt-0.5 text-base font-black text-tt-primary sm:text-lg">
                 Por que um tucano guia a TucTour?
               </h2>
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed bv-muted-text">
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed tt-muted-text">
                 Conheça a história do Tuc e descubra destaques reais entre as 22 espécies de
                 tucanos e araçaris que dão cor às matas e serras do Brasil.
               </p>
@@ -1588,7 +1588,7 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
           </div>
           <Link
             href="/conheca-o-tuc"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-bv-toucan-deep px-4 py-2.5 text-xs font-extrabold text-white shadow-2xs transition-opacity hover:opacity-95 sm:text-sm"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-tt-toucan-deep px-4 py-2.5 text-xs font-extrabold text-white shadow-2xs transition-opacity hover:opacity-95 sm:text-sm"
           >
             Conheça o Tuc e as espécies do Brasil
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1597,10 +1597,10 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
       </section>
 
       {/* RODAPÉ LEVE E TRANSPARENTE COM MARCA OFICIAL */}
-      <footer className="mt-12 border-t bv-border-subtle bg-bv-surface">
+      <footer className="mt-12 border-t tt-border-subtle bg-tt-surface">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
           <BrandLogoSlot href="/" />
-          <p className="mx-auto max-w-xl text-xs leading-relaxed bv-muted-text">
+          <p className="mx-auto max-w-xl text-xs leading-relaxed tt-muted-text">
             Recomendações calculadas com dados históricos do INMET, tábua de marés por porto
             (DHN), calendário de eventos regionais, acessibilidade dos passeios, oferta de guias
             credenciados e previsão de 14 dias (Open-Meteo). Valores de hotel e aéreo são
@@ -1609,33 +1609,33 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
             <Link
               href="/viajometro/comparar"
-              className="text-bv-accent transition-colors hover:underline"
+              className="text-tt-accent transition-colors hover:underline"
             >
               Duelo 1×1
             </Link>
             <span className="opacity-30" aria-hidden="true">•</span>
             <Link
               href="/conheca-o-tuc"
-              className="text-bv-toucan-deep transition-colors hover:underline"
+              className="text-tt-toucan-deep transition-colors hover:underline"
             >
               Conheça o Tuc
             </Link>
             <span className="opacity-30" aria-hidden="true">•</span>
             <Link
               href="/privacidade"
-              className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+              className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
             >
               Política de Privacidade
             </Link>
             <span className="opacity-30" aria-hidden="true">•</span>
             <Link
               href="/termos"
-              className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+              className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
             >
               Termos de Uso
             </Link>
           </div>
-          <p className="text-[11px] bv-muted-text">
+          <p className="text-[11px] tt-muted-text">
             TucTour | Viajômetro · Alguns links levam a parceiros e podemos receber comissão, sem
             custo extra para você.
           </p>

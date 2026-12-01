@@ -197,7 +197,7 @@ export function DestinationSearchBar({
       <label className="relative block">
         <span className="sr-only">{ariaLabel}</span>
         <Search
-          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-bv-accent ${
+          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-tt-accent ${
             isHero ? "left-4 h-5 w-5" : "left-3 h-4 w-4"
           }`}
           aria-hidden="true"
@@ -222,8 +222,8 @@ export function DestinationSearchBar({
           placeholder={placeholder}
           className={
             isHero
-              ? "min-h-12 w-full rounded-2xl border bv-border-subtle bg-bv-surface py-3 pr-10 pl-12 text-sm font-medium text-bv-primary shadow-md placeholder:text-bv-primary/65 focus:border-bv-accent focus:outline-none sm:text-base"
-              : "min-h-9 w-full rounded-full border bv-border-subtle bg-bv-bg py-1.5 pr-9 pl-9 text-xs font-semibold text-bv-primary shadow-2xs placeholder:text-bv-primary/65 focus:border-bv-accent focus:bg-bv-surface focus:outline-none"
+              ? "min-h-12 w-full rounded-2xl border tt-border-subtle bg-tt-surface py-3 pr-10 pl-12 text-sm font-medium text-tt-primary shadow-md placeholder:text-tt-primary/65 focus:border-tt-accent focus:outline-none sm:text-base"
+              : "min-h-9 w-full rounded-full border tt-border-subtle bg-tt-bg py-1.5 pr-9 pl-9 text-xs font-semibold text-tt-primary shadow-2xs placeholder:text-tt-primary/65 focus:border-tt-accent focus:bg-tt-surface focus:outline-none"
           }
         />
         {hasQuery && (
@@ -231,7 +231,7 @@ export function DestinationSearchBar({
             type="button"
             onClick={handleClear}
             aria-label="Limpar busca"
-            className={`absolute top-1/2 -translate-y-1/2 rounded-full p-1 text-bv-primary/55 transition-colors hover:bg-bv-bg hover:text-bv-primary ${
+            className={`absolute top-1/2 -translate-y-1/2 rounded-full p-1 text-tt-primary/55 transition-colors hover:bg-tt-bg hover:text-tt-primary ${
               isHero ? "right-3" : "right-2"
             }`}
           >
@@ -245,16 +245,16 @@ export function DestinationSearchBar({
           id={listboxId}
           role="listbox"
           aria-label="Sugestões de destinos"
-          className="absolute top-full right-0 left-0 z-50 mt-1.5 max-h-72 overflow-y-auto rounded-2xl border bv-border-subtle bg-bv-surface text-left shadow-xl"
+          className="absolute top-full right-0 left-0 z-50 mt-1.5 max-h-72 overflow-y-auto rounded-2xl border tt-border-subtle bg-tt-surface text-left shadow-xl"
         >
-          <div className="sticky top-0 z-10 border-b bv-border-subtle bg-bv-bg/95 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wide bv-muted-text backdrop-blur-xs">
+          <div className="sticky top-0 z-10 border-b tt-border-subtle bg-tt-bg/95 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wide tt-muted-text backdrop-blur-xs">
             {hasQuery
               ? `${matches.length} ${matches.length === 1 ? "destino encontrado" : "destinos encontrados"}`
               : `Todos os ${options.length} destinos atendidos`}
           </div>
 
           {matches.length === 0 ? (
-            <div className="px-4 py-3.5 text-xs bv-muted-text">
+            <div className="px-4 py-3.5 text-xs tt-muted-text">
               Nenhum destino encontrado com &ldquo;{queryValue.trim()}&rdquo;. Tente outro nome ou
               limpe a busca para ver todos os {options.length} destinos.
             </div>
@@ -274,13 +274,13 @@ export function DestinationSearchBar({
                       onClick={() => handleSelect(opt)}
                       className={`flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 text-left transition-colors ${
                         isActiveHighlight
-                          ? "bv-tint-accent text-bv-primary"
-                          : "bg-bv-surface text-bv-primary hover:bg-bv-bg"
+                          ? "tt-tint-accent text-tt-primary"
+                          : "bg-tt-surface text-tt-primary hover:bg-tt-bg"
                       }`}
                     >
                       <div className="flex min-w-0 items-start gap-2.5">
                         <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-bv-accent"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-tt-accent"
                           aria-hidden="true"
                         />
                         <div className="min-w-0">
@@ -289,18 +289,18 @@ export function DestinationSearchBar({
                               {opt.name} - {opt.state}
                             </span>
                             {isCurrent && (
-                              <span className="rounded-full bv-tint-gold px-2 py-0.5 text-[10px] font-bold text-bv-primary">
+                              <span className="rounded-full tt-tint-gold px-2 py-0.5 text-[10px] font-bold text-tt-primary">
                                 Atual
                               </span>
                             )}
                           </div>
-                          <p className="truncate text-[11px] font-medium bv-muted-text">
+                          <p className="truncate text-[11px] font-medium tt-muted-text">
                             {opt.stateName} · {biome.badgeLabel}
                           </p>
                         </div>
                       </div>
                       <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0 text-bv-accent"
+                        className="h-3.5 w-3.5 shrink-0 text-tt-accent"
                         aria-hidden="true"
                       />
                     </button>

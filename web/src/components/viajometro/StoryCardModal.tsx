@@ -135,10 +135,10 @@ export function StoryCardModal({
     setDownloading(true);
     try {
       const rootStyles = getComputedStyle(document.documentElement);
-      const cPrimary = rootStyles.getPropertyValue("--bv-primary").trim() || "#182230";
-      const cAccent = rootStyles.getPropertyValue("--bv-accent").trim() || "#0f766e";
-      const cSurface = rootStyles.getPropertyValue("--bv-surface").trim() || "#ffffff";
-      const cBg = rootStyles.getPropertyValue("--bv-bg").trim() || "#f6f7f9";
+      const cPrimary = rootStyles.getPropertyValue("--tt-primary").trim() || "#182230";
+      const cAccent = rootStyles.getPropertyValue("--tt-accent").trim() || "#0f766e";
+      const cSurface = rootStyles.getPropertyValue("--tt-surface").trim() || "#ffffff";
+      const cBg = rootStyles.getPropertyValue("--tt-bg").trim() || "#f6f7f9";
 
       const ratingColor = podium.canvasColor;
 
@@ -296,16 +296,16 @@ export function StoryCardModal({
       aria-modal="true"
       aria-labelledby="story-card-title"
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border bv-border-subtle bg-bv-surface p-5 shadow-2xl sm:p-6">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border tt-border-subtle bg-tt-surface p-5 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-bv-accent">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-tt-accent">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Formato Stories (9:16)
             </p>
             <h3
               id="story-card-title"
-              className="mt-1 text-lg font-bold text-bv-primary sm:text-xl"
+              className="mt-1 text-lg font-bold text-tt-primary sm:text-xl"
             >
               Card do Meu Roteiro — {city.name}
             </h3>
@@ -314,7 +314,7 @@ export function StoryCardModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar prévia do card"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border bv-border-subtle text-bv-primary transition-colors hover:bg-bv-bg"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border tt-border-subtle text-tt-primary transition-colors hover:bg-tt-bg"
           >
             <X className="h-4 w-4" />
           </button>
@@ -327,12 +327,12 @@ export function StoryCardModal({
               className="flex aspect-[9/16] flex-col justify-between rounded-[28px] p-3 shadow-lg"
               style={{
                 background:
-                  "linear-gradient(155deg, var(--bv-primary) 0%, var(--bv-accent) 100%)",
+                  "linear-gradient(155deg, var(--tt-primary) 0%, var(--tt-accent) 100%)",
               }}
             >
-              <div className="flex h-full flex-col justify-between gap-2 overflow-hidden rounded-[20px] bg-bv-surface p-3.5 text-bv-primary">
+              <div className="flex h-full flex-col justify-between gap-2 overflow-hidden rounded-[20px] bg-tt-surface p-3.5 text-tt-primary">
                 <div>
-                  <div className="flex items-center justify-between gap-1 border-b bv-border-subtle pb-1.5">
+                  <div className="flex items-center justify-between gap-1 border-b tt-border-subtle pb-1.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/viajometro/logo-tuctour-horizontal.png"
@@ -341,14 +341,14 @@ export function StoryCardModal({
                     />
                     <ViajometroBrandMark size="sm" variant="light" />
                   </div>
-                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-bv-bg px-2 py-0.5 text-[9px] font-semibold">
-                    <BiomeIcon iconName={biome.iconName} className="h-2.5 w-2.5 text-bv-accent" />
+                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-tt-bg px-2 py-0.5 text-[9px] font-semibold">
+                    <BiomeIcon iconName={biome.iconName} className="h-2.5 w-2.5 text-tt-accent" />
                     {biome.badgeLabel}
                   </span>
                   <h4 className="mt-1.5 text-base leading-tight font-extrabold">
                     {city.name}
                   </h4>
-                  <p className="text-[10px] font-semibold text-bv-accent">
+                  <p className="text-[10px] font-semibold text-tt-accent">
                     {city.state} · {periodLabel}
                   </p>
 
@@ -360,26 +360,26 @@ export function StoryCardModal({
                   </div>
 
                   <div className="mt-2 space-y-1 text-[10px] leading-snug">
-                    <div className="rounded-lg bg-bv-bg px-2 py-1">
+                    <div className="rounded-lg bg-tt-bg px-2 py-1">
                       <span className="font-bold">Clima: </span>
                       {record.tempMinC}°–{record.tempMaxC}°C · {record.rainfallMm}mm
                     </div>
-                    <div className="rounded-lg bg-bv-bg px-2 py-1">
+                    <div className="rounded-lg bg-tt-bg px-2 py-1">
                       <span className="font-bold">{biome.metricLabel}: </span>
                       <span className="line-clamp-2">{record.biomeConditionLabel}</span>
                     </div>
-                    <div className="rounded-lg bg-bv-bg px-2 py-1">
+                    <div className="rounded-lg bg-tt-bg px-2 py-1">
                       <span className="font-bold">Custo: </span>
                       {PRICE_LABELS[record.priceLevel]}
                     </div>
                   </div>
                 </div>
 
-                <div className="border-t bv-border-subtle pt-1.5">
-                  <p className="truncate text-[9px] font-semibold bv-muted-text">
+                <div className="border-t tt-border-subtle pt-1.5">
+                  <p className="truncate text-[9px] font-semibold tt-muted-text">
                     Onde ficar: {city.neighborhoods[0]?.name}
                   </p>
-                  <p className="mt-0.5 text-[8px] bv-muted-text">
+                  <p className="mt-0.5 text-[8px] tt-muted-text">
                     Dados climáticos reais · TucTour
                   </p>
                 </div>
@@ -389,9 +389,9 @@ export function StoryCardModal({
 
           {/* Ações */}
           <div className="flex flex-col justify-between space-y-4">
-            <div className="rounded-2xl bg-bv-bg p-4 text-sm text-bv-primary">
+            <div className="rounded-2xl bg-tt-bg p-4 text-sm text-tt-primary">
               <p className="font-semibold">Pronto para postar ou mandar no grupo da viagem</p>
-              <p className="mt-1.5 text-xs leading-relaxed bv-muted-text">
+              <p className="mt-1.5 text-xs leading-relaxed tt-muted-text">
                 A imagem é gerada na hora em alta definição (1080×1920px, proporção 9:16) já com o
                 veredito climático de <strong>{periodLabel}</strong>, bioma e dicas principais de{" "}
                 <strong>{city.name}</strong>.
@@ -403,7 +403,7 @@ export function StoryCardModal({
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={downloading}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-bv-primary px-4 py-3 text-sm font-bold text-bv-surface transition-opacity hover:opacity-95 disabled:opacity-60"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-tt-primary px-4 py-3 text-sm font-bold text-tt-surface transition-opacity hover:opacity-95 disabled:opacity-60"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {downloading
@@ -414,11 +414,11 @@ export function StoryCardModal({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border bv-border-subtle bg-bv-surface px-4 py-2.5 text-sm font-semibold text-bv-primary transition-colors hover:bg-bv-bg"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border tt-border-subtle bg-tt-surface px-4 py-2.5 text-sm font-semibold text-tt-primary transition-colors hover:bg-tt-bg"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-bv-success" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-tt-success" aria-hidden="true" />
                     Resumo copiado para colar no WhatsApp!
                   </>
                 ) : (
@@ -430,7 +430,7 @@ export function StoryCardModal({
               </button>
             </div>
 
-            <p className="flex items-center gap-1.5 text-xs bv-muted-text">
+            <p className="flex items-center gap-1.5 text-xs tt-muted-text">
               <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Dica: envie no grupo da família ou dos amigos para decidir a data juntos.
             </p>

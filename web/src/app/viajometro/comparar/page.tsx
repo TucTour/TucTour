@@ -15,7 +15,7 @@ export default function ViajometroComparePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-bv-bg px-4 py-12 text-center text-sm font-bold text-bv-primary">
+        <div className="min-h-screen bg-tt-bg px-4 py-12 text-center text-sm font-bold text-tt-primary">
           Preparando Duelo de Destinos 1×1...
         </div>
       }

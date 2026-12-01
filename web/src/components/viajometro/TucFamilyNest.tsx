@@ -334,13 +334,13 @@ export function TucFamilyNest({
       data-tuc-family-nest="true"
       data-travelers={travelersCount}
       data-couple-affection={isPairTogether ? "true" : "false"}
-      className="relative overflow-hidden rounded-xl border bv-border-toucan bg-bv-surface/95 px-3 pt-2.5 pb-2 shadow-2xs"
+      className="relative overflow-hidden rounded-xl border tt-border-toucan bg-tt-surface/95 px-3 pt-2.5 pb-2 shadow-2xs"
     >
       <div className="relative flex min-h-[76px] items-end justify-center">
         {/* Linha sutil do galho acolhedor */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 bottom-1 left-4 h-1 rounded-full bg-gradient-to-r from-transparent via-bv-gold/45 to-transparent"
+          className="pointer-events-none absolute right-4 bottom-1 left-4 h-1 rounded-full bg-gradient-to-r from-transparent via-tt-gold/45 to-transparent"
         />
 
         <div
@@ -410,7 +410,7 @@ export function TucFamilyNest({
                     : "Chamar o Tuc para pousar perto da Tuca"
                 }
                 style={getFlightWrapperStyle("tuca", false)}
-                className="relative z-10 -ml-4 flex shrink-0 cursor-pointer items-end focus-visible:outline-2 focus-visible:outline-bv-toucan"
+                className="relative z-10 -ml-4 flex shrink-0 cursor-pointer items-end focus-visible:outline-2 focus-visible:outline-tt-toucan"
               >
                 <div style={{ transform: "scaleX(-1)" }}>
                   <TucAnimatedRig
@@ -446,7 +446,7 @@ export function TucFamilyNest({
             <span
               data-extra-chicks={extraCount}
               title={`+${extraCount} integrante(s) no grupo`}
-              className={`ml-1.5 mb-2 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border bv-border-toucan bv-tint-toucan px-1.5 text-[11px] font-black text-bv-toucan-deep shadow-2xs transition-transform duration-300 ${
+              className={`ml-1.5 mb-2 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border tt-border-toucan tt-tint-toucan px-1.5 text-[11px] font-black text-tt-toucan-deep shadow-2xs transition-transform duration-300 ${
                 arrival?.slot === "extra" ? "-translate-y-2 scale-110" : ""
               }`}
             >
@@ -456,7 +456,7 @@ export function TucFamilyNest({
         </div>
       </div>
 
-      <p className="mt-1 text-center text-[10px] leading-tight font-bold text-bv-primary/80">
+      <p className="mt-1 text-center text-[10px] leading-tight font-bold text-tt-primary/80">
         {captionText}
       </p>
     </div>

@@ -638,17 +638,17 @@ export function CityDestinationView({
         setActiveCityTucTarget((id as CityTucTargetId | null) ?? "city-calendar");
       }}
     >
-      <div className="min-h-screen overflow-x-clip bg-bv-bg text-bv-primary">
+      <div className="min-h-screen overflow-x-clip bg-tt-bg text-tt-primary">
       {/* CABEÇALHO ENXUTO — FOCO TOTAL NA CIDADE + TROCA RÁPIDA DE DESTINO */}
-      <header className="sticky top-0 z-30 border-b bv-border-subtle bg-bv-surface/94 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b tt-border-subtle bg-tt-surface/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6 sm:py-3">
           <div className="flex shrink-0 items-center gap-3">
             <BrandLogoSlot href="/" />
             <Link
               href="/"
-              className="hidden items-center gap-1 rounded-full border bv-border-subtle bg-bv-bg px-3 py-1.5 text-xs font-bold text-bv-primary transition-colors hover:bv-border-accent lg:inline-flex"
+              className="hidden items-center gap-1 rounded-full border tt-border-subtle bg-tt-bg px-3 py-1.5 text-xs font-bold text-tt-primary transition-colors hover:tt-border-accent lg:inline-flex"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
               Explorar outros destinos
             </Link>
           </div>
@@ -671,7 +671,7 @@ export function CityDestinationView({
               className={`hidden min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors sm:inline-flex ${
                 headerCopied
                   ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                  : "bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                  : "tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
               }`}
             >
               {headerCopied ? (
@@ -681,7 +681,7 @@ export function CityDestinationView({
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
                   <span>Copiar link</span>
                 </>
               )}
@@ -690,7 +690,7 @@ export function CityDestinationView({
             <button
               type="button"
               onClick={scrollToPdfSection}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-bv-primary px-3.5 py-1.5 text-[11px] font-bold text-[#E6D2A4] shadow-2xs transition-opacity hover:opacity-95 sm:min-h-9 sm:px-4 sm:text-xs"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-tt-primary px-3.5 py-1.5 text-[11px] font-bold text-[#E6D2A4] shadow-2xs transition-opacity hover:opacity-95 sm:min-h-9 sm:px-4 sm:text-xs"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Baixar PDF</span>
@@ -704,7 +704,7 @@ export function CityDestinationView({
         <div className="space-y-2.5 md:hidden">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-bv-accent hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-tt-accent hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Voltar para todos os destinos
@@ -738,8 +738,8 @@ export function CityDestinationView({
             <div className="relative z-10 flex min-h-[380px] flex-col justify-between p-5 text-white sm:min-h-[430px] sm:p-9">
               {/* Topo: Selo Ambiental + Duração + Antecedência */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3.5 py-1 text-xs font-extrabold text-bv-primary shadow-xs">
-                  <BiomeIcon iconName={biome.iconName} className="h-3.5 w-3.5 text-bv-accent" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3.5 py-1 text-xs font-extrabold text-tt-primary shadow-xs">
+                  <BiomeIcon iconName={biome.iconName} className="h-3.5 w-3.5 text-tt-accent" />
                   {envSeal}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#011E69]/80 px-3 py-1 text-xs font-bold text-white shadow-xs backdrop-blur-md">
@@ -757,7 +757,7 @@ export function CityDestinationView({
                 <div className="max-w-3xl">
                   <h1 className="text-2xl leading-[1.12] font-black tracking-tight text-white sm:text-5xl">
                     Quando ir para {city.name}?{" "}
-                    <span className="bv-brand-serif block text-[#E6D2A4] sm:inline">
+                    <span className="tt-brand-serif block text-[#E6D2A4] sm:inline">
                       Viajômetro &amp; Melhores Datas
                     </span>
                   </h1>
@@ -783,7 +783,7 @@ export function CityDestinationView({
                           {shortcut.hint}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-xl bg-white/92 px-2.5 py-1 text-xs font-black text-bv-primary">
+                      <span className="shrink-0 rounded-xl bg-white/92 px-2.5 py-1 text-xs font-black text-tt-primary">
                         {shortcut.monthLabel}
                       </span>
                     </button>
@@ -797,13 +797,13 @@ export function CityDestinationView({
         {/* BARRA DE PERSONALIZAÇÃO (recolhível no mobile para leitura ágil) */}
         <section
           aria-label="Personalizar recomendação para seu perfil"
-          className="rounded-3xl border bv-border-subtle bg-bv-surface p-4 shadow-xs sm:p-5"
+          className="rounded-3xl border tt-border-subtle bg-tt-surface p-4 shadow-xs sm:p-5"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-bv-accent" aria-hidden="true" />
-                <span className="text-xs font-extrabold uppercase tracking-wide text-bv-primary">
+                <SlidersHorizontal className="h-4 w-4 text-tt-accent" aria-hidden="true" />
+                <span className="text-xs font-extrabold uppercase tracking-wide text-tt-primary">
                   Personalizar para seu perfil
                 </span>
               </div>
@@ -812,7 +812,7 @@ export function CityDestinationView({
                 type="button"
                 onClick={() => setMobilePrefsOpen((prev) => !prev)}
                 aria-expanded={mobilePrefsOpen}
-                className="inline-flex min-h-8 items-center gap-1 rounded-full border bv-border-subtle bg-bv-bg px-3 py-1 text-[11px] font-bold text-bv-primary md:hidden"
+                className="inline-flex min-h-8 items-center gap-1 rounded-full border tt-border-subtle bg-tt-bg px-3 py-1 text-[11px] font-bold text-tt-primary md:hidden"
               >
                 {mobilePrefsOpen ? "Ocultar" : "Ajustar"}
                 {mobilePrefsOpen ? (
@@ -826,7 +826,7 @@ export function CityDestinationView({
             <div className="flex flex-wrap items-center gap-2 lg:self-auto">
               <Link
                 href={buildDuelHref()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border bv-border-toucan bv-tint-toucan px-3.5 py-1.5 text-xs font-extrabold text-bv-toucan-deep transition-colors hover:bg-bv-toucan-deep hover:text-white"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border tt-border-toucan tt-tint-toucan px-3.5 py-1.5 text-xs font-extrabold text-tt-toucan-deep transition-colors hover:bg-tt-toucan-deep hover:text-white"
               >
                 <Swords className="h-3.5 w-3.5" aria-hidden="true" />
                 Duelo 1×1
@@ -839,7 +839,7 @@ export function CityDestinationView({
                   year: pdfSnapshot.selectedYear,
                   adults: travelersCount,
                 })}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border bv-border-accent bv-tint-accent px-3.5 py-1.5 text-xs font-bold text-bv-accent transition-colors hover:bg-bv-accent hover:text-white"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border tt-border-accent tt-tint-accent px-3.5 py-1.5 text-xs font-bold text-tt-accent transition-colors hover:bg-tt-accent hover:text-white"
               >
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 Abrir roteiro completo com guia credenciado
@@ -848,12 +848,12 @@ export function CityDestinationView({
           </div>
 
           <div
-            className={`mt-3 space-y-2.5 border-t bv-border-subtle pt-3 ${
+            className={`mt-3 space-y-2.5 border-t tt-border-subtle pt-3 ${
               mobilePrefsOpen ? "block" : "hidden md:block"
             }`}
           >
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-extrabold bv-muted-text">
+              <span className="mr-1 text-[11px] font-extrabold tt-muted-text">
                 Quem vai:
               </span>
               <button
@@ -861,8 +861,8 @@ export function CityDestinationView({
                 onClick={() => handleChangeCompanion("todos")}
                 className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                   personalFilters.companion === "todos"
-                    ? "bg-bv-accent text-white"
-                    : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                    ? "bg-tt-accent text-white"
+                    : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                 }`}
               >
                 ✨ Qualquer
@@ -874,8 +874,8 @@ export function CityDestinationView({
                   onClick={() => handleChangeCompanion(opt.id)}
                   className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     personalFilters.companion === opt.id
-                      ? "bg-bv-accent text-white"
-                      : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                      ? "bg-tt-accent text-white"
+                      : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                   }`}
                 >
                   {opt.emoji} {opt.label}
@@ -884,7 +884,7 @@ export function CityDestinationView({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-extrabold bv-muted-text">
+              <span className="mr-1 text-[11px] font-extrabold tt-muted-text">
                 Orçamento:
               </span>
               <button
@@ -894,8 +894,8 @@ export function CityDestinationView({
                 }
                 className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                   personalFilters.budget === "todos"
-                    ? "bg-bv-primary text-white"
-                    : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                    ? "bg-tt-primary text-white"
+                    : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                 }`}
               >
                 ✨ Todos
@@ -909,17 +909,17 @@ export function CityDestinationView({
                   }
                   className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     personalFilters.budget === opt.id
-                      ? "bg-bv-primary text-white"
-                      : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                      ? "bg-tt-primary text-white"
+                      : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                   }`}
                 >
                   {opt.emoji} {opt.label}
                 </button>
               ))}
 
-              <span className="mx-1 hidden h-4 w-[1px] bg-bv-primary/15 sm:inline-block" />
+              <span className="mx-1 hidden h-4 w-[1px] bg-tt-primary/15 sm:inline-block" />
 
-              <span className="mr-1 text-[11px] font-extrabold bv-muted-text">
+              <span className="mr-1 text-[11px] font-extrabold tt-muted-text">
                 Conforto:
               </span>
               <button
@@ -929,8 +929,8 @@ export function CityDestinationView({
                 }
                 className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                   (personalFilters.comfort ?? "todos") === "todos"
-                    ? "bg-bv-accent text-white"
-                    : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                    ? "bg-tt-accent text-white"
+                    : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                 }`}
               >
                 ✨ Livre
@@ -944,8 +944,8 @@ export function CityDestinationView({
                   }
                   className={`min-h-10 rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                     personalFilters.comfort === opt.id
-                      ? "bg-bv-accent text-white"
-                      : "border bv-border-subtle bg-bv-bg text-bv-primary hover:bv-border-accent"
+                      ? "bg-tt-accent text-white"
+                      : "border tt-border-subtle bg-tt-bg text-tt-primary hover:tt-border-accent"
                   }`}
                 >
                   {opt.emoji} {opt.label}
@@ -1040,22 +1040,22 @@ export function CityDestinationView({
         {selectedStartIso !== null && (
           <section
             aria-labelledby="mapa-anual-heading"
-            className="rounded-3xl border bv-border-subtle bg-bv-surface p-5 shadow-xs sm:p-6"
+            className="rounded-3xl border tt-border-subtle bg-tt-surface p-5 shadow-xs sm:p-6"
           >
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-bv-accent">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-tt-accent">
                   <CalendarRange className="h-3.5 w-3.5" aria-hidden="true" />
                   Visão rápida do ano inteiro
                 </span>
                 <h2
                   id="mapa-anual-heading"
-                  className="mt-0.5 text-lg font-extrabold text-bv-primary sm:text-xl"
+                  className="mt-0.5 text-lg font-extrabold text-tt-primary sm:text-xl"
                 >
                   Pule direto para qualquer mês em {city.name}
                 </h2>
               </div>
-              <p className="text-xs bv-muted-text">
+              <p className="text-xs tt-muted-text">
                 Toque no mês para ver o calendário dia a dia acima
               </p>
             </div>
@@ -1078,7 +1078,7 @@ export function CityDestinationView({
                     type="button"
                     onClick={() => jumpToMonth(targetYear, m.month, true)}
                     className={`flex flex-col items-start rounded-2xl border p-3 text-left transition-all ${podium.pillOutlineClass} ${
-                      isSelected ? "ring-2 ring-bv-primary ring-offset-2" : ""
+                      isSelected ? "ring-2 ring-tt-primary ring-offset-2" : ""
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-1">
@@ -1104,13 +1104,13 @@ export function CityDestinationView({
         {city.photoHighlights.length > 0 && (
           <section
             aria-labelledby="fotos-heading"
-            className="rounded-3xl border bv-border-subtle bg-bv-surface p-5 shadow-xs sm:p-6"
+            className="rounded-3xl border tt-border-subtle bg-tt-surface p-5 shadow-xs sm:p-6"
           >
             <div className="flex items-center gap-2">
-              <Camera className="h-4 w-4 text-bv-accent" aria-hidden="true" />
+              <Camera className="h-4 w-4 text-tt-accent" aria-hidden="true" />
               <h2
                 id="fotos-heading"
-                className="text-lg font-extrabold text-bv-primary sm:text-xl"
+                className="text-lg font-extrabold text-tt-primary sm:text-xl"
               >
                 Melhores horários de luz e foto em {city.name}
               </h2>
@@ -1119,13 +1119,13 @@ export function CityDestinationView({
               {city.photoHighlights.map((spot) => (
                 <div
                   key={spot.name}
-                  className="rounded-2xl border bv-border-subtle bg-bv-bg p-3.5 text-xs"
+                  className="rounded-2xl border tt-border-subtle bg-tt-bg p-3.5 text-xs"
                 >
-                  <p className="font-extrabold text-bv-primary">{spot.name}</p>
-                  <p className="mt-1 font-bold text-bv-accent">
+                  <p className="font-extrabold text-tt-primary">{spot.name}</p>
+                  <p className="mt-1 font-bold text-tt-accent">
                     ☀️ {spot.idealTimeWindow}
                   </p>
-                  <p className="mt-1 leading-relaxed bv-muted-text">
+                  <p className="mt-1 leading-relaxed tt-muted-text">
                     {spot.framingTip}
                   </p>
                 </div>
@@ -1148,32 +1148,32 @@ export function CityDestinationView({
       </main>
 
       {/* RODAPÉ LEVE COM MARCA OFICIAL */}
-      <footer className="mt-12 border-t bv-border-subtle bg-bv-surface">
+      <footer className="mt-12 border-t tt-border-subtle bg-tt-surface">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 pt-7 pb-24 text-center sm:flex-row sm:px-6 sm:text-left lg:py-7">
           <div className="flex flex-col items-center gap-1.5 sm:items-start">
             <BrandLogoSlot href="/" />
-            <p className="text-xs bv-muted-text">
+            <p className="text-xs tt-muted-text">
               {city.name} ({city.state}) · {city.climateReference} Links de reserva direcionam para
               parceiros oficiais sem custo extra.
             </p>
             <div className="mt-1 flex flex-wrap items-center justify-center gap-3 text-xs font-bold sm:justify-start">
               <Link
                 href="/conheca-o-tuc"
-                className="text-bv-toucan-deep transition-colors hover:underline"
+                className="text-tt-toucan-deep transition-colors hover:underline"
               >
                 Conheça o Tuc
               </Link>
               <span className="opacity-30" aria-hidden="true">•</span>
               <Link
                 href="/privacidade"
-                className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+                className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
               >
                 Política de Privacidade
               </Link>
               <span className="opacity-30" aria-hidden="true">•</span>
               <Link
                 href="/termos"
-                className="bv-muted-text transition-colors hover:text-bv-primary hover:underline"
+                className="tt-muted-text transition-colors hover:text-tt-primary hover:underline"
               >
                 Termos de Uso
               </Link>
@@ -1181,9 +1181,9 @@ export function CityDestinationView({
           </div>
           <Link
             href="/"
-            className="inline-flex min-h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border bv-border-subtle bg-bv-bg px-4 py-1.5 text-xs font-bold text-bv-primary hover:bv-border-accent"
+            className="inline-flex min-h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border tt-border-subtle bg-tt-bg px-4 py-1.5 text-xs font-bold text-tt-primary hover:tt-border-accent"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-bv-accent" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 text-tt-accent" aria-hidden="true" />
             Explorar outros destinos
           </Link>
         </div>
@@ -1192,7 +1192,7 @@ export function CityDestinationView({
       {/* BARRA FIXA DE RESUMO RÁPIDO NO CELULAR */}
       <div
         aria-label="Resumo rápido da viagem no celular"
-        className="fixed inset-x-0 bottom-0 z-30 border-t bv-border-subtle bg-bv-surface/96 px-3.5 py-2 shadow-[0_-4px_20px_rgba(1,30,105,0.10)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t tt-border-subtle bg-tt-surface/96 px-3.5 py-2 shadow-[0_-4px_20px_rgba(1,30,105,0.10)] backdrop-blur-md lg:hidden"
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2.5">
           <button
@@ -1209,7 +1209,7 @@ export function CityDestinationView({
             >
               {mobileStickyPodium.medal} {pdfSnapshot.tripScore}
             </span>
-            <span className="truncate text-xs font-bold text-bv-primary tabular-nums whitespace-nowrap">
+            <span className="truncate text-xs font-bold text-tt-primary tabular-nums whitespace-nowrap">
               {pdfSnapshot.nightsCount + 1} dias · ~R${"\u00A0"}
               {mobileStickyBudget.totalBRL.toLocaleString("pt-BR")}
             </span>
@@ -1218,7 +1218,7 @@ export function CityDestinationView({
           <button
             type="button"
             onClick={scrollToPdfSection}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-bv-primary px-3.5 text-xs font-extrabold text-[#E6D2A4] shadow-2xs transition-opacity hover:opacity-95"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-tt-primary px-3.5 text-xs font-extrabold text-[#E6D2A4] shadow-2xs transition-opacity hover:opacity-95"
           >
             <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Baixar PDF</span>

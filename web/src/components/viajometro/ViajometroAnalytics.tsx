@@ -104,7 +104,7 @@ export function ViajometroAnalytics() {
             src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
             strategy="afterInteractive"
           />
-          <Script id="bv-ga4" strategy="afterInteractive">
+          <Script id="tt-ga4" strategy="afterInteractive">
             {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
@@ -115,7 +115,7 @@ gtag('config', '${ga4Id}', { anonymize_ip: true });`}
       )}
 
       {shouldLoadScripts && clarityValid && (
-        <Script id="bv-clarity" strategy="afterInteractive">
+        <Script id="tt-clarity" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -127,14 +127,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       {shouldShowBanner && (
         <aside
           aria-label="Aviso de cookies de medição"
-          className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-4xl rounded-2xl border bv-border-subtle bg-bv-surface p-4 text-bv-primary shadow-xl sm:inset-x-6 lg:bottom-4 sm:p-5"
+          className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-4xl rounded-2xl border tt-border-subtle bg-tt-surface p-4 text-tt-primary shadow-xl sm:inset-x-6 lg:bottom-4 sm:p-5"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-relaxed bv-muted-text sm:text-sm">
+            <p className="text-xs leading-relaxed tt-muted-text sm:text-sm">
               Usamos cookies de medição para entender o uso do site e melhorar o Viajômetro.{" "}
               <Link
                 href="/privacidade"
-                className="font-bold text-bv-primary underline hover:text-bv-accent"
+                className="font-bold text-tt-primary underline hover:text-tt-accent"
               >
                 Saiba mais
               </Link>
@@ -144,14 +144,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
               <button
                 type="button"
                 onClick={() => saveConsent("denied")}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border bv-border-subtle bg-bv-bg px-4 py-2 text-xs font-bold text-bv-primary transition-colors hover:bv-border-accent sm:flex-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border tt-border-subtle bg-tt-bg px-4 py-2 text-xs font-bold text-tt-primary transition-colors hover:tt-border-accent sm:flex-none"
               >
                 Recusar
               </button>
               <button
                 type="button"
                 onClick={() => saveConsent("granted")}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-bv-primary px-4 py-2 text-xs font-extrabold text-white shadow-2xs transition-opacity hover:opacity-95 sm:flex-none"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-tt-primary px-4 py-2 text-xs font-extrabold text-white shadow-2xs transition-opacity hover:opacity-95 sm:flex-none"
               >
                 Aceitar
               </button>
