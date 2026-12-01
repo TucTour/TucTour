@@ -24,6 +24,7 @@ npm ci
 npm run check    # eslint . && tsc --noEmit && vitest run
 npm run build
 npm run e2e      # Playwright smoke (build + next start na porta 3100)
+# jornada lead -> PDF precisa da API + Postgres no ar: E2E_API=1 API_URL=http://localhost:8000 npm run e2e
 ```
 
 Instalar o hook uma vez por clone: `pre-commit install` (config em `.pre-commit-config.yaml`).
