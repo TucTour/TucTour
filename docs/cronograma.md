@@ -21,7 +21,7 @@ O roadmap trabalha em etapas porque não há data fixa. Estimativa de esforço e
 | 5 | Conteúdo real, e2e, infraestrutura | #43, #42, #44 | #42 (jornada do lead) em PR; #43 e #44 faltam |
 | UX | Fluxo da home, página da cidade, modal do PDF | #26, #33, #34, #35 | por último (decisão de 01/12) |
 
-Esforço restante do MVP: aproximadamente **12 h de código** (UX ~4,5 h; #52 1 h; #43 2 h; #44 1 h; demais em PR). Em calendário isso depende do ritmo, de revisão e dos bloqueios abaixo; sem os bloqueios, o código fecha em poucas semanas.
+Esforço restante do MVP: aproximadamente **8,5 h de código** (UX 4,5 h; #52 1 h; #43 2 h; #44 1 h; o resto já está em PR). Em calendário isso depende do ritmo, de revisão e dos bloqueios abaixo; sem os bloqueios, o código fecha em poucas semanas.
 
 ## Dependências externas (não são código)
 
