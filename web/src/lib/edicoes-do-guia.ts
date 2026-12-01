@@ -15,6 +15,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
+import { ehEdicoesDoGuia, lerJson } from "@/lib/armazenamento";
 import type { Guia, MidiaDaGaleria, Passeio } from "@/lib/guias-demo";
 
 export type EdicaoDePasseio = {
@@ -51,7 +52,7 @@ export type EdicoesDoGuia = {
 
 export type ResultadoDoSalvamento = { ok: true } | { ok: false; erro: string };
 
-const PREFIXO = "tuctour:edicoes:";
+const PREFIXO = "tuctour:edicoes:v1:";
 const EDICOES_VAZIAS: EdicoesDoGuia = Object.freeze({});
 const ouvintes = new Set<() => void>();
 
@@ -84,13 +85,7 @@ function lerTextoSalvo(handle: string): string {
 }
 
 function interpretar(texto: string): EdicoesDoGuia {
-  if (!texto) return EDICOES_VAZIAS;
-  try {
-    const lido = JSON.parse(texto) as EdicoesDoGuia;
-    return lido && typeof lido === "object" ? lido : EDICOES_VAZIAS;
-  } catch {
-    return EDICOES_VAZIAS;
-  }
+  return lerJson(texto, ehEdicoesDoGuia) ?? EDICOES_VAZIAS;
 }
 
 /** Lê as edições salvas do guia (atualiza a tela sozinha quando algo muda). */

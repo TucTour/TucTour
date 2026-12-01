@@ -14,6 +14,7 @@ import { horarioEmMinutos } from "@/lib/calendario";
 import { perfilOperacionalDoGuia } from "@/lib/contatos-demo";
 import { converterTextoEmData, hojeEmTexto, somarDiasIso } from "@/lib/datas";
 import type { EdicoesDoGuia } from "@/lib/edicoes-do-guia";
+import { ehReserva, lerJson } from "@/lib/armazenamento";
 import type { Guia, Passeio } from "@/lib/guias-demo";
 import { calcularDivisaoDoDia, formatarMoeda } from "@/lib/precos";
 import { descobrirTemporada, NOMES_DAS_TEMPORADAS, type Temporada } from "@/lib/temporadas";
@@ -152,7 +153,7 @@ export function montarCobrancaExpress(
 
 /* ---------------- Extrato dos 8% ---------------- */
 
-const PREFIXO_DAS_RESERVAS = "tuctour:reserva:";
+const PREFIXO_DAS_RESERVAS = "tuctour:reserva:v1:";
 
 function assinarArmazenamento(aoMudar: () => void) {
   window.addEventListener("storage", aoMudar);
@@ -167,10 +168,7 @@ function lerResumoDasComissoes(guiaId: string): string {
     for (let posicao = 0; posicao < window.localStorage.length; posicao++) {
       const chave = window.localStorage.key(posicao);
       if (!chave || !chave.startsWith(PREFIXO_DAS_RESERVAS)) continue;
-      const lida = JSON.parse(window.localStorage.getItem(chave) ?? "null") as {
-        anfitriaoId?: string | null;
-        valorComissaoAnfitriao?: number;
-      } | null;
+      const lida = lerJson(window.localStorage.getItem(chave) ?? "", ehReserva);
       if (lida && lida.anfitriaoId === guiaId) {
         quantidade += 1;
         centavos += Math.round((lida.valorComissaoAnfitriao ?? 0) * 100);
