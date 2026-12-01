@@ -67,6 +67,6 @@ export function gerarJsonLdCityHub(city: CityMasterConfigBase, canonicalPath: st
   return { touristDestination, breadcrumbList, aggregateOffer, faqPage };
 }
 
-export function serializarJsonLd(objeto: Record<string, unknown>): string {
+export function serializarJsonLd(objeto: unknown): string {
   return JSON.stringify(objeto).replace(/</g, '\\u003c');
 }
