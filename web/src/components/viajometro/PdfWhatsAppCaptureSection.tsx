@@ -1,5 +1,6 @@
 "use client";
 
+import { ApiError, postLead, type LeadInput } from "@/api/client";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
@@ -256,11 +257,10 @@ export function PdfWhatsAppCaptureSection({
       const pdfInput = buildPdfPayload(cleanName);
       const { filename } = downloadViajometroItineraryPdf(pdfInput);
 
-      const leadBody = {
+      const leadBody: LeadInput = {
         nome: cleanName,
         whatsapp: digitsOnly,
         lgpd_opt_in: true,
-        cidade: city.name,
         cidade_slug: city.slug,
         data_checkin: resolvedWindow.checkIn,
         data_checkout: resolvedWindow.checkOut,
@@ -271,13 +271,10 @@ export function PdfWhatsAppCaptureSection({
       };
 
       try {
-        await fetch("/viajometro/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(leadBody),
-        });
-      } catch {
-        // Persistência não bloqueia a entrega imediata do PDF
+        await postLead(leadBody);
+      } catch (error) {
+        // O PDF já foi entregue. Só dado inválido (422) é mostrado; o resto cai no backup local abaixo.
+        if (error instanceof ApiError && error.status === 422) setErrorMessage(error.message);
       }
 
       try {
