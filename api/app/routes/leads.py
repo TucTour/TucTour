@@ -1,9 +1,7 @@
 import uuid
-from typing import Annotated
 
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import ValidationError
 
 from app.core.config import settings
 from app.core.logging import get_logger
@@ -12,7 +10,7 @@ from app.schemas.lead import LeadIn, LeadOut
 
 router = APIRouter(prefix="/v1")
 log = get_logger("leads")
-MAX_BODY_BYTES = 8 * 1024
+MAX_BODY_BYTES = 8 * 1024  # enforced by BodyLimitMiddleware (see main.py)
 limiter = RateLimiter(limit=settings.leads_per_minute)
 
 
@@ -34,30 +32,14 @@ def salvar_lead(lead: LeadIn) -> uuid.UUID:
     return uuid.UUID(str(row[0]))
 
 
-async def limited_body(request: Request) -> bytes:
-    declared = request.headers.get("content-length")
-    if declared and declared.isdigit() and int(declared) > MAX_BODY_BYTES:
-        raise HTTPException(413, "Corpo grande demais")
-    body = await request.body()
-    if len(body) > MAX_BODY_BYTES:
-        raise HTTPException(413, "Corpo grande demais")
-    return body
-
-
-@router.post("/leads", response_model=LeadOut)
-async def post_lead(
-    request: Request,
-    body: Annotated[bytes, Depends(limited_body)],
-) -> LeadOut:
+def rate_limit(request: Request) -> None:
     ip = request.client.host if request.client else "unknown"
     if not limiter.allow(ip):
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
-    try:
-        lead = LeadIn.model_validate_json(body)
-    except ValidationError as exc:
-        raise HTTPException(
-            422, exc.errors(include_url=False, include_context=False, include_input=False)
-        ) from None
+
+
+@router.post("/leads", response_model=LeadOut, dependencies=[Depends(rate_limit)])
+def post_lead(lead: LeadIn) -> LeadOut:
     if lead.website:  # honeypot hit: pretend success, store nothing
         return LeadOut(id=str(uuid.uuid4()))
     try:

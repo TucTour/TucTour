@@ -64,7 +64,10 @@ const nextConfig: NextConfig = {
   },
   // Link da Bio do guia: tuctour.com.br/@zeno abre a página interna /guia/zeno.
   async rewrites() {
+    // /api/v1/* -> FastAPI. API_URL is server-only (read at build time by Next).
+    const apiUrl = (process.env.API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
     return [
+      { source: "/api/v1/:path*", destination: `${apiUrl}/v1/:path*` },
       {
         source: "/@:handle",
         destination: "/guia/:handle",

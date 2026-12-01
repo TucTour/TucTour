@@ -1,5 +1,6 @@
 import logging
 import uuid
+from collections.abc import Iterator
 
 import psycopg
 import pytest
@@ -122,3 +123,14 @@ def test_lead_and_consent_version_are_persisted(
             (res.json()["id"],),
         ).fetchone()
     assert row == ("joao-pessoa-pb", "5583999991234", settings.consent_text_version)
+
+
+@pytest.mark.unit
+def test_streamed_body_over_8kb_is_413(client: TestClient, saved: list[LeadIn]) -> None:
+    def chunks() -> Iterator[bytes]:
+        for _ in range(10):
+            yield b" " * 1024
+
+    res = client.post("/v1/leads", content=chunks())
+    assert res.status_code == 413
+    assert saved == []
