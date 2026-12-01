@@ -1,8 +1,5 @@
-"""RLS checks against a real Postgres (needs the compose `db` service; skipped otherwise)."""
+"""RLS checks against a real Postgres (see conftest.db_url)."""
 
-import os
-import subprocess
-import sys
 import uuid
 from collections.abc import Iterator
 
@@ -12,28 +9,12 @@ from psycopg import sql
 
 pytestmark = pytest.mark.integration
 
-ADMIN_URL = os.environ.get("TEST_ADMIN_URL", "postgresql://tuctour:tuctour@localhost:5432/postgres")
-TEST_DB = "tuctour_rls_test"
-DB_URL = ADMIN_URL.rsplit("/", 1)[0] + f"/{TEST_DB}"
-
 OWNER, STRANGER = str(uuid.uuid4()), str(uuid.uuid4())
 
 
 @pytest.fixture(scope="module")
-def conn() -> Iterator[psycopg.Connection]:
-    try:
-        admin = psycopg.connect(ADMIN_URL, autocommit=True, connect_timeout=2)
-    except psycopg.OperationalError:
-        pytest.skip("Postgres not reachable")
-    with admin:
-        admin.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(TEST_DB)))
-        admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(TEST_DB)))
-    subprocess.run(
-        [sys.executable, "-m", "alembic", "upgrade", "head"],
-        check=True,
-        env={**os.environ, "DATABASE_URL": DB_URL},
-    )
-    with psycopg.connect(DB_URL, autocommit=True) as c:
+def conn(db_url: str) -> Iterator[psycopg.Connection]:
+    with psycopg.connect(db_url, autocommit=True) as c:
         owner_guia = c.execute(
             "INSERT INTO guias (user_id, handle, nome, publicado) "
             "VALUES (%s, 'dono', 'Dono', true) RETURNING id",
