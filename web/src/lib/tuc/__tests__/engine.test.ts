@@ -9,6 +9,11 @@ describe("interpret", () => {
     expect(known.sort()).toEqual(["budget", "profile", "vibes", "when"]);
   });
 
+  it("does not read a year as the budget", () => {
+    expect(interpret("praia em março de 2027").patch.budget).toBeUndefined();
+    expect(interpret("em julho de 2027 com 3500").patch.budget).toBe(3500);
+  });
+
   it("maps the suggested intents", () => {
     expect(interpret("Quero conhecer lugares próximos").patch.nearby).toBe(true);
     expect(interpret("Quero viajar gastando pouco").patch.budget).toBe(1800);

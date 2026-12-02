@@ -252,7 +252,11 @@ export function interpret(input: string): Intent {
     known.add("budget");
     heard.push("quer gastar pouco");
   }
-  const money = text.match(/(\d+(?:[.,]\d+)?)\s*mil\b/) ?? text.match(/r\$\s*(\d[\d.]*)/) ?? text.match(/\b(\d{1,2}\.\d{3}|\d{4,5})\b/);
+  // "2027" is the year of the trip, not what the traveller wants to spend.
+  const money =
+    text.match(/(\d+(?:[.,]\d+)?)\s*mil\b/) ??
+    text.match(/r\$\s*(\d[\d.]*)/) ??
+    text.match(/\b(?!20[2-3]\d\b)(\d{1,2}\.\d{3}|\d{4,5})\b/);
   if (money) {
     const mil = money[0].includes("mil");
     patch.budget = Math.round(mil ? Number(money[1].replace(",", ".")) * 1000 : Number(money[1].replace(/\./g, "")));
