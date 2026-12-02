@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { TucAnimatedRig, type TucIdleBehavior, type TucRigMode } from "@/components/viajometro/TucAnimatedRig";
+import Script from "next/script";
+import { useEffect, useRef, useState, useSyncExternalStore, type DetailedHTMLProps, type HTMLAttributes } from "react";
 import { worldById, type Scene } from "@/data/immersive/worlds";
 import { askAbout, initialTalk, say, type Chip, type Talk } from "@/lib/immersive/conversation";
 import { go } from "@/components/tuc/ui";
 import "./experience.css";
 import { Explore } from "./explore";
+import { gazeAt, type Gaze } from "./gaze";
 import { AUTO_OPEN_MS, Grove } from "./grove";
 
 const subscribe = (onChange: () => void) => {
@@ -21,18 +22,37 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 /** How long Tuc "thinks" before answering. */
 const THINK_MS = 700;
 
-const BEHAVIOR: Record<Talk["mood"], TucIdleBehavior> = {
-  greet: "wing_warmup",
-  ask: "look_at_user",
-  reveal: "happy_hop",
-  think: "scratch_beak",
+declare module "react" {
+  // eslint-disable-next-line @typescript-eslint/no-namespace -- how React types custom elements
+  namespace JSX {
+    interface IntrinsicElements {
+      "tuc-rig": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { size?: string; base?: string; shadow?: string };
+    }
+  }
+}
+
+const BEHAVIOR: Record<Talk["mood"], string> = {
+  greet: "bow",
+  ask: "calm",
+  reveal: "hop",
+  think: "peck",
 };
+
+/** Each pat gets the next trick. */
+const TRICKS = ["dance", "shake", "hover", "wing"];
+
+/** Without a pointer move for this long, he dozes off. */
+const DOZE_MS = 25_000;
 
 /** The mascot: flies when the world changes, reacts to the conversation, answers a poke. */
 function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mood"]; beat: string }) {
-  const [mode, setMode] = useState<TucRigMode>("perched");
-  const [poke, setPoke] = useState(0);
-  const [look, setLook] = useState({ x: 0, y: 0 });
+  const [mode, setMode] = useState<"perched" | "takeoff" | "flying" | "landing">("perched");
+  const [pats, setPats] = useState(0);
+  const [patted, setPatted] = useState(false);
+  const [asleep, setAsleep] = useState(false);
+  const rig = useRef<HTMLElement>(null);
+  const [gaze, setGaze] = useState<Gaze>({ facingRight: true, x: 0, y: 0 });
+  const body = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
 
   useEffect(() => {
@@ -40,34 +60,92 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
       first.current = false;
       return;
     }
-    const takeoff = setTimeout(() => setMode("flying"), 0);
-    const land = setTimeout(() => setMode("landing"), 650);
-    const rest = setTimeout(() => setMode("perched"), 1050);
-    return () => [takeoff, land, rest].forEach(clearTimeout);
+    const steps = ([["takeoff", 0], ["flying", 180], ["landing", 720], ["perched", 1180]] as const).map(([next, at]) =>
+      setTimeout(() => setMode(next), at),
+    );
+    return () => steps.forEach(clearTimeout);
   }, [env]);
 
+  // He watches the mouse, a tap, or whatever got keyboard focus.
   useEffect(() => {
-    const follow = (e: PointerEvent) =>
-      setLook({ x: Math.round((e.clientX / window.innerWidth - 0.3) * 8), y: Math.round((e.clientY / window.innerHeight - 0.5) * 6) });
-    window.addEventListener("pointermove", follow);
-    return () => window.removeEventListener("pointermove", follow);
+    let frame = 0;
+    let doze: ReturnType<typeof setTimeout>;
+    const wake = () => {
+      clearTimeout(doze);
+      setAsleep(false);
+      doze = setTimeout(() => setAsleep(true), DOZE_MS);
+    };
+    wake();
+    const lookAt = (px: number, py: number) => {
+      wake();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = body.current?.getBoundingClientRect();
+        if (box) setGaze((g) => gazeAt(px - (box.left + box.width / 2), py - (box.top + box.height * 0.35), g.facingRight));
+      });
+    };
+    const pointer = (e: PointerEvent) => lookAt(e.clientX, e.clientY);
+    const focus = (e: FocusEvent) => {
+      if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) return;
+      const r = e.target.getBoundingClientRect();
+      lookAt(r.left + r.width / 2, r.top);
+    };
+    window.addEventListener("pointermove", pointer);
+    window.addEventListener("pointerdown", pointer);
+    window.addEventListener("focusin", focus);
+    window.addEventListener("keydown", wake);
+    return () => {
+      clearTimeout(doze);
+      window.removeEventListener("keydown", wake);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", pointer);
+      window.removeEventListener("pointerdown", pointer);
+      window.removeEventListener("focusin", focus);
+    };
   }, []);
 
-  const behavior: TucIdleBehavior = poke ? "affection" : env === "explore" ? "chirp" : BEHAVIOR[mood];
+  const talking = env === "talk";
+
+  const behavior = patted
+    ? TRICKS[(pats - 1) % TRICKS.length]
+    : !talking
+      ? "chirp"
+      : asleep && mood !== "think"
+        ? "doze"
+        : BEHAVIOR[mood];
+
+  // Attributes go through the DOM: React would try to assign the element's read-only properties.
+  useEffect(() => {
+    const el = rig.current!;
+    el.setAttribute("loop", behavior === "doze" ? "6" : "0");
+    el.setAttribute("behavior", behavior); // setting it again replays it
+  }, [behavior, beat, pats]);
+  useEffect(() => {
+    const el = rig.current!;
+    el.setAttribute("mode", mode);
+    el.setAttribute("gaze", talking ? `${gaze.x},${gaze.y}` : "0,0");
+    el.toggleAttribute("follow", talking);
+  }, [mode, gaze, talking]);
 
   return (
     <div className="im-actor" data-env={env} data-testid="tuc">
+      <Script src="/viajometro/tuc-rig.js" />
       <button
+        ref={body}
         type="button"
+        data-facing={talking && gaze.facingRight ? "right" : "left"}
         aria-label="Fazer carinho no Tuc"
         onClick={() => {
-          setPoke((n) => n + 1);
-          setTimeout(() => setPoke(0), 1600);
+          setPats((n) => n + 1);
+          setPatted(true);
+          setTimeout(() => setPatted(false), 3000);
         }}
-        className={`im-flip block cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-[#ffb347]`}
-        style={{ transform: env === "talk" ? "scaleX(-1)" : undefined }}
+        className="block cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-[#ffb347]"
       >
-        <TucAnimatedRig mode={mode} idleBehavior={behavior} lookOffset={look} sizePx={320} expressiveGaze replayKey={beat.length + poke} />
+        {/* Mirrored to face left: towards the content while exploring, or towards a pointer on that side. */}
+        <span className="im-flip block" style={{ transform: talking && gaze.facingRight ? undefined : "scaleX(-1)" }}>
+          <tuc-rig ref={rig} size="320" base="/viajometro/puppet" shadow="false" aria-hidden="true" />
+        </span>
       </button>
     </div>
   );

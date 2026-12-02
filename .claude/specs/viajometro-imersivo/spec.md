@@ -15,7 +15,7 @@ Testar uma experiência em que o viajante entra visualmente nos destinos e conve
 - REQ-2: conversa predefinida com histórico e contexto (preferências e destino atual), inclusive "parece caro".
 - REQ-3: a conversa muda o que se vê (abre destino ou cena) e a exploração volta exatamente onde parou.
 - REQ-4: cinco destinos, cada experiência com mídia em tela cheia, preço e duração estimados, mapa ilustrativo.
-- REQ-5: o Tuc existente, animado, presente nos dois ambientes, comentando a cena.
+- REQ-5: o Tuc existente, animado, presente nos dois ambientes, comentando a cena quando a pessoa pede ("Ouvir o Tuc"); com a conversa fechada ele não fala sozinho.
 - REQ-6: sem percentuais, sem disponibilidade ou preço apresentados como reais.
 
 ## Decisões

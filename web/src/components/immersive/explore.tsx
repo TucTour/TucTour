@@ -102,7 +102,8 @@ export function Explore({
   const d = destination(id);
   const order = ["chegada", ...world.scenes.map((s) => s.id), "mapa", "historia", "planejar"];
   const [current, setCurrent] = useState(order.includes(start ?? "") ? start! : "chegada");
-  const [quiet, setQuiet] = useState(false);
+  /** Tuc stays silent over the visit until the traveller opens his remark. */
+  const [quiet, setQuiet] = useState(true);
   const scroller = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const report = useRef(onScene);
