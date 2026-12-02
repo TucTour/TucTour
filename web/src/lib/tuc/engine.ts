@@ -1,4 +1,4 @@
-// Predefined "intelligence" of the /tuc prototype: keyword intent parsing and weighted scoring.
+// Predefined "intelligence" of the Viajômetro discovery module: keyword intent parsing and weighted scoring.
 
 import {
   DESTINATIONS,
@@ -104,7 +104,9 @@ export function criteria(d: Destination, p: Prefs): Criterion[] {
           : `${month} não é a época mais forte`,
   });
 
-  if (p.climate !== "qualquer") {
+  if (p.climate === "qualquer") {
+    list.push({ key: "clima", label: "Clima", weight: 0, score: 0, note: `Média de ${temp} °C; você não pediu um clima` });
+  } else {
     const [min, max] = CLIMATE_RANGE[p.climate];
     const gap = temp < min ? min - temp : temp > max ? temp - max : 0;
     list.push({
@@ -133,17 +135,19 @@ export function criteria(d: Destination, p: Prefs): Criterion[] {
     note: `${km.toLocaleString("pt-BR")} km de ${ORIGINS[p.origin].name}`,
   });
 
-  if (p.vibes.length) {
-    const sum = p.vibes.reduce((acc, v) => acc + (d.vibes[v] ?? 0), 0);
-    const hits = p.vibes.filter((v) => (d.vibes[v] ?? 0) >= 2).map((v) => VIBES[v].toLowerCase());
-    list.push({
-      key: "experiencia",
-      label: "Experiência",
-      weight: 4,
-      score: clamp((sum / (p.vibes.length * 3)) * 100),
-      note: hits.length ? `Forte em ${hits.join(" e ")}` : "Não é o ponto forte daqui",
-    });
-  }
+  const sum = p.vibes.reduce((acc, v) => acc + (d.vibes[v] ?? 0), 0);
+  const hits = p.vibes.filter((v) => (d.vibes[v] ?? 0) >= 2).map((v) => VIBES[v].toLowerCase());
+  list.push({
+    key: "experiencia",
+    label: "Experiência",
+    weight: p.vibes.length ? 4 : 0,
+    score: p.vibes.length ? clamp((sum / (p.vibes.length * 3)) * 100) : 0,
+    note: !p.vibes.length
+      ? "Você não escolheu um tipo de experiência"
+      : hits.length
+        ? `Forte em ${hits.join(" e ")}`
+        : "Não é o ponto forte daqui",
+  });
 
   list.push({
     key: "perfil",

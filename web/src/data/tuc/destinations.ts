@@ -1,4 +1,4 @@
-// Mock data for the /tuc prototype. Prices and climate are illustrative, not quotes.
+// Mock data for the Viajômetro discovery module. Prices and climate are illustrative, not quotes.
 
 export type Vibe = "praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia";
 export type Profile = "casal" | "familia" | "amigos" | "solo";
@@ -69,8 +69,6 @@ export interface Destination {
   culture: string;
   attractions: Pick[];
   food: Pick[];
-  experiences: (Pick & { price: number })[];
-  itinerary: { title: string; text: string }[];
   intro: Record<Profile, string>;
 }
 
@@ -106,19 +104,6 @@ export const DESTINATIONS: Destination[] = [
       { name: "Café colonial", text: "Mesa farta com cucas, pães, geleias e frios. Pule o almoço.", for: ["familia", "amigos"] },
       { name: "Fondue", text: "Queijo, carne e chocolate, quase um ritual à noite.", for: ["casal"] },
       { name: "Chocolate artesanal", text: "Várias fábricas abrem para visita e degustação.", for: ["familia"] },
-    ],
-    experiences: [
-      { name: "Jantar de fondue à luz de velas", text: "Mesa reservada perto da lareira.", price: 190, for: ["casal"] },
-      { name: "Rota dos vinhos até Bento", text: "Duas vinícolas e almoço italiano.", price: 260, for: ["casal", "amigos"] },
-      { name: "Oficina de chocolate para crianças", text: "Cada um monta a própria barra.", price: 70, for: ["familia"] },
-      { name: "Interior de colônia", text: "Moinho, erva-mate e prosa com produtores.", price: 120, for: ["solo", "familia"] },
-    ],
-    itinerary: [
-      { title: "Chegada com calma", text: "Centro a pé, Rua Coberta e fondue à noite." },
-      { title: "Lago e parques", text: "Lago Negro de manhã, Mini Mundo ou Snowland à tarde." },
-      { title: "Canela", text: "Catedral de Pedra e Cascata do Caracol." },
-      { title: "Sabores da colônia", text: "Roteiro rural e café colonial no fim do dia." },
-      { title: "Vale dos Vinhedos", text: "Bate-volta até Bento Gonçalves." },
     ],
     intro: {
       casal: "Montei sua Gramado para dois: noites de lareira primeiro, correria nenhuma.",
@@ -159,19 +144,6 @@ export const DESTINATIONS: Destination[] = [
       { name: "Sequência de camarão", text: "Camarão de vários jeitos, feito para dividir.", for: ["familia", "amigos"] },
       { name: "Tainha com pirão", text: "Clássico do inverno, quando os cardumes chegam.", for: ["solo"] },
     ],
-    experiences: [
-      { name: "Jantar na fazenda de ostras", text: "Do cultivo para a mesa no pôr do sol.", price: 180, for: ["casal"] },
-      { name: "Sandboard na Joaquina", text: "Descida nas dunas, com prancha alugada.", price: 50, for: ["amigos", "familia"] },
-      { name: "Aula de surfe", text: "Duas horas com instrutor em ondas leves.", price: 150, for: ["amigos", "solo"] },
-      { name: "Barco pirata na baía", text: "Passeio até a fortaleza com animação a bordo.", price: 90, for: ["familia"] },
-    ],
-    itinerary: [
-      { title: "Leste da ilha", text: "Joaquina, dunas e fim de tarde na Lagoa." },
-      { title: "Sul preservado", text: "Campeche de manhã, ostras no Ribeirão." },
-      { title: "Norte de mar calmo", text: "Jurerê e a Fortaleza de São José da Ponta Grossa." },
-      { title: "Trilha ou barco", text: "Lagoinha do Leste ou Costa da Lagoa." },
-      { title: "Centro histórico", text: "Mercado Público e Santo Antônio de Lisboa." },
-    ],
     intro: {
       casal: "Para vocês, separei pôr do sol, ostras e praias onde dá para sumir um pouco.",
       familia: "Comecei pelo mar calmo do norte e por passeios curtos de barco.",
@@ -211,18 +183,6 @@ export const DESTINATIONS: Destination[] = [
       { name: "Parrilla em Puerto Iguazú", text: "Jantar do outro lado da fronteira.", for: ["casal", "amigos"] },
       { name: "Peixe de rio", text: "Pintado e surubim à beira do Paraná.", for: ["familia"] },
     ],
-    experiences: [
-      { name: "Macuco Safari", text: "Barco até debaixo das quedas. Leve roupa seca.", price: 420, for: ["amigos", "solo"] },
-      { name: "Aves com monitor infantil", text: "Visita guiada no ritmo das crianças.", price: 130, for: ["familia"] },
-      { name: "Jantar na Argentina", text: "Transporte, parrilla e vinho.", price: 240, for: ["casal"] },
-      { name: "Itaipu iluminada", text: "Visita noturna à barragem.", price: 60, for: ["casal", "familia", "solo"] },
-    ],
-    itinerary: [
-      { title: "Cataratas brasileiras", text: "Parque Nacional cedo e Parque das Aves em frente." },
-      { title: "Lado argentino", text: "Trilhas superiores e inferiores. Leve documento." },
-      { title: "Itaipu", text: "Usina de manhã, Marco das Três Fronteiras no fim do dia." },
-      { title: "Fronteira e mesa", text: "Templo budista, mesquita e comida árabe." },
-    ],
     intro: {
       casal: "Para vocês: Cataratas cedo, sem fila, e noites do outro lado da fronteira.",
       familia: "Ordenei para cansar pouco: aves, Cataratas por passarela e Itaipu de ônibus.",
@@ -257,16 +217,6 @@ export const DESTINATIONS: Destination[] = [
     food: [
       { name: "Truta da serra", text: "Criada em água gelada, grelhada na manteiga.", for: ["casal"] },
       { name: "Pinhão e sopa de capeletti", text: "Comida de aquecer.", for: ["familia"] },
-    ],
-    experiences: [
-      { name: "Cabana com lareira", text: "Uma noite com vista para o vale.", price: 350, for: ["casal"] },
-      { name: "Amanhecer no Morro", text: "Saída guiada para ver a geada e as nuvens.", price: 110, for: ["solo", "amigos"] },
-      { name: "Colheita em pomar", text: "Maçã direto do pé, na safra.", price: 40, for: ["familia"] },
-    ],
-    itinerary: [
-      { title: "Vale", text: "Cascata do Avencal e jantar de truta." },
-      { title: "Nuvens", text: "Morro da Igreja cedo, Corvo Branco à tarde." },
-      { title: "Sem relógio", text: "Pomares, vinícola de altitude e lareira." },
     ],
     intro: {
       casal: "Se querem silêncio e lareira, essa é a minha dica pouco óbvia.",
@@ -303,17 +253,6 @@ export const DESTINATIONS: Destination[] = [
       { name: "Peixe na folha de bananeira", text: "Feito por cozinheiras da vila.", for: ["casal"] },
       { name: "Tapioca e cocada", text: "Lanche de beira de praia.", for: ["familia"] },
     ],
-    experiences: [
-      { name: "Jantar na areia", text: "Mesa para dois sob os coqueiros.", price: 320, for: ["casal"] },
-      { name: "Jangada às piscinas", text: "Passeio com jangadeiro local.", price: 70, for: ["familia", "solo", "casal"] },
-      { name: "Passeio ao peixe-boi", text: "Canoa silenciosa pelo mangue.", price: 90, for: ["familia", "solo"] },
-    ],
-    itinerary: [
-      { title: "Pé na areia", text: "Chegada e fim de tarde na praia da vila." },
-      { title: "Maré baixa", text: "Piscinas naturais de jangada." },
-      { title: "Rio e mangue", text: "Peixe-boi no Tatuamunha." },
-      { title: "Patacho", text: "Dia inteiro sem programa." },
-    ],
     intro: {
       casal: "Lua de mel sem multidão. Escolhi o que acontece devagar.",
       familia: "Mar morno e raso, mas confiram a tábua de marés comigo.",
@@ -349,18 +288,6 @@ export const DESTINATIONS: Destination[] = [
       { name: "Frutos do cerrado", text: "Pequi, baru e cagaita em pratos e sorvetes.", for: ["solo", "casal"] },
       { name: "Almoço kalunga", text: "Fogão a lenha em casa de família.", for: ["amigos"] },
     ],
-    experiences: [
-      { name: "Observação de estrelas", text: "Céu da estação seca com guia.", price: 120, for: ["casal"] },
-      { name: "Canionismo", text: "Rapel em cachoeira com equipamento.", price: 220, for: ["amigos", "solo"] },
-      { name: "Vivência Kalunga", text: "Dia guiado por moradores.", price: 160, for: ["solo", "familia"] },
-    ],
-    itinerary: [
-      { title: "Vale da Lua", text: "Aquecimento e pôr do sol em Alto Paraíso." },
-      { title: "Parque Nacional", text: "Saltos e corredeiras." },
-      { title: "Santa Bárbara", text: "Dia em Cavalcante." },
-      { title: "Água e céu", text: "Cachoeira leve e estrelas à noite." },
-      { title: "Almécegas", text: "Duas quedas antes da estrada." },
-    ],
     intro: {
       casal: "Cachoeira de dia, céu estrelado à noite. Vão de carro.",
       familia: "Trilhas podem ser longas: separei as curtas primeiro.",
@@ -394,17 +321,6 @@ export const DESTINATIONS: Destination[] = [
     food: [
       { name: "Sopa paraguaia", text: "Que na verdade é uma torta salgada de milho.", for: ["familia"] },
       { name: "Pintado", text: "Peixe de rio grelhado.", for: ["casal"] },
-    ],
-    experiences: [
-      { name: "Flutuação no Rio da Prata", text: "Roupa de neoprene e guia.", price: 330, for: ["familia", "amigos", "casal", "solo"] },
-      { name: "Bote no Rio Formoso", text: "Corredeiras leves.", price: 150, for: ["amigos", "familia"] },
-      { name: "Mergulho de batismo", text: "Primeiro cilindro em rio cristalino.", price: 380, for: ["amigos", "solo"] },
-    ],
-    itinerary: [
-      { title: "Gruta", text: "Lago Azul e balneário." },
-      { title: "Flutuação", text: "Rio da Prata e Buraco das Araras." },
-      { title: "Bote", text: "Rio Formoso." },
-      { title: "Cachoeiras", text: "Boca da Onça." },
     ],
     intro: {
       casal: "Passeios com poucos visitantes por vez: dá para curtir em silêncio.",
@@ -440,16 +356,6 @@ export const DESTINATIONS: Destination[] = [
     food: [
       { name: "Cozinha mineira", text: "Tutu, lombo e ora-pro-nóbis no fogão a lenha.", for: ["familia", "amigos"] },
       { name: "Queijo e cachaça", text: "Degustação em alambiques da região.", for: ["casal", "amigos"] },
-    ],
-    experiences: [
-      { name: "Jantar harmonizado", text: "Menu mineiro contemporâneo.", price: 230, for: ["casal"] },
-      { name: "Trem a vapor", text: "Ida e volta a São João del-Rei.", price: 90, for: ["familia", "casal", "solo"] },
-      { name: "Aula de cozinha mineira", text: "Cozinhar e almoçar com a anfitriã.", price: 180, for: ["solo", "amigos"] },
-    ],
-    itinerary: [
-      { title: "Centro histórico", text: "Largo das Forras, Matriz e jantar." },
-      { title: "Trem e ateliês", text: "Maria Fumaça e tarde em Bichinho." },
-      { title: "Serra de São José", text: "Caminhada guiada e almoço longo." },
     ],
     intro: {
       casal: "Ruas de pedra e jantar demorado. Fácil se apaixonar de novo.",

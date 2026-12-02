@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { byId } from "@/data/tuc/destinations";
-import { DEFAULT_PREFS, alternatives, evaluate, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
+import { DEFAULT_PREFS, alternatives, criteria, evaluate, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
 
 describe("interpret", () => {
   it("reads budget, profile, days and month from free text", () => {
@@ -35,6 +35,15 @@ describe("ranking", () => {
   it("suggests a better month out of season", () => {
     const tips = alternatives(byId("veadeiros")!, { ...DEFAULT_PREFS, month: 0, budget: 9000 });
     expect(tips[0].patch).toEqual({ month: 4 });
+  });
+});
+
+describe("criteria", () => {
+  it("always explains the seven criteria, without scoring what was not asked", () => {
+    const gramado = byId("gramado")!;
+    const open = criteria(gramado, { ...DEFAULT_PREFS, climate: "qualquer", vibes: [] });
+    expect(open.map((c) => c.key)).toEqual(["orcamento", "epoca", "clima", "duracao", "distancia", "experiencia", "perfil"]);
+    expect(open.filter((c) => c.weight === 0).map((c) => c.key)).toEqual(["clima", "experiencia"]);
   });
 });
 

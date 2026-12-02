@@ -9,7 +9,7 @@ import { DestinationView } from "./destination-view";
 import { Discover } from "./discover";
 import { Explore } from "./explore";
 import { Home } from "./home";
-import { Compare, Viagometro } from "./viagometro";
+import { Compare, Viajometro } from "./viajometro";
 import { focusRing, go } from "./ui";
 
 const subscribe = (onChange: () => void) => {
@@ -27,7 +27,6 @@ export function TucApp() {
   const [intent, setIntent] = useState<Intent | null>(null);
   const [compare, setCompare] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
-  const [plan, setPlan] = useState<Record<string, string[]>>({});
 
   // Braces matter: recent Chrome returns a promise from scrollTo, which React would treat as a cleanup.
   useEffect(() => {
@@ -48,8 +47,8 @@ export function TucApp() {
   let screen;
   if (view === "descobrir") {
     screen = <Discover key={intent?.reply} intent={intent} prefs={prefs} update={update} />;
-  } else if (view === "viagometro") {
-    screen = <Viagometro prefs={prefs} update={update} compare={compare} toggleCompare={toggleCompare} />;
+  } else if (view === "viajometro") {
+    screen = <Viajometro prefs={prefs} update={update} compare={compare} toggleCompare={toggleCompare} />;
   } else if (view === "comparar") {
     screen = <Compare prefs={prefs} compare={compare} toggleCompare={toggleCompare} />;
   } else if (destination) {
@@ -62,13 +61,6 @@ export function TucApp() {
         saved={saved.includes(destination.id)}
         toggleSaved={() =>
           setSaved((l) => (l.includes(destination.id) ? l.filter((x) => x !== destination.id) : [...l, destination.id]))
-        }
-        chosen={plan[destination.id] ?? []}
-        toggleExperience={(name) =>
-          setPlan((all) => {
-            const list = all[destination.id] ?? [];
-            return { ...all, [destination.id]: list.includes(name) ? list.filter((x) => x !== name) : [...list, name] };
-          })
         }
         compare={compare}
         toggleCompare={toggleCompare}
@@ -100,7 +92,7 @@ export function TucApp() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <button type="button" onClick={() => go("")} className={`flex cursor-pointer items-center gap-2 ${focusRing}`}>
             <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
-            <span className="font-titulo text-xl font-semibold">TUC</span>
+            <span className="font-titulo text-xl font-semibold">Viajômetro</span>
           </button>
           <nav aria-label="Modo de navegação" className="order-last flex w-full justify-center gap-1 rounded-full bg-white p-1 shadow-sm sm:order-none sm:mx-auto sm:w-auto">
             <button type="button" onClick={() => go("")} className={tab(!traditional)} aria-current={!traditional}>
@@ -110,8 +102,8 @@ export function TucApp() {
               Explorar sozinho
             </button>
           </nav>
-          <button type="button" onClick={() => go("viagometro")} className={`ml-auto cursor-pointer text-sm font-semibold underline-offset-4 hover:underline sm:ml-0 ${focusRing}`}>
-            Viagômetro
+          <button type="button" onClick={() => go("viajometro")} className={`ml-auto cursor-pointer text-sm font-semibold underline-offset-4 hover:underline sm:ml-0 ${focusRing}`}>
+            Meu ranking
             {saved.length > 0 && <span className="ml-3 text-[#b84209]">♥ {saved.length}</span>}
           </button>
         </div>

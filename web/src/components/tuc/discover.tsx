@@ -32,7 +32,7 @@ export function Discover({
 
   useEffect(() => {
     if (!thinking) return;
-    const timer = setTimeout(() => go("viagometro"), 1600);
+    const timer = setTimeout(() => go("viajometro"), 1600);
     return () => clearTimeout(timer);
   }, [thinking]);
 

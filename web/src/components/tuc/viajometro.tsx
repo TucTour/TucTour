@@ -91,14 +91,14 @@ function Why({ match }: { match: Match }) {
           <p className="mb-1 text-sm">
             <strong>{c.label}</strong> · {c.note}
           </p>
-          <Meter value={c.score} label={`${c.label} em ${match.destination.name}`} />
+          {c.weight > 0 && <Meter value={c.score} label={`${c.label} em ${match.destination.name}`} />}
         </li>
       ))}
     </ul>
   );
 }
 
-export function Viagometro({
+export function Viajometro({
   prefs,
   update,
   compare,
@@ -130,7 +130,7 @@ export function Viagometro({
     <section className="mx-auto max-w-6xl px-4 py-8 pb-28">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold sm:text-4xl">Viagômetro</h1>
+          <h1 className="font-titulo text-3xl font-semibold sm:text-4xl">Viajômetro</h1>
           <p className="mt-1 text-[#011e69]/75">
             {MONTHS[prefs.month]} · {prefs.days} dias · {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · de {ORIGINS[prefs.origin].name}
           </p>
@@ -284,8 +284,8 @@ export function Compare({
   if (matches.length < 2) {
     return (
       <section className="mx-auto grid min-h-[50vh] max-w-2xl place-content-center gap-6 px-4">
-        <TucSays>Escolha pelo menos dois destinos no Viagômetro e eu coloco lado a lado.</TucSays>
-        <Button onClick={() => go("viagometro")}>Ir para o Viagômetro</Button>
+        <TucSays>Escolha pelo menos dois destinos no Viajômetro e eu coloco lado a lado.</TucSays>
+        <Button onClick={() => go("viajometro")}>Ir para o Viajômetro</Button>
       </section>
     );
   }
@@ -302,8 +302,8 @@ export function Compare({
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <button type="button" onClick={() => go("viagometro")} className={`cursor-pointer text-sm font-semibold underline ${focusRing}`}>
-        ← Voltar ao Viagômetro
+      <button type="button" onClick={() => go("viajometro")} className={`cursor-pointer text-sm font-semibold underline ${focusRing}`}>
+        ← Voltar ao Viajômetro
       </button>
       <div className="mt-6">
         <TucSays>
@@ -335,7 +335,7 @@ export function Compare({
                 </th>
                 {matches.map((m) => (
                   <td key={m.destination.id} className="p-2 align-top">
-                    <Meter value={m.criteria[i].score} label={`${c.label} em ${m.destination.name}`} />
+                    {m.criteria[i].weight > 0 && <Meter value={m.criteria[i].score} label={`${c.label} em ${m.destination.name}`} />}
                     <p className="mt-1">{m.criteria[i].note}</p>
                   </td>
                 ))}

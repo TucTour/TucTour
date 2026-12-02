@@ -5,12 +5,10 @@ import { MONTHS, PROFILES, type Destination, type Pick, type Profile } from "@/d
 import { alternatives, brl, evaluate, tripCost, type Prefs } from "@/lib/tuc/engine";
 import { Button, Dial, focusRing, go, Meter, Photo, TucSays } from "./ui";
 
-type Section = "roteiro" | "atracoes" | "experiencias" | "gastronomia" | "historia" | "clima";
+type Section = "atracoes" | "gastronomia" | "historia" | "clima";
 
 const TITLES: Record<Section, string> = {
-  roteiro: "Roteiro",
   atracoes: "O que ver",
-  experiencias: "Experiências",
   gastronomia: "À mesa",
   historia: "História e cultura",
   clima: "Clima e custo",
@@ -18,10 +16,10 @@ const TITLES: Record<Section, string> = {
 
 /** What each traveller sees first. */
 const ORDER: Record<Profile, Section[]> = {
-  casal: ["experiencias", "gastronomia", "roteiro", "atracoes", "historia", "clima"],
-  familia: ["atracoes", "clima", "roteiro", "gastronomia", "experiencias", "historia"],
-  amigos: ["experiencias", "atracoes", "roteiro", "gastronomia", "clima", "historia"],
-  solo: ["historia", "atracoes", "roteiro", "experiencias", "gastronomia", "clima"],
+  casal: ["gastronomia", "atracoes", "historia", "clima"],
+  familia: ["atracoes", "clima", "gastronomia", "historia"],
+  amigos: ["atracoes", "gastronomia", "clima", "historia"],
+  solo: ["historia", "atracoes", "gastronomia", "clima"],
 };
 
 const TAG: Record<Profile, string> = {
@@ -37,8 +35,6 @@ export function DestinationView({
   update,
   saved,
   toggleSaved,
-  chosen,
-  toggleExperience,
   compare,
   toggleCompare,
 }: {
@@ -47,14 +43,11 @@ export function DestinationView({
   update: (patch: Partial<Prefs>) => void;
   saved: boolean;
   toggleSaved: () => void;
-  chosen: string[];
-  toggleExperience: (name: string) => void;
   compare: string[];
   toggleCompare: (id: string) => void;
 }) {
   const match = evaluate(d, prefs);
   const cost = tripCost(d, prefs);
-  const extras = d.experiences.filter((e) => chosen.includes(e.name)).reduce((sum, e) => sum + e.price, 0);
   const tips = alternatives(d, prefs);
 
   const forMe = (item: Pick) => item.for?.includes(prefs.profile) ?? false;
@@ -63,23 +56,6 @@ export function DestinationView({
     forMe(item) && <span className="ml-2 text-xs font-semibold tracking-wide text-[#b84209] uppercase">{TAG[prefs.profile]}</span>;
 
   const content: Record<Section, ReactNode> = {
-    roteiro: (
-      <>
-        <p className="mb-4 text-[#011e69]/75">
-          Montado para {prefs.days} dias.{prefs.days > d.itinerary.length && " Os dias extras ficam livres, de propósito."}
-        </p>
-        <ol className="space-y-4 border-l-2 border-[#f97316]/50 pl-5">
-          {Array.from({ length: prefs.days }, (_, i) => d.itinerary[i] ?? { title: "Dia livre", text: "Repita o que mais gostou ou não faça nada." }).map((day, i) => (
-            <li key={i}>
-              <p className="font-semibold">
-                Dia {i + 1} · {day.title}
-              </p>
-              <p>{day.text}</p>
-            </li>
-          ))}
-        </ol>
-      </>
-    ),
     atracoes: (
       <ul className="divide-y divide-[#011e69]/10">
         {sorted(d.attractions).map((a) => (
@@ -91,27 +67,6 @@ export function DestinationView({
             <p>{a.text}</p>
           </li>
         ))}
-      </ul>
-    ),
-    experiencias: (
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {sorted(d.experiences).map((e) => {
-          const added = chosen.includes(e.name);
-          return (
-            <li key={e.name} className={`flex flex-col rounded-2xl border p-4 ${added ? "border-[#047857] bg-[#047857]/5" : "border-[#011e69]/15 bg-white"}`}>
-              <p className="font-semibold">{e.name}</p>
-              <p>{tag(e)}</p>
-              <p className="mt-1 flex-1 text-sm">{e.text}</p>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="font-semibold">{brl(e.price)}</span>
-                <Button variant="chip" pressed={added} onClick={() => toggleExperience(e.name)}>
-                  {added ? "✓ No roteiro" : "+ Incluir"}
-                  <span className="sr-only"> {e.name}</span>
-                </Button>
-              </div>
-            </li>
-          );
-        })}
       </ul>
     ),
     gastronomia: (
@@ -146,17 +101,20 @@ export function DestinationView({
           {MONTHS.map((m, i) => {
             const score = evaluate(d, { ...prefs, month: i }).score;
             return (
-              <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} aria-label={`${m}: ${score}%, ${d.temps[i]} graus`} className={`cursor-pointer text-center ${focusRing}`}>
-                <span className="block text-[11px] tabular-nums">{d.temps[i]}°</span>
-                <span className="mt-1 flex h-28 items-end">
+              <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} className={`cursor-pointer text-center ${focusRing}`}>
+                <span className="sr-only">
+                  {m}: {score}%, {d.temps[i]} graus
+                </span>
+                <span aria-hidden className="block text-[11px] tabular-nums">{d.temps[i]}°</span>
+                <span aria-hidden className="mt-1 flex h-28 items-end">
                   <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-[#f97316]" : d.bestMonths.includes(i) ? "bg-[#011e69]" : "bg-[#011e69]/25"}`} style={{ height: `${score}%` }} />
                 </span>
-                <span className="mt-1 block text-[11px] uppercase">{m.slice(0, 1)}</span>
+                <span aria-hidden className="mt-1 block text-[11px] uppercase">{m.slice(0, 1)}</span>
               </button>
             );
           })}
         </div>
-        <p className="mt-2 text-sm text-[#011e69]/70">Barras: Viagômetro mês a mês. Escuras são a melhor época.</p>
+        <p className="mt-2 text-sm text-[#011e69]/70">Barras: Viajômetro mês a mês. Escuras são a melhor época.</p>
         <dl className="mt-6 max-w-sm space-y-1">
           <div className="flex justify-between">
             <dt>Transporte (ida e volta)</dt>
@@ -166,13 +124,9 @@ export function DestinationView({
             <dt>{prefs.days} dias de estadia</dt>
             <dd>{brl(cost.stay)}</dd>
           </div>
-          <div className="flex justify-between">
-            <dt>Experiências escolhidas</dt>
-            <dd>{brl(extras)}</dd>
-          </div>
           <div className="flex justify-between border-t border-[#011e69]/20 pt-1 font-semibold">
             <dt>Por pessoa</dt>
-            <dd>{brl(cost.total + extras)}</dd>
+            <dd>{brl(cost.total)}</dd>
           </div>
         </dl>
       </>
@@ -180,11 +134,11 @@ export function DestinationView({
   };
 
   const order = ORDER[prefs.profile];
-  const total = cost.total + extras;
 
   return (
     <article>
-      <div className="relative isolate">
+      {/* Solid colour behind the photo keeps the white title readable if the image fails. */}
+      <div className="relative isolate bg-[#011038]">
         <Photo src={d.gallery[0]} alt={d.name} className="h-[55vh] min-h-80" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-[#011038]/90 via-[#011038]/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-6 text-white">
@@ -232,7 +186,7 @@ export function DestinationView({
             ))}
           </div>
 
-          <aside className="mt-10 lg:mt-0">
+          <div className="mt-10 lg:mt-0">
             <div className="space-y-4 rounded-3xl bg-white p-5 shadow-sm lg:sticky lg:top-24">
               <div className="flex items-center gap-3">
                 <Dial value={match.score} />
@@ -241,16 +195,15 @@ export function DestinationView({
               {match.criteria.map((c) => (
                 <div key={c.key}>
                   <p className="mb-1 text-xs">{c.note}</p>
-                  <Meter value={c.score} label={c.label} />
+                  {c.weight > 0 && <Meter value={c.score} label={c.label} />}
                 </div>
               ))}
               <p className="font-titulo text-2xl font-semibold">
-                ≈ {brl(total)}
+                ≈ {brl(cost.total)}
                 <span className="block font-sans text-xs font-normal">
-                  por pessoa, {prefs.days} dias{chosen.length > 0 && `, com ${chosen.length} experiência(s)`}
+                  por pessoa, {prefs.days} dias
                 </span>
               </p>
-              {extras > 0 && total > prefs.budget && <p className="text-sm text-[#b84209]">As experiências levaram o total além dos seus {brl(prefs.budget)}.</p>}
               <Button variant="hot" className="w-full" pressed={saved} onClick={toggleSaved}>
                 {saved ? "♥ Na sua lista de vontades" : "Quero ir"}
               </Button>
@@ -259,14 +212,14 @@ export function DestinationView({
                 className="w-full"
                 onClick={() => {
                   if (!compare.includes(d.id)) toggleCompare(d.id);
-                  go("viagometro");
+                  go("viajometro");
                 }}
               >
-                Comparar no Viagômetro
+                Comparar no Viajômetro
               </Button>
               {saved && <p className="text-sm">Guardei. Neste protótipo, a lista vale até você recarregar a página.</p>}
             </div>
-          </aside>
+          </div>
         </div>
 
         {tips.length > 0 && (
