@@ -109,3 +109,26 @@ test("Tuc turns to the pointer and the notes can be corrected", async ({ page })
   await expect(page.getByRole("log")).toContainText("7 dias");
   await expect(page.getByLabel("Duração da viagem")).toHaveValue("7");
 });
+
+test("the chat can be widened up to a limit and back to its default", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(URL);
+  const handle = page.getByRole("separator", { name: "Largura da conversa" });
+  const width = () => handle.evaluate((el) => el.parentElement!.offsetWidth);
+  expect(await width()).toBe(420);
+
+  const box = (await handle.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, 400);
+  await page.mouse.down();
+  await page.mouse.move(100, 400, { steps: 4 });
+  await page.mouse.up();
+  expect(await width()).toBe(640);
+
+  // A narrower window lowers the limit so Tuc keeps his side.
+  await page.setViewportSize({ width: 960, height: 800 });
+  expect(await width()).toBe(540);
+
+  await handle.focus();
+  for (let i = 0; i < 10; i++) await handle.press("ArrowRight");
+  expect(await width()).toBe(420);
+});

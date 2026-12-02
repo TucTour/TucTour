@@ -22,6 +22,51 @@ export const AUTO_OPEN_MS = 4500;
 
 type Open = (id: string, scene?: string) => void;
 
+/** Desktop chat width limits, mirrored by --chat in experience.css. */
+const MIN_WIDTH = 420;
+const MAX_WIDTH = 640;
+
+/** The left edge of the chat: drag it, or use the arrow keys, to make the conversation wider. */
+function ResizeHandle() {
+  const [width, setWidth] = useState(MIN_WIDTH);
+  const stage = (el: Element) => el.closest<HTMLElement>(".im-root")!;
+  const resize = (el: Element, next: number) => {
+    const max = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, window.innerWidth - MIN_WIDTH));
+    const clamped = Math.round(Math.max(MIN_WIDTH, Math.min(max, next)));
+    stage(el).style.setProperty("--chat-user", `${clamped}px`);
+    setWidth(clamped);
+  };
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Largura da conversa"
+      aria-valuemin={MIN_WIDTH}
+      aria-valuemax={MAX_WIDTH}
+      aria-valuenow={width}
+      tabIndex={0}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        stage(e.currentTarget).dataset.resizing = "";
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) resize(e.currentTarget, window.innerWidth - e.clientX);
+      }}
+      onLostPointerCapture={(e) => delete stage(e.currentTarget).dataset.resizing}
+      onKeyDown={(e) => {
+        const step = e.key === "ArrowLeft" ? 20 : e.key === "ArrowRight" ? -20 : 0;
+        if (!step) return;
+        e.preventDefault();
+        resize(e.currentTarget, e.currentTarget.parentElement!.offsetWidth + step);
+      }}
+      className={`group absolute inset-y-0 -left-1.5 z-10 hidden w-3 cursor-col-resize touch-none items-center justify-center min-[900px]:flex ${ring}`}
+    >
+      <span aria-hidden="true" className="h-12 w-1 rounded-full bg-white/30 transition group-hover:bg-[#ffb347] group-active:bg-[#ffb347]" />
+    </div>
+  );
+}
+
 function Months({ id, prefs }: { id: string; prefs: Prefs }) {
   const d = destination(id);
   const max = Math.max(...d.temps);
@@ -304,7 +349,8 @@ export function Grove({
       {talk.current && <Image key={talk.current} src={worldById(talk.current)!.arrival.media.src} alt="" fill sizes="100vw" className="im-mood" />}
       <Leaves />
       <Perch />
-      <div className="relative flex h-full flex-col min-[900px]:ml-auto min-[900px]:w-[420px] min-[900px]:border-l min-[900px]:border-white/12 min-[900px]:bg-[#0b1f18]/90 min-[900px]:backdrop-blur-md">
+      <div className="relative flex h-full flex-col min-[900px]:ml-auto min-[900px]:w-(--chat) min-[900px]:border-l min-[900px]:border-white/12 min-[900px]:bg-[#0b1f18]/90 min-[900px]:backdrop-blur-md">
+        <ResizeHandle />
         <header className={`flex min-h-[150px] shrink-0 flex-col justify-end border-b border-white/10 pb-3 max-[899px]:pt-3 max-[899px]:pr-3 max-[899px]:pl-[146px] min-[900px]:min-h-0 min-[900px]:pt-4 min-[900px]:pb-3 ${gutter}`}>
           <p className="font-titulo text-xl leading-tight">Conversa com o Tuc</p>
           <p className="text-xs text-white/70" aria-live="polite">

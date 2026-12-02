@@ -69,6 +69,11 @@
 .im-root {
   --portal: 22% 70%;
   --tuc: 320px;
+  /* Chat width on desktop. The traveller drags it; these are its limits. */
+  --chat: clamp(420px, var(--chat-user, 420px), min(640px, 100vw - 420px));
+}
+.im-root[data-resizing] .im-actor {
+  transition: none;
 }
 .im-actor {
   position: absolute;
@@ -85,7 +90,7 @@
   pointer-events: auto;
 }
 .im-actor[data-env="talk"] {
-  transform: translate(calc((100vw - 420px) / 2 - 184px), -16vh) scale(1.15);
+  transform: translate(calc((100vw - var(--chat)) / 2 - 184px), -16vh) scale(1.15);
 }
 .im-actor[data-env="explore"] {
   transform: translate(calc(100vw - 178px), -6px) scale(0.55);
@@ -96,7 +101,7 @@
 /* x = 800 of the 1100 x 220 drawing sits under Tuc's feet. */
 .im-perch {
   position: absolute;
-  left: calc((100vw - 420px) / 2 - 800px);
+  left: calc((100vw - var(--chat)) / 2 - 800px);
   bottom: calc(16vh - 114px);
   width: 1100px;
   height: 220px;
