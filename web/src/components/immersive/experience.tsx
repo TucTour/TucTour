@@ -26,7 +26,7 @@ declare module "react" {
   // eslint-disable-next-line @typescript-eslint/no-namespace -- how React types custom elements
   namespace JSX {
     interface IntrinsicElements {
-      "tuc-rig": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { size?: string; base?: string };
+      "tuc-rig": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & { size?: string; base?: string; shadow?: string };
     }
   }
 }
@@ -51,7 +51,7 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
   const [patted, setPatted] = useState(false);
   const [asleep, setAsleep] = useState(false);
   const rig = useRef<HTMLElement>(null);
-  const [gaze, setGaze] = useState<Gaze>({ facingRight: true, x: 0, y: 0, lean: 0 });
+  const [gaze, setGaze] = useState<Gaze>({ facingRight: true, x: 0, y: 0 });
   const body = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
 
@@ -140,12 +140,11 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
           setPatted(true);
           setTimeout(() => setPatted(false), 3000);
         }}
-        className="im-lean block cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-[#ffb347]"
-        style={{ transform: talking ? `rotate(${gaze.lean}deg)` : undefined }}
+        className="block cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-[#ffb347]"
       >
         {/* Mirrored to face left: towards the content while exploring, or towards a pointer on that side. */}
         <span className="im-flip block" style={{ transform: talking && gaze.facingRight ? undefined : "scaleX(-1)" }}>
-          <tuc-rig ref={rig} size="320" base="/viajometro/puppet" aria-hidden="true" />
+          <tuc-rig ref={rig} size="320" base="/viajometro/puppet" shadow="false" aria-hidden="true" />
         </span>
       </button>
     </div>

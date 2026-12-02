@@ -12,8 +12,4 @@ describe("gazeAt", () => {
     expect(gazeAt(-10, 0, false).facingRight).toBe(false);
   });
 
-  it("leans the beak towards the pointer on either side", () => {
-    expect(gazeAt(500, 900, false).lean).toBe(12);
-    expect(gazeAt(-500, 900, true).lean).toBe(-12);
-  });
 });

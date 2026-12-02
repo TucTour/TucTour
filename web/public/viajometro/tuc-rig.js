@@ -292,6 +292,8 @@
         Object.assign(T, { bt: 18 * env, ht: 14 * env, hx: 3 * env, ws: .55 * env, wa: -14 * env, ba: -18 * env, tt: -22 * env, by: 9 * env });
         happy = env > .55 ? 1 : 0;
       }
+      // TucTour patch: the body, not the whole bird, tilts towards the pointer, so the feet stay planted.
+      if (this.hasAttribute('follow') && mode === 'perched') T.bt += gy * 10;
       // abanadinha de cauda espontânea (marca de pássaro de verdade)
       if (mode === 'perched' && now > this._nextFlick) { this.sp.tt[1] -= 260; this._nextFlick = now + 2600 + Math.random() * 4200; }
       const vy = (s.by - this._prevBy) / dt; this._prevBy = s.by;
