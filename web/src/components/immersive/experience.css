@@ -98,11 +98,11 @@
 .im-flip {
   transition: transform 0.28s ease;
 }
-/* x = 800 of the 1100 x 220 drawing sits under Tuc's feet. */
+/* x = 800 of the 1100 x 220 drawing sits under Tuc's feet; the toes sink into the bark. */
 .im-perch {
   position: absolute;
   left: calc((100vw - var(--chat)) / 2 - 800px);
-  bottom: calc(16vh - 114px);
+  bottom: calc(16vh - 107px);
   width: 1100px;
   height: 220px;
   overflow: visible;
