@@ -51,11 +51,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/viajometro",
-        destination: "/",
-        permanent: true,
-      },
-      {
         source: "/pergunte-ao-especialista",
         destination: "/planejador-inteligente",
         permanent: true,
