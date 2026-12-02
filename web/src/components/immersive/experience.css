@@ -1,0 +1,211 @@
+.im-root {
+  position: fixed;
+  inset: 0;
+  /* clip, not hidden: nothing may scroll the stage itself. */
+  overflow: clip;
+  background: #06140f;
+  color: #fdf6e9;
+}
+
+/* Two worlds, both always mounted so each keeps its scroll position. */
+.im-world,
+.im-grove {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.7, 0, 0.2, 1),
+    filter 0.8s ease,
+    clip-path 0.85s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+.im-world:focus,
+.im-grove:focus {
+  outline: none;
+}
+
+/* Talking: the place falls back and blurs, the grove opens out from Tuc. */
+.im-world[inert] {
+  visibility: hidden;
+  transform: scale(1.18);
+  filter: blur(14px) brightness(0.6);
+  transition-delay: 0s, 0s, 0s, 0.85s;
+}
+.im-grove {
+  z-index: 2;
+  clip-path: circle(150% at var(--portal));
+  background:
+    radial-gradient(90% 60% at 18% 100%, #7a3d12 0%, transparent 60%),
+    radial-gradient(70% 60% at 90% 0%, #1f6b52 0%, transparent 65%),
+    linear-gradient(165deg, #0d2b21, #10231c 55%, #1b1710);
+}
+.im-grove[inert] {
+  visibility: hidden;
+  clip-path: circle(0% at var(--portal));
+  transition-delay: 0s, 0s, 0s, 0.85s;
+}
+.im-leaves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.im-leaf {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: im-sway 7s ease-in-out infinite alternate;
+}
+.im-firefly {
+  animation: im-glow 4s ease-in-out infinite alternate;
+}
+
+.im-grove * {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+
+/* One Tuc, moving between the two worlds. Sized once, then scaled. */
+.im-root {
+  --portal: 22% 70%;
+  --tuc: 320px;
+}
+.im-actor {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  width: var(--tuc);
+  height: var(--tuc);
+  transform-origin: 0 100%;
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.im-actor button {
+  pointer-events: auto;
+}
+.im-actor[data-env="talk"] {
+  transform: translate(calc(22vw - 184px), -13vh) scale(1.15);
+}
+.im-actor[data-env="explore"] {
+  transform: translate(calc(100vw - 178px), -6px) scale(0.55);
+}
+.im-flip {
+  transform: scaleX(-1);
+  transition: transform 0.4s ease;
+}
+.im-perch {
+  position: absolute;
+  left: 0;
+  bottom: 12vh;
+  width: 44vw;
+  height: 26px;
+}
+
+.im-scroller {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.im-scene {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.im-media {
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 9s ease-out;
+}
+.im-scene[data-active="true"] .im-media {
+  transform: scale(1.13);
+}
+.im-copy {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s ease 0.15s,
+    transform 0.6s ease 0.15s;
+}
+.im-scene[data-active="true"] .im-copy {
+  opacity: 1;
+  transform: none;
+}
+.im-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(3 16 12 / 0.92) 0%, rgb(3 16 12 / 0.55) 34%, transparent 62%),
+    linear-gradient(to bottom, rgb(3 16 12 / 0.6), transparent 18%);
+}
+
+.im-rise {
+  animation: im-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.im-dots span {
+  animation: im-dot 1s ease-in-out infinite;
+}
+.im-countdown {
+  transform-origin: left;
+  animation: im-countdown linear both;
+}
+
+@media (max-width: 899px) {
+  .im-root {
+    --portal: 50% 12%;
+  }
+  .im-actor[data-env="talk"] {
+    transform: translate(-4px, calc(-100dvh + 146px)) scale(0.45);
+  }
+  .im-actor[data-env="explore"] {
+    transform: translate(calc(100vw - 108px), -4px) scale(0.33);
+  }
+  .im-perch {
+    display: none;
+  }
+}
+
+@keyframes im-sway {
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes im-glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes im-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes im-dot {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes im-countdown {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-root *,
+  .im-world,
+  .im-grove {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .im-scene[data-active="true"] .im-media {
+    transform: scale(1.02);
+  }
+}
