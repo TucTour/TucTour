@@ -55,6 +55,7 @@
   transform-origin: 0 50%;
   animation: im-sway 7s ease-in-out infinite alternate;
 }
+
 .im-firefly {
   animation: im-glow 4s ease-in-out infinite alternate;
 }
@@ -84,7 +85,7 @@
   pointer-events: auto;
 }
 .im-actor[data-env="talk"] {
-  transform: translate(calc(21vw - 184px), -16vh) scale(1.15);
+  transform: translate(calc((100vw - 420px) / 2 - 184px), -16vh) scale(1.15);
 }
 .im-actor[data-env="explore"] {
   transform: translate(calc(100vw - 178px), -6px) scale(0.55);
@@ -92,17 +93,63 @@
 .im-flip {
   transition: transform 0.28s ease;
 }
-.im-lean {
-  transform-origin: 50% 87%;
-  transition: transform 0.18s ease-out;
-}
+/* x = 800 of the 1100 x 220 drawing sits under Tuc's feet. */
 .im-perch {
   position: absolute;
-  left: 0;
-  /* Lines the branch up with the feet of the puppet. */
-  bottom: calc(16vh + 28px);
-  width: 40vw;
-  height: 30px;
+  left: calc((100vw - 420px) / 2 - 800px);
+  bottom: calc(16vh - 114px);
+  width: 1100px;
+  height: 220px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.4));
+}
+
+/* The open list of the selects. Browsers without customizable selects keep their native list. */
+@supports (appearance: base-select) {
+  .im-select,
+  .im-select::picker(select) {
+    appearance: base-select;
+  }
+  .im-select {
+    align-items: center;
+  }
+  .im-select::picker-icon {
+    display: none;
+  }
+  .im-select:open {
+    border-color: #ffb347;
+  }
+  .im-select::picker(select) {
+    margin-block: 4px;
+    max-height: 260px;
+    padding: 4px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 16px;
+    background: #0b1f18;
+    color: #fdf6e9;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  }
+  .im-select option {
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: #fdf6e9;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .im-select option::checkmark {
+    display: none;
+  }
+  .im-select option:hover,
+  .im-select option:focus-visible {
+    background: #17392d;
+    outline: none;
+  }
+  .im-select option:checked {
+    background: #ffb347;
+    color: #12261f;
+  }
 }
 
 /* The place being discussed colours the grove. */
