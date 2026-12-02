@@ -52,3 +52,21 @@ test("every destination opens without broken media or sideways scroll", async ({
   }
   expect(broken).toEqual([]);
 });
+
+test("asking while Tuc is still thinking keeps both messages", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(URL);
+  await suggestions(page).getByRole("button", { name: "Praia e mar" }).click();
+  await page.clock.runFor(1000);
+  await suggestions(page).getByRole("button", { name: "Entrar em Florianópolis" }).click();
+  await page.getByRole("button", { name: "← Conversa" }).click();
+
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
+  await suggestions(page).getByRole("button", { name: "Onde comer?" }).click();
+  await page.getByRole("button", { name: "← Voltar para Florianópolis" }).click();
+  await page.getByRole("button", { name: "Perguntar ao Tuc" }).click();
+  await page.clock.runFor(1500);
+
+  await expect(page.getByRole("log")).toContainText("Estamos em Florianópolis");
+  await expect(page.getByRole("log")).toContainText("Onde comer?");
+});

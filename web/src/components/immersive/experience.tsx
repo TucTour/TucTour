@@ -80,6 +80,11 @@ export function Experience() {
   const [autoOpen, setAutoOpen] = useState<string | null>(null);
   const [place, setPlace] = useState<string | null>(null);
   const [sceneId, setSceneId] = useState("chegada");
+  /** The conversation as it is now, for the delayed answer: the traveller may keep acting meanwhile. */
+  const latest = useRef(talk);
+  useEffect(() => {
+    latest.current = talk;
+  }, [talk]);
   /** Last scene seen per destination, so the visit resumes where it stopped. */
   const positions = useRef<Record<string, string>>({});
 
@@ -108,11 +113,14 @@ export function Experience() {
     setAutoOpen(null);
     setPending(text);
     setTimeout(() => {
-      const next = say(talk, text);
+      const before = latest.current;
+      const next = say(before, text);
       setTalk(next);
       setPending(null);
       // The very first discovery opens the place by itself, unless the traveller prefers to stay.
-      if (!talk.seen.length && next.mood === "reveal" && next.current && !reducedMotion()) setAutoOpen(next.current);
+      // Only while still in the conversation: never pull someone who already went exploring.
+      const talking = !window.location.hash.startsWith("#explorar");
+      if (talking && !before.seen.length && next.mood === "reveal" && next.current && !reducedMotion()) setAutoOpen(next.current);
     }, THINK_MS);
   };
 

@@ -50,6 +50,29 @@ describe("scripted journey", () => {
   });
 });
 
+describe("review regressions", () => {
+  it("does not read the adjective 'bonito' as the destination", () => {
+    const t = talk("quero um lugar bonito com praia");
+    expect(t.current).toBe("florianopolis");
+    expect(t.interests).toEqual(["praia"]);
+    for (const line of ["Bonito", "quero ir para Bonito"]) expect(talk("praia", line).current).toBe("bonito");
+  });
+
+  it("recognises every destination by name", () => {
+    for (const [line, id] of [["e Gramado?", "gramado"], ["e Foz?", "foz"], ["e Florianópolis?", "florianopolis"], ["e a Chapada?", "veadeiros"]])
+      expect(talk("águas cristalinas", line).current, line).toBe(id);
+  });
+
+  it("simulates a shorter stay in the place being discussed", () => {
+    for (const world of WORLDS) {
+      const scene = world.scenes[0];
+      const t = say(askAbout(initialTalk(), world.id, scene), "3 dias");
+      expect(t.current, world.id).toBe(world.id);
+      expect(last(t).text).toMatch(/3 dias/);
+    }
+  });
+});
+
 describe("content", () => {
   it("points every scene at a media file that exists", () => {
     const files = WORLDS.flatMap((w) => [w.arrival.media, w.story.media, ...w.scenes.map((s) => s.media)]).flatMap((m) =>

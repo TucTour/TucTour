@@ -214,10 +214,15 @@ function cheaper(talk: Talk, id: string): Answer {
   };
 }
 
-const named = (text: string) =>
-  WORLDS.map((w) => w.id).filter((id) => text.includes(strip(name(id)).split(" ")[0]) || text.includes(id));
+/** "Bonito" is also an everyday adjective: it only names the town after these words, alone or in a comparison. */
+const BONITO = /^\W*bonito\W*$|\b(em|pra|para|a|ate|ver|conhecer|sobre) bonito\b|compar.*\bbonito\b/;
 
-function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed: boolean }): Answer {
+const named = (text: string) =>
+  WORLDS.map((w) => w.id).filter((id) =>
+    id === "bonito" ? BONITO.test(text) : new RegExp(`\\b(${strip(name(id)).split(" ")[0]}|${id})\\b`).test(text),
+  );
+
+function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed: boolean; onlyDays: boolean }): Answer {
   const text = strip(raw);
   const has = (re: RegExp) => re.test(text);
   const id = talk.current;
@@ -243,6 +248,15 @@ function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed
 
   if (mentioned.length) {
     return reveal(talk, mentioned[0], `${name(mentioned[0])}! Boa escolha de curiosidade. Dá uma olhada:`);
+  }
+
+  // "3 dias" about the place at hand is a simulation, not a request for another place.
+  if (id && extra.onlyDays && !extra.interests.length) {
+    return {
+      messages: [tuc(`Com ${talk.prefs.days} dias, estimo ${brl(cost(id, talk.prefs))} por pessoa em ${name(id)}. É estimativa, não cotação.`)],
+      chips: about(id),
+      mood: "ask",
+    };
   }
 
   if (id) {
@@ -347,7 +361,8 @@ export function say(talk: Talk, text: string): Talk {
   const interests = found.length ? found : talk.interests;
   const base: Talk = { ...talk, prefs, interests };
   const changed = Object.keys(patch).length > 0;
-  const reply = answer(base, text, { interests: found, changed });
+  const onlyDays = changed && Object.keys(patch).join() === "days";
+  const reply = answer(base, text, { interests: found, changed, onlyDays });
   const note = patch.profile ? [tuc(`Combinado: ${PROFILES[patch.profile].toLowerCase()}.`)] : [];
   return {
     ...base,
