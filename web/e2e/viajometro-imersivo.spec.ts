@@ -132,3 +132,20 @@ test("the chat can be widened up to a limit and back to its default", async ({ p
   for (let i = 0; i < 10; i++) await handle.press("ArrowRight");
   expect(await width()).toBe(420);
 });
+
+test("Tuc reacts to the traveller and then goes back to his own life", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(URL);
+  const tuc = page.getByRole("button", { name: "Fazer carinho no Tuc" });
+  const rig = tuc.locator("tuc-rig");
+  await expect(rig).toHaveAttribute("behavior", "bow");
+  await expect(rig).toHaveAttribute("behavior", "auto", { timeout: 8000 });
+
+  await page.getByLabel("Escreva para o Tuc").pressSequentially("oi");
+  await expect(rig).toHaveAttribute("behavior", "look");
+
+  await tuc.click();
+  await expect(rig).toHaveAttribute("behavior", "dance");
+  await tuc.click();
+  await expect(rig).toHaveAttribute("behavior", "shake");
+});

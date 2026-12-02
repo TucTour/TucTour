@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef, useState, useSyncExternalStore, type DetailedHTMLProps, type HTMLAttributes } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type DetailedHTMLProps, type HTMLAttributes } from "react";
 import { worldById, type Scene } from "@/data/immersive/worlds";
 import { askAbout, initialTalk, say, type Chip, type Talk } from "@/lib/immersive/conversation";
 import { go } from "@/components/tuc/ui";
@@ -31,25 +31,37 @@ declare module "react" {
   }
 }
 
-const BEHAVIOR: Record<Talk["mood"], string> = {
-  greet: "bow",
-  ask: "calm",
-  reveal: "hop",
-  think: "peck",
+/** How long each animation of the puppet takes, in ms (its own timings). */
+const DURATION = {
+  bow: 2300, chirp: 1600, hop: 2100, look: 2800, dance: 2500, shake: 1300,
+  hover: 2950, wing: 2600, turn: 2500, sidestep: 2900, scratch: 2400, balance: 2600,
 };
+type Action = keyof typeof DURATION;
+
+/** What he does when the conversation changes. While thinking he pecks until the answer comes. */
+const REACTION: Record<Talk["mood"], Action> = { greet: "bow", ask: "chirp", reveal: "hop", think: "look" };
 
 /** Each pat gets the next trick. */
-const TRICKS = ["dance", "shake", "hover", "wing"];
+const TRICKS: Action[] = ["dance", "shake", "hover", "wing", "turn", "sidestep", "scratch", "balance"];
 
+/** Pause after a reaction before he goes back to fidgeting on his own. */
+const REST_MS = 1500;
+/** With the pointer still for this long, his eyes wander again. */
+const WANDER_MS = 3000;
 /** Without a pointer move for this long, he dozes off. */
 const DOZE_MS = 25_000;
+/** Length of the flight between the two worlds. */
+const FLIGHT_MS = 1200;
 
 /** The mascot: flies when the world changes, reacts to the conversation, answers a poke. */
 function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mood"]; beat: string }) {
   const [mode, setMode] = useState<"perched" | "takeoff" | "flying" | "landing">("perched");
-  const [pats, setPats] = useState(0);
-  const [patted, setPatted] = useState(false);
+  const [action, setAction] = useState<{ name: Action; n: number } | null>(null);
   const [asleep, setAsleep] = useState(false);
+  const [attentive, setAttentive] = useState(false);
+  const pats = useRef(0);
+  const acting = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const lastEnv = useRef(env);
   const rig = useRef<HTMLElement>(null);
   const [gaze, setGaze] = useState<Gaze>({ facingRight: true, x: 0, y: 0 });
   const body = useRef<HTMLButtonElement>(null);
@@ -66,18 +78,55 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
     return () => steps.forEach(clearTimeout);
   }, [env]);
 
+  const play = useCallback((name: Action) => {
+    clearTimeout(acting.current);
+    setAction((a) => ({ name, n: (a?.n ?? 0) + 1 }));
+    acting.current = setTimeout(() => {
+      acting.current = undefined;
+      setAction(null);
+    }, DURATION[name] + REST_MS);
+  }, []);
+  /** Small reactions never cut a bigger one short. */
+  const playIfFree = useCallback((name: Action) => {
+    if (!acting.current) play(name);
+  }, [play]);
+
+  // A new message, mood or moment of the visit gets a reaction, after landing if he has to fly there.
+  useEffect(() => {
+    const flying = lastEnv.current !== env;
+    lastEnv.current = env;
+    const timer = setTimeout(() => play(env === "talk" ? REACTION[mood] : "chirp"), flying ? FLIGHT_MS : 0);
+    return () => clearTimeout(timer);
+  }, [env, mood, beat, play]);
+
   // He watches the mouse, a tap, or whatever got keyboard focus.
   useEffect(() => {
     let frame = 0;
     let doze: ReturnType<typeof setTimeout>;
+    let wander: ReturnType<typeof setTimeout>;
+    let sleeping = false;
     const wake = () => {
       clearTimeout(doze);
+      // Waking up, he ruffles his feathers.
+      if (sleeping) play("shake");
+      sleeping = false;
       setAsleep(false);
-      doze = setTimeout(() => setAsleep(true), DOZE_MS);
+      doze = setTimeout(() => {
+        sleeping = true;
+        setAsleep(true);
+      }, DOZE_MS);
+    };
+    // Typing to him makes him curious.
+    const typing = (e: KeyboardEvent) => {
+      wake();
+      if (e.target instanceof HTMLInputElement) playIfFree("look");
     };
     wake();
     const lookAt = (px: number, py: number) => {
       wake();
+      clearTimeout(wander);
+      setAttentive(true);
+      wander = setTimeout(() => setAttentive(false), WANDER_MS);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const box = body.current?.getBoundingClientRect();
@@ -93,39 +142,35 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
     window.addEventListener("pointermove", pointer);
     window.addEventListener("pointerdown", pointer);
     window.addEventListener("focusin", focus);
-    window.addEventListener("keydown", wake);
+    window.addEventListener("keydown", typing);
     return () => {
       clearTimeout(doze);
-      window.removeEventListener("keydown", wake);
+      clearTimeout(wander);
+      window.removeEventListener("keydown", typing);
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", pointer);
       window.removeEventListener("pointerdown", pointer);
       window.removeEventListener("focusin", focus);
     };
-  }, []);
+  }, [play, playIfFree]);
 
   const talking = env === "talk";
 
-  const behavior = patted
-    ? TRICKS[(pats - 1) % TRICKS.length]
-    : !talking
-      ? "chirp"
-      : asleep && mood !== "think"
-        ? "doze"
-        : BEHAVIOR[mood];
+  // "auto" is the puppet's own idle life: it picks one of its animations every few seconds.
+  const behavior = mood === "think" && talking ? "peck" : (action?.name ?? (asleep ? "doze" : "auto"));
 
   // Attributes go through the DOM: React would try to assign the element's read-only properties.
   useEffect(() => {
     const el = rig.current!;
     el.setAttribute("loop", behavior === "doze" ? "6" : "0");
     el.setAttribute("behavior", behavior); // setting it again replays it
-  }, [behavior, beat, pats]);
+  }, [behavior, action?.n]);
   useEffect(() => {
     const el = rig.current!;
     el.setAttribute("mode", mode);
     el.setAttribute("gaze", talking ? `${gaze.x},${gaze.y}` : "0,0");
-    el.toggleAttribute("follow", talking);
-  }, [mode, gaze, talking]);
+    el.toggleAttribute("follow", talking && attentive);
+  }, [mode, gaze, talking, attentive]);
 
   return (
     <div className="im-actor" data-env={env} data-testid="tuc">
@@ -135,10 +180,9 @@ function TucActor({ env, mood, beat }: { env: "talk" | "explore"; mood: Talk["mo
         type="button"
         data-facing={talking && gaze.facingRight ? "right" : "left"}
         aria-label="Fazer carinho no Tuc"
-        onClick={() => {
-          setPats((n) => n + 1);
-          setPatted(true);
-          setTimeout(() => setPatted(false), 3000);
+        onClick={() => play(TRICKS[pats.current++ % TRICKS.length])}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") playIfFree("chirp");
         }}
         className="block cursor-pointer rounded-full focus-visible:outline-3 focus-visible:outline-[#ffb347]"
       >
