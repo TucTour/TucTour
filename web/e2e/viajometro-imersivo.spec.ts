@@ -70,3 +70,25 @@ test("asking while Tuc is still thinking keeps both messages", async ({ page }) 
   await expect(page.getByRole("log")).toContainText("Estamos em Florianópolis");
   await expect(page.getByRole("log")).toContainText("Onde comer?");
 });
+
+test("Tuc turns to the pointer and the notes can be corrected", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(URL);
+  const tuc = page.getByRole("button", { name: "Fazer carinho no Tuc" });
+  const rig = tuc.locator("tuc-rig");
+  const mirror = tuc.locator(".im-flip");
+  // The puppet script upgraded the element and its artwork loaded.
+  await expect.poll(() => rig.evaluate((el) => el.shadowRoot?.querySelector("img")?.naturalWidth ?? 0)).toBeGreaterThan(0);
+  // The artwork faces right, so only a pointer on the left mirrors it.
+  await page.mouse.move(20, 500);
+  await expect(tuc).toHaveAttribute("data-facing", "left");
+  await expect(mirror).toHaveAttribute("style", /scaleX\(-1\)/);
+  await page.mouse.move(1100, 500);
+  await expect(tuc).toHaveAttribute("data-facing", "right");
+  await expect(mirror).not.toHaveAttribute("style", /scaleX/);
+  await expect(rig).toHaveAttribute("gaze", /^1,/);
+
+  await page.getByLabel("Duração da viagem").selectOption("7");
+  await expect(page.getByRole("log")).toContainText("7 dias");
+  await expect(page.getByLabel("Duração da viagem")).toHaveValue("7");
+});
