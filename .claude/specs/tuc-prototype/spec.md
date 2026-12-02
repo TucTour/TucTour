@@ -1,6 +1,6 @@
 # TUC concierge prototype (`/tuc`)
 
-Status: in-progress
+Status: superseded by `viajometro-concierge` (module now at `/viajometro/descobrir`)
 
 ## Goal
 Clickable, front-end only prototype to test three hypotheses: (1) an AI-led experience beats a catalogue,

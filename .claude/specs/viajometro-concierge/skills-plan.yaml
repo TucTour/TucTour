@@ -1,0 +1,84 @@
+version: 1
+
+spec:
+  slug: viajometro-concierge
+  status: approved
+
+selection:
+  generated_at: "2026-12-02"
+  inventory_source: "session skill listing (installed_plugins.json not re-read; limitation)"
+  project_context:
+    framework: "Next.js 16 + React 19 + Tailwind 4 (web/); FastAPI + Postgres + Alembic (api/)"
+    architecture: "web/ and api/ in one repo; design system in DESIGN.md"
+  notes: "The project's .agents/.cursor skills (impeccable) are not in the Claude Code inventory; DESIGN.md is the visual reference."
+
+selected:
+  - name: "dev:supabase-postgres-best-practices"
+    source: plugin
+    priority: required
+    role: "schema for accounts, saved destinations and events"
+    coverage: [REQ-10, REQ-11, REQ-15]
+    reason: "Postgres/Supabase already planned in docs/seguranca.md."
+    classification: verified
+    status: not-applicable        # #88 has no database change
+  - name: security-review
+    source: builtin
+    priority: required
+    role: "review auth, account deletion and the model endpoint"
+    coverage: [REQ-8, REQ-10, REQ-11]
+    reason: "New trust boundaries: login, personal data, paid-quota endpoint."
+    classification: verified
+    status: not-applicable        # #88 has no auth, personal data or endpoint
+  - name: "dev:context7-mcp"
+    source: plugin
+    priority: conditional
+    role: "current library docs"
+    coverage: [REQ-6, REQ-10]
+    trigger: ["integrating the model provider or Supabase Auth", "unfamiliar Next 16 API not covered by node_modules docs"]
+    reason: "web/AGENTS.md warns this Next version differs from training data."
+    classification: verified
+    status: not-applicable        # trigger not met in #88
+  - name: "accesslint:audit"
+    source: plugin
+    priority: conditional
+    role: "accessibility audit"
+    coverage: [REQ-1, REQ-3, REQ-4, REQ-5]
+    trigger: ["a new or restyled screen is ready to verify"]
+    reason: "Accessibility basics were requested for the redesign."
+    classification: verified
+    status: invoked               # #88: 17 findings on the destination page, fixed
+  - name: "design:ui-styling"
+    source: plugin
+    priority: optional
+    role: "applying design tokens with Tailwind"
+    coverage: [REQ-13]
+    reason: "Only if DESIGN.md and the tokens do not answer a styling question."
+    classification: verified
+    status: not-applicable        # redesign is #89
+
+excluded:
+  - name: "design:ui-ux-pro-max"
+    reason: "Generic palettes and styles would compete with the existing design system."
+  - name: "example-skills:frontend-design"
+    reason: "Visual direction is already fixed by DESIGN.md."
+  - name: claude-api
+    reason: "The recommended provider is not Anthropic."
+  - name: "design:nano-banana-pro"
+    reason: "No new artwork (spec, out of scope)."
+
+unavailable:
+  - capability: "integration guide for the free model provider"
+    reason: "no installed skill; use context7."
+
+conflicts:
+  - candidates: ["design:ui-styling", "design:ui-ux-pro-max", "example-skills:frontend-design"]
+    decision: "design:ui-styling"
+    reason: "Executes with the existing stack without proposing a new look."
+
+discovered_during_implementation: []
+
+validation:
+  required: [review-spec]
+
+outcome:
+  status: pending
