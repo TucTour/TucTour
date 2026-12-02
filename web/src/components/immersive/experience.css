@@ -84,21 +84,33 @@
   pointer-events: auto;
 }
 .im-actor[data-env="talk"] {
-  transform: translate(calc(22vw - 184px), -13vh) scale(1.15);
+  transform: translate(calc(21vw - 184px), -16vh) scale(1.15);
 }
 .im-actor[data-env="explore"] {
   transform: translate(calc(100vw - 178px), -6px) scale(0.55);
 }
 .im-flip {
-  transform: scaleX(-1);
-  transition: transform 0.4s ease;
+  transition: transform 0.28s ease;
+}
+.im-lean {
+  transform-origin: 50% 87%;
+  transition: transform 0.18s ease-out;
 }
 .im-perch {
   position: absolute;
   left: 0;
-  bottom: 12vh;
-  width: 44vw;
-  height: 26px;
+  /* Lines the branch up with the feet of the puppet. */
+  bottom: calc(16vh + 28px);
+  width: 40vw;
+  height: 30px;
+}
+
+/* The place being discussed colours the grove. */
+.im-mood {
+  object-fit: cover;
+  opacity: 0.3;
+  animation: im-fade 1.2s ease both;
+  mask-image: linear-gradient(to bottom, black 30%, transparent 92%);
 }
 
 .im-scroller {
@@ -167,6 +179,11 @@
   }
 }
 
+@keyframes im-fade {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes im-sway {
   to {
     transform: rotate(7deg);

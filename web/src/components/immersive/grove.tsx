@@ -171,6 +171,74 @@ function Leaves() {
   );
 }
 
+const STARTERS: [string, string][] = [
+  ["Quero um passeio na natureza", "bonito"],
+  ["Praia e mar", "florianopolis"],
+  ["Frio e aconchego", "gramado"],
+  ["Viajar gastando pouco", "veadeiros"],
+  ["Me surpreenda", "foz"],
+];
+
+/** First turn: the options are pictures, not a row of buttons under an empty screen. */
+function Starters({ chips, onChip }: { chips: Chip[]; onChip: (chip: Chip) => void }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 pt-1 min-[900px]:grid-cols-6" role="group" aria-label="Sugestões">
+      {chips.map((chip, i) => {
+        const id = STARTERS.find(([label]) => label === chip.label)?.[1] ?? "bonito";
+        return (
+          <button
+            key={chip.label}
+            type="button"
+            onClick={() => onChip(chip)}
+            className={`im-rise group relative h-32 cursor-pointer overflow-hidden rounded-3xl text-left min-[900px]:h-40 ${
+              i < 2 ? "min-[900px]:col-span-3" : "min-[900px]:col-span-2"
+            } ${i === 0 ? "col-span-2 min-[900px]:col-span-3" : ""} ${ring}`}
+            style={{ animationDelay: `${i * 0.08}s` }}
+          >
+            <Image src={worldById(id)!.arrival.media.src} alt="" fill sizes="(max-width: 899px) 90vw, 320px" className="object-cover transition duration-700 group-hover:scale-110" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+            <span className="font-titulo absolute right-3 bottom-3 left-4 text-lg leading-tight text-white">{chip.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const DAYS = [2, 3, 4, 5, 7, 10];
+const BUDGETS = [1500, 2000, 3000, 4000, 6000, 10000];
+
+/** What Tuc is assuming. Changing it is said out loud, so the conversation stays the single record. */
+function Notes({ prefs, busy, onSay }: { prefs: Prefs; busy: boolean; onSay: (text: string) => void }) {
+  const field = `cursor-pointer rounded-full border border-white/25 bg-black/30 px-3 py-1 text-xs font-semibold disabled:opacity-40 min-[900px]:text-sm [&>option]:text-black ${ring}`;
+  const withCurrent = (list: number[], value: number) => (list.includes(value) ? list : [...list, value].sort((a, b) => a - b));
+  return (
+    <div className="flex flex-wrap gap-1.5" role="group" aria-label="O que o Tuc anotou">
+      <select aria-label="Mês da viagem" disabled={busy} value={prefs.month} onChange={(e) => onSay(`Vou em ${MONTHS[Number(e.target.value)]}`)} className={field}>
+        {MONTHS.map((m, i) => (
+          <option key={m} value={i}>
+            {m}
+          </option>
+        ))}
+      </select>
+      <select aria-label="Duração da viagem" disabled={busy} value={prefs.days} onChange={(e) => onSay(`${e.target.value} dias`)} className={field}>
+        {withCurrent(DAYS, prefs.days).map((d) => (
+          <option key={d} value={d}>
+            {d} dias
+          </option>
+        ))}
+      </select>
+      <select aria-label="Quanto quer gastar" disabled={busy} value={prefs.budget} onChange={(e) => onSay(`Tenho R$ ${e.target.value}`)} className={field}>
+        {withCurrent(BUDGETS, prefs.budget).map((b) => (
+          <option key={b} value={b}>
+            até {brl(b)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function Grove({
   active,
   talk,
@@ -213,20 +281,25 @@ export function Grove({
     if (active) root.current?.focus({ preventScroll: true });
   }, [active]);
 
+  const fresh = talk.messages.length === 1 && !pending;
   const messages = pending ? [...talk.messages, { from: "you" as const, text: pending, block: undefined }] : talk.messages;
 
   return (
     <section ref={root} tabIndex={-1} className="im-grove" inert={!active} aria-label="Conversa com o Tuc">
+      {talk.current && <Image key={talk.current} src={worldById(talk.current)!.arrival.media.src} alt="" fill sizes="100vw" className="im-mood" />}
       <Leaves />
       <svg className="im-perch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 6C150 18 380 2 600 14L596 22C390 14 160 30 0 24Z" fill="#5a3a1e" />
       </svg>
-      <div className="relative mx-auto flex h-full flex-col min-[900px]:ml-[44vw] min-[900px]:mr-0 min-[900px]:max-w-[640px]">
-        <header className="flex min-h-[150px] shrink-0 flex-col justify-end pr-4 pb-3 pl-[146px] min-[900px]:min-h-0 min-[900px]:px-6 min-[900px]:pt-8">
+      <div className="relative mx-auto flex h-full flex-col min-[900px]:mr-[4vw] min-[900px]:ml-[42vw] min-[900px]:h-[calc(100%-48px)] min-[900px]:max-w-[720px] min-[900px]:translate-y-6 min-[900px]:rounded-[2.5rem] min-[900px]:border min-[900px]:border-white/12 min-[900px]:bg-black/30 min-[900px]:shadow-2xl min-[900px]:backdrop-blur-md">
+        <header className="flex min-h-[150px] shrink-0 flex-col justify-end pr-4 pb-3 pl-[146px] min-[900px]:min-h-0 min-[900px]:border-b min-[900px]:border-white/10 min-[900px]:px-6 min-[900px]:pt-5">
           <p className="font-titulo text-xl leading-tight min-[900px]:text-3xl">Conversa com o Tuc</p>
           <p className="text-sm text-white/70" aria-live="polite">
             {pending ? "pensando…" : talk.current ? `falando sobre ${destination(talk.current).name}` : "seu companheiro de viagem"}
           </p>
+          <div className="mt-2">
+            <Notes prefs={talk.prefs} busy={!!pending} onSay={onSend} />
+          </div>
           {resume && (
             <button type="button" onClick={() => onOpen(resume)} className={`mt-2 max-w-full cursor-pointer self-start truncate rounded-full border border-white/40 px-3 py-1.5 text-xs min-[900px]:text-sm font-semibold hover:bg-white/10 ${ring}`}>
               ← Voltar para {destination(resume).name}
@@ -234,7 +307,7 @@ export function Grove({
           )}
         </header>
 
-        <div ref={log} className="relative flex-1 space-y-4 overflow-y-auto px-4 pb-4 min-[900px]:px-6" role="log" aria-label="Histórico da conversa">
+        <div ref={log} className="relative flex-1 space-y-4 overflow-y-auto px-4 pt-3 pb-4 min-[900px]:px-6" role="log" aria-label="Histórico da conversa">
           {messages.map((m, i) => (
             <div key={i} data-from={m.from} className={`im-rise ${m.from === "you" ? "flex justify-end" : "space-y-3"}`}>
               <p
@@ -249,6 +322,7 @@ export function Grove({
               {m.block && <Attachment block={m.block} prefs={talk.prefs} onOpen={onOpen} />}
             </div>
           ))}
+          {fresh && <Starters chips={talk.chips} onChip={onChip} />}
           {pending && (
             <p className={`im-dots flex w-fit gap-1.5 rounded-full bg-white/12 px-5 py-4`}>
               <span className="sr-only">Tuc está pensando</span>
@@ -259,7 +333,7 @@ export function Grove({
           )}
         </div>
 
-        <div className="shrink-0 px-4 pt-2 pb-4 min-[900px]:px-6 min-[900px]:pb-8">
+        <div className="shrink-0 px-4 pt-2 pb-4 min-[900px]:px-6 min-[900px]:pb-5">
           {autoOpen && (
             <div className="mb-3 overflow-hidden rounded-2xl bg-black/40">
               <div className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
@@ -271,7 +345,7 @@ export function Grove({
               <div className={`im-countdown h-1 bg-[#ffb347]`} style={{ animationDuration: `${AUTO_OPEN_MS}ms` }} />
             </div>
           )}
-          <div className="flex gap-2 overflow-x-auto pb-3 min-[900px]:flex-wrap" role="group" aria-label="Sugestões">
+          <div className={`${fresh ? "hidden" : "flex"} gap-2 overflow-x-auto pb-3 min-[900px]:flex-wrap`} role="group" aria-label="Sugestões">
             {talk.chips.map((chip) => (
               <button
                 key={chip.label}
