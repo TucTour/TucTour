@@ -18,6 +18,7 @@ test("conversation reveals a place, exploring resumes where it stopped and conte
 
   await page.getByRole("button", { name: "Mapa das experiências" }).click();
   await page.getByRole("button", { name: "Ir até: Ver as araras no buraco" }).click();
+  await page.getByRole("button", { name: "Ouvir o Tuc" }).click();
   await expect(page.getByText("Minhas primas barulhentas!")).toBeVisible();
   await page.getByRole("button", { name: "Perguntar ao Tuc" }).click();
   await expect(page).toHaveURL(/#conversa/);
@@ -64,11 +65,27 @@ test("asking while Tuc is still thinking keeps both messages", async ({ page }) 
   await page.clock.pauseAt(new Date(Date.now() + 60_000));
   await suggestions(page).getByRole("button", { name: "Onde comer?" }).click();
   await page.getByRole("button", { name: "← Voltar para Florianópolis" }).click();
+  await page.getByRole("button", { name: "Ouvir o Tuc" }).click();
   await page.getByRole("button", { name: "Perguntar ao Tuc" }).click();
   await page.clock.runFor(1500);
 
   await expect(page.getByRole("log")).toContainText("Estamos em Florianópolis");
   await expect(page.getByRole("log")).toContainText("Onde comer?");
+});
+
+test("with the conversation closed, Tuc does not speak unasked", async ({ page }) => {
+  await page.goto(`${URL}#explorar/bonito/chegada`);
+  // Wait for the page to be live, or the greeting would count as a new message.
+  await expect(page.getByRole("button", { name: "Ouvir o Tuc" })).toBeVisible();
+  const messages = page.locator(".im-grove [data-from]");
+  await expect(messages).toHaveCount(1);
+  const before = await messages.count();
+  for (const moment of ["Ver as araras no buraco", "Mapa", "História"]) {
+    await page.getByRole("navigation", { name: "Momentos da visita" }).getByRole("button", { name: moment }).click();
+    await expect(page.getByRole("button", { name: "Ouvir o Tuc" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Perguntar ao Tuc" })).toBeHidden();
+  }
+  expect(await messages.count()).toBe(before);
 });
 
 test("Tuc turns to the pointer and the notes can be corrected", async ({ page }) => {
