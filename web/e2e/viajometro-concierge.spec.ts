@@ -1,0 +1,71 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const BASE = "/viajometro/descobrir";
+
+test.use({ viewport: { width: 390, height: 844 } });
+
+async function expectNoSideScroll(page: Page) {
+  const [content, screen] = await page.evaluate(() => [
+    document.documentElement.scrollWidth,
+    document.documentElement.clientWidth,
+  ]);
+  expect(content).toBeLessThanOrEqual(screen);
+}
+
+async function discover(page: Page) {
+  await page.goto(BASE);
+  await page.getByRole("button", { name: "Quero viajar, mas ainda não sei para onde" }).click();
+  await expectNoSideScroll(page);
+  await page.getByRole("button", { name: /Cerca de R\$/ }).first().click();
+  await page.getByRole("button", { name: "Continuar" }).or(page.getByRole("button", { name: "Me surpreenda" })).click();
+  await page.getByRole("button", { name: "Família com crianças" }).click();
+  await page.getByRole("button", { name: "Ver o que o TUC encontrou" }).click();
+  await page.waitForURL(/#viajometro$/);
+}
+
+test("REQ-1: a visitor reaches recommendations without login or side scroll", async ({ page }) => {
+  await discover(page);
+  await expect(page.getByRole("heading", { level: 1, name: "Viajômetro" })).toBeVisible();
+  await expectNoSideScroll(page);
+});
+
+test("REQ-2: the top recommendation explains all seven criteria", async ({ page }) => {
+  await discover(page);
+  const why = page.locator("article").first();
+  for (const label of ["Orçamento", "Época", "Clima", "Duração", "Distância", "Experiência", "Perfil"]) {
+    await expect(why.getByText(label, { exact: true })).toBeVisible();
+  }
+});
+
+test("REQ-3: two destinations can be compared side by side", async ({ page }) => {
+  await discover(page);
+  const pick = page.getByRole("button", { name: /^Comparar(?! lado)/ });
+  await pick.first().click();
+  await pick.first().click();
+  await page.getByRole("button", { name: "Comparar lado a lado" }).click();
+  await expect(page.getByRole("table").locator("thead th")).toHaveCount(3);
+  await expectNoSideScroll(page);
+});
+
+test("REQ-5: the catalogue searches and filters without scores or TUC opinions", async ({ page }) => {
+  await page.goto(`${BASE}#explorar`);
+  await page.getByLabel("Pesquisar").fill("cataratas");
+  await expect(page.getByText("1 destino", { exact: true })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("%");
+  await expect(page.getByRole("img", { name: /Tuc/ })).toHaveCount(0);
+  await expectNoSideScroll(page);
+});
+
+test("destination page has no itinerary or experiences", async ({ page }) => {
+  await page.goto(`${BASE}#destino/gramado`);
+  await expect(page.getByRole("heading", { level: 1, name: "Gramado" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Roteiro|Experiências/ })).toHaveCount(0);
+  await expectNoSideScroll(page);
+});
+
+test("REQ-16: own address, not indexed, home untouched", async ({ page, request }) => {
+  await page.goto(BASE);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain(BASE);
+  expect(await (await request.get("/")).text()).not.toContain(BASE);
+});
