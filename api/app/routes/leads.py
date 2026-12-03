@@ -5,13 +5,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.core.config import settings
 from app.core.logging import get_logger
-from app.core.ratelimit import RateLimiter
+from app.core.ratelimit import RateLimiter, client_ip
 from app.schemas.lead import LeadIn, LeadOut
 
 router = APIRouter(prefix="/v1")
 log = get_logger("leads")
 MAX_BODY_BYTES = 8 * 1024  # enforced by BodyLimitMiddleware (see main.py)
-limiter = RateLimiter(limit=settings.leads_per_minute)
+limiter = RateLimiter(settings.leads_per_minute, name="leads", redis_url=settings.redis_url)
 
 
 def salvar_lead(lead: LeadIn) -> uuid.UUID:
@@ -33,8 +33,7 @@ def salvar_lead(lead: LeadIn) -> uuid.UUID:
 
 
 def rate_limit(request: Request) -> None:
-    ip = request.client.host if request.client else "unknown"
-    if not limiter.allow(ip):
+    if not limiter.allow(client_ip(request)):
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
 
 
