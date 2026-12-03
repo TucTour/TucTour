@@ -12,7 +12,8 @@
   const ss = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
   const DUR = { look: 2.8, peck: 2.2, scratch: 2.4, wing: 2.6, chirp: 1.6, hop: 2.1, hover: 2.95, shake: 1.3, doze: 5.4, balance: 2.6, sidestep: 2.9, turn: 2.5, dance: 2.5, bow: 2.3, calm: 2 };
   const AUTO = [['look', 3], ['peck', 2], ['scratch', 1.6], ['wing', 1.3], ['chirp', 2], ['shake', 1.4], ['balance', 1], ['sidestep', 1.4], ['turn', 1.3], ['dance', .8], ['bow', .8], ['hop', 1], ['doze', .6]];
-  const reduzido = () => window.TUC_MOVIMENTO !== 'sempre' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // TucTour patch: product decision, the puppet always moves, even when the system asks for less motion.
+  const reduzido = () => false;
   window.tucMovimento = (modo) => {
     window.TUC_MOVIMENTO = modo;
     document.querySelectorAll('tuc-rig, tuc-voo').forEach(el => { if (el.isConnected) { el.disconnectedCallback(); el.connectedCallback(); } });

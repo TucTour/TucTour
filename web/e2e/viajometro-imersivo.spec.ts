@@ -149,3 +149,11 @@ test("Tuc reacts to the traveller and then goes back to his own life", async ({ 
   await tuc.click();
   await expect(rig).toHaveAttribute("behavior", "shake");
 });
+
+test("Tuc moves even when the system asks for less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(URL);
+  const rig = page.getByRole("button", { name: "Fazer carinho no Tuc" }).locator("tuc-rig");
+  // The head only gets a transform once the animation loop is running.
+  await expect.poll(() => rig.evaluate((el) => (el as unknown as { head?: HTMLElement }).head?.style.transform ?? "")).not.toBe("");
+});
