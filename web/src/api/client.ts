@@ -29,7 +29,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(`${BASE}${path}`, { ...init, signal: controller.signal });
-    const body: unknown = await res.json().catch(() => null);
+    const body: unknown = await res.json().catch(() => null); // 204 has no body
     if (!res.ok) throw new ApiError(res.status, detailMessage(body, `Erro ${res.status}`));
     return body as T;
   } catch (error) {
@@ -51,6 +51,16 @@ export const postLead = (lead: LeadInput) =>
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(lead),
+  });
+
+export type EventInput = components["schemas"]["EventIn"];
+
+export const postEvent = (event: EventInput) =>
+  apiFetch<null>("/events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(event),
+    keepalive: true,
   });
 
 export const getHealth = () => apiFetch<{ status: string }>("/health");

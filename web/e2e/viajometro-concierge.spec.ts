@@ -69,3 +69,32 @@ test("REQ-16: own address, not indexed, home untouched", async ({ page, request 
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain(BASE);
   expect(await (await request.get("/")).text()).not.toContain(BASE);
 });
+
+test("REQ-15: the journey sends anonymous events and asks the preference", async ({ page }) => {
+  const events: { nome: string; valor?: string; sessao: string }[] = [];
+  await page.route("**/api/v1/events", async (route) => {
+    events.push(route.request().postDataJSON());
+    await route.fulfill({ status: 204 });
+  });
+
+  await discover(page);
+  await page.getByRole("button", { name: /^Abrir / }).first().click();
+  await page.getByRole("button", { name: "Não conhecia" }).click();
+  await page.getByRole("button", { name: "Quero ir" }).click();
+  await page.getByRole("button", { name: "Explorar sozinho" }).click();
+  await page.getByRole("button", { name: "Prefiro com o TUC" }).click();
+  await expect(page.getByText("Anotado. Obrigado por contar!")).toBeVisible();
+
+  await expect
+    .poll(() => events.map((e) => e.nome))
+    .toEqual([
+      "descoberta_iniciada",
+      "recomendacao_exibida",
+      "destino_aberto",
+      "ja_conhecia",
+      "quero_ir",
+      "uso_catalogo",
+      "preferencia",
+    ]);
+  expect(new Set(events.map((e) => e.sessao)).size).toBe(1);
+});
