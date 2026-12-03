@@ -254,3 +254,20 @@ CREATE POLICY leitura_publica_keywords
     FOR SELECT
     TO anon, authenticated
     USING (TRUE);
+
+
+-- =====================================================================================
+-- PRIVILÉGIOS (#78)
+-- A trava de linha não cobre TRUNCATE, e o Supabase concede tudo por padrão.
+-- Estas tabelas não têm coluna de usuário dono: ninguém acessa pelo navegador, só o servidor.
+-- Quando houver login do guia, o dono passa a existir nas tabelas do Alembic (api/migrations).
+-- =====================================================================================
+REVOKE ALL ON
+    public.guias_cadastur,
+    public.passeios_guia,
+    public.esquadrao_parceiros_confianca,
+    public.cofre_nano_viajantes,
+    public.reservas_e_pacotes,
+    public.planejador_seo_keywords
+FROM anon, authenticated;
+GRANT SELECT ON public.planejador_seo_keywords TO anon, authenticated;
