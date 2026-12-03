@@ -9,6 +9,11 @@ class Settings(BaseSettings):
     consent_text_version: str = "2026-12-v1"
     leads_per_minute: int = 10
     events_per_minute: int = 120
+    interpret_per_minute: int = 10
+    llm_api_key: str = ""  # empty: no model, the web uses its predefined answers
+    llm_url: str = "https://api.groq.com/openai/v1/chat/completions"
+    llm_model: str = "openai/gpt-oss-20b"
+    llm_timeout_s: float = 4.0
     redis_url: str = ""  # empty: rate limit counts per process
     trusted_proxy_hops: int = 0  # proxies in front of the API that append X-Forwarded-For
     lead_retention_days: int = 365  # /privacidade says "12 meses"; keep both in sync

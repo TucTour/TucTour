@@ -73,6 +73,40 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "InterpretIn": {
+        "properties": {
+          "text": {
+            "maxLength": 300,
+            "minLength": 2,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "InterpretIn",
+        "type": "object"
+      },
+      "InterpretOut": {
+        "properties": {
+          "preferences": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Preferences"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "preferences"
+        ],
+        "title": "InterpretOut",
+        "type": "object"
+      },
       "LeadIn": {
         "properties": {
           "categoria_hotel": {
@@ -180,6 +214,131 @@
           "id"
         ],
         "title": "LeadOut",
+        "type": "object"
+      },
+      "Preferences": {
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 300.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "climate": {
+            "anyOf": [
+              {
+                "enum": [
+                  "calor",
+                  "ameno",
+                  "frio"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Climate"
+          },
+          "days": {
+            "anyOf": [
+              {
+                "maximum": 14.0,
+                "minimum": 2.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "month": {
+            "anyOf": [
+              {
+                "maximum": 11.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Month"
+          },
+          "nearby": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearby"
+          },
+          "novelty": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novelty"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "casal",
+                  "familia",
+                  "amigos",
+                  "solo"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "vibes": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "praia",
+                    "natureza",
+                    "serra",
+                    "romance",
+                    "descanso",
+                    "aventura",
+                    "cultura",
+                    "gastronomia"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vibes"
+          }
+        },
+        "title": "Preferences",
         "type": "object"
       },
       "ValidationError": {
@@ -296,6 +455,44 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/interpret": {
+      "post": {
+        "operationId": "post_interpret_v1_interpret_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpretIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterpretOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Interpret"
       }
     },
     "/v1/leads": {

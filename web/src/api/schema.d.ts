@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/interpret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Interpret */
+        post: operations["post_interpret_v1_interpret_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/leads": {
         parameters: {
             query?: never;
@@ -97,6 +114,15 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** InterpretIn */
+        InterpretIn: {
+            /** Text */
+            text: string;
+        };
+        /** InterpretOut */
+        InterpretOut: {
+            preferences: components["schemas"]["Preferences"] | null;
         };
         /** LeadIn */
         LeadIn: {
@@ -144,6 +170,25 @@ export interface components {
              * @default true
              */
             ok?: boolean;
+        };
+        /** Preferences */
+        Preferences: {
+            /** Budget */
+            budget?: number | null;
+            /** Climate */
+            climate?: ("calor" | "ameno" | "frio") | null;
+            /** Days */
+            days?: number | null;
+            /** Month */
+            month?: number | null;
+            /** Nearby */
+            nearby?: boolean | null;
+            /** Novelty */
+            novelty?: boolean | null;
+            /** Profile */
+            profile?: ("casal" | "familia" | "amigos" | "solo") | null;
+            /** Vibes */
+            vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[] | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -234,6 +279,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    post_interpret_v1_interpret_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterpretIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterpretOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -24,9 +24,9 @@ function detailMessage(body: unknown, fallback: string): string {
   return fallback;
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(path: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${BASE}${path}`, { ...init, signal: controller.signal });
     const body: unknown = await res.json().catch(() => null); // 204 has no body
@@ -62,5 +62,15 @@ export const postEvent = (event: EventInput) =>
     body: JSON.stringify(event),
     keepalive: true,
   });
+
+export type ModelPreferences = components["schemas"]["Preferences"];
+
+/** Short timeout: the traveller is waiting and the predefined answers are always there. */
+export const postInterpret = (text: string) =>
+  apiFetch<components["schemas"]["InterpretOut"]>(
+    "/interpret",
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) },
+    6_000,
+  );
 
 export const getHealth = () => apiFetch<{ status: string }>("/health");

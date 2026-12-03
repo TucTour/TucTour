@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { postInterpret } from "@/api/client";
 import { byId, DESTINATIONS, MONTHS, ORIGINS, type Destination, type OriginId } from "@/data/tuc/destinations";
-import { brl, interpret, nextHoliday, rank, tripCost, type Intent, type Prefs } from "@/lib/tuc/engine";
+import { brl, intentFromPreferences, interpret, nextHoliday, rank, tripCost, type Intent, type Prefs } from "@/lib/tuc/engine";
 import { Button, focusRing, go, Photo } from "./ui";
 
 const INTENTS = [
@@ -26,6 +27,27 @@ export function Home({
 }) {
   const [text, setText] = useState("");
   const [today] = useState(() => new Date());
+  const [reading, setReading] = useState(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  // The model reads the sentence; without it (down, slow, no quota) the predefined rules do.
+  const read = async (sentence: string) => {
+    setReading(true);
+    const preferences = await postInterpret(sentence).then(
+      (r) => r.preferences,
+      () => null,
+    );
+    // Left the screen while waiting: do not pull the traveller back.
+    if (!mounted.current) return;
+    setReading(false);
+    start(preferences ? intentFromPreferences(preferences) : interpret(sentence));
+  };
 
   const holiday = nextHoliday(today);
   const month = (today.getMonth() + 1) % 12;
@@ -85,11 +107,15 @@ export function Home({
             Não precisa saber o destino. Me conta o que você quer sentir, eu cuido de achar o lugar.
           </p>
 
+          <p id="tuc-privacy" className="mt-8 max-w-2xl text-sm text-white/85">
+            Não escreva dados pessoais, como nome, telefone ou documento: a frase pode ser lida por um serviço de IA
+            externo.
+          </p>
           <form
-            className="mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl bg-white p-2 sm:flex-row"
+            className="mt-2 flex max-w-2xl flex-col gap-2 rounded-2xl bg-white p-2 sm:flex-row"
             onSubmit={(e) => {
               e.preventDefault();
-              if (text.trim()) start(interpret(text));
+              if (text.trim() && !reading) void read(text.trim());
             }}
           >
             <input
@@ -97,10 +123,12 @@ export function Home({
               onChange={(e) => setText(e.target.value)}
               aria-label="Conte ao TUC o que você procura"
               placeholder="Ex.: 5 dias em julho, a dois, com 4 mil"
+              aria-describedby="tuc-privacy"
+              maxLength={300}
               className={`min-w-0 flex-1 rounded-xl px-4 py-3 text-[#011e69] placeholder:text-[#011e69]/50 ${focusRing}`}
             />
-            <Button type="submit" variant="hot" disabled={!text.trim()}>
-              Descobrir
+            <Button type="submit" variant="hot" disabled={!text.trim() || reading}>
+              {reading ? "Lendo…" : "Descobrir"}
             </Button>
           </form>
 
@@ -109,6 +137,7 @@ export function Home({
               <li key={phrase}>
                 <button
                   type="button"
+                  disabled={reading}
                   onClick={() => start(interpret(phrase))}
                   className={`cursor-pointer rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur hover:bg-white hover:text-[#011e69] ${focusRing}`}
                 >
