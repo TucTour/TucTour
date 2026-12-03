@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     interpret_per_minute: int = 10
     supabase_url: str = ""  # https://<ref>.supabase.co: validates ES256/RS256 tokens via JWKS
     supabase_jwt_secret: str = ""  # only for projects still signing with the legacy HS256 secret
+    sentry_dsn: str = ""  # empty: errors only in the logs
+    environment: str = "dev"
     weather_ttl_s: int = 1800
     open_meteo_api_key: str = ""  # commercial plan; empty uses the non-commercial free one
     llm_api_key: str = ""  # empty: no model, the web uses its predefined answers

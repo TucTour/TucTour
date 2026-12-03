@@ -15,6 +15,7 @@ sqlalchemy = "^2.1.9"
 psycopg = {extras = ["binary"], version = "^3.3.9"}
 redis = "^5"
 pyjwt = {version = "^2.10", extras = ["crypto"]}
+sentry-sdk = "^2.19"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.0"
