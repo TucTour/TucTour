@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     leads_per_minute: int = 10
     events_per_minute: int = 120
     interpret_per_minute: int = 10
+    supabase_url: str = ""  # https://<ref>.supabase.co: validates ES256/RS256 tokens via JWKS
+    supabase_jwt_secret: str = ""  # only for projects still signing with the legacy HS256 secret
     llm_api_key: str = ""  # empty: no model, the web uses its predefined answers
     llm_url: str = "https://api.groq.com/openai/v1/chat/completions"
     llm_model: str = "openai/gpt-oss-20b"
