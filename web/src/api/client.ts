@@ -73,4 +73,9 @@ export const postInterpret = (text: string) =>
     6_000,
   );
 
+export type DailyForecast = components["schemas"]["DailyForecast"];
+
+export const getForecast = (citySlug: string) =>
+  apiFetch<components["schemas"]["ForecastOut"]>(`/weather/${encodeURIComponent(citySlug)}`);
+
 export const getHealth = () => apiFetch<{ status: string }>("/health");

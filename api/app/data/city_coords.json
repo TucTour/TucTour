@@ -1,0 +1,92 @@
+{
+  "arraial-do-cabo-rj": {
+    "lat": -22.9661,
+    "lng": -42.0278,
+    "coastal": true
+  },
+  "bonito-ms": {
+    "lat": -21.1261,
+    "lng": -56.4836,
+    "coastal": false
+  },
+  "buzios-rj": {
+    "lat": -22.7469,
+    "lng": -41.8817,
+    "coastal": true
+  },
+  "cabo-frio-rj": {
+    "lat": -22.8794,
+    "lng": -42.0189,
+    "coastal": true
+  },
+  "fortaleza-ce": {
+    "lat": -3.7319,
+    "lng": -38.5267,
+    "coastal": true
+  },
+  "foz-do-iguacu-pr": {
+    "lat": -25.5163,
+    "lng": -54.5854,
+    "coastal": false
+  },
+  "gramado-canela-rs": {
+    "lat": -29.3746,
+    "lng": -50.8764,
+    "coastal": false
+  },
+  "jericoacoara-ce": {
+    "lat": -2.7966,
+    "lng": -40.5141,
+    "coastal": true
+  },
+  "joao-pessoa-pb": {
+    "lat": -7.1195,
+    "lng": -34.845,
+    "coastal": true
+  },
+  "maceio-al": {
+    "lat": -9.6658,
+    "lng": -35.735,
+    "coastal": true
+  },
+  "maragogi-al": {
+    "lat": -9.0119,
+    "lng": -35.2225,
+    "coastal": true
+  },
+  "natal-pipa-rn": {
+    "lat": -5.7945,
+    "lng": -35.211,
+    "coastal": true
+  },
+  "ouro-preto-tiradentes-capitolio-mg": {
+    "lat": -20.3855,
+    "lng": -43.5035,
+    "coastal": false
+  },
+  "paraty-ilha-grande-rj": {
+    "lat": -23.2178,
+    "lng": -44.7131,
+    "coastal": true
+  },
+  "porto-de-galinhas-pe": {
+    "lat": -8.5048,
+    "lng": -35.0022,
+    "coastal": true
+  },
+  "porto-seguro-ba": {
+    "lat": -16.4435,
+    "lng": -39.0643,
+    "coastal": true
+  },
+  "recife-olinda-pe": {
+    "lat": -8.0476,
+    "lng": -34.877,
+    "coastal": true
+  },
+  "salvador-ba": {
+    "lat": -12.9714,
+    "lng": -38.5014,
+    "coastal": true
+  }
+}

@@ -106,10 +106,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/weather/{cidade}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Weather */
+        get: operations["get_weather_v1_weather__cidade__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** DailyForecast */
+        DailyForecast: {
+            /**
+             * Isodate
+             * Format: date
+             */
+            isoDate: string;
+            /** Precipitationmm */
+            precipitationMm: number;
+            /** Precipitationprobpct */
+            precipitationProbPct: number;
+            /** Swellheightmaxm */
+            swellHeightMaxM: number | null;
+            /** Tempmaxc */
+            tempMaxC: number;
+            /** Tempminc */
+            tempMinC: number;
+            /** Uvindexmax */
+            uvIndexMax: number;
+            /** Waveheightmaxm */
+            waveHeightMaxM: number | null;
+            /** Weathercode */
+            weatherCode: number;
+            /** Weatherlabel */
+            weatherLabel: string;
+            /** Windgustknots */
+            windGustKnots: number;
+            /** Windmaxknots */
+            windMaxKnots: number;
+        };
         /** EventIn */
         EventIn: {
             /** Destino */
@@ -126,6 +173,18 @@ export interface components {
             sessao: string;
             /** Valor */
             valor?: ("sim" | "nao" | "tuc" | "catalogo") | null;
+        };
+        /** ForecastOut */
+        ForecastOut: {
+            /** Days */
+            days: components["schemas"]["DailyForecast"][];
+            /**
+             * Fetched At
+             * Format: date-time
+             */
+            fetched_at: string;
+            /** Stale */
+            stale: boolean;
         };
         /** GuideOut */
         GuideOut: {
@@ -400,6 +459,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LeadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weather_v1_weather__cidade__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cidade: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForecastOut"];
                 };
             };
             /** @description Validation Error */
