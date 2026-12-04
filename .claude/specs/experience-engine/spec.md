@@ -1,6 +1,6 @@
 ---
 slug: experience-engine
-status: draft
+status: ready
 revision_count: 0
 created: 2026-12-04
 issue: "#110; roadmap #138"
@@ -8,7 +8,7 @@ issue: "#110; roadmap #138"
 
 # Experience discovery engine
 
-Draft. Items marked **Assumido** need the owner's yes before any ticket that depends on this spec starts.
+Approved by the owner on 2026-12-04.
 
 ## Objetivo
 
@@ -29,12 +29,13 @@ reais, de vários municípios, com o motivo de cada um e a origem dos dados.
 
 ## Decisões
 
+- Afiliados ficam desligados até haver plano que permita uso comercial.
 - O motor novo nasce em `api/app/recommend/`; o modelo de IA interpreta e redige, não pontua.
-- **Assumido:** a forma explicável de `web/src/lib/tuc/engine.ts` (critério, peso, nota, frase) é a base.
-- **Assumido:** região piloto é a Paraíba (extrato Nordeste da Geofabrik, filtrado), pelo conteúdo já existente
+- A forma explicável de `web/src/lib/tuc/engine.ts` (critério, peso, nota, frase) é a base.
+- Região piloto é a Paraíba (extrato Nordeste da Geofabrik, filtrado), pelo conteúdo já existente
   em João Pessoa e pelo limite de 500 MB do banco gratuito.
-- **Assumido:** a validação da #97 acontece com o módulo atual e não espera este roadmap.
-- **Assumido:** isto sucede o `viajometro-concierge`, sem cancelar seus requisitos de conta, privacidade,
+- A validação da #97 acontece com o módulo atual e não espera este roadmap.
+- Isto sucede o `viajometro-concierge`, sem cancelar seus requisitos de conta, privacidade,
   eventos e voz. Cai o "sem outras integrações" e o recorte apenas por destino.
 - Destino dos três motores: ver `docs/adr/0004-um-motor-de-recomendacao.md`.
 
@@ -56,6 +57,4 @@ Reserva e pagamento, roteiro dia a dia, avaliações pagas, cobertura do Brasil 
 
 ## Em aberto
 
-- Qual região piloto? → recomendado: Paraíba.
 - Quem revisa os lugares publicados no piloto? → recomendado: nomear uma pessoa antes da #116.
-- Os afiliados ficam desligados até quando? → recomendado: até haver plano que permita uso comercial.

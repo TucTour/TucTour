@@ -1,6 +1,6 @@
 # 0004. Um só motor de recomendação, no servidor
 
-- Status: proposta
+- Status: aceita
 - Data: 2026-12-04
 
 ## Contexto
