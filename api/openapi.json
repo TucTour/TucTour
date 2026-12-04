@@ -1,6 +1,65 @@
 {
   "components": {
     "schemas": {
+      "EventIn": {
+        "additionalProperties": false,
+        "properties": {
+          "destino": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9-]{1,60}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destino"
+          },
+          "nome": {
+            "enum": [
+              "descoberta_iniciada",
+              "recomendacao_exibida",
+              "destino_aberto",
+              "quero_ir",
+              "ja_conhecia",
+              "uso_catalogo",
+              "clique_afiliado",
+              "preferencia"
+            ],
+            "title": "Nome",
+            "type": "string"
+          },
+          "sessao": {
+            "format": "uuid",
+            "title": "Sessao",
+            "type": "string"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "enum": [
+                  "sim",
+                  "nao",
+                  "tuc",
+                  "catalogo"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          }
+        },
+        "required": [
+          "sessao",
+          "nome"
+        ],
+        "title": "EventIn",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -184,6 +243,37 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/events": {
+      "post": {
+        "operationId": "post_event_v1_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Event"
       }
     },
     "/v1/health": {

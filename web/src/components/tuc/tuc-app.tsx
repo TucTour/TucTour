@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 import credits from "@/data/tuc/credits.json";
 import { byId } from "@/data/tuc/destinations";
-import { DEFAULT_PREFS, type Intent, type Prefs } from "@/lib/tuc/engine";
+import { DEFAULT_PREFS, rank, type Intent, type Prefs } from "@/lib/tuc/engine";
+import { track } from "@/lib/tuc/track";
 import { DestinationView } from "./destination-view";
 import { Discover } from "./discover";
 import { Explore } from "./explore";
 import { Home } from "./home";
+import { PreferenceQuestion } from "./preference-question";
 import { Compare, Viajometro } from "./viajometro";
 import { focusRing, go } from "./ui";
 
@@ -27,6 +29,21 @@ export function TucApp() {
   const [intent, setIntent] = useState<Intent | null>(null);
   const [compare, setCompare] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
+
+  // The preference question only makes sense after the traveller tried both ways.
+  const [tried, setTried] = useState({ tuc: false, catalog: false });
+  if (route === "viajometro" && !tried.tuc) setTried({ ...tried, tuc: true });
+  if (route === "explorar" && !tried.catalog) setTried({ ...tried, catalog: true });
+
+  const measure = useEffectEvent((current: string) => {
+    const [view, arg] = current.split("/");
+    if (view === "viajometro") track("recomendacao_exibida", { destino: rank(prefs)[0].destination.id });
+    if (view === "explorar") track("uso_catalogo");
+    if (view === "destino" && byId(arg)) track("destino_aberto", { destino: arg });
+  });
+  useEffect(() => {
+    if (route !== null) measure(route);
+  }, [route]);
 
   // Braces matter: recent Chrome returns a promise from scrollTo, which React would treat as a cleanup.
   useEffect(() => {
@@ -59,9 +76,10 @@ export function TucApp() {
         prefs={prefs}
         update={update}
         saved={saved.includes(destination.id)}
-        toggleSaved={() =>
-          setSaved((l) => (l.includes(destination.id) ? l.filter((x) => x !== destination.id) : [...l, destination.id]))
-        }
+        toggleSaved={() => {
+          if (!saved.includes(destination.id)) track("quero_ir", { destino: destination.id });
+          setSaved((l) => (l.includes(destination.id) ? l.filter((x) => x !== destination.id) : [...l, destination.id]));
+        }}
         compare={compare}
         toggleCompare={toggleCompare}
       />
@@ -74,6 +92,7 @@ export function TucApp() {
         prefs={prefs}
         update={update}
         start={(next) => {
+          track("descoberta_iniciada");
           // A new discovery starts clean, keeping only where the traveller leaves from.
           setPrefs({ ...DEFAULT_PREFS, origin: prefs.origin, ...next.patch });
           setIntent(next);
@@ -110,6 +129,8 @@ export function TucApp() {
       </header>
 
       <main>{screen}</main>
+
+      {tried.tuc && tried.catalog && <PreferenceQuestion />}
 
       <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#011e69]/70">
         <p>Protótipo demonstrativo: preços, clima e recomendações são fictícios ou aproximados. Nada é reservado.</p>

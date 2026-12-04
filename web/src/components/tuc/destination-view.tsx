@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { MONTHS, PROFILES, type Destination, type Pick, type Profile } from "@/data/tuc/destinations";
 import { alternatives, brl, evaluate, tripCost, type Prefs } from "@/lib/tuc/engine";
+import { KnownQuestion } from "./known-question";
 import { Button, Dial, focusRing, go, Meter, Photo, TucSays } from "./ui";
 
 type Section = "atracoes" | "gastronomia" | "historia" | "clima";
@@ -217,6 +218,7 @@ export function DestinationView({
               >
                 Comparar no Viajômetro
               </Button>
+              <KnownQuestion destinationId={d.id} />
               {saved && <p className="text-sm">Guardei. Neste protótipo, a lista vale até você recarregar a página.</p>}
             </div>
           </div>
