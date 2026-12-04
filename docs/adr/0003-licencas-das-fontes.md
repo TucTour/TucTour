@@ -1,6 +1,6 @@
 # 0003. Licenças, atribuição e uso comercial das fontes de dados
 
-- Status: proposta
+- Status: aceita
 - Data: 2026-12-04
 
 ## Contexto
