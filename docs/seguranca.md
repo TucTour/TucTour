@@ -23,7 +23,7 @@ Itens marcados **[feito]** estão no `main`; **[falta]** viram issues (lista no 
    - [falta] Guardar as chaves só nas variáveis da Vercel/API (nunca em arquivo), com chaves diferentes por ambiente, e fazer rodízio das que já passaram por Drive/chat.
 2. **Acesso indevido ao banco.** O navegador nunca deve ler leads, consentimentos nem reservas de outros.
    - [feito] RLS ligada em todas as tabelas novas: catálogo público só do que está publicado; guia vê só o dele; `leads`, `consentimentos` e `auditoria_lgpd` sem política (só a chave de serviço da API); testado com dono, estranho e anônimo.
-   - [falta] As 6 tabelas antigas de `supabase/schema.sql` têm RLS ligada e só uma política de leitura pública (palavras-chave). Revisar antes de reconciliar com as tabelas novas (#12, #13).
+   - [feito no repositório, falta aplicar no Supabase] As 6 tabelas antigas de `supabase/schema.sql`: RLS ligada, `REVOKE ALL` de `anon`/`authenticated` (a RLS não cobre `TRUNCATE`) e leitura pública só das palavras-chave; testado em `api/app/tests/test_legacy_rls.py`. Não há política por dono porque nenhuma tem coluna de usuário. Para aplicar: rodar de novo o arquivo no SQL Editor.
 3. **Dados pessoais (LGPD).**
    - [feito] Consentimento com versão do texto e origem; exclusão por pedido e rotina de retenção de 12 meses com auditoria sem o número (hash); política de privacidade alinhada (#19); formulário não guarda mais nome e WhatsApp no navegador.
    - [falta] Agendar a rotina de retenção (cron no deploy); canal de pedido de exclusão (e-mail de contato configurado); revisão jurídica do texto.
