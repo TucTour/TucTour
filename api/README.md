@@ -22,3 +22,14 @@ FROM eventos GROUP BY nome, valor ORDER BY nome, valor;
 Rate limit: set `REDIS_URL` when running more than one process. Behind a proxy, set `TRUSTED_PROXY_HOPS`
 to the number of proxies that append `X-Forwarded-For`; never higher, or callers can forge their IP.
 The Redis test uses `TEST_REDIS_URL` (default `redis://localhost:6379/15`) and is skipped if unreachable.
+
+## Guide login
+
+1. In Supabase Auth enable e-mail and Google, and turn off public sign-up (guides are invited).
+2. Invite the guide, then set the role in `app_metadata` (users cannot edit it):
+   `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"guia"}' where email = '...';`
+3. The web signs in with Supabase and sends `Authorization: Bearer <access_token>`.
+4. The API validates signature, expiry, audience and issuer (`app/core/auth.py`). No token: 401.
+   No role, or another guide's data: 403. Protect a route with `Depends(require_role("guia"))`.
+
+Env: `SUPABASE_URL` (asymmetric keys, via JWKS) or `SUPABASE_JWT_SECRET` (legacy HS256).
