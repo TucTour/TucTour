@@ -1,6 +1,7 @@
 import io
 import json
 import urllib.request
+from http.client import IncompleteRead
 from typing import Any
 
 import pytest
@@ -61,7 +62,7 @@ def test_unusable_answer_falls_back(
     assert (res.status_code, res.json()) == (200, {"preferences": None})
 
 
-@pytest.mark.parametrize("failure", [TimeoutError(), OSError("429 quota")])
+@pytest.mark.parametrize("failure", [TimeoutError(), OSError("429 quota"), IncompleteRead(b"")])
 def test_slow_or_out_of_quota_model_falls_back(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, failure: Exception
 ) -> None:

@@ -2,6 +2,7 @@
 
 import json
 import urllib.request
+from http.client import HTTPException
 
 from app.core.config import settings
 
@@ -32,7 +33,7 @@ def complete_json(system: str, user: str) -> dict[str, object]:
         with urllib.request.urlopen(request, timeout=settings.llm_timeout_s) as response:
             content = json.load(response)["choices"][0]["message"]["content"]
         answer = json.loads(content)
-    except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+    except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError) as error:
         raise ModelUnavailable(type(error).__name__) from None
     if not isinstance(answer, dict):
         raise ModelUnavailable("not an object")
