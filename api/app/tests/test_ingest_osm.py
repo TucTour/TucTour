@@ -51,6 +51,10 @@ def test_classify() -> None:
     assert osm.classify({"historic": "fort", "tourism": "attraction"}) == "heritage"
     assert osm.classify({"leisure": "park", "access": "private"}) is None
     assert osm.classify({"shop": "bakery"}) is None
+    assert osm.classify({"leisure": "park", "name": "Praça da Paz"}) == "square"
+    assert osm.classify({"highway": "path", "name": "Rua do Sol"}) is None
+    assert osm.classify({"highway": "path", "name": "Trilha do Sol"}) == "trail"
+    assert osm.classify({"highway": "path", "sac_scale": "hiking", "name": "Serra"}) == "trail"
 
 
 @pytest.mark.integration

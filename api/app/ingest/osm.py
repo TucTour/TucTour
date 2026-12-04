@@ -52,7 +52,15 @@ ATTRIBUTES = ("opening_hours", "fee", "access", "wheelchair", "website", "wikida
 def classify(tags: dict[str, str]) -> str | None:
     if tags.get("access") in ("private", "no"):
         return None
-    return next((category for key, value, category in RULES if tags.get(key) == value), None)
+    category = next((c for key, value, c in RULES if tags.get(key) == value), None)
+    name = tags.get("name", "").casefold()
+    if category == "park" and name.startswith("praça"):
+        return "square"  # town squares are tagged as parks in Brazil
+    if category == "trail" and not (
+        "sac_scale" in tags or "trail_visibility" in tags or name.startswith("trilha")
+    ):
+        return None  # a named path with no hiking tag is usually a town alley
+    return category
 
 
 def centre(nodes: Any) -> tuple[float, float] | None:
