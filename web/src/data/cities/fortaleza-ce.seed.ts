@@ -307,7 +307,7 @@ export const FORTALEZA_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 170490,
   },
   tideStationReference: {
-    stationName: 'Porto do Mucuripe — Fortaleza (DHN - Marinha do Brasil)',
+    stationName: 'Porto do Mucuripe — Fortaleza',
     flecheirasPoolsMaxTideMeters: 0.4,
     aguasBelasAndLagoinhaMaxTideMeters: 0.6,
     sailboatMaxWindKnots: 25,

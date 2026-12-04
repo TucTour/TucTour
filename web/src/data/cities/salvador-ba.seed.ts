@@ -259,7 +259,7 @@ export const TRAVAS_FECHAMENTO_SA: MandatoryClosureLock[] = [
   {
     lockId: 'LOCK-SA-06',
     title: 'Papa-Gente ≤ 0,5 m e Castelo 16h30',
-    scheduleRule: 'Maré DHN + encerramento castelo',
+    scheduleRule: 'Maré estimada + encerramento castelo',
     plannerInstruction: 'SA-02 bloquear piscinas acima de 0,5 m; SA-06 saída matinal.',
     affectedTourIds: ['SA-02', 'SA-06'],
   },
@@ -306,7 +306,7 @@ export const SALVADOR_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 159840,
   },
   tideStationReference: {
-    stationName: 'Porto de Salvador (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Salvador',
     praiaDoFortePapaGenteMaxTideMeters: 0.5,
     baySailingMaxWindKnots: 18,
     morroCatamaranMaxWaveMeters: 1.8,
@@ -600,7 +600,7 @@ export const SALVADOR_MASTER_CONFIG = {
           municipality: 'Mata de São João',
           idealTimeWindow: 'Baixa-mar ≤ 0,5 m',
           solarDirection: 'Snorkel raso',
-          framingTip: 'Consultar DHN no agendamento.',
+          framingTip: 'Consultar a tábua oficial no agendamento.',
         },
       ],
       profileAndAccessibility: PERFIS_ACESSIBILIDADE_SA['SA-02'],

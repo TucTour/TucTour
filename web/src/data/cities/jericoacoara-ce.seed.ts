@@ -300,7 +300,7 @@ export const JERICOACOARA_MASTER_CONFIG = {
     localPermitSource: 'ICMBio Parna Jericoacoara + Credencial Municipal 4x4/Buggy Jijoca',
   },
   tideStationReference: {
-    stationName: 'Porto de Camocim / Barra do Acaraú (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Camocim / Barra do Acaraú',
     pedraFuradaBeachWalkMaxTideMeters: 0.5,
     litoralOesteBeachDriveMaxTideMeters: 0.7,
     sailboatMaxWindKnots: 22,

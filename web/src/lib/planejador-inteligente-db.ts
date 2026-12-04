@@ -72,8 +72,8 @@ export const TUCTOUR_SMART_DB: {
   "metadata": {
     "version": "2026.1-NextJS-Compact",
     "sources": {
-      "tides": "Diretoria de Hidrografia e Navegação (DHN / CHM - Marinha do Brasil) + Efemérides Astronômicas Lunissolares",
-      "climate": "Instituto Nacional de Meteorologia (INMET - Normais Climatológicas 1991-2020) + Open-Meteo API",
+      "tides": "Estimativa astronômica aproximada. Não é a tábua oficial.",
+      "climate": "Estimativa de clima por mês, sem fonte registrada.",
       "guides": "Ministério do Turismo - Base Oficial Cadastur 1º Semestre 2026 (Higienizada LGPD)"
     },
     "legalDisclaimer": "Previsões maregráficas e climáticas destinadas exclusivamente ao planejamento turístico de lazer. Não utilizar para navegação oficial."
@@ -81,7 +81,7 @@ export const TUCTOUR_SMART_DB: {
   "tideStations": {
     "PA_SALINOPOLIS": {
       "stationId": "PA_SALINOPOLIS",
-      "portName": "Porto de Salinópolis / Belém (DHN)",
+      "portName": "Porto de Salinópolis / Belém",
       "uf": "PA",
       "lat": -0.613,
       "lon": -47.356,
@@ -94,7 +94,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "MA_ITAQUI": {
       "stationId": "MA_ITAQUI",
-      "portName": "Porto do Itaqui / São Luís (DHN)",
+      "portName": "Porto do Itaqui / São Luís",
       "uf": "MA",
       "lat": -2.578,
       "lon": -44.369,
@@ -107,7 +107,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "PI_LUIS_CORREIA": {
       "stationId": "PI_LUIS_CORREIA",
-      "portName": "Porto de Luís Correia / Delta do Parnaíba (DHN)",
+      "portName": "Porto de Luís Correia / Delta do Parnaíba",
       "uf": "PI",
       "lat": -2.875,
       "lon": -41.667,
@@ -120,7 +120,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "CE_MUCURIPE": {
       "stationId": "CE_MUCURIPE",
-      "portName": "Porto de Mucuripe / Fortaleza (DHN)",
+      "portName": "Porto de Mucuripe / Fortaleza",
       "uf": "CE",
       "lat": -3.715,
       "lon": -38.477,
@@ -133,7 +133,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "RN_NATAL": {
       "stationId": "RN_NATAL",
-      "portName": "Porto de Natal / Capitania dos Portos (DHN)",
+      "portName": "Porto de Natal / Capitania dos Portos",
       "uf": "RN",
       "lat": -5.779,
       "lon": -35.205,
@@ -146,7 +146,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "PB_CABEDELO": {
       "stationId": "PB_CABEDELO",
-      "portName": "Porto de Cabedelo / João Pessoa (DHN)",
+      "portName": "Porto de Cabedelo / João Pessoa",
       "uf": "PB",
       "lat": -6.974,
       "lon": -34.839,
@@ -159,7 +159,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "PE_RECIFE_SUAPE": {
       "stationId": "PE_RECIFE_SUAPE",
-      "portName": "Porto do Recife & Suape (DHN)",
+      "portName": "Porto do Recife & Suape",
       "uf": "PE",
       "lat": -8.055,
       "lon": -34.871,
@@ -172,7 +172,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "PE_NORONHA": {
       "stationId": "PE_NORONHA",
-      "portName": "Porto de Santo Antônio / Fernando de Noronha (DHN)",
+      "portName": "Porto de Santo Antônio / Fernando de Noronha",
       "uf": "PE",
       "lat": -3.834,
       "lon": -32.403,
@@ -185,7 +185,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "AL_MACEIO": {
       "stationId": "AL_MACEIO",
-      "portName": "Porto de Maceió / Jaraguá (DHN)",
+      "portName": "Porto de Maceió / Jaraguá",
       "uf": "AL",
       "lat": -9.673,
       "lon": -35.723,
@@ -198,7 +198,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "SE_ARACAJU": {
       "stationId": "SE_ARACAJU",
-      "portName": "Terminal de Inácio Barbosa / Aracaju (DHN)",
+      "portName": "Terminal de Inácio Barbosa / Aracaju",
       "uf": "SE",
       "lat": -10.916,
       "lon": -37.047,
@@ -211,7 +211,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "BA_SALVADOR": {
       "stationId": "BA_SALVADOR",
-      "portName": "Porto de Salvador / Baía de Todos-os-Santos (DHN)",
+      "portName": "Porto de Salvador / Baía de Todos-os-Santos",
       "uf": "BA",
       "lat": -12.967,
       "lon": -38.514,
@@ -224,7 +224,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "BA_ILHEUS_PORTO_SEGURO": {
       "stationId": "BA_ILHEUS_PORTO_SEGURO",
-      "portName": "Porto de Ilhéus / Recife de Fora / Abrolhos (DHN)",
+      "portName": "Porto de Ilhéus / Recife de Fora / Abrolhos",
       "uf": "BA",
       "lat": -14.782,
       "lon": -39.023,
@@ -237,7 +237,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "ES_VITORIA": {
       "stationId": "ES_VITORIA",
-      "portName": "Porto de Vitória / Tubarão (DHN)",
+      "portName": "Porto de Vitória / Tubarão",
       "uf": "ES",
       "lat": -20.322,
       "lon": -40.338,
@@ -250,7 +250,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "RJ_ARRAIAL_FORNO": {
       "stationId": "RJ_ARRAIAL_FORNO",
-      "portName": "Porto do Forno / Arraial do Cabo (DHN)",
+      "portName": "Porto do Forno / Arraial do Cabo",
       "uf": "RJ",
       "lat": -22.971,
       "lon": -42.016,
@@ -263,7 +263,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "RJ_RIO_ANGRA": {
       "stationId": "RJ_RIO_ANGRA",
-      "portName": "Porto do Rio de Janeiro & Angra dos Reis (DHN)",
+      "portName": "Porto do Rio de Janeiro & Angra dos Reis",
       "uf": "RJ",
       "lat": -22.896,
       "lon": -43.165,
@@ -276,7 +276,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "SP_SAO_SEBASTIAO": {
       "stationId": "SP_SAO_SEBASTIAO",
-      "portName": "Porto de São Sebastião & Santos (DHN)",
+      "portName": "Porto de São Sebastião & Santos",
       "uf": "SP",
       "lat": -23.812,
       "lon": -45.401,
@@ -289,7 +289,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "PR_PARANAGUA": {
       "stationId": "PR_PARANAGUA",
-      "portName": "Porto de Paranaguá / Ilha do Mel (DHN)",
+      "portName": "Porto de Paranaguá / Ilha do Mel",
       "uf": "PR",
       "lat": -25.502,
       "lon": -48.525,
@@ -302,7 +302,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "SC_ITAJAI_FLORIPA": {
       "stationId": "SC_ITAJAI_FLORIPA",
-      "portName": "Porto de Itajaí & Florianópolis (DHN)",
+      "portName": "Porto de Itajaí & Florianópolis",
       "uf": "SC",
       "lat": -27.595,
       "lon": -48.562,
@@ -315,7 +315,7 @@ export const TUCTOUR_SMART_DB: {
     },
     "RS_IMBITUBA_TORRES": {
       "stationId": "RS_IMBITUBA_TORRES",
-      "portName": "Porto de Imbituba & Torres (DHN)",
+      "portName": "Porto de Imbituba & Torres",
       "uf": "RS",
       "lat": -28.231,
       "lon": -48.651,

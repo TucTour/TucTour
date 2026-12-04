@@ -166,7 +166,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_FZ: SeoArchitectureLayer[] = [
       {
         routeId: 'FZ-SEO-R13',
         canonicalPath: '/foz/vazao-copel-garganta',
-        h1Title: 'Vazão Copel e Garganta',
+        h1Title: 'Vazão e Garganta',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('FZ-L3-C07', 'vazão rio iguaçu hoje', 'INFORMATIVO'),

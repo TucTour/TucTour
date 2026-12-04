@@ -2,7 +2,7 @@ import type { ViajometroLiteConfig } from "../types";
 import { getCityPhotoAsset } from "../city-photos";
 
 const SOURCE_NOTE =
-  "Baseado nas normais climatológicas históricas do INMET (Mato Grosso do Sul / Serra da Bodoquena) e comportamento sazonal das águas calcárias.";
+  "Estimativa de clima por mês para a Serra da Bodoquena e comportamento sazonal das águas calcárias.";
 
 const BONITO_PHOTO = getCityPhotoAsset("bonito-ms", "Bonito");
 

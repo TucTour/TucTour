@@ -693,7 +693,7 @@ export function generateViajometroItineraryPdfBytes(
       "0.42 0.46 0.54 rg",
       `${MARGIN_X} 28 Td`,
       `${encodeWinAnsiHex(
-        "TucTour | Viajometro - Dados climatologicos INMET, mares DHN e links oficiais sem custo extra."
+        "TucTour | Viajometro - Clima e mares estimados e links oficiais sem custo extra."
       )} Tj`,
       "ET",
       "BT",

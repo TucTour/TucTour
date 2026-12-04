@@ -380,7 +380,7 @@ export const GRAMADO_CANELA_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 199850,
   },
   mountainWeatherReference: {
-    stationName: 'INMET Canela A879 / Caxias do Sul WMO 83942 (Altitude ~830m)',
+    stationName: 'Canela / Caxias do Sul (Altitude ~830m)',
     primaryLimitingFactor: 'CERRACAO_NEBLINA_OROGRAFICA',
     canyonMinVisibilityMeters: 100,
     winterFrostWindowMonths: [6, 7, 8],

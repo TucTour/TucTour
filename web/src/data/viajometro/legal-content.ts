@@ -102,10 +102,10 @@ export function buildTermsSections(cfg: LegalConfig): LegalSection[] {
     {
       heading: "2. Natureza informativa das notas, marés e preços",
       paragraphs: [
-        "As notas por dia e por mês (Ouro, Prata, Bronze e Econômico) combinam médias históricas do INMET, previsões de curto prazo, tábuas de marés da Marinha/DHN e calendários culturais públicos.",
+        "As notas por dia e por mês (Ouro, Prata, Bronze e Econômico) combinam estimativas de clima por mês, previsões de curto prazo, maré calculada de forma aproximada (não é a tábua oficial) e calendários culturais públicos.",
       ],
       bullets: [
-        "O clima real pode variar em relação às médias históricas; recomendamos sempre conferir a previsão próxima ao embarque.",
+        "O clima real pode variar em relação às estimativas; recomendamos sempre conferir a previsão próxima ao embarque.",
         "As alturas e horários de maré servem para planejamento turístico. Em passeios de barco ou piscinas naturais, siga sempre as orientações da Marinha e dos operadores locais no dia.",
         "Os valores exibidos no simulador de orçamento (aéreo, diárias de hotel e passeios) são estimativas sazonais de referência para ajudar na comparação — o preço final é sempre o exibido no momento da reserva no site do parceiro.",
       ],

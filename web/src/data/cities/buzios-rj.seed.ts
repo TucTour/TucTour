@@ -303,7 +303,7 @@ export const BUZIOS_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 140930,
   },
   marineSafetyStationReference: {
-    stationName: 'Capitania dos Portos Cabo Frio / Píer de Búzios (DHN - Marinha do Brasil)',
+    stationName: 'Capitania dos Portos Cabo Frio / Píer de Búzios',
     shelteredCoastOrientation: 'COSTA_NORTE_OESTE_ABRIGADA_DO_NE',
     barClosureWindSwKnots: 16,
     barClosureWaveMeters: 1.5,

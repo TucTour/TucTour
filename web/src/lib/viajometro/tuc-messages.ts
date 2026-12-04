@@ -33,7 +33,7 @@ export const TUC_PLAYFUL_CHIRPS: TucSpeechContent[] = [
   },
   {
     badge: "Sem pressa",
-    text: "Aqui você compara clima real, maré e orçamento de graça e sem precisar criar senha.",
+    text: "Aqui você compara clima estimado, maré e orçamento de graça e sem precisar criar senha.",
   },
 ];
 

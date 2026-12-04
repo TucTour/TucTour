@@ -222,7 +222,7 @@ export const TRAVAS_FECHAMENTO_MG: MandatoryClosureLock[] = [
     title: 'Caminho de Moisés — maré ≤ 0,3 m',
     scheduleRule: 'Abertura integral só em maré ≤ 0,3 m',
     plannerInstruction: 'Bot informa horário de retorno antes da enchente.',
-    whatsappBotNote: 'Alerta na véspera do MG-04 com tabela DHN interpolada.',
+    whatsappBotNote: 'Alerta na véspera do MG-04 com maré estimada.',
     affectedTourIds: ['MG-04', 'MG-01'],
   },
   {
@@ -297,7 +297,7 @@ export const MARAGOGI_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 154490,
   },
   tideStationReference: {
-    stationName: 'APA Costa dos Corais — Interpolação Maceió/Suape (DHN - Marinha do Brasil)',
+    stationName: 'APA Costa dos Corais — Interpolação Maceió/Suape',
     galesTaocasBarraGrandeMaxTideMeters: 0.4,
     caminhoDeMoisesMaxTideMeters: 0.3,
     environmentalQuotaNotice:
@@ -759,7 +759,7 @@ export const MARAGOGI_MASTER_CONFIG = {
       planBAlternativeTourId: 'MG-03',
       highlights: [
         'Hub Maragogi → Pernambuco no mesmo dia',
-        'Piscinas da Vila na maré auditada',
+        'Piscinas da Vila na maré estimada',
         'Pontal de Maracaípe se horário permitir',
       ],
       photoSpots: [],

@@ -304,7 +304,7 @@ export const PARATY_ILHA_GRANDE_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 135520,
   },
   marineSafetyStationReference: {
-    stationName: 'Capitania dos Portos Paraty / Delegacia Angra dos Reis (DHN - Marinha do Brasil)',
+    stationName: 'Capitania dos Portos Paraty / Delegacia Angra dos Reis',
     barClosureWindSwKnots: 16,
     barClosureWaveMeters: 1.5,
     historicCenterFloodTideMeters: 1.2,

@@ -94,34 +94,18 @@ function seloDoMes(norm: MonthlyClimateNorm, index: number): SeloViajometro {
   return 'Janela Ouro';
 }
 
-function citacaoFonte(city: CityMasterConfigBase, bioma: BiomaDestino): string {
-  if (city.tideStationReference) {
-    return `INMET Série Histórica + ${city.tideStationReference.stationName}`;
-  }
-  if (city.borderAndHydrologyReference) {
-    return `INMET + ${city.borderAndHydrologyReference.hydrologySource}`;
-  }
-  if (city.mountainWeatherReference) {
-    return `INMET + ${city.mountainWeatherReference.stationName}`;
-  }
-  if (city.safetyAndLogisticsReference) {
-    return `INMET + ${city.safetyAndLogisticsReference.marineAuthorityFurnas.split('—')[0]?.trim() ?? 'autoridades locais'}`;
-  }
-  return 'INMET Série Histórica (normais 60 anos)';
+function citacaoFonte(): string {
+  return 'Estimativa de clima por mês';
 }
 
-function subtituloViajometro(bioma: BiomaDestino, city: CityMasterConfigBase): string {
-  const estacao =
-    city.tideStationReference?.stationName ??
-    city.borderAndHydrologyReference?.hydrologySource ??
-    'dados oficiais';
+function subtituloViajometro(bioma: BiomaDestino): string {
   const mapa: Record<BiomaDestino, string> = {
-    LITORAL_CORAL: `Sol, Maré & Tarifa Mês a Mês — INMET + ${estacao}`,
-    COSTA_ABERTA: `Mar, Barra & Tarifa Mês a Mês — INMET + dados costeiros`,
-    SERRA_CANIONS: `Clima, Visibilidade & Tarifa — INMET + sensores de serra`,
-    FRONTEIRA_HIDRO: `Vazão, Clima & Tarifa — INMET + monitoramento hídrico`,
-    MONTANHA_NEBLINA: `Neblina, Cânions & Tarifa — INMET + estações de altitude`,
-    SUBPOLOS_SERRA: `Seca, Cânions & Tarifa — INMET + protocolos geotécnicos`,
+    LITORAL_CORAL: 'Sol, Maré & Tarifa Mês a Mês (estimativas)',
+    COSTA_ABERTA: 'Mar, Barra & Tarifa Mês a Mês (estimativas)',
+    SERRA_CANIONS: 'Clima, Visibilidade & Tarifa Mês a Mês (estimativas)',
+    FRONTEIRA_HIDRO: 'Vazão, Clima & Tarifa Mês a Mês (estimativas)',
+    MONTANHA_NEBLINA: 'Neblina, Cânions & Tarifa Mês a Mês (estimativas)',
+    SUBPOLOS_SERRA: 'Seca, Cânions & Tarifa Mês a Mês (estimativas)',
   };
   return mapa[bioma];
 }
@@ -156,9 +140,9 @@ export function montarViajometro(city: CityMasterConfigBase, selectedMonth: numb
 
   return {
     bioma,
-    subtitle: subtituloViajometro(bioma, city),
+    subtitle: subtituloViajometro(bioma),
     primaryConditionLabel,
-    sourceCitation: citacaoFonte(city, bioma),
+    sourceCitation: citacaoFonte(),
     month,
     index0to100,
     selo: seloDoMes(month, index0to100),

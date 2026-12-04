@@ -301,7 +301,7 @@ export const ARRAIAL_DO_CABO_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 168030,
   },
   marineSafetyStationReference: {
-    stationName: 'Capitania dos Portos — Porto do Forno / IEAPM (Marinha do Brasil)',
+    stationName: 'Capitania dos Portos — Porto do Forno / IEAPM',
     primaryLimitingFactor: 'VENTO_SUDOESTE_E_ONDULACAO',
     barClosureWindSwKnots: 16,
     barClosureWaveMeters: 1.5,

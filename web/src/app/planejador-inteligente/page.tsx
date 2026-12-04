@@ -13,7 +13,7 @@ import { CAMINHO_DO_ESPECIALISTA, CAMINHO_PLANEJADOR_INTELIGENTE } from "@/lib/s
 export const metadata: Metadata = {
   title: "Planejador Inteligente de Viagem: Clima, Tábua de Marés e Roteiros | TucTour",
   description:
-    "Descubra a melhor época para viajar, consulte a tábua de marés oficial e receba seu roteiro completo dia a dia com guias credenciados pelo Cadastur.",
+    "Descubra a melhor época para viajar, veja a maré estimada e receba seu roteiro completo dia a dia com guias credenciados pelo Cadastur.",
   robots: { index: true, follow: true },
   alternates: { canonical: CAMINHO_PLANEJADOR_INTELIGENTE },
 };

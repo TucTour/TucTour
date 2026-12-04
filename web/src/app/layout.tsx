@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(URL_DO_SITE),
   title: "TucTour | Viajômetro — Descubra quando ir e para onde viajar no Brasil",
   description:
-    "Compare clima real, marés, fenômenos naturais, eventos e orçamento por aeroporto de origem para escolher a melhor data e o melhor destino brasileiro.",
+    "Compare clima estimado, marés, fenômenos naturais, eventos e orçamento por aeroporto de origem para escolher a melhor data e o melhor destino brasileiro.",
   openGraph: {
     siteName: "TucTour | Viajômetro",
     locale: "pt_BR",

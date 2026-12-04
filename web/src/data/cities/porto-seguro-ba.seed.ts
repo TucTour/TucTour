@@ -304,7 +304,7 @@ export const PORTO_SEGURO_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 170490,
   },
   tideStationReference: {
-    stationName: 'Barra de Porto Seguro / Ilhéus (DHN - Marinha do Brasil)',
+    stationName: 'Barra de Porto Seguro / Ilhéus',
     recifeDeForaAndEspelhoMaxTideMeters: 0.4,
     arraialPitingaMaxTideMeters: 0.5,
     whaleWatchingSeasonMonths: [7, 8, 9, 10],

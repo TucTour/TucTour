@@ -260,7 +260,7 @@ export const TRAVAS_FECHAMENTO_FZ: MandatoryClosureLock[] = [
   },
   {
     lockId: 'LOCK-FZ-03',
-    title: 'Sensor hidrológico Copel — 19h00',
+    title: 'Nível do rio — 19h00',
     scheduleRule: '> 6.500 m³/s interdita Garganta AR; > 9.000 m³/s passarela BR',
     plannerInstruction: 'iguacuRiverFlowSensorRequired → FZ-08 ou FZ-11.',
     affectedTourIds: ['FZ-01', 'FZ-02'],
@@ -331,7 +331,7 @@ export const FOZ_DO_IGUACU_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 154840,
   },
   borderAndHydrologyReference: {
-    hydrologySource: 'Copel — Monitoramento Hidrológico Rio Iguaçu',
+    hydrologySource: 'Referência hidrológica do Rio Iguaçu (estimativa)',
     normalFlowM3s: 1500,
     devilThroatClosureFlowM3s: 6500,
     brLowerWalkwayClosureFlowM3s: 9000,

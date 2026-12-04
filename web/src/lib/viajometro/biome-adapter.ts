@@ -51,11 +51,11 @@ const BIOME_MAP: Record<BiomeType, BiomePresentation> = {
     pillarEmoji: "🌊",
     carRentalHint:
       "Carro alugado para explorar praias com flexibilidade e seguro para viajar tranquilo.",
-    pdfBasisLabel: "previsão do tempo, tábua de marés oficial da Marinha e plano B de chuva",
+    pdfBasisLabel: "previsão do tempo, maré estimada e plano B de chuva",
     iconName: "waves",
     readingTip:
       "Em praias com recifes, sol firme junto com Lua Nova ou Lua Cheia deixa as piscinas naturais rasinhas e transparentes!",
-    environmentalBasis: "Clima histórico INMET + marés calibradas por porto (DHN)",
+    environmentalBasis: "Clima e maré estimados",
   },
   serra: {
     type: "serra",
@@ -71,7 +71,7 @@ const BIOME_MAP: Record<BiomeType, BiomePresentation> = {
     iconName: "cloud-fog",
     readingTip:
       "Na serra, dias abertos revelam vistas incríveis nos mirantes; quando o friozinho ou a neblina chegam, vinícolas e cafés brilham!",
-    environmentalBasis: "Clima histórico INMET da Serra Gaúcha",
+    environmentalBasis: "Clima estimado da Serra Gaúcha",
   },
   ecoturismo: {
     type: "ecoturismo",
@@ -87,7 +87,7 @@ const BIOME_MAP: Record<BiomeType, BiomePresentation> = {
     iconName: "droplets",
     readingTip:
       "Na estação seca os rios ficam parecidos com aquários; nos meses quentes e chuvosos, nascentes curtas e grutas seguem incríveis!",
-    environmentalBasis: "Clima histórico INMET + regime das águas",
+    environmentalBasis: "Clima estimado + regime das águas",
   },
   cataratas: {
     type: "cataratas",
@@ -99,12 +99,12 @@ const BIOME_MAP: Record<BiomeType, BiomePresentation> = {
     pillarEmoji: "🏞️",
     carRentalHint:
       "Carro alugado para circular entre o parque, Itaipu e a fronteira com segurança.",
-    pdfBasisLabel: "previsão do tempo, vazão oficial do Rio Iguaçu (Copel) e roteiro alternativo",
+    pdfBasisLabel: "previsão do tempo, vazão estimada do Rio Iguaçu e roteiro alternativo",
     iconName: "mountain",
     readingTip:
       "As Cataratas são lindas o ano inteiro! Só em cheias muito fortes alguma passarela pode fechar por segurança — aí Itaipu e o Parque das Aves entram em cena.",
     environmentalBasis:
-      "Clima histórico INMET + monitoramento do Rio Iguaçu (Copel)",
+      "Clima e vazão estimados do Rio Iguaçu",
   },
   historico: {
     type: "historico",
@@ -120,7 +120,7 @@ const BIOME_MAP: Record<BiomeType, BiomePresentation> = {
     iconName: "landmark",
     readingTip:
       "Nos meses secos, caminhar pelas ladeiras históricas e visitar os cânions fica super tranquilo; no verão, museus, cafés e Inhotim garantem o passeio!",
-    environmentalBasis: "Clima histórico INMET de Minas Gerais",
+    environmentalBasis: "Clima estimado de Minas Gerais",
   },
 };
 
@@ -175,17 +175,17 @@ export function getHeroEnvironmentalSeal(
 ): string {
   switch (profile) {
     case "CORAL_REEF_COAST":
-      return "Tábua de Marés por Porto + Clima INMET";
+      return "Maré e Clima Estimados";
     case "OPEN_COAST":
-      return "Condição do Mar, Ventos & Ondas + Clima INMET";
+      return "Condição do Mar, Ventos & Ondas + Clima Estimado";
     case "MOUNTAIN":
-      return "Clima de Serra & Visibilidade + INMET";
+      return "Clima de Serra & Visibilidade Estimados";
     case "WATERFALLS":
-      return "Força das Cataratas (Copel) + Clima INMET";
+      return "Força das Cataratas + Clima Estimado";
     case "HISTORIC":
-      return "Clima para Ladeiras, Arte & Cânions + INMET";
+      return "Clima para Ladeiras, Arte & Cânions Estimados";
     case "ECOTOURISM":
-      return "Transparência dos Rios + Clima INMET";
+      return "Transparência dos Rios + Clima Estimado";
   }
 }
 

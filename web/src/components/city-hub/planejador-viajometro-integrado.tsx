@@ -141,7 +141,7 @@ export function PlanejadorViajometroIntegrado() {
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ResumoItem icon={Waves} rotulo={viajometro.primaryConditionLabel} valor={`${condicaoPct}%`} />
-              <ResumoItem icon={CloudRain} rotulo="Chuva média (INMET)" valor={`${mesAtivo.precipitationMm} mm`} />
+              <ResumoItem icon={CloudRain} rotulo="Chuva média (estimativa)" valor={`${mesAtivo.precipitationMm} mm`} />
               <ResumoItem
                 icon={Sun}
                 rotulo="Faixa tarifária"

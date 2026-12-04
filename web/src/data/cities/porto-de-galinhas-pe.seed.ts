@@ -298,7 +298,7 @@ export const PORTO_DE_GALINHAS_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 181150,
   },
   tideStationReference: {
-    stationName: 'Porto de Suape (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Suape',
     catamaranDepartureOffsetMinutesBeforePeak: 90,
     hotelPickupOffsetMinutesBeforePeak: 135,
     vilaPoolsAndMaragogiMaxTideMeters: 0.4,
@@ -622,7 +622,7 @@ export const PORTO_DE_GALINHAS_MASTER_CONFIG = {
       planBAlternativeTourId: 'PG-02',
       highlights: [
         'Travessia inter-estadual PE→AL com guia Cadastur único',
-        'Snorkel nas Galés ou Barra Grande conforme maré DHN Suape',
+        'Snorkel nas Galés ou Barra Grande conforme maré estimada',
         'Retorno com parada estratégica para lanche na PE-009',
       ],
       photoSpots: [],

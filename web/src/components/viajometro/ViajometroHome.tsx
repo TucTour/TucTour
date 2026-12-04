@@ -1601,8 +1601,8 @@ export function ViajometroHome({ cities }: ViajometroHomeProps) {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
           <BrandLogoSlot href="/" />
           <p className="mx-auto max-w-xl text-xs leading-relaxed tt-muted-text">
-            Recomendações calculadas com dados históricos do INMET, tábua de marés por porto
-            (DHN), calendário de eventos regionais, acessibilidade dos passeios, oferta de guias
+            Recomendações calculadas com estimativas de clima por mês, maré calculada por porto
+            (não é a tábua oficial), calendário de eventos regionais, acessibilidade dos passeios, oferta de guias
             credenciados e previsão de 14 dias (Open-Meteo). Valores de hotel e aéreo são
             estimativas sazonais de referência.
           </p>
