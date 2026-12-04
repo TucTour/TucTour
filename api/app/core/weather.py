@@ -5,6 +5,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 
@@ -92,7 +93,7 @@ def _fetch(slug: str) -> ForecastOut:
                 "/v1/marine",
                 {**where, "daily": "wave_height_max,swell_wave_height_max"},
             )
-        except (OSError, ValueError, KeyError):
+        except (OSError, HTTPException, ValueError, KeyError):
             log.warning("marine forecast unavailable", extra={"ctx": {"cidade": slug}})
     waves = {day: i for i, day in enumerate(marine.get("time") or [])}
 
@@ -130,7 +131,7 @@ def forecast(slug: str) -> ForecastOut:
         return cached[1]
     try:
         fresh = _fetch(slug)
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
         log.warning(
             "forecast source failed",
             extra={"ctx": {"cidade": slug, "reason": type(error).__name__}},

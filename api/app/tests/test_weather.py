@@ -1,6 +1,7 @@
 import io
 import json
 import urllib.request
+from http.client import IncompleteRead
 from typing import Any
 
 import pytest
@@ -23,12 +24,13 @@ class Source:
         self.urls: list[str] = []
         self.down = False
         self.marine_down = False
+        self.error: Exception = TimeoutError()
 
     def __call__(self, request: urllib.request.Request, timeout: float) -> io.BytesIO:
         url = request.full_url
         self.urls.append(url)
         if self.down or (self.marine_down and "marine" in url):
-            raise TimeoutError
+            raise self.error
         daily: dict[str, Any] = {"time": ["2027-01-10"]}
         if "marine" in url:
             daily["wave_height_max"] = [1.25]
@@ -79,6 +81,11 @@ def test_source_failure_serves_the_old_answer_as_stale(
 
 def test_failure_with_nothing_cached_is_503(source: Source) -> None:
     source.down = True
+    assert client.get(f"/v1/weather/{INLAND}").status_code == 503
+
+
+def test_cut_off_response_is_a_source_failure(source: Source) -> None:
+    source.down, source.error = True, IncompleteRead(b"")
     assert client.get(f"/v1/weather/{INLAND}").status_code == 503
 
 
