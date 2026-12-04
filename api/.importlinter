@@ -6,3 +6,11 @@ name = core must not import routes
 type = forbidden
 source_modules = app.core
 forbidden_modules = app.routes
+
+[importlinter:contract:ingest-is-offline]
+name = request handling must not import ingest
+type = forbidden
+source_modules =
+    app.routes
+    app.core
+forbidden_modules = app.ingest

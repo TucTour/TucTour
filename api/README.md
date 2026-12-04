@@ -35,3 +35,8 @@ The Redis test uses `TEST_REDIS_URL` (default `redis://localhost:6379/15`) and i
 Env: `SUPABASE_URL` (asymmetric keys, via JWKS) or `SUPABASE_JWT_SECRET` (legacy HS256).
 
 Migrations need PostGIS (`postgis/postgis` image locally; on Supabase it is installed in the `extensions` schema).
+
+## Imports
+
+`poetry run python -m app.ingest <source>` imports one source into `place` (see `app/ingest/runner.py`).
+A run is idempotent, marks records that disappeared and logs its outcome in `ingest_run`.
