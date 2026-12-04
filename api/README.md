@@ -39,4 +39,4 @@ Migrations need PostGIS (`postgis/postgis` image locally; on Supabase it is inst
 ## Imports
 
 `poetry run python -m app.ingest <source>` imports one source into `place` (see `app/ingest/runner.py`).
-A run is idempotent, marks records that disappeared and logs its outcome in `ingest_run`.
+Sources: `ibge` (municipalities). A run is idempotent, marks records that disappeared and logs its outcome in `ingest_run`.

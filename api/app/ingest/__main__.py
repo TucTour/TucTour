@@ -4,18 +4,19 @@ import sys
 from collections.abc import Callable
 
 from app.core.config import settings
-from app.ingest.runner import Importer, import_places
+from app.ingest.ibge import import_municipalities
+from app.ingest.runner import Counts
 
-# Each source module registers here (#115 IBGE, #116 OpenStreetMap, ...).
-IMPORTERS: dict[str, Callable[[], Importer]] = {}
+# source name -> import into the given database. Places use `runner.import_places`.
+IMPORTERS: dict[str, Callable[[str], Counts]] = {"ibge": import_municipalities}
 
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1 or argv[0] not in IMPORTERS:
-        names = ", ".join(IMPORTERS) or "none yet"
+        names = ", ".join(IMPORTERS)
         print(f"usage: python -m app.ingest <source>\nsources: {names}", file=sys.stderr)
         return 2
-    counts = import_places(settings.database_url, IMPORTERS[argv[0]]())
+    counts = IMPORTERS[argv[0]](settings.database_url)
     print(f"{argv[0]}: seen={counts.seen} inserted={counts.inserted} "
           f"updated={counts.updated} missing={counts.missing}")
     return 0

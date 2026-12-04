@@ -20,13 +20,18 @@ comercial em parte delas. Leitura de páginas oficiais em 2026-12-04. Não é pa
 | CNUC / MMA | sim, CC BY | obrigatória | sim | #118 |
 | Dados abertos do Ministério do Turismo | sim, ODbL em 43 de 57 datasets; conferir cada arquivo | obrigatória | sim, com share-alike | #120 |
 | Wikimedia Commons | por arquivo | autor e licença de cada arquivo | depende do arquivo; cuidado com pessoas retratadas | #131 |
+| IBGE Localidades | sim, com base no Decreto 8.777/2016 (ver nota) | crédito à fonte | sim, pelo decreto | #115 |
 | Open-Meteo (plano gratuito) | não verificado | CC BY 4.0 | **não**: afiliados pedem plano pago | #16, #129 |
+
+Nota sobre o IBGE (2026-12-04): as páginas do IBGE responderam 403, então não há texto próprio do IBGE sobre
+licença, cache ou limite de uso. A aprovação se apoia no Decreto 8.777/2016, que define dados abertos do Executivo
+federal como de livre uso, exigindo apenas creditar autoria ou fonte. Aplicar o decreto a esta API é uma
+inferência nossa; confirmar na revisão jurídica.
 
 ### Pendentes (não integrar antes de resolver)
 
 | Fonte | O que falta |
 |---|---|
-| IBGE Localidades | documentação respondeu 403: termos, limites e licença não confirmados (#115) |
 | INMET Normais 1991-2020 | licença não encontrada na página (#129) |
 | OpenRouteService | cotas e termos não puderam ser lidos (#127) |
 | Open-Meteo | regra de armazenamento e preço do plano pago |
@@ -73,4 +78,5 @@ comercial em parte delas. Leitura de páginas oficiais em 2026-12-04. Não é pa
 - https://www.wikidata.org/wiki/Wikidata:Licensing
 - https://dados.mma.gov.br/dataset/unidadesdeconservacao
 - https://dados.turismo.gov.br/dataset/
+- https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm
 - https://open-meteo.com/en/terms
