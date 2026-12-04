@@ -98,3 +98,25 @@ test("REQ-15: the journey sends anonymous events and asks the preference", async
     ]);
   expect(new Set(events.map((e) => e.sessao)).size).toBe(1);
 });
+
+async function typeSentence(page: Page, sentence: string) {
+  await page.goto(BASE);
+  await expect(page.getByText(/Não escreva dados pessoais/)).toBeVisible();
+  await page.getByLabel("Conte ao TUC o que você procura").fill(sentence);
+  await page.getByRole("button", { name: "Descobrir", exact: true }).click();
+}
+
+test("REQ-6: what the model read from the sentence drives the questions", async ({ page }) => {
+  await page.route("**/api/v1/interpret", (route) =>
+    route.fulfill({ json: { preferences: { budget: 5000, vibes: ["praia"] } } }),
+  );
+  await typeSentence(page, "alguma coisa boa");
+  await expect(page.getByText(/Entendi: .*praia/)).toBeVisible();
+  await expect(page.getByText("Pergunta 1 de 2")).toBeVisible();
+});
+
+test("REQ-7: without the model the journey follows the predefined answers", async ({ page }) => {
+  await page.route("**/api/v1/interpret", (route) => route.fulfill({ status: 500, body: "boom" }));
+  await typeSentence(page, "quero praia");
+  await expect(page.getByText(/Entendi: .*praia/)).toBeVisible();
+});

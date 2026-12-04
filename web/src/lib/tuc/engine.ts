@@ -320,14 +320,48 @@ export function interpret(input: string): Intent {
   }
   if (vibes.size) patch.vibes = [...vibes];
 
-  return {
-    patch,
-    known: [...known],
-    reply: heard.length
-      ? `Entendi: você ${heard.join(", ")}. Só preciso de mais um pouco.`
-      : "Adoro uma folha em branco. Vou fazer algumas perguntas rápidas.",
-  };
+  return { patch, known: [...known], reply: reply(heard) };
 }
+
+type Stated = { [K in Exclude<keyof Prefs, "origin">]?: Prefs[K] | null };
+
+/** Same kind of reply as `interpret`, for preferences the language model read from the sentence. */
+export function intentFromPreferences(stated: Stated): Intent {
+  const patch = Object.fromEntries(
+    Object.entries(stated).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)),
+  ) as Partial<Prefs>;
+  const known = new Set<Known>();
+  const heard: string[] = [];
+  if (patch.nearby) heard.push("quer ir para perto");
+  if (patch.budget) {
+    known.add("budget");
+    heard.push(`tem cerca de ${brl(patch.budget)} por pessoa`);
+  }
+  if (patch.profile) {
+    known.add("profile");
+    heard.push(`viaja no perfil ${PROFILES[patch.profile].toLowerCase()}`);
+  }
+  if (patch.vibes) {
+    known.add("vibes");
+    heard.push(`procura ${patch.vibes.map((v) => VIBES[v].toLowerCase()).join(" e ")}`);
+  }
+  if (patch.climate && patch.climate !== "qualquer") heard.push(`prefere clima ${patch.climate}`);
+  if (patch.novelty) heard.push("quer fugir do óbvio");
+  if (patch.month !== undefined) {
+    known.add("when");
+    heard.push(`pensa em ${MONTHS[patch.month]}`);
+  }
+  if (patch.days) {
+    known.add("when");
+    heard.push(`são ${patch.days} dias`);
+  }
+  return { patch, known: [...known], reply: reply(heard) };
+}
+
+const reply = (heard: string[]) =>
+  heard.length
+    ? `Entendi: você ${heard.join(", ")}. Só preciso de mais um pouco.`
+    : "Adoro uma folha em branco. Vou fazer algumas perguntas rápidas.";
 
 // Brazilian long weekends, enough for the prototype's horizon.
 const HOLIDAYS: [string, string][] = [
