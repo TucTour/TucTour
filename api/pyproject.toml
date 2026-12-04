@@ -1,21 +1,24 @@
-[tool.poetry]
+# Dependencies live in [project] (PEP 621): Vercel does not read [tool.poetry.dependencies].
+[project]
 name = "tuctour-api"
 version = "0.1.0"
 description = "TucTour backend (FastAPI)"
-authors = ["TucTour"]
-package-mode = false
+authors = [{ name = "TucTour" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn[standard]>=0.32.0,<0.33.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "alembic>=1.20.1,<2.0.0",
+    "sqlalchemy>=2.1.9,<3.0.0",
+    "psycopg[binary]>=3.3.9,<4.0.0",
+    "redis>=5,<6",
+    "pyjwt[crypto]>=2.10,<3.0",
+    "sentry-sdk>=2.19,<3.0",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.12,<3.13"
-fastapi = "^0.115.0"
-uvicorn = { extras = ["standard"], version = "^0.32.0" }
-pydantic-settings = "^2.6.0"
-alembic = "^1.20.1"
-sqlalchemy = "^2.1.9"
-psycopg = {extras = ["binary"], version = "^3.3.9"}
-redis = "^5"
-pyjwt = {version = "^2.10", extras = ["crypto"]}
-sentry-sdk = "^2.19"
+[tool.poetry]
+package-mode = false
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.0"
