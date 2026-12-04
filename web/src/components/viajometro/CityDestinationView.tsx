@@ -147,13 +147,15 @@ export function CityDestinationView({
 
   useEffect(() => {
     setLiveForecastMap(null);
-    const controller = new AbortController();
-    fetchLiveForecastForCity(city, controller.signal).then((data) => {
-      if (!controller.signal.aborted && data) {
+    let current = true; // ignore the answer for a city the traveller already left
+    fetchLiveForecastForCity(city).then((data) => {
+      if (current && data) {
         setLiveForecastMap(data);
       }
     });
-    return () => controller.abort();
+    return () => {
+      current = false;
+    };
   }, [city]);
 
   useEffect(() => {

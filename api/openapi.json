@@ -1,6 +1,89 @@
 {
   "components": {
     "schemas": {
+      "DailyForecast": {
+        "properties": {
+          "isoDate": {
+            "format": "date",
+            "title": "Isodate",
+            "type": "string"
+          },
+          "precipitationMm": {
+            "title": "Precipitationmm",
+            "type": "number"
+          },
+          "precipitationProbPct": {
+            "title": "Precipitationprobpct",
+            "type": "integer"
+          },
+          "swellHeightMaxM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Swellheightmaxm"
+          },
+          "tempMaxC": {
+            "title": "Tempmaxc",
+            "type": "integer"
+          },
+          "tempMinC": {
+            "title": "Tempminc",
+            "type": "integer"
+          },
+          "uvIndexMax": {
+            "title": "Uvindexmax",
+            "type": "integer"
+          },
+          "waveHeightMaxM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waveheightmaxm"
+          },
+          "weatherCode": {
+            "title": "Weathercode",
+            "type": "integer"
+          },
+          "weatherLabel": {
+            "title": "Weatherlabel",
+            "type": "string"
+          },
+          "windGustKnots": {
+            "title": "Windgustknots",
+            "type": "number"
+          },
+          "windMaxKnots": {
+            "title": "Windmaxknots",
+            "type": "number"
+          }
+        },
+        "required": [
+          "isoDate",
+          "tempMinC",
+          "tempMaxC",
+          "precipitationMm",
+          "precipitationProbPct",
+          "windMaxKnots",
+          "windGustKnots",
+          "uvIndexMax",
+          "weatherCode",
+          "weatherLabel",
+          "waveHeightMaxM",
+          "swellHeightMaxM"
+        ],
+        "title": "DailyForecast",
+        "type": "object"
+      },
       "EventIn": {
         "additionalProperties": false,
         "properties": {
@@ -58,6 +141,33 @@
           "nome"
         ],
         "title": "EventIn",
+        "type": "object"
+      },
+      "ForecastOut": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/DailyForecast"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fetched_at",
+          "stale",
+          "days"
+        ],
+        "title": "ForecastOut",
         "type": "object"
       },
       "GuideOut": {
@@ -623,6 +733,45 @@
           }
         },
         "summary": "Post Lead"
+      }
+    },
+    "/v1/weather/{cidade}": {
+      "get": {
+        "operationId": "get_weather_v1_weather__cidade__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cidade",
+            "required": true,
+            "schema": {
+              "title": "Cidade",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Weather"
       }
     }
   }
