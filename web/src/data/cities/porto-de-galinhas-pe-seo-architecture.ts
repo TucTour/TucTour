@@ -140,7 +140,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_PG: SeoArchitectureLayer[] = [
       {
         routeId: 'PG-SEO-R11',
         canonicalPath: '/porto-de-galinhas/melhor-epoca-visitar',
-        h1Title: 'Melhor época em Porto de Galinhas — clima INMET mês a mês',
+        h1Title: 'Melhor época em Porto de Galinhas — clima mês a mês',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('PG-L3-C01', 'melhor mês porto de galinhas', 'INFORMATIVO'),

@@ -36,16 +36,16 @@
       "notaLegalOuDisclaimer": "Exibir com tooltip ou rodapé: 'Total de guias com certificado Cadastur ativo habilitados para atuação no município/região (Base Oficial MTur 1º Sem/2026).'"
     },
     "scienceRule": {
-      "fonte": "Curadoria Técnica TucTour cruzando Normas da Marinha (DHN/CHM), ICMBio e Climatologia INMET",
+      "fonte": "Curadoria Técnica TucTour; regras sem referência registrada",
       "dataReferencia": "2026-11",
       "podeExibirNoSite": true,
       "notaLegalOuDisclaimer": "Informação orientativa de planejamento turístico; não substitui a tábua de navegação oficial da Marinha do Brasil."
     },
     "months": {
-      "fonte": "Temperaturas e precipitação baseadas nas Normais Climatológicas INMET (1991-2020); selos de temporada e variação média de preços baseados na Curadoria de Mercado TucTour",
-      "dataReferencia": "1991-2020 (INMET) / 2026 (Sazonalidade)",
+      "fonte": "Temperaturas e precipitação são estimativas sem fonte registrada; selos de temporada e variação média de preços baseados na Curadoria de Mercado TucTour",
+      "dataReferencia": "2026 (Sazonalidade)",
       "podeExibirNoSite": true,
-      "notaLegalOuDisclaimer": "Recomendação editorial baseada em médias climáticas históricas (INMET) e variações médias estimadas entre alta e baixa temporada. Condições meteorológicas e tarifas podem variar."
+      "notaLegalOuDisclaimer": "Recomendação editorial baseada em estimativas de clima e variações médias estimadas entre alta e baixa temporada. Condições meteorológicas e tarifas podem variar."
     },
     "itinerary": {
       "fonte": "Template Editorial Padrão TucTour estruturado sobre rotas turísticas reais de cada polo",

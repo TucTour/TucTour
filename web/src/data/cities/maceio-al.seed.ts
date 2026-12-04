@@ -309,7 +309,7 @@ export const MACEIO_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 175820,
   },
   tideStationReference: {
-    stationName: 'Porto de Maceió / Jaraguá (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Maceió / Jaraguá',
     pajucaraMilagresMaragogiMaxTideMeters: 0.4,
     paripueiraAndBarraMaxTideMeters: 0.5,
     hyperSupplyNote:
@@ -716,7 +716,7 @@ export const MACEIO_MASTER_CONFIG = {
       },
       planBAlternativeTourId: 'MC-02',
       highlights: [
-        'Galés ou Caminho de Moisés conforme maré DHN',
+        'Galés ou Caminho de Moisés conforme a maré estimada',
         'Saída matinal da orla',
         'Não combinar com MC-03 em dia consecutivo',
       ],

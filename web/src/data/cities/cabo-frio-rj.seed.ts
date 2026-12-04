@@ -301,7 +301,7 @@ export const CABO_FRIO_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 130090,
   },
   marineSafetyStationReference: {
-    stationName: 'Delegacia da Capitania dos Portos em Cabo Frio / Canal do Itajuru (DHN - Marinha do Brasil)',
+    stationName: 'Delegacia da Capitania dos Portos em Cabo Frio / Canal do Itajuru',
     barClosureWindSwKnots: 16,
     barClosureWaveMeters: 1.5,
     ilhaDoJaponesWalkMaxTideMeters: 0.5,

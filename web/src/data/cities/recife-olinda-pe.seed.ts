@@ -303,7 +303,7 @@ export const RECIFE_OLINDA_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 122530,
   },
   tideStationReference: {
-    stationName: 'Porto do Recife (DHN - Marinha do Brasil)',
+    stationName: 'Porto do Recife',
     boaViagemReefPoolsMaxTideMeters: 0.4,
     carneirosAndItamaracaMaxTideMeters: 0.5,
     cemitSharkSafetyNotice:
@@ -696,7 +696,7 @@ export const RECIFE_OLINDA_MASTER_CONFIG = {
       },
       planBAlternativeTourId: 'RE-02',
       highlights: [
-        'Jangadas e piscinas da Vila na maré auditada',
+        'Jangadas e piscinas da Vila na maré estimada',
         'Pontal de Maracaípe com tempo solar reservado',
         'Hub Recife → litoral sul com guia único',
       ],

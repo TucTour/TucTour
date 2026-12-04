@@ -310,7 +310,7 @@ export const JOAO_PESSOA_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 143860,
   },
   tideStationReference: {
-    stationName: 'Porto de Cabedelo (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Cabedelo',
     catamaranDepartureOffsetMinutesBeforePeak: 90,
     hotelPickupOffsetMinutesBeforePeak: 135,
     seixasPicaozinhoMaxTideMeters: 0.4,

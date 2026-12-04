@@ -140,7 +140,7 @@ export const SEO_ARCHITECTURE_10_LAYERS_MC: SeoArchitectureLayer[] = [
       {
         routeId: 'MC-SEO-R11',
         canonicalPath: '/maceio/melhor-epoca-visitar',
-        h1Title: 'Melhor época em Maceió — INMET mês a mês',
+        h1Title: 'Melhor época em Maceió — clima mês a mês',
         jsonLdTypes: ['FAQPage', 'BreadcrumbList'],
         clusters: [
           cluster('MC-L3-C01', 'melhor mês maceio', 'INFORMATIVO'),

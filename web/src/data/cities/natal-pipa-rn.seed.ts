@@ -311,7 +311,7 @@ export const NATAL_PIPA_MASTER_CONFIG = {
     monthlyGoogleSearchesPeak: 149200,
   },
   tideStationReference: {
-    stationName: 'Porto de Natal (DHN - Marinha do Brasil)',
+    stationName: 'Porto de Natal',
     parrachosMaxTideMeters: 0.4,
     baiaDosGolfinhosPipaMaxTideMeters: 0.6,
     safetyNotice:
@@ -590,7 +590,7 @@ export const NATAL_PIPA_MASTER_CONFIG = {
       },
       planBAlternativeTourId: 'RN-08',
       highlights: [
-        'Baía dos Golfinhos na maré auditada (LOCK-RN-02)',
+        'Baía dos Golfinhos na maré estimada (LOCK-RN-02)',
         'Chapadão, Praia do Amor e Madeiro',
         'Creperia e pôr do sol na Lagoa de Guaraíras',
       ],
