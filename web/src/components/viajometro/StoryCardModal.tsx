@@ -273,7 +273,7 @@ export function StoryCardModal({
       ctx.globalAlpha = 0.65;
       ctx.font = "600 24px system-ui, -apple-system, sans-serif";
       ctx.fillText(
-        "Planejado com dados climatológicos reais na TucTour | Viajômetro",
+        "Planejado com estimativas de clima na TucTour | Viajômetro",
         136,
         1742
       );

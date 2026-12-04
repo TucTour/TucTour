@@ -110,7 +110,7 @@ export function rodapeCompliancePlanejador(): string[] {
     if (item?.notaLegalOuDisclaimer) linhas.push(item.notaLegalOuDisclaimer);
   }
   linhas.push(
-    "Dados climatológicos baseados nas séries históricas do INMET (1991–2020) e reanálise costeira Open-Meteo (CC-BY 4.0).",
+    "Dados climatológicos são estimativas por mês, sem fonte registrada.",
   );
   return linhas;
 }

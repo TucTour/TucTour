@@ -339,7 +339,7 @@ export function PlanejadorInteligenteViagem() {
           Raio-X climático e marés — escolha a cidade
         </h2>
         <p className="mt-2 text-marinho-suave">
-          Pesquise entre {DESTINOS.length} destinos auditados. Filtre por estado ou zona bioclimática quando quiser.
+          Pesquise entre {DESTINOS.length} destinos. Filtre por estado ou zona bioclimática quando quiser.
         </p>
 
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-end">
@@ -618,8 +618,8 @@ export function PlanejadorInteligenteViagem() {
               Maré e embarque — data escolhida
             </h3>
             <p className="mt-2 text-marinho-suave">
-              Escolha qualquer dia (2026, 2027, 2028…). Usamos a estação DHN ligada a {destinoAtual.cityName} e o
-              algoritmo lunissolar do banco de dados.
+              Escolha qualquer dia (2026, 2027, 2028…). Estimamos a maré de {destinoAtual.cityName} com um
+              cálculo pelas fases da lua. Confirme na tábua oficial.
             </p>
 
             <label htmlFor="data-viagem-planejador" className="mt-5 flex flex-col gap-2 text-sm font-semibold text-marinho">

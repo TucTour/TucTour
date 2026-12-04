@@ -1174,7 +1174,7 @@ export function DailyScoreCalendar({
                     <Sun className="h-3.5 w-3.5 text-tt-warning" aria-hidden="true" />
                     {rangeSummary.liveWeatherSummary
                       ? "Previsão real dos próximos dias"
-                      : "Clima esperado (INMET)"}
+                      : "Clima esperado (estimativa)"}
                   </p>
                   <p className="mt-1 text-sm font-extrabold text-tt-primary">
                     {rangeSummary.tempMinC}° a {rangeSummary.tempMaxC}°C

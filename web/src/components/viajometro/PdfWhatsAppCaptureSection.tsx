@@ -334,7 +334,7 @@ export function PdfWhatsAppCaptureSection({
           </h2>
 
           <p className="text-sm leading-relaxed text-white/90">
-            Nos bastidores, cruzamos séries históricas do INMET,{" "}
+            Nos bastidores, cruzamos estimativas de clima por mês,{" "}
             {getBiomePresentation(city.biome).pdfBasisLabel}, regras locais de funcionamento e
             janelas de tarifa para entregar um cronograma pronto para as suas datas.
           </p>

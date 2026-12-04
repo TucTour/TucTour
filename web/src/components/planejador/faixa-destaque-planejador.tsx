@@ -29,7 +29,7 @@ export function FaixaDestaquePlanejador() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-white ring-1 ring-white/25">
               <Satellite className="size-3.5 text-menta" aria-hidden />
-              Clima INMET · Marés DHN
+              Clima e maré estimados
             </span>
           </div>
           <h2 className="entra mt-3 font-titulo text-2xl font-semibold leading-snug sm:text-3xl" style={{ "--atraso": "80ms" } as CSSProperties}>

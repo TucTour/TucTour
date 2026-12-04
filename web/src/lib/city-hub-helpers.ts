@@ -259,7 +259,7 @@ export function extrairPerguntasFaq(city: CityMasterConfigBase, limite = 8): { p
   const perguntasBase: { pergunta: string; resposta: string }[] = [
     {
       pergunta: `Qual é a melhor época do ano para viajar para ${city.cityName}?`,
-      resposta: `Pelo histórico de 60 anos do INMET no nosso Viajômetro, ${melhorClimaMes.monthName} entrega o melhor índice de clima (${viajo.todosMeses.find((m) => m.month === melhorClimaMes.month)?.primaryConditionPct ?? melhorClimaMes.clearWaterProbabilityPct}% em ${viajo.primaryConditionLabel.toLowerCase()}). Para equilibrar sol e preço, ${custoBeneficioMes.monthName} é destaque em custo-benefício; já ${menorTarifaMes.monthName} traz a tarifa mais baixa com proteção do Escudo Climático.`,
+      resposta: `Pela estimativa de clima do Viajômetro, ${melhorClimaMes.monthName} entrega o melhor índice de clima (${viajo.todosMeses.find((m) => m.month === melhorClimaMes.month)?.primaryConditionPct ?? melhorClimaMes.clearWaterProbabilityPct}% em ${viajo.primaryConditionLabel.toLowerCase()}). Para equilibrar sol e preço, ${custoBeneficioMes.monthName} é destaque em custo-benefício; já ${menorTarifaMes.monthName} traz a tarifa mais baixa com proteção do Escudo Climático.`,
     },
     {
       pergunta: `Como funciona o Passaporte VIP de 4 dias em ${city.cityName}?`,

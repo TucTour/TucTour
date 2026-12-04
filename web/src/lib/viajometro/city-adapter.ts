@@ -1099,20 +1099,8 @@ function buildBiomeConditionTexts(
   };
 }
 
-function buildSourceNote(config: CityMasterConfigBase, biome: BiomeType): string {
-  if (biome === "cataratas") {
-    return `Dados reais do INMET e monitoramento do Rio Iguaçu (Copel).`;
-  }
-  if (biome === "serra") {
-    return `Dados históricos reais do INMET para a Serra Gaúcha.`;
-  }
-  if (biome === "historico") {
-    return `Dados históricos reais do INMET para Minas Gerais.`;
-  }
-  if (config.tideStationReference) {
-    return `Dados históricos do INMET + tábua de marés calibrada por porto (DHN).`;
-  }
-  return `Dados históricos reais do INMET e condições costeiras locais.`;
+function buildSourceNote(): string {
+  return "Clima e maré são estimativas, sem fonte registrada. Confirme em fontes oficiais.";
 }
 
 function selectWeatherProofPlans(
@@ -2359,7 +2347,7 @@ export function adaptCityToViajometroModel(
       tourTitleById.set(tour.id, tour.shortTitle);
     }
 
-    const sourceNote = buildSourceNote(input, biome);
+    const sourceNote = buildSourceNote();
     const weatherProofPlans = selectWeatherProofPlans(input, tourTitleById);
     const weekdayClosures = extractWeekdayClosures(
       input.mandatoryClosuresAndLocks,

@@ -100,7 +100,7 @@ export function buildHubMetadata(
   const title =
     "TucTour | Viajômetro — Descubra Quando Ir e Para Onde Viajar no Brasil";
   const description =
-    "Compare clima real, marés, fenômenos naturais, eventos e orçamento por aeroporto de origem para escolher a melhor data e o melhor destino brasileiro.";
+    "Compare clima estimado, marés, fenômenos naturais, eventos e orçamento por aeroporto de origem para escolher a melhor data e o melhor destino brasileiro.";
 
   return {
     title,
@@ -111,7 +111,7 @@ export function buildHubMetadata(
     openGraph: {
       title: "TucTour | Viajômetro — Planeje sua viagem pela época certa",
       description:
-        "Calendário dia a dia com marés por porto, clima INMET, eventos locais e estimativa completa de viagem para os melhores destinos do Brasil.",
+        "Calendário dia a dia com maré e clima estimados, eventos locais e estimativa completa de viagem para os melhores destinos do Brasil.",
       type: "website",
       locale: "pt_BR",
       url: canonicalUrl,
@@ -129,7 +129,7 @@ export function buildCityMetadata(city: ViajometroCityModel): Metadata {
   const bestMonths = formatBestMonthsSummary(city.bestMonths);
 
   const title = `Quando ir para ${city.name}? Viajômetro & Melhores Datas | TucTour`;
-  const description = `Veja no calendário dia a dia o melhor momento para curtir ${city.name} (${city.stateName}): ${biome.metricLabel.toLowerCase()}, clima INMET, melhores meses (${bestMonths}), onde ficar e dicas locais.`;
+  const description = `Veja no calendário dia a dia o melhor momento para curtir ${city.name} (${city.stateName}): ${biome.metricLabel.toLowerCase()}, clima estimado, melhores meses (${bestMonths}), onde ficar e dicas locais.`;
 
   return {
     title,

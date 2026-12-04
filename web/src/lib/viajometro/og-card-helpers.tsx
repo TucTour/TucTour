@@ -206,7 +206,7 @@ export function renderHomeOgCard(
             lineHeight: 1.35,
           }}
         >
-          Clima INMET · Tábua de marés por porto · Orçamento pela sua cidade
+          Clima e maré estimados · Orçamento pela sua cidade
         </div>
       </div>
 
