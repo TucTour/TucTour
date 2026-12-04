@@ -8,12 +8,22 @@ from alembic import op
 revision = "0004"
 down_revision = "0003"
 
-# Supabase advises against installing PostGIS in `public`, where its table would be exposed by the Data API.
+# Supabase advises against installing PostGIS in `public`, where its table would be exposed by the Data API,
+# so we install it in `extensions`. A database may already have it elsewhere (the postgis Docker image puts
+# it in `public`), hence unqualified names and a search_path instead of a hardcoded schema.
 # One place row comes from exactly one source (ADR 0003): sources are never mixed inside a record.
 SQL = """
 CREATE SCHEMA IF NOT EXISTS extensions;
 CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA extensions;
 GRANT USAGE ON SCHEMA extensions TO anon, authenticated;
+-- Supabase already has `extensions` in the search_path; a plain Postgres does not.
+DO $$
+BEGIN
+  IF position('extensions' in current_setting('search_path')) = 0 THEN
+    EXECUTE format('ALTER DATABASE %I SET search_path TO "$user", public, extensions', current_database());
+  END IF;
+END $$;
+SET LOCAL search_path TO public, extensions;
 
 CREATE TABLE public.source (
   id text PRIMARY KEY,
@@ -36,7 +46,7 @@ CREATE TABLE public.place (
   municipality_code integer REFERENCES public.municipality(ibge_code),
   name text NOT NULL,
   category text NOT NULL,
-  geom extensions.geography(Point, 4326) NOT NULL,
+  geom geography(Point, 4326) NOT NULL,
   attributes jsonb NOT NULL DEFAULT '{}',
   kind text NOT NULL CHECK (kind IN ('official', 'estimate', 'community', 'unknown')),
   confidence smallint CHECK (confidence BETWEEN 0 AND 100),

@@ -18,15 +18,14 @@ JOAO_PESSOA = (-34.8450, -7.1195)  # lng, lat
 INSERT_PLACE = """
 INSERT INTO place (source_id, external_id, name, category, geom, kind, collected_at, published)
 VALUES ('test', %s, %s, 'waterfall',
-        extensions.ST_SetSRID(extensions.ST_MakePoint(%s, %s), 4326)::extensions.geography,
+        ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography,
         'community', now(), %s)
 RETURNING id
 """
 
 NEARBY = """
 SELECT name FROM place
-WHERE extensions.ST_DWithin(
-  geom, extensions.ST_SetSRID(extensions.ST_MakePoint(%s, %s), 4326)::extensions.geography, %s)
+WHERE ST_DWithin(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography, %s)
 ORDER BY name
 """
 
@@ -85,13 +84,18 @@ def test_radius_query_uses_the_spatial_index(conn: psycopg.Connection) -> None:
     assert "idx_place_geom" in "\n".join(row[0] for row in plan)
 
 
-def test_downgrade_and_upgrade_on_an_empty_database(db_url: str) -> None:
+@pytest.mark.parametrize("preinstalled", [False, True])
+def test_downgrade_and_upgrade_on_an_empty_database(db_url: str, preinstalled: bool) -> None:
     name = "tuctour_migrations"
     drop = sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(name))
     with psycopg.connect(ADMIN_URL, autocommit=True) as admin:
         admin.execute(drop)
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
-    env = {**os.environ, "DATABASE_URL": ADMIN_URL.rsplit("/", 1)[0] + f"/{name}"}
+    url = ADMIN_URL.rsplit("/", 1)[0] + f"/{name}"
+    if preinstalled:  # what the postgis image does to its default database
+        with psycopg.connect(url, autocommit=True) as fresh:
+            fresh.execute("CREATE EXTENSION postgis")
+    env = {**os.environ, "DATABASE_URL": url}
     for step in (["upgrade", "head"], ["downgrade", "base"], ["upgrade", "head"]):
         subprocess.run([sys.executable, "-m", "alembic", *step], check=True, env=env)
     with psycopg.connect(ADMIN_URL, autocommit=True) as admin:
