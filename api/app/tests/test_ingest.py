@@ -104,7 +104,8 @@ def test_cli_runs_a_registered_source(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.setattr(settings, "database_url", db_url)
-    monkeypatch.setitem(cli.IMPORTERS, "fake", lambda: FakeImporter([place("1")]))
+    importer = FakeImporter([place("1")])
+    monkeypatch.setitem(cli.IMPORTERS, "fake", lambda url: import_places(url, importer))
     assert cli.main(["fake"]) == 0
     assert "inserted=1" in capsys.readouterr().out
 
