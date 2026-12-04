@@ -49,8 +49,9 @@ comercial em parte delas. Leitura de páginas oficiais em 2026-12-04. Não é pa
 ### Regras
 
 1. Cada registro guarda fonte, licença, data de coleta e tipo (oficial, estimado, comunitário).
-2. Dados do OpenStreetMap ficam em tabelas separadas por origem. Por região e por tipo de lugar, a base é uma só
-   (todo OSM ou nenhum OSM), para se enquadrar como *Collective Database*, conforme a guia da comunidade OSMF.
+2. Cada linha de `place` vem de uma única fonte (`source_id`) e nunca recebe campos de outra; os dados de cada
+   fonte são separáveis por esse campo. Por região e por tipo de lugar, a base é uma só (todo OSM ou nenhum OSM),
+   para se enquadrar como *Collective Database*, conforme a guia da comunidade OSMF.
 3. Se a base derivada do OSM for usada publicamente, ela é oferecida sob ODbL (cláusulas 4.4 e 4.6).
 4. Toda tela com dados do OSM mostra "© colaboradores do OpenStreetMap" com link para
    openstreetmap.org/copyright.

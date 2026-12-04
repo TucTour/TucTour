@@ -33,3 +33,5 @@ The Redis test uses `TEST_REDIS_URL` (default `redis://localhost:6379/15`) and i
    No role, or another guide's data: 403. Protect a route with `Depends(require_role("guia"))`.
 
 Env: `SUPABASE_URL` (asymmetric keys, via JWKS) or `SUPABASE_JWT_SECRET` (legacy HS256).
+
+Migrations need PostGIS (`postgis/postgis` image locally; on Supabase it is installed in the `extensions` schema).
