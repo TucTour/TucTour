@@ -43,6 +43,7 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
       bullets: [
         "Cronograma em PDF e alertas no WhatsApp (opcional): seu nome, número de WhatsApp (com DDD) e os detalhes da viagem simulada (destino, datas, aeroporto de origem, quantidade de viajantes e categoria de hospedagem), apenas quando você preenche o formulário e marca a confirmação LGPD.",
         "Medição de acesso (cookies de análise): páginas visitadas e cliques em botões de parceiros via Google Analytics 4 e Microsoft Clarity, carregados exclusivamente depois que você clica em Aceitar no aviso de cookies.",
+        "Localização para procurar passeios (opcional): só quando você toca em usar sua localização e autoriza no navegador. A posição é enviada para fazer aquela busca e não é guardada nem registrada. Você também pode escolher uma cidade.",
         "Preferências no seu navegador: sua cidade/aeroporto de origem e sua escolha sobre cookies ficam salvas apenas no armazenamento local (localStorage) do seu próprio aparelho, para que você não precise preencher tudo de novo.",
       ],
     },

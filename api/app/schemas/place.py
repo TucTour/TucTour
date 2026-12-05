@@ -69,7 +69,7 @@ class RecommendIn(PlaceSearchIn):
 class ReasonOut(BaseModel):
     key: str
     note: str
-    known: bool
+    score: int | None  # null: we do not know; 0: known not to meet it
 
 
 class RecommendedOut(PlaceOut):

@@ -908,19 +908,26 @@
             "title": "Key",
             "type": "string"
           },
-          "known": {
-            "title": "Known",
-            "type": "boolean"
-          },
           "note": {
             "title": "Note",
             "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
           }
         },
         "required": [
           "key",
           "note",
-          "known"
+          "score"
         ],
         "title": "ReasonOut",
         "type": "object"

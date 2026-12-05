@@ -63,6 +63,19 @@ export const postEvent = (event: EventInput) =>
     keepalive: true,
   });
 
+export type Recommendation = components["schemas"]["RecommendOut"];
+
+/** POST so the position never lands in a URL or an access log. */
+export const postRecommend = (query: Partial<components["schemas"]["RecommendIn"]>) =>
+  apiFetch<Recommendation>("/places/recommend", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(query),
+  });
+
+export const getPlaceMunicipalities = () =>
+  apiFetch<components["schemas"]["MunicipalityCountOut"][]>("/places/municipalities");
+
 export type ModelPreferences = components["schemas"]["Preferences"];
 
 /** Short timeout: the traveller is waiting and the predefined answers are always there. */

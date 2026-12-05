@@ -36,7 +36,7 @@ def recommend(query: RecommendIn) -> RecommendOut:
                 score=r.score,
                 coverage=r.coverage,
                 reasons=[
-                    ReasonOut(key=c.key, note=c.note, known=c.score is not None) for c in r.criteria
+                    ReasonOut(key=c.key, note=c.note, score=c.score) for c in r.criteria
                 ],
             )
             for r in ranking.items[query.offset : query.offset + query.limit]

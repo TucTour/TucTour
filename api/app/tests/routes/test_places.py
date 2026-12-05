@@ -183,7 +183,7 @@ def test_recommend_ranks_with_reasons(client: TestClient) -> None:
     assert (answer["total"], answer["message"]) == (2, None)
     first = answer["items"][0]
     assert first["score"] > answer["items"][1]["score"]
-    assert {"key": "confidence", "note": "Dados ainda sem conferência", "known": False} in first[
+    assert {"key": "confidence", "note": "Dados ainda sem conferência", "score": None} in first[
         "reasons"
     ]
 

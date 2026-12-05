@@ -464,10 +464,10 @@ export interface components {
         ReasonOut: {
             /** Key */
             key: string;
-            /** Known */
-            known: boolean;
             /** Note */
             note: string;
+            /** Score */
+            score: number | null;
         };
         /**
          * RecommendIn
