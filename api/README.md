@@ -41,3 +41,11 @@ Migrations need PostGIS (`postgis/postgis` image locally; on Supabase it is inst
 `poetry run python -m app.ingest <source>` imports one source into `place` (see `app/ingest/runner.py`).
 Sources: `ibge` (municipalities) and `osm <extract.osm.pbf>` (attractions of the pilot state; run `ibge`
 first; get the extract from https://download.geofabrik.de/south-america/brazil/). A run is idempotent, marks records that disappeared and logs its outcome in `ingest_run`.
+
+## Curation
+
+Imported places start unpublished. `poetry run python -m app.ingest.curate check` flags problems, links
+duplicates and scores confidence (rules in `app/ingest/curate.py`); `review` lists what needs a person;
+`same`/`different <id> <id>`, `hold <id> <reason>` and `release <id>` record the answers, which survive
+reimports; `publish` puts everything without a problem on the site. Source data is never edited here
+(ADR 0003): fix OpenStreetMap errors in OpenStreetMap.

@@ -77,6 +77,27 @@ def test_radius_crosses_municipalities_nearest_first(client: TestClient) -> None
     assert [i["municipality"]["name"] for i in items] == ["João Pessoa", "Conde"]
     assert items[0]["distance_km"] < items[1]["distance_km"]
     assert items[0]["source"]["attribution"] == "© Teste"
+    assert items[0]["also_from"] == []
+
+
+@pytest.mark.integration
+def test_a_duplicate_shows_once_with_both_sources(client: TestClient, db_url: str) -> None:
+    with psycopg.connect(db_url, autocommit=True) as conn:
+        conn.execute(
+            "INSERT INTO source VALUES ('t2', 'Outra', 'https://example.net', 'CC0', '© Outra')"
+        )
+        conn.execute(
+            "INSERT INTO place (source_id, external_id, name, category, geom, kind, collected_at, "
+            "published, duplicate_of) SELECT 't2', 'x', name, category, geom, kind, collected_at, "
+            "true, id FROM place WHERE source_id = 't' AND external_id = '1'"
+        )
+        answer = search(client, **JOAO_PESSOA, categories=["waterfall"], radius_km=5)
+        conn.execute("DELETE FROM place WHERE source_id = 't2'")
+        conn.execute("DELETE FROM source WHERE id = 't2'")
+    assert names(answer) == ["Perto"]
+    items = answer["items"]
+    assert isinstance(items, list)
+    assert [s["name"] for s in items[0]["also_from"]] == ["Outra"]
 
 
 @pytest.mark.integration

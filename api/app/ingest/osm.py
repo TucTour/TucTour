@@ -138,6 +138,18 @@ def locate(url: str, places: list[Record], boundaries: dict[int, str]) -> Iterat
         yield replace(places[index], municipality_code=code)
 
 
+def save_boundaries(url: str, boundaries: dict[int, str]) -> None:
+    """Kept so that curation can tell when a place falls outside its municipality."""
+    with psycopg.connect(url) as conn, conn.cursor() as cursor:
+        cursor.executemany(
+            "INSERT INTO municipality_area (municipality_code, source_id, geom) "
+            "VALUES (%s, %s, ST_Multi(ST_SetSRID(ST_GeomFromWKB(decode(%s, 'hex')), 4326))) "
+            "ON CONFLICT (municipality_code) DO UPDATE SET source_id = excluded.source_id, "
+            "geom = excluded.geom",
+            [(code, SOURCE.id, wkb) for code, wkb in boundaries.items()],
+        )
+
+
 class OsmImporter:
     source = SOURCE
 
@@ -154,6 +166,7 @@ class OsmImporter:
             known = {row[0] for row in conn.execute("SELECT ibge_code FROM municipality")}
         if unknown := boundaries.keys() - known:
             raise IngestError(f"{len(unknown)} municipality codes unknown: run ibge first")
+        save_boundaries(self.url, boundaries)
         yield from locate(self.url, places, boundaries)
 
 

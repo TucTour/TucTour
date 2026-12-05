@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.schemas.place import MAX_RADIUS_KM, PlaceOut, PlaceSearchIn, PlaceSearchOut
 
 VISIBLE = """
-p.published AND p.missing_since IS NULL
+p.published AND p.missing_since IS NULL AND p.duplicate_of IS NULL
 AND (%(categories)s::text[] IS NULL OR p.category = ANY(%(categories)s))
 """
 
@@ -22,6 +22,10 @@ SELECT p.id, p.name, p.category, p.attributes, p.kind, p.collected_at,
        ST_Y(p.geom::geometry) AS lat, ST_X(p.geom::geometry) AS lng,
        m.ibge_code, m.name AS municipality_name, m.uf,
        s.name AS source_name, s.attribution, s.url AS source_url,
+       (SELECT coalesce(jsonb_agg(DISTINCT jsonb_build_object(
+                 'name', o.name, 'attribution', o.attribution, 'url', o.url)), '[]')
+        FROM place d JOIN source o ON o.id = d.source_id
+        WHERE d.duplicate_of = p.id AND d.source_id <> p.source_id) AS also_from,
        count(*) OVER () AS total
 FROM place p
 JOIN source s ON s.id = p.source_id
