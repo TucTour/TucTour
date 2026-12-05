@@ -27,64 +27,44 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
     {
       heading: "1. Quem cuida dos seus dados",
       paragraphs: [
-        `O Viajômetro ${cfg.brandName} é uma ferramenta gratuita de planejamento de viagens pelo Brasil, comprometida com a transparência e com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).`,
+        `O Viajômetro ${cfg.brandName} é uma ferramenta gratuita de planejamento de viagens pelo Brasil, comprometida com a transparência e com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).`,
         ...(controllerDetails.length > 0
           ? controllerDetails
-          : [
-              "Você pode usar todo o Viajômetro — calendários, notas, marés e simulador de orçamento — sem criar conta ou informar seus dados pessoais.",
-            ]),
+          : ["Você usa o Viajômetro sem criar conta e sem informar nome, e-mail ou telefone."]),
       ],
     },
     {
       heading: "2. Quais dados podemos coletar",
-      paragraphs: [
-        "Só coletamos dados pessoais quando você escolhe recebê-los ou quando autoriza explicitamente:",
-      ],
+      paragraphs: ["Não pedimos dados de identificação. O que pode ser tratado é:"],
       bullets: [
-        "Cronograma em PDF e alertas no WhatsApp (opcional): seu nome, número de WhatsApp (com DDD) e os detalhes da viagem simulada (destino, datas, aeroporto de origem, quantidade de viajantes e categoria de hospedagem), apenas quando você preenche o formulário e marca a confirmação LGPD.",
-        "Medição de acesso (cookies de análise): páginas visitadas e cliques em botões de parceiros via Google Analytics 4 e Microsoft Clarity, carregados exclusivamente depois que você clica em Aceitar no aviso de cookies.",
+        "Medição de uso do próprio site: ações como abrir um destino ou marcar Quero ir, com um identificador aleatório que dura só enquanto a aba está aberta e não identifica ninguém.",
+        "Cookies de análise (Google Analytics 4 e Microsoft Clarity): carregados somente depois que você clica em Aceitar no aviso de cookies.",
         "Localização para procurar passeios (opcional): só quando você toca em usar sua localização e autoriza no navegador. A posição é enviada para fazer aquela busca e não é guardada nem registrada. Você também pode escolher uma cidade.",
-        "Preferências no seu navegador: sua cidade/aeroporto de origem e sua escolha sobre cookies ficam salvas apenas no armazenamento local (localStorage) do seu próprio aparelho, para que você não precise preencher tudo de novo.",
+        "Frase que você escreve para descrever o passeio (opcional): pode ser lida por um serviço de inteligência artificial externo para entender o pedido. Não escreva dados pessoais.",
+        "Preferências no seu navegador: sua escolha sobre cookies fica no armazenamento local do seu aparelho. Filtros, lista Quero ir e conversa com o Tuc valem até você recarregar a página.",
       ],
     },
     {
-      heading: "3. Para que usamos essas informações (finalidade e base legal)",
+      heading: "3. Para que usamos essas informações",
+      paragraphs: ["Para responder ao que você pediu e entender o que ajuda quem viaja, melhorando o site. Os cookies de análise dependem do seu consentimento (art. 7º, inciso I, da LGPD)."],
+    },
+    {
+      heading: "4. Compartilhamento",
       paragraphs: [
-        "Tratamos esses dados com base no seu consentimento livre e informado (art. 7º, inciso I, da LGPD), para:",
-      ],
-      bullets: [
-        "Gerar o seu cronograma em PDF e enviar alertas úteis relacionados à viagem que você simulou (como mudanças de maré, previsão de chuva próxima da data ou lembretes de reserva).",
-        "Entender quais destinos, filtros e botões realmente ajudam quem viaja, melhorando o funcionamento do site.",
+        "Não vendemos, alugamos ou trocamos dados com terceiros.",
+        "Usamos fornecedores de tecnologia para hospedar o site e o banco de dados, medir o uso depois do seu aceite e interpretar a frase de busca de passeios.",
       ],
     },
     {
-      heading: "4. Compartilhamento e sites de parceiros",
+      heading: "5. Seus direitos pela LGPD",
       paragraphs: [
-        "Não vendemos, alugamos ou trocamos seus dados pessoais com terceiros.",
-        "Para guardar os pedidos do cronograma com segurança e medir o uso do site após seu aceite, utilizamos provedores especializados de tecnologia (como Supabase para o banco de dados e Google Analytics / Microsoft Clarity para medição).",
-        "Ao clicar em links de hospedagem, passagens, pacotes, aluguel de carros, passeios ou seguro viagem (como Booking, Decolar, Civitatis, GetYourGuide, Rentcars ou Seguros Promo), você sai da TucTour e passa a navegar no ambiente desses parceiros, que possuem políticas de privacidade próprias.",
+        "Pelo art. 18 da LGPD você pode confirmar a existência de tratamento, pedir acesso, correção ou exclusão e revogar seu consentimento. Para retirar o aceite dos cookies, limpe os dados do site no navegador.",
+        cfg.contactEmail ? `Escreva para ${cfg.contactEmail}.` : "Use o canal de atendimento do site.",
       ],
     },
     {
-      heading: "5. Por quanto tempo guardamos os dados",
-      paragraphs: [
-        "Guardamos seu nome, WhatsApp, os parâmetros do cronograma e o registro do seu consentimento (versão do texto aceito e data) por até 12 meses a partir do pedido do PDF. Depois desse prazo, uma rotina automática apaga esses registros. Você pode pedir a exclusão antes disso a qualquer momento (veja a seção 6). Mantemos um registro interno das exclusões, sem o seu número de WhatsApp, apenas com uma identificação irreversível dele.",
-      ],
-    },
-    {
-      heading: "6. Seus direitos pela LGPD e como cancelar",
-      paragraphs: [
-        "De acordo com o art. 18 da LGPD, você pode a qualquer momento confirmar a existência de tratamento, acessar, corrigir ou solicitar a exclusão dos seus dados, bem como revogar seu consentimento.",
-        cfg.contactEmail
-          ? `Para pedir a exclusão dos seus dados ou revogar seu consentimento, escreva para ${cfg.contactEmail} informando o WhatsApp usado no pedido. Apagamos o seu cadastro e o registro de consentimento em até 15 dias.`
-          : "Para pedir a exclusão dos seus dados ou revogar seu consentimento, use o canal de atendimento do site informando o WhatsApp usado no pedido. Apagamos o seu cadastro e o registro de consentimento em até 15 dias.",
-      ],
-    },
-    {
-      heading: "7. Atualizações desta política",
-      paragraphs: [
-        `Podemos atualizar este texto quando novos recursos forem lançados no Viajômetro. Última atualização: ${cfg.lastUpdated}.`,
-      ],
+      heading: "6. Atualizações desta política",
+      paragraphs: [`Podemos atualizar este texto quando houver recursos novos. Última atualização: ${cfg.lastUpdated}.`],
     },
   ];
 }
@@ -96,48 +76,32 @@ export function buildTermsSections(cfg: LegalConfig): LegalSection[] {
     {
       heading: "1. Sobre o serviço",
       paragraphs: [
-        `O Viajômetro ${cfg.brandName} é uma ferramenta gratuita e informativa para ajudar viajantes a escolher quando ir e para onde viajar no Brasil, cruzando dados climáticos, tábuas de marés, eventos regionais e estimativas de orçamento.`,
-        ...(controllerDetails.length > 0 ? controllerDetails : []),
+        `O Viajômetro ${cfg.brandName} é um protótipo gratuito e informativo para ajudar a escolher quando ir e para onde viajar no Brasil.`,
+        ...controllerDetails,
       ],
     },
     {
-      heading: "2. Natureza informativa das notas, marés e preços",
-      paragraphs: [
-        "As notas por dia e por mês (Ouro, Prata, Bronze e Econômico) combinam estimativas de clima por mês, previsões de curto prazo, maré calculada de forma aproximada (não é a tábua oficial) e calendários culturais públicos.",
-      ],
+      heading: "2. Natureza das notas, clima e preços",
+      paragraphs: ["Notas, climas, preços, durações, distâncias e mapas deste protótipo são ilustrativos. Não são cotação, oferta nem previsão do tempo."],
       bullets: [
-        "O clima real pode variar em relação às estimativas; recomendamos sempre conferir a previsão próxima ao embarque.",
-        "As alturas e horários de maré servem para planejamento turístico. Em passeios de barco ou piscinas naturais, siga sempre as orientações da Marinha e dos operadores locais no dia.",
-        "Os valores exibidos no simulador de orçamento (aéreo, diárias de hotel e passeios) são estimativas sazonais de referência para ajudar na comparação — o preço final é sempre o exibido no momento da reserva no site do parceiro.",
+        "Confirme preços, horários e condições com quem presta o serviço antes de ir.",
+        "Passeios perto de você vêm de dados abertos do OpenStreetMap e podem estar desatualizados.",
+        "Nada é reservado ou vendido pelo site.",
       ],
     },
     {
-      heading: "3. Links de parceiros e comissões (transparência)",
-      paragraphs: [
-        "Para manter o Viajômetro gratuito e sem anúncios invasivos, utilizamos links de afiliados para parceiros de viagem (como Booking, Decolar, Civitatis, GetYourGuide, Rentcars e Seguros Promo).",
-        "Quando você acessa um parceiro por um desses links e conclui uma compra ou reserva, a TucTour pode receber uma pequena comissão — sem nenhum custo extra ou acréscimo no valor pago por você.",
-        "Não intermediamos pagamentos nem emitimos passagens, reservas de hotel, locações ou apólices diretamente. Toda contratação, alteração, cancelamento ou suporte pós-venda ocorre diretamente entre você e o parceiro escolhido.",
-      ],
+      heading: "3. Uso adequado e propriedade intelectual",
+      paragraphs: ["O conteúdo editorial, a metodologia das notas, o código e o layout pertencem à TucTour. Fotos e dados de terceiros seguem as próprias licenças, creditadas no site."],
     },
     {
-      heading: "4. Uso adequado e propriedade intelectual",
-      paragraphs: [
-        "O conteúdo editorial, a metodologia de notas, o código e o layout do Viajômetro pertencem à TucTour. Você pode baixar e compartilhar seu cronograma em PDF para uso pessoal ou com seu grupo de viagem, sendo proibida a cópia automatizada ou revenda comercial das nossas bases e textos sem autorização.",
-      ],
+      heading: "4. Limitação de responsabilidade",
+      paragraphs: ["A TucTour não se responsabiliza por mudanças de clima, de preço, fechamento de atrativos ou falhas de serviços de terceiros."],
     },
     {
-      heading: "5. Limitação de responsabilidade",
+      heading: "5. Contato e legislação aplicável",
       paragraphs: [
-        "Embora busquemos manter todos os dados e links atualizados, a TucTour não se responsabiliza por alterações climáticas inesperadas, fechamentos extraordinários de atrativos, mudanças de tarifa ou falhas nos serviços prestados por terceiros.",
-      ],
-    },
-    {
-      heading: "6. Contato e legislação aplicável",
-      paragraphs: [
-        cfg.contactEmail
-          ? `Dúvidas sobre estes termos podem ser enviadas para ${cfg.contactEmail}.`
-          : "Em caso de dúvidas sobre estes termos, utilize o canal oficial de contato divulgado no site.",
-        `Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Última atualização: ${cfg.lastUpdated}.`,
+        cfg.contactEmail ? `Dúvidas sobre estes termos: ${cfg.contactEmail}.` : "Em caso de dúvidas, use o canal de atendimento do site.",
+        `Estes termos são regidos pelas leis do Brasil. Última atualização: ${cfg.lastUpdated}.`,
       ],
     },
   ];

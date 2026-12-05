@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const SCREEN = "/viajometro/descobrir#experiencias";
+const SCREEN = "/viajometro/passeios";
 const SOURCE = {
   name: "OpenStreetMap",
   attribution: "© colaboradores do OpenStreetMap",

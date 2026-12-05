@@ -31,10 +31,10 @@ Instalar o hook uma vez por clone: `pre-commit install` (config em `.pre-commit-
 
 ## Estrutura
 
-- `web/` frontend Next.js: `web/src/app` rotas (App Router), `web/src/components`, `web/src/lib` (motores puros, com testes em `__tests__/`), `web/src/data` (seeds das cidades), `web/public`, `web/e2e`.
+- `web/` frontend Next.js: `web/src/app` rotas (App Router), `web/src/components`, `web/src/lib` (motores puros, com testes em `__tests__/`), `web/src/data` (destinos de exemplo e cenas), `web/public`, `web/e2e`.
 - `api/` backend FastAPI (Poetry, Python 3.12): `app/main.py`, `app/routes/`, `app/core/`, `app/tests/`. Gate (CI job `api` + hook `api-check`), rodar em `api/`: `poetry check --lock && poetry run ruff check . && poetry run mypy && poetry run lint-imports && poetry run pytest` (ver `api/README.md`).
 - `.claude/specs/tuctour-v1/spec.md` regras de negócio (antigo `SPEC.md`). `docs/` documentos e ADRs (`docs/adr/`).
-- `web/config/` configs do Vitest e do Playwright (rodar via `npm test` / `npm run e2e`). `supabase/schema.sql` schema do banco. `web/scripts/` utilitários de dados e gravação de demo (o ffmpeg vem de `@ffmpeg-installer/ffmpeg`).
+- `web/config/` configs do Vitest e do Playwright (rodar via `npm test` / `npm run e2e`). `supabase/schema.sql` schema do banco. `web/scripts/` utilitário de worktree paralelo.
 - `.cursor/`, `.agents/`, `.impeccable/`, `.vscode/` mantidos para o fluxo do Matheus (Cursor/Antigravity); não duplicar regras aqui.
 
 ## Skills e automação

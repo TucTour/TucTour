@@ -43,16 +43,6 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, timeoutM
   }
 }
 
-export type LeadInput = components["schemas"]["LeadIn"];
-export type LeadResult = components["schemas"]["LeadOut"];
-
-export const postLead = (lead: LeadInput) =>
-  apiFetch<LeadResult>("/leads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(lead),
-  });
-
 export type EventInput = components["schemas"]["EventIn"];
 
 export const postEvent = (event: EventInput) =>
@@ -85,10 +75,3 @@ export const postInterpret = (text: string) =>
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) },
     6_000,
   );
-
-export type DailyForecast = components["schemas"]["DailyForecast"];
-
-export const getForecast = (citySlug: string) =>
-  apiFetch<components["schemas"]["ForecastOut"]>(`/weather/${encodeURIComponent(citySlug)}`);
-
-export const getHealth = () => apiFetch<{ status: string }>("/health");

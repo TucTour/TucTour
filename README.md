@@ -1,12 +1,13 @@
 # TucTour (TucTour)
 
-Plataforma que conecta turistas a guias credenciados no Cadastur, com roteiros privativos, preço transparente e o **Viajômetro**: um comparador que cruza clima, marés, feriados e orçamento para sugerir a melhor data de viagem entre 18 cidades. Regras de negócio: [`.claude/specs/tuctour-v1/spec.md`](.claude/specs/tuctour-v1/spec.md). Contexto para agentes: [`docs/CONTEXTO_PROJETO.md`](docs/CONTEXTO_PROJETO.md).
+**Viajômetro**: descoberta de destinos no modelo híbrido (páginas comuns para decidir, páginas imersivas para sentir o destino, e o Tuc como atalho opcional). Telas e requisitos: [`.claude/specs/hybrid-frontend/spec.md`](.claude/specs/hybrid-frontend/spec.md). Regras de negócio anteriores: [`.claude/specs/tuctour-v1/spec.md`](.claude/specs/tuctour-v1/spec.md).
 
 ## O que já faz
 
-- Viajômetro: nota diária por cinco pilares (clima, fenômenos, bolso, logística, perfil), pódio ouro/prata/bronze, comparação 1x1 de destinos, roteiro em PDF.
-- Páginas de cidade e guia, planejador, reserva e área do guia (dados demo).
-- Páginas `/conheca-o-tuc`, `/privacidade` e `/termos`, sitemap, robots e Open Graph.
+- Ranking de destinos por mês, orçamento, estilo e origem, com o motivo de cada posição, e comparação de até 3.
+- Página de cidade com visita por experiências e planejamento (quando ir, quanto custa).
+- Passeios perto de você, com lugares do OpenStreetMap servidos pela API (`api/`).
+- Privacidade, termos, sitemap e robots.
 
 ## Como rodar
 
@@ -21,23 +22,21 @@ Node 22. `npm run dev:antigravity` sobe na porta 3001.
 
 ### Variáveis de ambiente
 
-Todas listadas e comentadas em [`web/.env.example`](web/.env.example). As `NEXT_PUBLIC_*` vão para o navegador; `SUPABASE_SERVICE_ROLE_KEY` é só de servidor.
+Todas listadas e comentadas em [`web/.env.example`](web/.env.example). As `NEXT_PUBLIC_*` vão para o navegador; `API_URL` é só de servidor.
 
 ## Testes
 
 ```bash
 npm run check   # lint + typecheck + vitest
-npm run e2e     # Playwright (smoke das rotas principais)
+npm run e2e     # Playwright (telas publicadas e fluxos principais)
 ```
 
 CI (`.github/workflows/ci.yml`) roda o mesmo gate, o build e o e2e em cada PR. Hook local: `pre-commit install`.
 
 ## Como funciona
 
-Next.js (App Router) + TypeScript + Tailwind. Os motores do Viajômetro são funções puras em `web/src/lib/viajometro/` (testáveis sem navegador); os dados das cidades ficam em `web/src/data/`. Leads vão para o Supabase (`supabase/schema.sql`).
+Next.js (App Router) + TypeScript + Tailwind. Telas em `web/src/components/hybrid/`, motores puros em `web/src/lib/tuc/` e `web/src/lib/immersive/`, dados de exemplo em `web/src/data/`. A API FastAPI fica em `api/`.
 
 ## Limites conhecidos
 
-- Cobertura de testes inicial: só o motor de nota diária e o smoke e2e.
-- Guias, preços e vídeos de demonstração são dados de exemplo.
-- Deploy ainda não configurado neste repositório (sem `vercel.json`).
+- 8 destinos de exemplo; notas, climas e preços são ilustrativos. Visita imersiva em 5 deles.

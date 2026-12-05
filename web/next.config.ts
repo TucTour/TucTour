@@ -5,7 +5,7 @@ const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms",
   "frame-ancestors 'none'",
@@ -23,17 +23,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   /* config options here */
-  images: {
-    // As fotos da home usam quality={70}. Sem isso o Next.js 16 recusa a imagem.
-    qualities: [70, 75],
-    // Fotos reais das cidades no cartucho Viajômetro
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -47,26 +36,33 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  // Índice antigo do especialista → planejador e /viajometro exato → home canônica (as rotas de cidades e 216 subpáginas permanecem).
+  // Screens outside the hybrid model (spec hybrid-frontend) land on the home.
   async redirects() {
     return [
-      {
-        source: "/pergunte-ao-especialista",
-        destination: "/planejador-inteligente",
-        permanent: true,
-      },
-    ];
+      "/",
+      "/planejador-inteligente",
+      "/guias",
+      "/guia/:path*",
+      "/@:handle",
+      "/guia-onboarding",
+      "/embaixadores",
+      "/fechamento",
+      "/reserva",
+      "/roteiro",
+      "/destinos/:path*",
+      "/conheca-o-tuc",
+      "/pergunte-ao-especialista/:path*",
+      "/viajometro/descobrir",
+      "/viajometro/imersivo",
+      "/viajometro/conheca-o-tuc",
+      "/viajometro/:slug(arraial-do-cabo-rj|buzios-rj|cabo-frio-rj|fortaleza-ce|foz-do-iguacu-pr|gramado-canela-rs|jericoacoara-ce|joao-pessoa-pb|maceio-al|maragogi-al|natal-pipa-rn|ouro-preto-tiradentes-capitolio-mg|paraty-ilha-grande-rj|porto-de-galinhas-pe|porto-seguro-ba|recife-olinda-pe|salvador-ba|bonito-ms)",
+    ].map((source) => ({ source, destination: "/viajometro", permanent: true }));
   },
-  // Link da Bio do guia: tuctour.com.br/@zeno abre a página interna /guia/zeno.
   async rewrites() {
     // /api/v1/* -> FastAPI. API_URL is server-only (read at build time by Next).
     const apiUrl = (process.env.API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
     return [
-      { source: "/api/v1/:path*", destination: `${apiUrl}/v1/:path*` },
-      {
-        source: "/@:handle",
-        destination: "/guia/:handle",
-      },
+      { source: "/api/v1/:path*", destination: `${apiUrl}/v1/:path*` }
     ];
   },
 };
