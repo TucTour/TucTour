@@ -1,0 +1,65 @@
+"use client";
+
+import Link from "next/link";
+import { MONTHS } from "@/data/tuc/destinations";
+import { brl, type Match } from "@/lib/tuc/engine";
+import { headline } from "@/lib/tuc/facts";
+import { useTrip } from "./state";
+import { Button, focusRing, grade, Photo } from "./ui";
+
+export function DestinationCard({ match, position }: { match: Match; position: number }) {
+  const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
+  const d = match.destination;
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+      <div className="relative">
+        <Photo src={d.gallery[0]} alt="" className="aspect-[4/3]" sizes="(min-width: 640px) 20rem, 100vw" />
+        <span className="absolute top-2 left-2 rounded-full bg-white px-2 py-0.5 text-sm font-bold">#{position}</span>
+        <button
+          type="button"
+          onClick={() => toggleSaved(d.id)}
+          aria-pressed={saved.includes(d.id)}
+          aria-label={`Quero ir: ${d.name}`}
+          className={`absolute top-2 right-2 size-9 cursor-pointer rounded-full bg-white text-lg ${focusRing}`}
+        >
+          {saved.includes(d.id) ? "♥" : "♡"}
+        </button>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-titulo text-lg font-semibold">
+            {d.name}, {d.uf}
+          </h3>
+          <span className="font-titulo text-xl font-semibold tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
+            {grade(match.score)}
+          </span>
+        </div>
+        <p className="text-sm">
+          ~{brl(match.cost)}* · {prefs.days} dias
+        </p>
+        <p className="text-sm text-[#011e69]/75">Tuc: {headline(match)}</p>
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold">Por que nº {position}</summary>
+          <ul className="mt-1 space-y-1">
+            {match.criteria
+              .filter((c) => c.weight > 0)
+              .map((c) => (
+                <li key={c.key}>
+                  <strong>{c.label}:</strong> {c.note}
+                </li>
+              ))}
+          </ul>
+        </details>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+          <Button variant="chip" pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)}>
+            {compare.includes(d.id) ? "✓ Comparando" : "Comparar"}
+            <span className="sr-only"> {d.name}</span>
+          </Button>
+          <Link href={`/viajometro/destino/${d.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
+            Ver cidade<span className="sr-only"> {d.name} em {MONTHS[prefs.month]}</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

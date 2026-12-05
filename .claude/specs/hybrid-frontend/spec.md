@@ -1,6 +1,6 @@
 ---
 slug: hybrid-frontend
-status: ready
+status: in-progress
 created: 2026-12-05
 issue: "#157"
 ---
@@ -41,11 +41,11 @@ cabeçalho, rodapé e 404 precisam ser reescritos para soltar o restante.
 
 ## Requisitos
 
-- [ ] REQ-1: cada rota publicada é uma das telas acima, privacidade ou termos — e2e.
-- [ ] REQ-2: tudo funciona sem abrir o painel do Tuc — e2e.
-- [ ] REQ-3: 390 px sem rolagem lateral — e2e.
-- [ ] REQ-4: nenhum arquivo sem uso em `web/src` e `web/public` — verificação por imports.
-- [ ] REQ-5: privacidade deixa de citar PDF e WhatsApp.
+- [x] REQ-1: cada rota publicada é uma das telas acima, privacidade ou termos — e2e.
+- [x] REQ-2: tudo funciona sem abrir o painel do Tuc — e2e.
+- [x] REQ-3: 390 px sem rolagem lateral — e2e.
+- [x] REQ-4: nenhum arquivo sem uso em `web/src` e `web/public` — verificação por imports.
+- [x] REQ-5: privacidade deixa de citar PDF e WhatsApp.
 
 ## Assumido
 
@@ -65,3 +65,16 @@ API (rotas de leads e guias ficam, sem tela), tela de afiliados, destinos novos.
 ## Critérios de concluído
 
 Gates do `CLAUDE.md` verdes; H1 a H7 percorridas no navegador em celular e desktop.
+
+## Diferenças em relação ao diagrama (2026-12-05)
+
+Ficaram de fora, por falta de arte, dado ou página:
+
+- "Travessuras" do Tuc e a entrada da Tuca em assuntos de família ou casal.
+- Rodapé "Sobre" e "Contato": não há páginas.
+- H5 "Como chegar" por carro, ônibus e avião: só há distância e uma estimativa única de transporte.
+- H3 "‹ Destinos" abre a grade, sem voltar ao mesmo ponto da rolagem.
+- H2 "Carregar mais": desnecessário com 8 destinos.
+- Atalhos do painel (H6) são os do roteiro de conversa atual, não os rótulos do diagrama.
+- Lista "Quero ir", comparação e filtros valem até recarregar a página.
+

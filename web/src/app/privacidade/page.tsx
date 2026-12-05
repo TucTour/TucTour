@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalDocumentLayout } from "@/components/viajometro/LegalDocumentLayout";
+import { LegalDocument } from "@/components/hybrid/legal";
 import { buildPrivacySections } from "@/data/viajometro/legal-content";
 import { URL_DO_SITE } from "@/lib/site";
 import { LEGAL_CONFIG } from "@/lib/viajometro/legal-config";
@@ -17,12 +17,11 @@ export default function PrivacidadePage() {
   const sections = buildPrivacySections(LEGAL_CONFIG);
 
   return (
-    <LegalDocumentLayout
+    <LegalDocument
       title="Política de Privacidade"
-      intro="Explicamos de forma simples e direta o que coletamos, por que pedimos seu consentimento quando você baixa o cronograma em PDF e como cancelar quando quiser."
+      intro="Quais dados o Viajômetro trata e por quê."
       lastUpdated={LEGAL_CONFIG.lastUpdated}
       sections={sections}
-      activeSlug="privacidade"
     />
   );
 }

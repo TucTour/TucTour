@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ApiError, apiFetch, postLead } from "./client";
+import { ApiError, apiFetch, postEvent } from "./client";
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -24,7 +24,7 @@ describe("apiFetch", () => {
     vi.stubGlobal("fetch", () =>
       json(422, { detail: [{ msg: "Value error, WhatsApp inválido: informe DDD e número" }] }),
     );
-    await expect(apiFetch("/leads")).rejects.toMatchObject({
+    await expect(apiFetch("/events")).rejects.toMatchObject({
       status: 422,
       message: "WhatsApp inválido: informe DDD e número",
     });
@@ -32,7 +32,7 @@ describe("apiFetch", () => {
 
   it("uses the string detail of a 503", async () => {
     vi.stubGlobal("fetch", () => json(503, { detail: "Não foi possível salvar agora." }));
-    await expect(apiFetch("/leads")).rejects.toThrow("Não foi possível salvar agora.");
+    await expect(apiFetch("/events")).rejects.toThrow("Não foi possível salvar agora.");
   });
 
   it("maps a network failure to status 0", async () => {
@@ -58,18 +58,13 @@ describe("apiFetch", () => {
   });
 });
 
-describe("postLead", () => {
-  it("POSTs JSON to /leads", async () => {
-    const fetchMock = vi.fn<Fetch>(() => json(200, { ok: true, id: "1" }));
+describe("postEvent", () => {
+  it("POSTs JSON to /events", async () => {
+    const fetchMock = vi.fn<Fetch>(() => json(200, null));
     vi.stubGlobal("fetch", fetchMock);
-    await postLead({
-      nome: "Ana",
-      whatsapp: "83999991234",
-      lgpd_opt_in: true,
-      cidade_slug: "joao-pessoa-pb",
-    });
+    await postEvent({ sessao: "00000000-0000-4000-8000-000000000000", nome: "uso_catalogo" });
     const [url, init] = fetchMock.mock.calls[0] ?? [];
-    expect(url).toBe("/api/v1/leads");
+    expect(url).toBe("/api/v1/events");
     expect(init?.method).toBe("POST");
   });
 });

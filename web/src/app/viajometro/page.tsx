@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { ViajometroHome } from "@/components/viajometro/ViajometroHome";
-import { getAllViajometroCities } from "@/data/viajometro/registry";
-import { buildHubMetadata } from "@/lib/viajometro/seo-viajometro";
+import { Home } from "@/components/hybrid/home";
 
-export const metadata: Metadata = buildHubMetadata();
+export const metadata: Metadata = {
+  title: "Viajômetro | TucTour",
+  description: "Descubra o destino que combina com o seu mês, seu bolso e seu estilo.",
+};
 
 export default function ViajometroPage() {
-  const cities = getAllViajometroCities();
-
-  return <ViajometroHome cities={cities} />;
+  return <Home />;
 }
