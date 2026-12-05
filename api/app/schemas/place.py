@@ -54,6 +54,7 @@ class PlaceOut(BaseModel):
     kind: Literal["official", "estimate", "community", "unknown"]
     collected_at: datetime
     source: PlaceSourceOut
+    also_from: list[PlaceSourceOut]  # other sources that have this same place
 
 
 class PlaceSearchOut(BaseModel):

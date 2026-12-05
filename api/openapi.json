@@ -392,6 +392,13 @@
       },
       "PlaceOut": {
         "properties": {
+          "also_from": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSourceOut"
+            },
+            "title": "Also From",
+            "type": "array"
+          },
           "attributes": {
             "additionalProperties": {
               "type": "string"
@@ -463,7 +470,8 @@
           "attributes",
           "kind",
           "collected_at",
-          "source"
+          "source",
+          "also_from"
         ],
         "title": "PlaceOut",
         "type": "object"

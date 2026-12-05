@@ -62,7 +62,9 @@ def test_clients_read_only_published(conn: psycopg.Connection, role: str) -> Non
     assert media == (1,)
 
 
-@pytest.mark.parametrize("table", ["source", "municipality", "place", "media"])
+@pytest.mark.parametrize(
+    "table", ["source", "municipality", "place", "media", "municipality_area", "place_pair"]
+)
 def test_clients_cannot_write(conn: psycopg.Connection, table: str) -> None:
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         with conn.transaction(force_rollback=True):
