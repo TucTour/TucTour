@@ -625,6 +625,17 @@
       },
       "Preferences": {
         "properties": {
+          "accessible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accessible"
+          },
           "budget": {
             "anyOf": [
               {
@@ -637,6 +648,45 @@
               }
             ],
             "title": "Budget"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "waterfall",
+                    "beach",
+                    "nature_reserve",
+                    "park",
+                    "square",
+                    "viewpoint",
+                    "museum",
+                    "heritage",
+                    "attraction",
+                    "restaurant",
+                    "trail"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 11,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          },
+          "children": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Children"
           },
           "climate": {
             "anyOf": [
@@ -666,6 +716,19 @@
               }
             ],
             "title": "Days"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "maximum": 12.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
           },
           "month": {
             "anyOf": [
@@ -702,6 +765,21 @@
             ],
             "title": "Novelty"
           },
+          "price": {
+            "anyOf": [
+              {
+                "enum": [
+                  "free",
+                  "cheap"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
           "profile": {
             "anyOf": [
               {
@@ -718,6 +796,19 @@
               }
             ],
             "title": "Profile"
+          },
+          "radius_km": {
+            "anyOf": [
+              {
+                "maximum": 300.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius Km"
           },
           "vibes": {
             "anyOf": [
@@ -743,6 +834,21 @@
               }
             ],
             "title": "Vibes"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "enum": [
+                  "today",
+                  "weekend"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "When"
           }
         },
         "title": "Preferences",
