@@ -49,6 +49,7 @@ class Counts:
     inserted: int = 0
     updated: int = 0
     missing: int = 0
+    by_category: dict[str, int] = field(default_factory=dict)
 
 
 UPSERT_SOURCE = """
@@ -101,8 +102,9 @@ def run(url: str, source: Source, work: Callable[[psycopg.Connection], Counts]) 
             raise
         conn.execute(
             "UPDATE ingest_run SET status = 'ok', finished_at = now(), seen = %s, inserted = %s, "
-            "updated = %s, missing = %s WHERE id = %s",
-            (counts.seen, counts.inserted, counts.updated, counts.missing, row[0]),
+            "updated = %s, missing = %s, details = %s WHERE id = %s",
+            (counts.seen, counts.inserted, counts.updated, counts.missing,
+             Jsonb(counts.by_category), row[0]),
         )
     return counts
 
@@ -123,6 +125,7 @@ def import_places(url: str, importer: Importer) -> Counts:
             counts.inserted += row[0]
             counts.updated += not row[0]
             seen.append(r.external_id)
+            counts.by_category[r.category] = counts.by_category.get(r.category, 0) + 1
         if not seen:
             # An empty answer is far more likely a broken source than every place closing.
             raise IngestError("source returned no records")
