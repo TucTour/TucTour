@@ -291,6 +291,8 @@ export interface components {
         };
         /** PlaceOut */
         PlaceOut: {
+            /** Also From */
+            also_from: components["schemas"]["PlaceSourceOut"][];
             /** Attributes */
             attributes: {
                 [key: string]: string;
