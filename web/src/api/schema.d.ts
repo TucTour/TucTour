@@ -380,22 +380,36 @@ export interface components {
         };
         /** Preferences */
         Preferences: {
+            /** Accessible */
+            accessible?: boolean | null;
             /** Budget */
             budget?: number | null;
+            /** Categories */
+            categories?: ("waterfall" | "beach" | "nature_reserve" | "park" | "square" | "viewpoint" | "museum" | "heritage" | "attraction" | "restaurant" | "trail")[] | null;
+            /** Children */
+            children?: boolean | null;
             /** Climate */
             climate?: ("calor" | "ameno" | "frio") | null;
             /** Days */
             days?: number | null;
+            /** Hours */
+            hours?: number | null;
             /** Month */
             month?: number | null;
             /** Nearby */
             nearby?: boolean | null;
             /** Novelty */
             novelty?: boolean | null;
+            /** Price */
+            price?: ("free" | "cheap") | null;
             /** Profile */
             profile?: ("casal" | "familia" | "amigos" | "solo") | null;
+            /** Radius Km */
+            radius_km?: number | null;
             /** Vibes */
             vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[] | null;
+            /** When */
+            when?: ("today" | "weekend") | null;
         };
         /** ValidationError */
         ValidationError: {
