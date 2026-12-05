@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { byId } from "@/data/tuc/destinations";
-import { DEFAULT_PREFS, alternatives, criteria, evaluate, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
+import { DEFAULT_PREFS, alternatives, criteria, evaluate, intentFromPreferences, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
 
 describe("interpret", () => {
   it("reads budget, profile, days and month from free text", () => {
@@ -20,6 +20,50 @@ describe("interpret", () => {
     expect(interpret("Quero descansar durante alguns dias").patch).toMatchObject({ vibes: ["descanso"], days: 5 });
     expect(interpret("Quero conhecer destinos diferentes").patch.novelty).toBe(true);
     expect(interpret("Quero viajar, mas ainda não sei para onde").known).toEqual([]);
+  });
+});
+
+describe("outing filters without a model", () => {
+  it.each([
+    ["Quero fazer algo diferente.", {}],
+    ["Quero conhecer uma cachoeira.", { categories: ["waterfall"] }],
+    ["Quero um passeio barato.", { price: "cheap" }],
+    ["Quero sair com minha família.", {}],
+    ["Quero conhecer um lugar romântico.", {}],
+    [
+      "Quero fazer algo ao ar livre.",
+      { categories: ["waterfall", "beach", "trail", "park", "square", "viewpoint", "nature_reserve"] },
+    ],
+    ["Quero conhecer a história de uma cidade.", { categories: ["heritage", "museum"] }],
+    ["Quero um passeio para fazer hoje.", { when: "today" }],
+  ])("%s", (phrase, filters) => {
+    expect(interpret(phrase).filters).toEqual(filters);
+  });
+
+  it("keeps what is not a place filter in the preferences", () => {
+    expect(interpret("Quero fazer algo diferente.").patch.novelty).toBe(true);
+    expect(interpret("Quero sair com minha família.").patch.profile).toBe("familia");
+    expect(interpret("Quero conhecer um lugar romântico.").patch.vibes).toEqual(["romance"]);
+  });
+
+  it("reads distance, time, free, children and access", () => {
+    const said = "Parque de graça no fim de semana, até 40 km, 3 horas, com criança e cadeirante";
+    expect(interpret(said).filters).toEqual({
+      categories: ["park"],
+      when: "weekend",
+      radius_km: 40,
+      hours: 3,
+      price: "free",
+      children: true,
+      accessible: true,
+    });
+    expect(interpret("restaurante com preço acessível").filters).toEqual({ categories: ["restaurant"] });
+    expect(interpret("a 900 km daqui").filters).toEqual({});
+  });
+
+  it("separates the filters the model read from the preferences", () => {
+    const intent = intentFromPreferences({ days: 3, when: "today", categories: [], price: null });
+    expect([intent.patch, intent.filters]).toEqual([{ days: 3 }, { when: "today" }]);
   });
 });
 

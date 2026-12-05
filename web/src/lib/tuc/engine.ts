@@ -11,6 +11,7 @@ import {
   type Profile,
   type Vibe,
 } from "@/data/tuc/destinations";
+import type { components } from "@/api/schema";
 
 export type Climate = "qualquer" | "calor" | "ameno" | "frio";
 
@@ -225,8 +226,16 @@ const monthGap = (a: number, b: number) => Math.min(Math.abs(a - b), 12 - Math.a
 
 export type Known = "budget" | "vibes" | "profile" | "when";
 
+type Preferences = components["schemas"]["Preferences"];
+const FILTER_KEYS = ["categories", "when", "radius_km", "hours", "price", "children", "accessible"] as const;
+type FilterKey = (typeof FILTER_KEYS)[number];
+/** What the traveller asked of an outing; the same fields the API reads with the model. */
+export type Filters = { [K in FilterKey]?: NonNullable<Preferences[K]> };
+type PlaceCategory = NonNullable<Filters["categories"]>[number];
+
 export interface Intent {
   patch: Partial<Prefs>;
+  filters: Filters;
   known: Known[];
   /** TUC's reply, showing what it understood. */
   reply: string;
@@ -234,6 +243,44 @@ export interface Intent {
 
 const strip = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+const PLACE_WORDS: [RegExp, PlaceCategory[]][] = [
+  [/cachoeira/, ["waterfall"]],
+  [/\bpraias?\b/, ["beach"]],
+  [/trilha/, ["trail"]],
+  [/\bparques?\b/, ["park"]],
+  [/\bpracas?\b/, ["square"]],
+  [/mirante/, ["viewpoint"]],
+  [/\bmuseus?\b/, ["museum"]],
+  [/histori|monumento|patrimonio/, ["heritage", "museum"]],
+  [/restaurante|\bcomer\b|almocar|jantar/, ["restaurant"]],
+  [/reserva (natural|ecologica)/, ["nature_reserve"]],
+  [/ar livre/, ["waterfall", "beach", "trail", "park", "square", "viewpoint", "nature_reserve"]],
+];
+
+/** Outing filters from the words alone, for when there is no model. Only what was said. */
+function readFilters(text: string): Filters {
+  const filters: Filters = {};
+  const categories = PLACE_WORDS.flatMap(([re, found]) => (re.test(text) ? found : []));
+  if (categories.length) filters.categories = [...new Set(categories)];
+
+  if (/\bhoje\b/.test(text)) filters.when = "today";
+  else if (/fim de semana|\bfds\b|\bsabado\b|\bdomingo\b/.test(text)) filters.when = "weekend";
+
+  const km = Number(text.match(/(\d+)\s*(?:km\b|quilometros?)/)?.[1]);
+  if (km >= 1 && km <= 300) filters.radius_km = km;
+  const hours = Number(text.match(/(\d+)\s*horas?\b/)?.[1]);
+  if (hours >= 1 && hours <= 12) filters.hours = hours;
+
+  if (/gratis|gratuit|de graca/.test(text)) filters.price = "free";
+  else if (/barat|econom|em conta|gast\w* pouco/.test(text)) filters.price = "cheap";
+
+  if (/crianc|\bfilh[oa]s?\b|\bbebe\b/.test(text)) filters.children = true;
+  // "preço acessível" is about money, not about access.
+  if (/cadeirante|cadeira de rodas|acessibilidade|(?<!preco )acessive|mobilidade reduzida/.test(text))
+    filters.accessible = true;
+  return filters;
+}
 
 export function interpret(input: string): Intent {
   const text = strip(input);
@@ -320,16 +367,19 @@ export function interpret(input: string): Intent {
   }
   if (vibes.size) patch.vibes = [...vibes];
 
-  return { patch, known: [...known], reply: reply(heard) };
+  return { patch, filters: readFilters(text), known: [...known], reply: reply(heard) };
 }
 
-type Stated = { [K in Exclude<keyof Prefs, "origin">]?: Prefs[K] | null };
+type Stated = { [K in Exclude<keyof Prefs, "origin">]?: Prefs[K] | null } & {
+  [K in FilterKey]?: Preferences[K];
+};
 
 /** Same kind of reply as `interpret`, for preferences the language model read from the sentence. */
 export function intentFromPreferences(stated: Stated): Intent {
-  const patch = Object.fromEntries(
-    Object.entries(stated).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)),
-  ) as Partial<Prefs>;
+  const said = Object.entries(stated).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length));
+  const isFilter = (key: string) => (FILTER_KEYS as readonly string[]).includes(key);
+  const patch = Object.fromEntries(said.filter(([key]) => !isFilter(key))) as Partial<Prefs>;
+  const filters = Object.fromEntries(said.filter(([key]) => isFilter(key))) as Filters;
   const known = new Set<Known>();
   const heard: string[] = [];
   if (patch.nearby) heard.push("quer ir para perto");
@@ -355,7 +405,7 @@ export function intentFromPreferences(stated: Stated): Intent {
     known.add("when");
     heard.push(`são ${patch.days} dias`);
   }
-  return { patch, known: [...known], reply: reply(heard) };
+  return { patch, filters, known: [...known], reply: reply(heard) };
 }
 
 const reply = (heard: string[]) =>
