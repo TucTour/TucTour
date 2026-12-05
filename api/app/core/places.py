@@ -7,7 +7,13 @@ import psycopg
 from psycopg.rows import dict_row
 
 from app.core.config import settings
-from app.schemas.place import MAX_RADIUS_KM, PlaceOut, PlaceSearchIn, PlaceSearchOut
+from app.schemas.place import (
+    MAX_RADIUS_KM,
+    MunicipalityCountOut,
+    PlaceOut,
+    PlaceSearchIn,
+    PlaceSearchOut,
+)
 
 VISIBLE = """
 p.published AND p.missing_since IS NULL AND p.duplicate_of IS NULL
@@ -17,7 +23,7 @@ AND (%(categories)s::text[] IS NULL OR p.category = ANY(%(categories)s))
 HERE = "ST_SetSRID(ST_MakePoint(%(lng)s, %(lat)s), 4326)::geography"
 
 SEARCH = f"""
-SELECT p.id, p.name, p.category, p.attributes, p.kind, p.collected_at,
+SELECT p.id, p.name, p.category, p.attributes, p.kind, p.collected_at, p.confidence,
        ST_Distance(p.geom, {HERE}) / 1000 AS distance_km,
        ST_Y(p.geom::geometry) AS lat, ST_X(p.geom::geometry) AS lng,
        m.ibge_code, m.name AS municipality_name, m.uf,
@@ -49,6 +55,14 @@ SELECT ST_Y(c) AS lat, ST_X(c) AS lng FROM (
 """
 
 
+MUNICIPALITIES = """
+SELECT m.ibge_code AS code, m.name, m.uf, count(*) AS places
+FROM place p JOIN municipality m ON m.ibge_code = p.municipality_code
+WHERE p.published AND p.missing_since IS NULL AND p.duplicate_of IS NULL
+GROUP BY m.ibge_code ORDER BY m.name
+"""
+
+
 class UnknownMunicipality(Exception):
     """We have no published place there, so we do not know where it is."""
 
@@ -74,7 +88,14 @@ def item(row: dict[str, Any]) -> PlaceOut:
     )
 
 
-def search(query: PlaceSearchIn) -> PlaceSearchOut:
+def municipalities() -> list[MunicipalityCountOut]:
+    """Where there is something to show: the choice for who does not share a position."""
+    with psycopg.connect(settings.database_url, connect_timeout=5, row_factory=dict_row) as conn:
+        return [MunicipalityCountOut.model_validate(r) for r in conn.execute(MUNICIPALITIES)]
+
+
+def search(query: PlaceSearchIn, limit: int | None = None) -> PlaceSearchOut:
+    """`limit` lets the ranking look at more candidates than one page of the public search."""
     # ponytail: one connection per request, like the other routes; pool if latency matters.
     with psycopg.connect(settings.database_url, connect_timeout=5, row_factory=dict_row) as conn:
         lat, lng, origin = query.lat, query.lng, "position"
@@ -88,7 +109,7 @@ def search(query: PlaceSearchIn) -> PlaceSearchOut:
             "lng": lng,
             "categories": query.categories,
             "radius_m": query.radius_km * 1000,
-            "limit": query.limit,
+            "limit": limit or query.limit,
             "offset": query.offset,
         }
         rows = conn.execute(SEARCH, params).fetchall()

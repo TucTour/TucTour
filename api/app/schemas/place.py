@@ -3,6 +3,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from app.schemas.preferences import Preferences
+
 MAX_RADIUS_KM = 300
 
 Category = Annotated[str, StringConstraints(pattern=r"^[a-z_]{1,30}$")]
@@ -52,9 +54,32 @@ class PlaceOut(BaseModel):
     municipality: MunicipalityOut | None
     attributes: dict[str, str]
     kind: Literal["official", "estimate", "community", "unknown"]
+    confidence: int | None
     collected_at: datetime
     source: PlaceSourceOut
     also_from: list[PlaceSourceOut]  # other sources that have this same place
+
+
+class RecommendIn(PlaceSearchIn):
+    """Where from, plus what the traveller wants. `preferences.radius_km` wins over `radius_km`."""
+
+    preferences: Preferences = Field(default_factory=Preferences)
+
+
+class ReasonOut(BaseModel):
+    key: str
+    note: str
+    known: bool
+
+
+class RecommendedOut(PlaceOut):
+    score: int | None  # null: too little is known to score it
+    coverage: float
+    reasons: list[ReasonOut]
+
+
+class MunicipalityCountOut(MunicipalityOut):
+    places: int
 
 
 class PlaceSearchOut(BaseModel):
@@ -64,3 +89,12 @@ class PlaceSearchOut(BaseModel):
     # "municipality_estimate": no position given, measured from the middle of its known places.
     origin: Literal["position", "municipality_estimate"]
     suggested_radius_km: int | None = None  # only when nothing was found and a wider search would
+
+
+class RecommendOut(BaseModel):
+    items: list[RecommendedOut]
+    total: int  # places that passed the hard filters in the area, not only the ones listed
+    distance_type: Literal["straight_line"] = "straight_line"
+    origin: Literal["position", "municipality_estimate"]
+    suggested_radius_km: int | None = None
+    message: str | None = None  # set when nothing can be recommended with confidence

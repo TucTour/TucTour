@@ -1,11 +1,17 @@
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.core import places
+from app.core import places, recommendations
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
-from app.schemas.place import PlaceSearchIn, PlaceSearchOut
+from app.schemas.place import (
+    MunicipalityCountOut,
+    PlaceSearchIn,
+    PlaceSearchOut,
+    RecommendIn,
+    RecommendOut,
+)
 
 router = APIRouter(prefix="/v1")
 log = get_logger("places")
@@ -26,4 +32,29 @@ def search_places(query: PlaceSearchIn) -> PlaceSearchOut:
         raise HTTPException(404, "Ainda não conhecemos lugares nesse município.") from None
     except psycopg.Error:
         log.exception("place search failed")
+        raise HTTPException(503, "Busca indisponível agora.") from None
+
+
+@router.post("/places/recommend", response_model=RecommendOut, dependencies=[Depends(rate_limit)])
+def recommend_places(query: RecommendIn) -> RecommendOut:
+    # The position and the preferences are used here and never logged or stored.
+    try:
+        return recommendations.recommend(query)
+    except places.UnknownMunicipality:
+        raise HTTPException(404, "Ainda não conhecemos lugares nesse município.") from None
+    except psycopg.Error:
+        log.exception("recommendation failed")
+        raise HTTPException(503, "Busca indisponível agora.") from None
+
+
+@router.get(
+    "/places/municipalities",
+    response_model=list[MunicipalityCountOut],
+    dependencies=[Depends(rate_limit)],
+)
+def list_municipalities() -> list[MunicipalityCountOut]:
+    try:
+        return places.municipalities()
+    except psycopg.Error:
+        log.exception("municipality list failed")
         raise HTTPException(503, "Busca indisponível agora.") from None
