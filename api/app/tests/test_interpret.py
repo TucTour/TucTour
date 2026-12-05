@@ -2,15 +2,17 @@ import io
 import json
 import urllib.request
 from http.client import IncompleteRead
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import settings
 from app.core.ratelimit import RateLimiter
+from app.ingest.osm import RULES
 from app.main import app
 from app.routes import interpret
+from app.schemas.preferences import PlaceCategory
 
 pytestmark = pytest.mark.unit
 PHRASE = {"text": "quero praia em julho com 4 mil"}
@@ -39,6 +41,20 @@ def test_phrase_becomes_preferences(client: TestClient, monkeypatch: pytest.Monk
     got: dict[str, Any] = client.post("/v1/interpret", json=PHRASE).json()["preferences"]
     assert (got["vibes"], got["month"], got["budget"], got["days"]) == (["praia"], 6, 4000, None)
     assert sent[0].get_header("Authorization") == "Bearer test-key"
+
+
+def test_outing_filters_pass_through(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    said = {"categories": ["waterfall"], "when": "today", "radius_km": 50, "hours": 3}
+    said |= {"price": "free", "children": True, "accessible": True}
+    model_says(monkeypatch, json.dumps(said))
+    got: dict[str, Any] = client.post("/v1/interpret", json=PHRASE).json()["preferences"]
+    assert {key: got[key] for key in said} == said
+    assert (got["budget"], got["month"], got["vibes"]) == (None, None, None)  # not said
+
+
+def test_categories_match_what_the_import_writes() -> None:
+    written = {category for _, _, category in RULES} | {"square"}  # parks named "Praça"
+    assert set(get_args(PlaceCategory)) == written
 
 
 def test_places_made_up_by_the_model_are_dropped(

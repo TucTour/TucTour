@@ -8,6 +8,12 @@ Vibe = Literal[
     "praia", "natureza", "serra", "romance", "descanso", "aventura", "cultura", "gastronomia"
 ]
 
+# The categories the importers write into `place` (see app/ingest/osm.py).
+PlaceCategory = Literal[
+    "waterfall", "beach", "nature_reserve", "park", "square", "viewpoint", "museum", "heritage",
+    "attraction", "restaurant", "trail",
+]  # fmt: skip
+
 
 class Preferences(BaseModel):
     model_config = ConfigDict(extra="ignore", strict=True)
@@ -20,6 +26,14 @@ class Preferences(BaseModel):
     climate: Literal["calor", "ameno", "frio"] | None = None
     nearby: bool | None = None
     novelty: bool | None = None
+    # Filters for the experience search. Not said means empty, never a default.
+    categories: list[PlaceCategory] | None = Field(default=None, max_length=11)
+    when: Literal["today", "weekend"] | None = None
+    radius_km: int | None = Field(default=None, ge=1, le=300)
+    hours: int | None = Field(default=None, ge=1, le=12)
+    price: Literal["free", "cheap"] | None = None
+    children: bool | None = None
+    accessible: bool | None = None
 
 
 class InterpretIn(BaseModel):
