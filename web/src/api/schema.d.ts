@@ -106,6 +106,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/places/municipalities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Municipalities */
+        get: operations["list_municipalities_v1_places_municipalities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/places/recommend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommend Places */
+        post: operations["recommend_places_v1_places_recommend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/places/search": {
         parameters: {
             query?: never;
@@ -280,6 +314,17 @@ export interface components {
              */
             ok?: boolean;
         };
+        /** MunicipalityCountOut */
+        MunicipalityCountOut: {
+            /** Code */
+            code: number;
+            /** Name */
+            name: string;
+            /** Places */
+            places: number;
+            /** Uf */
+            uf: string;
+        };
         /** MunicipalityOut */
         MunicipalityOut: {
             /** Code */
@@ -304,6 +349,8 @@ export interface components {
              * Format: date-time
              */
             collected_at: string;
+            /** Confidence */
+            confidence: number | null;
             /** Distance Km */
             distance_km: number;
             /** Id */
@@ -412,6 +459,108 @@ export interface components {
             vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[] | null;
             /** When */
             when?: ("today" | "weekend") | null;
+        };
+        /** ReasonOut */
+        ReasonOut: {
+            /** Key */
+            key: string;
+            /** Note */
+            note: string;
+            /** Score */
+            score: number | null;
+        };
+        /**
+         * RecommendIn
+         * @description Where from, plus what the traveller wants. `preferences.radius_km` wins over `radius_km`.
+         */
+        RecommendIn: {
+            /** Categories */
+            categories?: string[] | null;
+            /** Lat */
+            lat?: number | null;
+            /**
+             * Limit
+             * @default 20
+             */
+            limit?: number;
+            /** Lng */
+            lng?: number | null;
+            /** Municipality */
+            municipality?: number | null;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset?: number;
+            preferences?: components["schemas"]["Preferences"];
+            /**
+             * Radius Km
+             * @default 50
+             */
+            radius_km?: number;
+        };
+        /** RecommendOut */
+        RecommendOut: {
+            /**
+             * Distance Type
+             * @default straight_line
+             * @constant
+             */
+            distance_type?: "straight_line";
+            /** Items */
+            items: components["schemas"]["RecommendedOut"][];
+            /** Message */
+            message?: string | null;
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "position" | "municipality_estimate";
+            /** Suggested Radius Km */
+            suggested_radius_km?: number | null;
+            /** Total */
+            total: number;
+        };
+        /** RecommendedOut */
+        RecommendedOut: {
+            /** Also From */
+            also_from: components["schemas"]["PlaceSourceOut"][];
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+            /** Category */
+            category: string;
+            /**
+             * Collected At
+             * Format: date-time
+             */
+            collected_at: string;
+            /** Confidence */
+            confidence: number | null;
+            /** Coverage */
+            coverage: number;
+            /** Distance Km */
+            distance_km: number;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "official" | "estimate" | "community" | "unknown";
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            municipality: components["schemas"]["MunicipalityOut"] | null;
+            /** Name */
+            name: string;
+            /** Reasons */
+            reasons: components["schemas"]["ReasonOut"][];
+            /** Score */
+            score: number | null;
+            source: components["schemas"]["PlaceSourceOut"];
         };
         /** ValidationError */
         ValidationError: {
@@ -590,6 +739,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LeadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_municipalities_v1_places_municipalities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MunicipalityCountOut"][];
+                };
+            };
+        };
+    };
+    recommend_places_v1_places_recommend_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecommendIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendOut"];
                 };
             };
             /** @description Validation Error */

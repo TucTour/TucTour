@@ -8,6 +8,7 @@ import { DEFAULT_PREFS, rank, type Intent, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationView } from "./destination-view";
 import { Discover } from "./discover";
+import { Experiences } from "./experiences";
 import { Explore } from "./explore";
 import { Home } from "./home";
 import { PreferenceQuestion } from "./preference-question";
@@ -62,7 +63,9 @@ export function TucApp() {
   const traditional = view === "explorar";
 
   let screen;
-  if (view === "descobrir") {
+  if (view === "experiencias") {
+    screen = <Experiences />;
+  } else if (view === "descobrir") {
     screen = <Discover key={intent?.reply} intent={intent} prefs={prefs} update={update} />;
   } else if (view === "viajometro") {
     screen = <Viajometro prefs={prefs} update={update} compare={compare} toggleCompare={toggleCompare} />;
@@ -133,7 +136,11 @@ export function TucApp() {
       {tried.tuc && tried.catalog && <PreferenceQuestion />}
 
       <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#011e69]/70">
-        <p>Protótipo demonstrativo: preços, clima e recomendações são fictícios ou aproximados. Nada é reservado.</p>
+        <p>
+          {view === "experiencias"
+            ? "Lugares vindos de dados abertos, que podem estar incompletos: confira antes de ir."
+            : "Protótipo demonstrativo: preços, clima e recomendações são fictícios ou aproximados. Nada é reservado."}
+        </p>
         <details className="mt-2">
           <summary className="cursor-pointer">Créditos das fotos (Wikimedia Commons)</summary>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">

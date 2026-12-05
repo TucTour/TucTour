@@ -367,6 +367,34 @@
         "title": "LeadOut",
         "type": "object"
       },
+      "MunicipalityCountOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "places": {
+            "title": "Places",
+            "type": "integer"
+          },
+          "uf": {
+            "title": "Uf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "uf",
+          "places"
+        ],
+        "title": "MunicipalityCountOut",
+        "type": "object"
+      },
       "MunicipalityOut": {
         "properties": {
           "code": {
@@ -414,6 +442,17 @@
             "format": "date-time",
             "title": "Collected At",
             "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
           },
           "distance_km": {
             "title": "Distance Km",
@@ -469,6 +508,7 @@
           "municipality",
           "attributes",
           "kind",
+          "confidence",
           "collected_at",
           "source",
           "also_from"
@@ -862,6 +902,305 @@
         "title": "Preferences",
         "type": "object"
       },
+      "ReasonOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "required": [
+          "key",
+          "note",
+          "score"
+        ],
+        "title": "ReasonOut",
+        "type": "object"
+      },
+      "RecommendIn": {
+        "additionalProperties": false,
+        "description": "Where from, plus what the traveller wants. `preferences.radius_km` wins over `radius_km`.",
+        "properties": {
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-z_]{1,30}$",
+                  "type": "string"
+                },
+                "maxItems": 15,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "maximum": 5999999.0,
+                "minimum": 1000000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipality"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences"
+          },
+          "radius_km": {
+            "default": 50,
+            "exclusiveMinimum": 0.0,
+            "maximum": 300.0,
+            "title": "Radius Km",
+            "type": "number"
+          }
+        },
+        "title": "RecommendIn",
+        "type": "object"
+      },
+      "RecommendOut": {
+        "properties": {
+          "distance_type": {
+            "const": "straight_line",
+            "default": "straight_line",
+            "title": "Distance Type",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "origin": {
+            "enum": [
+              "position",
+              "municipality_estimate"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "suggested_radius_km": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Radius Km"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "origin"
+        ],
+        "title": "RecommendOut",
+        "type": "object"
+      },
+      "RecommendedOut": {
+        "properties": {
+          "also_from": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSourceOut"
+            },
+            "title": "Also From",
+            "type": "array"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "collected_at": {
+            "format": "date-time",
+            "title": "Collected At",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": "number"
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "official",
+              "estimate",
+              "community",
+              "unknown"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MunicipalityOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonOut"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "source": {
+            "$ref": "#/components/schemas/PlaceSourceOut"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "distance_km",
+          "lat",
+          "lng",
+          "municipality",
+          "attributes",
+          "kind",
+          "confidence",
+          "collected_at",
+          "source",
+          "also_from",
+          "score",
+          "coverage",
+          "reasons"
+        ],
+        "title": "RecommendedOut",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -1103,6 +1442,66 @@
           }
         },
         "summary": "Post Lead"
+      }
+    },
+    "/v1/places/municipalities": {
+      "get": {
+        "operationId": "list_municipalities_v1_places_municipalities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MunicipalityCountOut"
+                  },
+                  "title": "Response List Municipalities V1 Places Municipalities Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Municipalities"
+      }
+    },
+    "/v1/places/recommend": {
+      "post": {
+        "operationId": "recommend_places_v1_places_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recommend Places"
       }
     },
     "/v1/places/search": {

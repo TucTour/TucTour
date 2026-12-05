@@ -1,6 +1,7 @@
 """POST /v1/places/search against a real PostGIS (see app/core/places.py)."""
 
 from collections.abc import Iterator
+from typing import Any
 
 import psycopg
 import pytest
@@ -165,3 +166,66 @@ def test_database_down_is_503_and_limit_is_429(monkeypatch: pytest.MonkeyPatch) 
     client = TestClient(app)
     assert client.post("/v1/places/search", json=JOAO_PESSOA).status_code == 503
     assert client.post("/v1/places/search", json=JOAO_PESSOA).status_code == 429
+
+
+def recommend(client: TestClient, **body: object) -> dict[str, Any]:
+    res = client.post("/v1/places/recommend", json=body)
+    assert res.status_code == 200, res.text
+    answer: dict[str, Any] = res.json()
+    return answer
+
+
+@pytest.mark.integration
+def test_recommend_ranks_with_reasons(client: TestClient) -> None:
+    wanted = {"categories": ["waterfall"]}
+    answer = recommend(client, **JOAO_PESSOA, preferences=wanted)
+    assert [i["name"] for i in answer["items"]] == ["Perto", "Vizinha"]
+    assert (answer["total"], answer["message"]) == (2, None)
+    first = answer["items"][0]
+    assert first["score"] > answer["items"][1]["score"]
+    assert {"key": "confidence", "note": "Dados ainda sem conferência", "score": None} in first[
+        "reasons"
+    ]
+
+
+@pytest.mark.integration
+def test_recommend_fetches_by_vibe_and_uses_the_radius_said(client: TestClient) -> None:
+    culture = recommend(client, **JOAO_PESSOA, preferences={"vibes": ["praia"]})
+    assert [i["name"] for i in culture["items"]] == ["Praia"]
+    near = recommend(client, **JOAO_PESSOA, preferences={"radius_km": 5})
+    assert {i["name"] for i in near["items"]} == {"Perto", "Praia"}
+
+
+@pytest.mark.integration
+def test_recommend_says_when_it_does_not_know(client: TestClient) -> None:
+    answer = recommend(client, **JOAO_PESSOA, preferences={"price": "free", "children": True})
+    assert answer["message"].startswith("Não sei o bastante")
+    assert all(i["score"] is None for i in answer["items"])
+
+
+@pytest.mark.integration
+def test_municipalities_with_something_to_show(client: TestClient) -> None:
+    res = client.get("/v1/places/municipalities")
+    assert res.json() == [
+        {"code": 2504603, "name": "Conde", "uf": "PB", "places": 1},
+        {"code": 2507507, "name": "João Pessoa", "uf": "PB", "places": 2},
+    ]
+
+
+@pytest.mark.integration
+def test_recommend_unknown_municipality_is_404(client: TestClient) -> None:
+    res = client.post("/v1/places/recommend", json={"municipality": 2500106})
+    assert res.status_code == 404
+
+
+@pytest.mark.unit
+def test_recommend_and_list_without_database_are_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(*args: object, **kwargs: object) -> None:
+        raise psycopg.OperationalError("down")
+
+    monkeypatch.setattr(places, "limiter", RateLimiter(limit=10))
+    monkeypatch.setattr("app.core.recommendations.recommend", boom)
+    monkeypatch.setattr("app.core.places.municipalities", boom)
+    client = TestClient(app)
+    assert client.post("/v1/places/recommend", json=JOAO_PESSOA).status_code == 503
+    assert client.get("/v1/places/municipalities").status_code == 503

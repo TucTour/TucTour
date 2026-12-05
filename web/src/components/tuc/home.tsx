@@ -147,6 +147,14 @@ export function Home({
             ))}
           </ul>
 
+          <button
+            type="button"
+            onClick={() => go("experiencias")}
+            className={`mt-6 block cursor-pointer text-left font-semibold underline underline-offset-4 ${focusRing}`}
+          >
+            Já está na Paraíba? Procure passeios perto de você
+          </button>
+
           <label className="mt-6 flex items-center gap-2 text-sm text-white/80">
             Saindo de
             <select
