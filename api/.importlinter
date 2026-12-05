@@ -13,4 +13,13 @@ type = forbidden
 source_modules =
     app.routes
     app.core
+    app.recommend
 forbidden_modules = app.ingest
+
+[importlinter:contract:ranking-is-pure]
+name = ranking does no I/O
+type = forbidden
+source_modules = app.recommend
+forbidden_modules =
+    app.core
+    app.routes
