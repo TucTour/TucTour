@@ -73,6 +73,8 @@ def test_imports_named_public_places_inside_the_pilot(
     ]
     details = conn.execute("SELECT details FROM ingest_run WHERE source_id = 'osm'").fetchone()
     assert details == ({"waterfall": 1, "park": 1},)
+    areas = conn.execute("SELECT municipality_code, source_id FROM municipality_area").fetchall()
+    assert areas == [(2507507, "osm")]
 
 
 @pytest.mark.integration
