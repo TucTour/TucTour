@@ -106,6 +106,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/places/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search Places */
+        post: operations["search_places_v1_places_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/weather/{cidade}": {
         parameters: {
             query?: never;
@@ -262,6 +279,104 @@ export interface components {
              * @default true
              */
             ok?: boolean;
+        };
+        /** MunicipalityOut */
+        MunicipalityOut: {
+            /** Code */
+            code: number;
+            /** Name */
+            name: string;
+            /** Uf */
+            uf: string;
+        };
+        /** PlaceOut */
+        PlaceOut: {
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+            /** Category */
+            category: string;
+            /**
+             * Collected At
+             * Format: date-time
+             */
+            collected_at: string;
+            /** Distance Km */
+            distance_km: number;
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "official" | "estimate" | "community" | "unknown";
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            municipality: components["schemas"]["MunicipalityOut"] | null;
+            /** Name */
+            name: string;
+            source: components["schemas"]["PlaceSourceOut"];
+        };
+        /**
+         * PlaceSearchIn
+         * @description Sent in the body so the traveller's position never lands in a URL or an access log.
+         */
+        PlaceSearchIn: {
+            /** Categories */
+            categories?: string[] | null;
+            /** Lat */
+            lat?: number | null;
+            /**
+             * Limit
+             * @default 20
+             */
+            limit?: number;
+            /** Lng */
+            lng?: number | null;
+            /** Municipality */
+            municipality?: number | null;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset?: number;
+            /**
+             * Radius Km
+             * @default 50
+             */
+            radius_km?: number;
+        };
+        /** PlaceSearchOut */
+        PlaceSearchOut: {
+            /**
+             * Distance Type
+             * @default straight_line
+             * @constant
+             */
+            distance_type?: "straight_line";
+            /** Items */
+            items: components["schemas"]["PlaceOut"][];
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "position" | "municipality_estimate";
+            /** Suggested Radius Km */
+            suggested_radius_km?: number | null;
+            /** Total */
+            total: number;
+        };
+        /** PlaceSourceOut */
+        PlaceSourceOut: {
+            /** Attribution */
+            attribution: string;
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
         };
         /** Preferences */
         Preferences: {
@@ -459,6 +574,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LeadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_places_v1_places_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaceSearchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaceSearchOut"];
                 };
             };
             /** @description Validation Error */

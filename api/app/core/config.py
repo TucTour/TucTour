@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     leads_per_minute: int = 10
     events_per_minute: int = 120
     interpret_per_minute: int = 10
+    places_per_minute: int = 60
     supabase_url: str = ""  # https://<ref>.supabase.co: validates ES256/RS256 tokens via JWKS
     supabase_jwt_secret: str = ""  # only for projects still signing with the legacy HS256 secret
     sentry_dsn: str = ""  # empty: errors only in the logs

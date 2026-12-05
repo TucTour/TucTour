@@ -367,6 +367,262 @@
         "title": "LeadOut",
         "type": "object"
       },
+      "MunicipalityOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "uf": {
+            "title": "Uf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "uf"
+        ],
+        "title": "MunicipalityOut",
+        "type": "object"
+      },
+      "PlaceOut": {
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "collected_at": {
+            "format": "date-time",
+            "title": "Collected At",
+            "type": "string"
+          },
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "official",
+              "estimate",
+              "community",
+              "unknown"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MunicipalityOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/PlaceSourceOut"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "distance_km",
+          "lat",
+          "lng",
+          "municipality",
+          "attributes",
+          "kind",
+          "collected_at",
+          "source"
+        ],
+        "title": "PlaceOut",
+        "type": "object"
+      },
+      "PlaceSearchIn": {
+        "additionalProperties": false,
+        "description": "Sent in the body so the traveller's position never lands in a URL or an access log.",
+        "properties": {
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-z_]{1,30}$",
+                  "type": "string"
+                },
+                "maxItems": 15,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "maximum": 5999999.0,
+                "minimum": 1000000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipality"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "radius_km": {
+            "default": 50,
+            "exclusiveMinimum": 0.0,
+            "maximum": 300.0,
+            "title": "Radius Km",
+            "type": "number"
+          }
+        },
+        "title": "PlaceSearchIn",
+        "type": "object"
+      },
+      "PlaceSearchOut": {
+        "properties": {
+          "distance_type": {
+            "const": "straight_line",
+            "default": "straight_line",
+            "title": "Distance Type",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "origin": {
+            "enum": [
+              "position",
+              "municipality_estimate"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "suggested_radius_km": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Radius Km"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "origin"
+        ],
+        "title": "PlaceSearchOut",
+        "type": "object"
+      },
+      "PlaceSourceOut": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "attribution",
+          "url"
+        ],
+        "title": "PlaceSourceOut",
+        "type": "object"
+      },
       "Preferences": {
         "properties": {
           "budget": {
@@ -733,6 +989,44 @@
           }
         },
         "summary": "Post Lead"
+      }
+    },
+    "/v1/places/search": {
+      "post": {
+        "operationId": "search_places_v1_places_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceSearchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceSearchOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Places"
       }
     },
     "/v1/weather/{cidade}": {
