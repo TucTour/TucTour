@@ -59,3 +59,17 @@ test("trip: choose, mark attractions, pick transport, see products", async ({ pa
   await page.getByRole("button", { name: "Trocar para Gramado" }).click();
   await expect(page.getByText("✓ Gramado é o destino da sua viagem")).toBeVisible();
 });
+
+test("city showcase: slides change on demand, pause holds, and it loops", async ({ page }) => {
+  await page.goto("/viajometro/destino/bonito");
+  const showcase = page.getByRole("region", { name: "Lugares de Bonito" });
+  const title = showcase.getByRole("heading", { level: 2 });
+  await expect(title).toHaveText("Flutuar com as piraputangas");
+  await showcase.getByRole("button", { name: "Próximo lugar" }).click();
+  await expect(title).toHaveText("Descer à Gruta do Lago Azul");
+  await showcase.getByRole("button", { name: "Lugar anterior" }).click();
+  await showcase.getByRole("button", { name: "Lugar anterior" }).click();
+  await expect(title).toHaveText("Sopa que se come de garfo");
+  await showcase.getByRole("button", { name: /Pausar/ }).click();
+  await expect(showcase.getByRole("button", { name: /Retomar/ })).toBeVisible();
+});

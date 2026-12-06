@@ -10,6 +10,7 @@ import { track } from "@/lib/tuc/track";
 import { Stage } from "./media";
 import { useActiveStage, JourneyNav } from "./journey";
 import { Plan } from "./plan";
+import { Showcase } from "./showcase";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 
@@ -88,6 +89,7 @@ export function City({ id }: { id: string }) {
       </section>
 
       <JourneyNav active={active} />
+      {world && <Showcase world={world} cityId={id} cityName={d.name} />}
 
       {compare.length > 1 && (
         <p className="mx-auto max-w-6xl px-4 pt-6">

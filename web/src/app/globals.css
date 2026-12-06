@@ -72,3 +72,17 @@ body {
     animation: none;
   }
 }
+
+/* Barra de tempo do slide atual: enche em SLIDE_MS (duração definida no componente). */
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.slide-progress {
+  animation: encher linear forwards;
+}
