@@ -11,29 +11,30 @@ export function DestinationCard({ match, position }: { match: Match; position: n
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#0d2b25]/10 bg-white shadow-sm">
-      <div className="relative">
-        <Photo src={d.gallery[0]} alt="" className="aspect-[4/3]" sizes="(min-width: 640px) 20rem, 100vw" />
-        <span className="absolute top-2 left-2 rounded-full bg-white px-2 py-0.5 text-sm font-bold">#{position}</span>
+    <article className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-[#0d2b25]/10 bg-white">
+      <div className="relative isolate overflow-hidden">
+        <Photo src={d.gallery[0]} alt="" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 20rem, 100vw" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#173f35]/90 via-transparent to-transparent" />
+        <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button
           type="button"
           onClick={() => toggleSaved(d.id)}
           aria-pressed={saved.includes(d.id)}
           aria-label={`Quero ir: ${d.name}`}
-          className={`absolute top-2 right-2 size-9 cursor-pointer rounded-full bg-white text-lg ${focusRing}`}
+          className={`absolute top-3 right-3 size-9 cursor-pointer rounded-full bg-white text-lg transition-transform active:scale-90 ${focusRing}`}
         >
           {saved.includes(d.id) ? "♥" : "♡"}
         </button>
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-titulo text-lg font-semibold">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
+          <h3 className="font-titulo text-2xl leading-tight font-semibold">
             {d.name}, {d.uf}
           </h3>
-          <span className="font-titulo text-xl font-semibold tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
+          <span className="font-titulo text-3xl font-semibold text-[#e6b84b] tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
             {grade(match.score)}
           </span>
         </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
         <p className="text-sm">
           ~{brl(match.cost)}* · {prefs.days} dias
         </p>
