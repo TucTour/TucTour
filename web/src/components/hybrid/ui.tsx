@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 
-export const focusRing = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#e0602b]";
+export const focusRing = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brasa";
 
 export function Button({
   children,
@@ -17,19 +17,20 @@ export function Button({
 }: {
   children: ReactNode;
   onClick?: () => void;
-  variant?: "primary" | "hot" | "ghost" | "chip";
+  variant?: "primary" | "hot" | "ghost" | "ghost-dark" | "chip";
   className?: string;
   pressed?: boolean;
   type?: "button" | "submit";
   disabled?: boolean;
 }) {
   const styles = {
-    primary: "rounded-xl bg-[#0d2b25] px-5 py-3 text-white hover:bg-[#1b6b52]",
-    hot: "rounded-xl bg-[#a8420f] px-6 py-3 text-white hover:bg-[#0d2b25]",
-    ghost: "rounded-xl border border-[#0d2b25]/25 px-5 py-3 text-[#0d2b25] hover:border-[#0d2b25]",
+    primary: "rounded-lg bg-mata px-5 py-3 text-white hover:bg-folha",
+    hot: "rounded-lg bg-urucum px-6 py-3 text-white shadow-[0_1px_0_rgb(0_0_0/0.15)] hover:bg-mata active:translate-y-px",
+    ghost: "rounded-lg border border-mata/25 px-5 py-3 text-mata hover:border-mata hover:bg-mata/5",
+    "ghost-dark": "rounded-lg border border-white/40 px-5 py-3 text-white hover:border-white hover:bg-white/10",
     chip: pressed
-      ? "rounded-full border border-[#0d2b25] bg-[#0d2b25] px-4 py-2 text-sm text-white"
-      : "rounded-full border border-[#0d2b25]/25 bg-white px-4 py-2 text-sm text-[#0d2b25] hover:border-[#0d2b25]",
+      ? "rounded-full border border-mata bg-mata px-4 py-2 text-sm text-white"
+      : "rounded-full border border-mata/20 bg-white px-4 py-2 text-sm text-mata hover:border-mata hover:bg-mata/5",
   }[variant];
   return (
     <button
@@ -37,7 +38,7 @@ export function Button({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={pressed}
-      className={`cursor-pointer font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${styles} ${focusRing} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${styles} ${focusRing} ${className}`}
     >
       {children}
     </button>
@@ -58,7 +59,7 @@ export function Photo({
   priority?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-[#0d2b25]/10 ${className}`}>
+    <div className={`relative overflow-hidden bg-mata/10 ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" />
     </div>
   );
@@ -70,7 +71,7 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
     <div className="flex items-start gap-4">
       <Image src="/viajometro/tuc-pose-look.png" alt="Tuc, o tucano concierge" width={64} height={58} className="shrink-0" />
       <p
-        className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-[#0d2b25]"}`}
+        className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-mata"}`}
         aria-live="polite"
       >
         {children}
@@ -82,7 +83,7 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
 export function Meter({ value, label }: { value: number; label: string }) {
   const color = value >= 75 ? "#047857" : value >= 50 ? "#f59e0b" : "#a8420f";
   return (
-    <div role="meter" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-[#0d2b25]/10">
+    <div role="meter" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-mata/10">
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, background: color }} />
     </div>
   );
@@ -97,7 +98,7 @@ export function Dial({ value }: { value: number }) {
       role="img"
     >
       <div className="grid size-19 place-items-center rounded-full bg-white text-center">
-        <span className="font-titulo text-2xl font-semibold text-[#0d2b25] tabular-nums">{value}%</span>
+        <span className="font-titulo text-2xl font-semibold text-mata tabular-nums">{value}%</span>
       </div>
     </div>
   );
@@ -106,4 +107,4 @@ export function Dial({ value }: { value: number }) {
 /** The Viajômetro score as the screens show it: 0 to 10, one decimal. */
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-export const field = `mt-1 block w-full rounded-lg border border-[#0d2b25]/20 bg-white px-3 py-2 text-[#0d2b25] transition-colors hover:border-[#0d2b25]/50 focus:border-[#a8420f] ${focusRing}`;
+export const field = `mt-1 block w-full rounded-lg border border-mata/20 bg-white px-3 py-2 text-mata transition-colors hover:border-mata/50 focus:border-urucum ${focusRing}`;

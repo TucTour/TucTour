@@ -12,6 +12,7 @@ import { JourneyStage, type StageId } from "./journey";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
 import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
+import { Check, Heart } from "lucide-react";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
 
@@ -46,7 +47,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
                 <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} className={`cursor-pointer text-center ${focusRing}`}>
                   <span className="sr-only">{m}: nota {grade(score)}</span>
                   <span aria-hidden className="flex h-28 items-end">
-                    <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-[#e0602b]" : d.bestMonths.includes(i) ? "bg-[#0d2b25]" : "bg-[#0d2b25]/25"}`} style={{ height: `${score}%` }} />
+                    <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-brasa" : d.bestMonths.includes(i) ? "bg-mata" : "bg-mata/25"}`} style={{ height: `${score}%` }} />
                   </span>
                   <span aria-hidden className="mt-1 block text-[11px] uppercase">{m.slice(0, 1)}</span>
                 </button>
@@ -84,7 +85,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             ))}
           </ul>
         ) : (
-          <p className="mt-3 rounded-2xl border border-[#0d2b25]/10 bg-white p-4 text-[#0d2b25]">Ainda não temos atrações cadastradas para {d.name}.</p>
+          <p className="mt-3 rounded-2xl border border-mata/10 bg-white p-4 text-mata">Ainda não temos atrações cadastradas para {d.name}.</p>
         )}
       </div>
 
@@ -139,7 +140,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             {rows.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
             ))}
-            <div className="flex justify-between gap-3 border-t border-[#0d2b25]/20 pt-1 font-semibold">
+            <div className="flex justify-between gap-3 border-t border-mata/20 pt-1 font-semibold">
               <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd>~{brl(total)}*</dd>
             </div>
           </dl>
@@ -157,16 +158,16 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             ["Custo médio", `~${brl(match.cost)}*`],
             ["Duração mínima", `${d.minDays} dias`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
+            <div key={label} className="rounded-2xl border border-mata/10 bg-white p-4">
               <dt className="text-sm">{label}</dt>
               <dd className="font-titulo text-xl font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-4 rounded-2xl border border-[#0d2b25]/10 bg-white p-4" aria-live="polite">
+        <div className="mt-4 rounded-2xl border border-mata/10 bg-white p-4" aria-live="polite">
           {here ? (
             <>
-              <p className="font-semibold">✓ {d.name} é o destino da sua viagem</p>
+              <p className="font-semibold"><Check className="mr-1.5 inline size-5" aria-hidden />{d.name} é o destino da sua viagem</p>
               <dl className="mt-2 space-y-1 text-sm">
                 <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
                 <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
@@ -191,7 +192,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         </p>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {productsFor(d, prefs.month).map((p) => (
-            <li key={p.term} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
+            <li key={p.term} className="rounded-2xl border border-mata/10 bg-white p-4">
               <p className="font-semibold first-letter:uppercase">{p.term}</p>
               <p className="text-sm">{p.why}</p>
               <a
@@ -209,7 +210,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="hot" pressed={saved.includes(d.id)} onClick={() => toggleSaved(d.id)}>♥ Quero ir</Button>
+        <Button variant="hot" pressed={saved.includes(d.id)} onClick={() => toggleSaved(d.id)}><Heart className="mr-1.5 inline size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden />Quero ir</Button>
         <Button variant="ghost" pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)}>Comparar com outro</Button>
         <Link href="/viajometro/destinos" onClick={() => update({ vibes: mainVibes })} className={`font-semibold underline ${focusRing}`}>Ver destinos parecidos</Link>
         <a href="#chegada" className={`font-semibold underline ${focusRing}`}>Rever a visita</a>
@@ -220,7 +221,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         <h3 className="font-titulo text-xl font-semibold">Também combinam</h3>
         <ul className="mt-3 grid gap-4 sm:grid-cols-3">
           {similar(d, prefs).map((m) => (
-            <li key={m.destination.id} className="overflow-hidden rounded-2xl border border-[#0d2b25]/10 bg-white">
+            <li key={m.destination.id} className="overflow-hidden rounded-2xl border border-mata/10 bg-white">
               <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3]" sizes="20rem" />
               <div className="p-3">
                 <p className="font-semibold">{m.destination.name}, {m.destination.uf}</p>

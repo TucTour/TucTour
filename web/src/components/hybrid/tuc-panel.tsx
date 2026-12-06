@@ -8,6 +8,7 @@ import { brl } from "@/lib/tuc/engine";
 import type { Block } from "@/lib/immersive/conversation";
 import { useTrip } from "./state";
 import { Button, focusRing } from "./ui";
+import { X } from "lucide-react";
 
 /** H6: the conversation as an optional layer over any screen. */
 export function TucPanel() {
@@ -44,9 +45,9 @@ export function TucPanel() {
     <aside
       role="dialog"
       aria-label="Conversa com o Tuc"
-      className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-[#0d2b25]/15 bg-[#ffffff] text-[#0d2b25] shadow-2xl"
+      className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-mata/15 bg-white text-mata shadow-2xl"
     >
-      <header className="flex items-center gap-3 border-b border-[#0d2b25]/10 p-4">
+      <header className="flex items-center gap-3 border-b border-mata/10 p-4">
         <Image src="/viajometro/tuc-pose-look.png" alt="" width={44} height={40} />
         <div className="flex-1">
           <p className="font-titulo text-lg font-semibold">Tuc</p>
@@ -55,18 +56,18 @@ export function TucPanel() {
           </p>
         </div>
         <Button variant="chip" onClick={() => setTucOpen(false)}>
-          ✕ Fechar
+          <X className="mr-1 inline size-4" aria-hidden />Fechar
         </Button>
       </header>
       <ol className="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
         {talk.messages.map((m, i) => (
-          <li key={i} className={m.from === "you" ? "ml-8 rounded-2xl bg-[#0d2b25] p-3 text-white" : "mr-8 rounded-2xl border border-[#0d2b25]/10 bg-white p-3"}>
+          <li key={i} className={m.from === "you" ? "ml-8 rounded-2xl bg-mata p-3 text-white" : "mr-8 rounded-2xl border border-mata/10 bg-white p-3"}>
             <p>{m.text}</p>
             {m.block && <div className="mt-2 space-y-1">{card(m.block)}</div>}
           </li>
         ))}
       </ol>
-      <div className="border-t border-[#0d2b25]/10 p-4">
+      <div className="border-t border-mata/10 p-4">
         <ul className="flex flex-wrap gap-2">
           {talk.chips.map((c) => (
             <li key={c.label}>
@@ -74,7 +75,7 @@ export function TucPanel() {
                 <Link
                   href={`/viajometro/destino/${c.open.id}${c.open.scene ? `/${c.open.scene}` : ""}`}
                   onClick={() => setTucOpen(false)}
-                  className={`block rounded-full border border-[#0d2b25]/25 bg-white px-4 py-2 text-sm ${focusRing}`}
+                  className={`block rounded-full border border-mata/25 bg-white px-4 py-2 text-sm ${focusRing}`}
                 >
                   {c.label}
                 </Link>
@@ -100,7 +101,7 @@ export function TucPanel() {
             aria-label="Escreva para o Tuc"
             placeholder="Escreva para o Tuc…"
             maxLength={300}
-            className={`min-w-0 flex-1 rounded-xl border border-[#0d2b25]/25 bg-white px-3 py-2 ${focusRing}`}
+            className={`min-w-0 flex-1 rounded-xl border border-mata/25 bg-white px-3 py-2 ${focusRing}`}
           />
           <Button type="submit" disabled={!text.trim()}>
             Enviar

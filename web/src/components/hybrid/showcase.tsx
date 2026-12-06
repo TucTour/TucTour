@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { World } from "@/data/immersive/worlds";
 import { focusRing } from "./ui";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const SLIDE_MS = 7000;
 
@@ -51,7 +52,7 @@ export function Showcase({ world, cityId, cityName }: { world: World; cityId: st
       aria-label={`Lugares de ${cityName}`}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
-      className="relative isolate flex min-h-[90svh] flex-col justify-end overflow-hidden bg-[#0a211c] text-white"
+      className="relative isolate flex min-h-[90svh] flex-col justify-end overflow-hidden bg-mata-fundo text-white"
     >
       {slides.map((s, i) => {
         const on = i === index;
@@ -67,7 +68,7 @@ export function Showcase({ world, cityId, cityName }: { world: World; cityId: st
           </div>
         );
       })}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0a211c] via-[#0a211c]/40 to-[#0a211c]/20" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/40 to-mata-fundo/20" />
 
       <div className="mx-auto w-full max-w-6xl px-4 pt-20 pb-10">
         <p className="text-xs font-bold tracking-[0.2em] text-[#e6d2a4] uppercase">
@@ -78,17 +79,17 @@ export function Showcase({ world, cityId, cityName }: { world: World; cityId: st
             {slides[index].title}
           </h2>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{slides[index].line}</p>
-          <Link href={`/viajometro/destino/${cityId}/${slides[index].id}`} className={`mt-5 inline-block rounded-xl bg-[#a8420f] px-6 py-3 font-semibold text-white ${focusRing}`}>
+          <Link href={`/viajometro/destino/${cityId}/${slides[index].id}`} className={`mt-5 inline-block rounded-xl bg-urucum px-6 py-3 font-semibold text-white ${focusRing}`}>
             Visitar este lugar<span className="sr-only">: {slides[index].title}</span>
           </Link>
         </div>
 
         <div className="mt-6 flex items-center gap-4">
-          <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused} className={`cursor-pointer rounded-full border border-white/60 bg-[#0a211c]/60 px-4 py-2 text-sm font-semibold ${focusRing}`}>
-            {paused ? "▶ Retomar" : "❚❚ Pausar"}
+          <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused} className={`cursor-pointer rounded-full border border-white/60 bg-mata-fundo/60 px-4 py-2 text-sm font-semibold ${focusRing}`}>
+            {paused ? <Play className="size-3.5" fill="currentColor" aria-hidden /> : <Pause className="size-3.5" fill="currentColor" aria-hidden />}{paused ? "Retomar" : "Pausar"}
           </button>
-          <button type="button" onClick={() => go(index - 1)} className={`cursor-pointer rounded-full border border-white/60 px-3 py-2 text-sm font-semibold ${focusRing}`} aria-label="Lugar anterior">‹</button>
-          <button type="button" onClick={() => go(index + 1)} className={`cursor-pointer rounded-full border border-white/60 px-3 py-2 text-sm font-semibold ${focusRing}`} aria-label="Próximo lugar">›</button>
+          <button type="button" onClick={() => go(index - 1)} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/60 px-3 py-2 text-sm font-semibold ${focusRing}`} aria-label="Lugar anterior"><ChevronLeft className="size-4" aria-hidden /></button>
+          <button type="button" onClick={() => go(index + 1)} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/60 px-3 py-2 text-sm font-semibold ${focusRing}`} aria-label="Próximo lugar"><ChevronRight className="size-4" aria-hidden /></button>
           <ol className="flex flex-1 gap-2">
             {slides.map((s, i) => (
               <li key={s.id} className="flex-1">

@@ -14,7 +14,7 @@ test("home to destinations to city to comparison without the conversation", asyn
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Comparar (1)" }).click();
   await page.getByLabel("Adicionar destino").selectOption("bonito");
   await expect(page.getByRole("table")).toBeVisible();
-  await expect(page.getByText("★ melhor").first()).toBeVisible();
+  await expect(page.getByText("melhor", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -37,7 +37,7 @@ test("trip: choose, mark attractions, pick transport, see products", async ({ pa
 
   // marking an attraction chooses its destination and lands in the summary
   await page.getByRole("checkbox", { name: /Flutuar com as piraputangas/ }).check();
-  await expect(page.getByText("✓ Bonito é o destino da sua viagem")).toBeVisible();
+  await expect(page.getByText("Bonito é o destino da sua viagem")).toBeVisible();
   await expect(page.locator("dd", { hasText: "Flutuar com as piraputangas" })).toBeVisible();
   await page.getByRole("checkbox", { name: /Flutuar com as piraputangas/ }).uncheck();
   await expect(page.getByText("nenhuma marcada ainda")).toBeVisible();
@@ -58,7 +58,7 @@ test("trip: choose, mark attractions, pick transport, see products", async ({ pa
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
   await page.getByRole("link", { name: /Ver cidade\s*Gramado/ }).click();
   await page.getByRole("button", { name: "Trocar para Gramado" }).click();
-  await expect(page.getByText("✓ Gramado é o destino da sua viagem")).toBeVisible();
+  await expect(page.getByText("Gramado é o destino da sua viagem")).toBeVisible();
 });
 
 test("city showcase: slides change on demand, pause holds, and it loops", async ({ page }) => {

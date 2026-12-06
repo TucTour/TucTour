@@ -6,15 +6,16 @@ import { brl, type Match } from "@/lib/tuc/engine";
 import { headline } from "@/lib/tuc/facts";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
+import { Check, Heart } from "lucide-react";
 
 export function DestinationCard({ match, position }: { match: Match; position: number }) {
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-[#0d2b25]/10 bg-white">
+    <article className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
         <Photo src={d.gallery[0]} alt="" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 20rem, 100vw" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#173f35]/90 via-transparent to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
         <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button
           type="button"
@@ -23,13 +24,13 @@ export function DestinationCard({ match, position }: { match: Match; position: n
           aria-label={`Quero ir: ${d.name}`}
           className={`absolute top-3 right-3 size-9 cursor-pointer rounded-full bg-white text-lg transition-transform active:scale-90 ${focusRing}`}
         >
-          {saved.includes(d.id) ? "♥" : "♡"}
+          <Heart className="size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden />
         </button>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
           <h3 className="font-titulo text-2xl leading-tight font-semibold">
             {d.name}, {d.uf}
           </h3>
-          <span className="font-titulo text-3xl font-semibold text-[#e6b84b] tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
+          <span className="font-titulo text-3xl font-semibold text-sol tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
             {grade(match.score)}
           </span>
         </div>
@@ -38,7 +39,7 @@ export function DestinationCard({ match, position }: { match: Match; position: n
         <p className="text-sm">
           ~{brl(match.cost)}* · {prefs.days} dias
         </p>
-        <p className="text-sm text-[#0d2b25]/75">Tuc: {headline(match)}</p>
+        <p className="text-sm text-mata/75">Tuc: {headline(match)}</p>
         <details className="text-sm">
           <summary className="cursor-pointer font-semibold">Por que nº {position}</summary>
           <ul className="mt-1 space-y-1">
@@ -53,7 +54,7 @@ export function DestinationCard({ match, position }: { match: Match; position: n
         </details>
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
           <Button variant="chip" pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)}>
-            {compare.includes(d.id) ? "✓ Comparando" : "Comparar"}
+            {compare.includes(d.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}
             <span className="sr-only"> {d.name}</span>
           </Button>
           <Link href={`/viajometro/destino/${d.id}`} className={`text-sm font-semibold underline ${focusRing}`}>

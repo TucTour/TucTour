@@ -9,6 +9,7 @@ import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { Button, focusRing } from "./ui";
+import { Heart } from "lucide-react";
 
 function Nav() {
   const path = usePathname();
@@ -30,7 +31,7 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
           key={l.href}
           href={l.href}
           aria-current={path === l.href ? "page" : undefined}
-          className={`whitespace-nowrap py-1 aria-[current=page]:border-b-2 aria-[current=page]:border-[#e0602b] ${focusRing}`}
+          className={`whitespace-nowrap py-1 aria-[current=page]:border-b-2 aria-[current=page]:border-brasa ${focusRing}`}
         >
           {l.label}
         </Link>
@@ -53,8 +54,8 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#0d2b25]">
-      <header ref={header} className="sticky top-0 z-30 border-b border-[#0d2b25]/10 bg-[#ffffff]/95 backdrop-blur">
+    <div className="min-h-screen bg-white text-mata">
+      <header ref={header} className="sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <Link href="/viajometro" className={`flex items-center gap-2 ${focusRing}`}>
             <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
@@ -74,7 +75,7 @@ export function Shell({ children }: { children: ReactNode }) {
               Perguntar ao Tuc
             </Button>
             <span className="text-sm font-semibold" aria-label={`${saved.length} destinos na lista Quero ir`}>
-              ♥ {saved.length}
+              <Heart className="mr-1 inline size-4" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
             </span>
           </div>
         </div>
@@ -82,27 +83,38 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#0d2b25]/70">
-        <p>Protótipo demonstrativo: preços, clima e notas são ilustrativos. Nada é reservado.</p>
-        <p className="mt-2 flex flex-wrap gap-4">
-          <Link href="/viajometro#como-funciona" className="underline">Como funciona a nota</Link>
-          <Link href="/viajometro/passeios" className="underline">Passeios perto de você</Link>
-          <Link href="/privacidade" className="underline">Privacidade</Link>
-          <Link href="/termos" className="underline">Termos</Link>
-        </p>
-        <details className="mt-2">
-          <summary className="cursor-pointer">Créditos das fotos (Wikimedia Commons)</summary>
-          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-            {credits.map((c) => (
-              <li key={c.file}>
-                <a href={c.source} target="_blank" rel="noreferrer" className="underline">
-                  {c.artist}
-                </a>{" "}
-                · {c.license}
-              </li>
-            ))}
-          </ul>
-        </details>
+      <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
+        <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="flex items-center gap-2 text-white">
+              <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
+              <span className="font-titulo text-2xl font-semibold">Viajômetro</span>
+            </p>
+            <p className="mt-4 max-w-md text-sm">Protótipo demonstrativo: preços, clima e notas são ilustrativos. Nada é reservado.</p>
+          </div>
+          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-white">
+            <Link href="/viajometro/destinos" className={`w-fit hover:text-sol ${focusRing}`}>Destinos</Link>
+            <Link href="/viajometro#como-funciona" className={`w-fit hover:text-sol ${focusRing}`}>Como funciona a nota</Link>
+            <Link href="/viajometro/passeios" className={`w-fit hover:text-sol ${focusRing}`}>Passeios perto de você</Link>
+            <Link href="/viajometro/comparar" className={`w-fit hover:text-sol ${focusRing}`}>Comparar</Link>
+            <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
+            <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
+          </nav>
+          <details className="border-t border-white/15 pt-6 text-sm lg:col-span-2">
+            <summary className={`w-fit cursor-pointer ${focusRing}`}>Créditos das fotos (Wikimedia Commons)</summary>
+            <ul className="mt-3 grid gap-1 text-white/70 sm:grid-cols-2 lg:grid-cols-3">
+              {credits.map((c) => (
+                <li key={c.file}>
+                  <a href={c.source} target="_blank" rel="noreferrer" className="underline">
+                    {c.artist}
+                  </a>{" "}
+                  · {c.license}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
       </footer>
 
       <TucPanel />

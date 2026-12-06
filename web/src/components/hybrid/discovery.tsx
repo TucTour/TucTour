@@ -7,6 +7,7 @@ import { filterDestinations } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { useTrip } from "./state";
 import { focusRing, Photo } from "./ui";
+import { ArrowRight, Check, ChevronLeft } from "lucide-react";
 
 const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
@@ -27,10 +28,10 @@ function Option({ pressed, onClick, children, className = "" }: { pressed: boole
       aria-pressed={pressed}
       onClick={onClick}
       className={`cursor-pointer rounded-full border px-4 py-2.5 text-left font-semibold transition-all duration-200 active:scale-95 ${
-        pressed ? "border-[#e6b84b] bg-[#e6b84b] text-[#173f35]" : "border-white/35 text-white hover:border-white hover:bg-white/10"
+        pressed ? "border-sol bg-sol text-mata-viva" : "border-white/35 text-white hover:border-white hover:bg-white/10"
       } ${focusRing} ${className}`}
     >
-      {pressed && <span aria-hidden>✓ </span>}
+      {pressed && <Check className="mr-1.5 inline size-4" aria-hidden />}
       {children}
     </button>
   );
@@ -38,7 +39,7 @@ function Option({ pressed, onClick, children, className = "" }: { pressed: boole
 
 const Group = ({ legend, children }: { legend: string; children: ReactNode }) => (
   <fieldset className="min-w-0">
-    <legend className="mb-3 text-xs font-bold tracking-[0.18em] text-[#e6b84b] uppercase">{legend}</legend>
+    <legend className="mb-3 text-xs font-bold tracking-[0.18em] text-sol uppercase">{legend}</legend>
     {children}
   </fieldset>
 );
@@ -72,20 +73,20 @@ export function Discovery() {
   const toggleVibe = (v: Vibe) => set({ vibes: draft.vibes.includes(v) ? draft.vibes.filter((x) => x !== v) : [...draft.vibes, v] });
 
   return (
-    <section aria-labelledby="descoberta-titulo" className="relative isolate overflow-hidden bg-[#173f35] text-white">
-      <div aria-hidden className="flutua absolute -top-14 -right-10 -z-10 size-36 rounded-full bg-[#e6b84b] lg:-top-24 lg:right-12 lg:size-56" />
-      <div aria-hidden className="absolute -bottom-32 -left-24 -z-10 size-80 rounded-full bg-[#183c50]" />
+    <section aria-labelledby="descoberta-titulo" className="relative isolate overflow-hidden bg-mata-viva text-white">
+      <div aria-hidden className="flutua absolute -top-14 -right-10 -z-10 size-36 rounded-full bg-sol lg:-top-24 lg:right-12 lg:size-56" />
+      <div aria-hidden className="absolute -bottom-32 -left-24 -z-10 size-80 rounded-full bg-oceano" />
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-16">
         <div>
           <ol className="flex gap-2" aria-label="Progresso">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex-1">
-                <span className={`block h-[3px] rounded-full transition-colors duration-500 ${i <= step ? "bg-[#e6b84b]" : "bg-white/25"}`} />
+                <span className={`block h-[3px] rounded-full transition-colors duration-500 ${i <= step ? "bg-sol" : "bg-white/25"}`} />
                 <span className="sr-only">{i < step ? "Concluída" : i === step ? "Atual" : "Pendente"}: {s.title}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-xs font-bold tracking-[0.22em] text-[#e6b84b] uppercase">Pergunta {step + 1} de {STEPS.length}</p>
+          <p className="mt-6 text-xs font-bold tracking-[0.22em] text-sol uppercase">Pergunta {step + 1} de {STEPS.length}</p>
           <h1 id="descoberta-titulo" key={step} className="sobe font-titulo mt-3 text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl">
             {STEPS[step].title}
           </h1>
@@ -119,7 +120,7 @@ export function Discovery() {
                 <Group legend="Quantos dias">
                   <label className="block">
                     <span className="font-titulo text-5xl font-semibold tabular-nums">{draft.days}</span> <span className="text-white/80">dias</span>
-                    <input type="range" min={2} max={10} value={draft.days} onChange={(e) => set({ days: Number(e.target.value) })} aria-label="Duração em dias" className="mt-3 w-full accent-[#e6b84b]" />
+                    <input type="range" min={2} max={10} value={draft.days} onChange={(e) => set({ days: Number(e.target.value) })} aria-label="Duração em dias" className="mt-3 w-full accent-sol" />
                   </label>
                 </Group>
               </>
@@ -130,7 +131,7 @@ export function Discovery() {
                 <Group legend="Orçamento por pessoa">
                   <label className="block">
                     <span className="font-titulo text-5xl font-semibold tabular-nums">{brl(draft.budget)}</span>
-                    <input type="range" min={1000} max={9000} step={100} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento por pessoa" className="mt-3 w-full accent-[#e6b84b]" />
+                    <input type="range" min={1000} max={9000} step={100} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento por pessoa" className="mt-3 w-full accent-sol" />
                   </label>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {BUDGETS.map((b) => (
@@ -178,11 +179,11 @@ export function Discovery() {
                           type="button"
                           aria-pressed={on}
                           onClick={() => toggleVibe(v)}
-                          className={`group relative cursor-pointer overflow-hidden rounded-3xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-[#e6b84b]" : "ring-1 ring-white/25"} ${focusRing}`}
+                          className={`group relative cursor-pointer overflow-hidden rounded-3xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
                         >
                           <Photo src={rank({ ...DEFAULT_PREFS, vibes: [v] })[0].destination.gallery[i % 2]} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="10rem" />
-                          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#173f35]/90 via-transparent to-transparent" />
-                          <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-base font-semibold">{on && <span aria-hidden>✓ </span>}{VIBES[v]}</span>
+                          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+                          <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-base font-semibold">{on && <Check className="mr-1.5 inline size-4" aria-hidden />}{VIBES[v]}</span>
                         </button>
                       );
                     })}
@@ -222,12 +223,12 @@ export function Discovery() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {step > 0 && (
               <button type="button" onClick={() => setStep(step - 1)} className={`cursor-pointer rounded-xl border border-white/40 px-5 py-3 font-semibold transition-colors hover:bg-white/10 ${focusRing}`}>
-                ‹ Voltar
+                <ChevronLeft className="inline size-4" aria-hidden /> Voltar
               </button>
             )}
-            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-[#a8420f] px-7 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
+            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-urucum px-7 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
               {last ? `Ver ${count} ${count === 1 ? "destino" : "destinos"}` : "Continuar"}{" "}
-              <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button type="button" onClick={() => finish(true)} className={`cursor-pointer text-sm text-white/80 underline ${focusRing}`}>
               Pular e ver todos

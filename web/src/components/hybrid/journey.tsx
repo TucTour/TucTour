@@ -35,16 +35,16 @@ export function useActiveStage(): StageId | null {
 export function JourneyNav({ active }: { active: StageId | null }) {
   const at = STAGES.findIndex((s) => s.id === active);
   return (
-    <nav aria-label="Etapas da viagem" className="sticky top-[var(--shell-h,4rem)] z-20 border-b border-[#0d2b25]/10 bg-[#ffffff]/95 backdrop-blur">
+    <nav aria-label="Etapas da viagem" className="sticky top-[var(--shell-h,4rem)] z-20 border-b border-mata/10 bg-white/95 backdrop-blur">
       <ol className="mx-auto grid max-w-6xl grid-cols-3 gap-2 px-4 sm:gap-4">
         {STAGES.map((s, i) => (
           <li key={s.id}>
             <a href={`#${s.id}`} aria-current={s.id === active ? "step" : undefined} className={`group flex min-h-11 flex-col justify-end gap-1.5 pt-2 ${focusRing}`}>
               <span className="flex items-baseline gap-2 text-xs font-semibold sm:text-sm">
-                <span className={`font-titulo tabular-nums ${s.id === active ? "text-[#a8420f]" : "text-[#0d2b25]/60"}`}>0{i + 1}</span>
+                <span className={`font-titulo tabular-nums ${s.id === active ? "text-urucum" : "text-mata/60"}`}>0{i + 1}</span>
                 <span className="truncate">{s.label}</span>
               </span>
-              <span aria-hidden className={`h-[3px] w-full rounded-full transition-colors duration-500 ${s.id === active ? "bg-[#e0602b]" : i < at ? "bg-[#1b6b52]" : "bg-[#0d2b25]/15"}`} />
+              <span aria-hidden className={`h-[3px] w-full rounded-full transition-colors duration-500 ${s.id === active ? "bg-brasa" : i < at ? "bg-folha" : "bg-mata/15"}`} />
             </a>
           </li>
         ))}
@@ -54,9 +54,9 @@ export function JourneyNav({ active }: { active: StageId | null }) {
 }
 
 const TONES = {
-  areia: { band: "bg-[#ffffff] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
-  mata: { band: "bg-[#0a211c] text-white", kicker: "text-[#e6d2a4]", lede: "text-white/85" },
-  argila: { band: "bg-[#ffffff] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
+  areia: { band: "bg-white text-mata", kicker: "text-urucum", lede: "text-mata/80" },
+  mata: { band: "bg-mata-fundo text-white", kicker: "text-[#e6d2a4]", lede: "text-white/85" },
+  argila: { band: "bg-white text-mata", kicker: "text-urucum", lede: "text-mata/80" },
 } as const;
 
 /** One full-width band per step, with a big number that fills in when it is the step in view. */
@@ -87,7 +87,7 @@ export function JourneyStage({
       {backdrop && (
         <>
           <Image src={backdrop.src} alt="" fill sizes="100vw" className="object-cover opacity-30" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0a211c] via-[#0a211c]/80 to-[#0a211c]" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-mata-fundo via-mata-fundo/80 to-mata-fundo" />
         </>
       )}
       <div aria-hidden className="cobogo pointer-events-none absolute inset-0 opacity-[0.045]" />

@@ -10,13 +10,14 @@ import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
 import { Discovery } from "./discovery";
 import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
+import { ArrowRight, Check, ChevronRight, X } from "lucide-react";
 
 const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="border-t border-[#0d2b25]/10 pt-4 first:border-0 first:pt-0">
-    <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-[#a8420f] uppercase">{title}</h3>
+  <section className="border-t border-mata/10 pt-4 first:border-0 first:pt-0">
+    <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-urucum uppercase">{title}</h3>
     <div className="space-y-4">{children}</div>
   </section>
 );
@@ -62,9 +63,9 @@ function Catalogue() {
     <section className="mx-auto max-w-6xl gap-10 px-4 py-8 pb-28 lg:grid lg:grid-cols-[17rem_1fr]">
       <div className="mb-6 lg:mb-0">
         {/* On a phone the results come first; the filters open as a full sheet. */}
-        <button type="button" aria-expanded={filtering} aria-controls="filtros" onClick={() => setFiltering(true)} className={`flex w-full cursor-pointer items-center justify-between rounded-full border border-[#0d2b25]/25 bg-white px-5 py-3 font-semibold lg:hidden ${focusRing}`}>
+        <button type="button" aria-expanded={filtering} aria-controls="filtros" onClick={() => setFiltering(true)} className={`flex w-full cursor-pointer items-center justify-between rounded-full border border-mata/25 bg-white px-5 py-3 font-semibold lg:hidden ${focusRing}`}>
           <span>Filtros</span>
-          <span className="rounded-full bg-[#173f35] px-2.5 py-0.5 text-xs text-white">{chips.length} ativos · {matches.length} destinos</span>
+          <span className="rounded-full bg-mata-viva px-2.5 py-0.5 text-xs text-white">{chips.length} ativos · {matches.length} destinos</span>
         </button>
         <div
           id="filtros"
@@ -72,7 +73,7 @@ function Catalogue() {
         >
           <div className="mb-5 flex items-center justify-between lg:hidden">
             <p className="font-titulo text-2xl font-semibold">Filtros</p>
-            <button type="button" onClick={() => setFiltering(false)} className={`cursor-pointer rounded-full border border-[#0d2b25]/25 px-4 py-2 font-semibold ${focusRing}`}>Fechar</button>
+            <button type="button" onClick={() => setFiltering(false)} className={`cursor-pointer rounded-full border border-mata/25 px-4 py-2 font-semibold ${focusRing}`}>Fechar</button>
           </div>
           <div className="space-y-5">
             <Group title="A viagem">
@@ -84,7 +85,7 @@ function Catalogue() {
               </label>
               <label className="block">
                 Orçamento por pessoa: <strong>{brl(prefs.budget)}</strong>
-                <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-[#a8420f]" />
+                <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
               </label>
             </Group>
             <Group title="Quem vai">
@@ -101,17 +102,17 @@ function Catalogue() {
                 ))}
               </div>
             </Group>
-            <details open={advancedActive} className="group border-t border-[#0d2b25]/10 pt-4">
-              <summary className="cursor-pointer text-xs font-bold tracking-[0.18em] text-[#a8420f] uppercase">
-                Mais critérios{advancedActive ? " ●" : ""}
+            <details open={advancedActive} className="group border-t border-mata/10 pt-4">
+              <summary className="cursor-pointer text-xs font-bold tracking-[0.18em] text-urucum uppercase">
+                Mais critérios{advancedActive && <span aria-hidden className="ml-1.5 inline-block size-2 rounded-full bg-brasa align-middle" />}
               </summary>
               <div className="mt-4 space-y-4">
                 <label className="block">
                   Duração: <strong>{prefs.days} dias</strong>
-                  <input type="range" min={2} max={10} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-[#a8420f]" />
+                  <input type="range" min={2} max={10} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
                 </label>
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} className="size-4 accent-[#a8420f]" />
+                  <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} className="size-4 accent-urucum" />
                   Só o que cabe no orçamento
                 </label>
                 <div role="group" aria-label="Clima" className="flex flex-wrap gap-2">
@@ -133,13 +134,13 @@ function Catalogue() {
                   </select>
                 </label>
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={prefs.nearby} onChange={(e) => update({ nearby: e.target.checked })} className="size-4 accent-[#a8420f]" />
+                  <input type="checkbox" checked={prefs.nearby} onChange={(e) => update({ nearby: e.target.checked })} className="size-4 accent-urucum" />
                   Priorizar o que fica perto
                 </label>
               </div>
             </details>
           </div>
-          <div className="fixed inset-x-0 bottom-0 border-t border-[#0d2b25]/10 bg-white p-4 lg:hidden">
+          <div className="fixed inset-x-0 bottom-0 border-t border-mata/10 bg-white p-4 lg:hidden">
             <Button variant="hot" className="w-full" onClick={() => setFiltering(false)}>Ver {matches.length} {matches.length === 1 ? "destino" : "destinos"}</Button>
           </div>
         </div>
@@ -147,7 +148,7 @@ function Catalogue() {
 
       <div className="min-w-0">
         <p className="text-sm">
-          <Link href="/viajometro" className="underline">Início</Link> › Destinos
+          <Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Destinos
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -174,14 +175,14 @@ function Catalogue() {
         {chips.length > 0 && (
           <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Filtros ativos">
             {chips.map(([label, remove]) => (
-              <li key={label} className="sobe-rapido"><Button variant="chip" onClick={remove}>{label} ✕<span className="sr-only"> (remover filtro)</span></Button></li>
+              <li key={label} className="sobe-rapido"><Button variant="chip" onClick={remove}>{label} <X className="size-3.5" aria-hidden /><span className="sr-only"> (remover filtro)</span></Button></li>
             ))}
             <li><button type="button" onClick={clear} className={`cursor-pointer text-sm underline ${focusRing}`}>Limpar tudo</button></li>
           </ul>
         )}
 
         {!first ? (
-          <div className="mt-8 rounded-[2rem] border border-[#0d2b25]/10 p-10 text-center">
+          <div className="mt-8 rounded-[2rem] border border-mata/10 p-10 text-center">
             <p className="font-titulo text-2xl font-semibold">Nenhum destino com esses filtros.</p>
             <p className="mt-2 text-sm">Tente um orçamento maior, outra época ou menos experiências ao mesmo tempo.</p>
             <Button variant="ghost" className="mt-5" onClick={clear}>Limpar filtros</Button>
@@ -189,7 +190,7 @@ function Catalogue() {
         ) : view === "mapa" ? (
           <>
             {/* ponytail: dots placed by latitude and longitude over Brazil's box; a map library if it must zoom. */}
-            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-[2rem] bg-[#173f35]/5" role="group" aria-label="Mapa ilustrativo dos destinos">
+            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-[2rem] bg-mata-viva/5" role="group" aria-label="Mapa ilustrativo dos destinos">
               {matches.map((m) => (
                 <Link
                   key={m.destination.id}
@@ -211,15 +212,15 @@ function Catalogue() {
                   Com esses filtros, {first.destination.name} vem primeiro: {headline(first)}.
                 </TucSays>
                 <Button variant="chip" onClick={() => setSummary(false)}>
-                  ✕<span className="sr-only"> Fechar resumo</span>
+                  <X className="size-4" aria-hidden /><span className="sr-only"> Fechar resumo</span>
                 </Button>
               </div>
             )}
             <article className="relative isolate mt-5 flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-[2rem] text-white sm:min-h-[34rem]">
               <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1024px) 52rem, 100vw" priority /></div>
-              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#173f35] via-[#173f35]/40 to-transparent" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-viva via-mata-viva/40 to-transparent" />
               <div className="p-6 sm:p-10">
-                <p className="text-xs font-bold tracking-[0.22em] text-[#e6b84b] uppercase">#1 em {MONTHS[prefs.month]}</p>
+                <p className="text-xs font-bold tracking-[0.22em] text-sol uppercase">#1 em {MONTHS[prefs.month]}</p>
                 <h2 className="font-titulo mt-2 text-5xl leading-none font-semibold sm:text-7xl">{first.destination.name}, {first.destination.uf}</h2>
                 <p className="mt-3 max-w-lg">Por que está em 1º: {headline(first)}</p>
                 <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
@@ -229,11 +230,11 @@ function Catalogue() {
                   <div><dt className="text-white/75">Mínimo</dt><dd className="font-titulo text-2xl font-semibold">{first.destination.minDays} dias</dd></div>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group rounded-xl bg-[#a8420f] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
-                    Ver cidade <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
+                    Ver cidade <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={`cursor-pointer rounded-xl border border-white/60 px-5 py-3 font-semibold transition-colors hover:bg-white/15 ${focusRing}`}>
-                    {compare.includes(first.destination.id) ? "✓ Comparando" : "Comparar"}<span className="sr-only"> {first.destination.name}</span>
+                    {compare.includes(first.destination.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}<span className="sr-only"> {first.destination.name}</span>
                   </button>
                 </div>
               </div>
@@ -249,14 +250,14 @@ function Catalogue() {
       </div>
 
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#0d2b25]/10 bg-white p-3 shadow-lg">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <ul className="flex flex-wrap items-center gap-2" aria-label="Destinos marcados para comparar">
               {compare.map((id) => (
-                <li key={id}><Button variant="chip" onClick={() => toggleCompare(id)}>{byId(id)!.name} ✕</Button></li>
+                <li key={id}><Button variant="chip" onClick={() => toggleCompare(id)}>{byId(id)!.name} <X className="size-3.5" aria-hidden /></Button></li>
               ))}
             </ul>
-            <Link href="/viajometro/comparar" className={`rounded-xl bg-[#173f35] px-5 py-3 font-semibold text-white ${focusRing}`}>
+            <Link href="/viajometro/comparar" className={`rounded-xl bg-mata-viva px-5 py-3 font-semibold text-white ${focusRing}`}>
               Comparar ({compare.length} de 3)
             </Link>
           </div>

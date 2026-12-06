@@ -13,8 +13,9 @@ import { Plan } from "./plan";
 import { Showcase } from "./showcase";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
+import { ChevronLeft, Heart, Square, SquareCheck } from "lucide-react";
 
-const onStage = `rounded-full border border-white/60 bg-[#0a211c]/60 px-4 py-2 text-sm font-semibold text-white ${focusRing}`;
+const onStage = `rounded-full border border-white/60 bg-mata-fundo/60 px-4 py-2 text-sm font-semibold text-white ${focusRing}`;
 
 /** H3 arrival, map and history, then H5 on the same page. */
 export function City({ id }: { id: string }) {
@@ -32,10 +33,10 @@ export function City({ id }: { id: string }) {
     <>
       <section id="mapa" aria-labelledby="mapa-titulo" className="scroll-mt-32">
         <h3 id="mapa-titulo" className="font-titulo text-2xl font-semibold">Onde fica cada coisa</h3>
-        <div className="relative mt-4 aspect-[4/3] w-full max-w-2xl rounded-3xl border border-[#0d2b25]/10 bg-white/10 ring-1 ring-white/20">
+        <div className="relative mt-4 aspect-[4/3] w-full max-w-2xl rounded-3xl border border-mata/10 bg-white/10 ring-1 ring-white/20">
           <span className="absolute top-1/2 left-1/2 text-xs">{world.town}</span>
           {world.scenes.map((s, i) => (
-            <Link key={s.id} href={`/viajometro/destino/${id}/${s.id}`} style={{ left: `${s.pin[0]}%`, top: `${s.pin[1]}%` }} className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full bg-[#e6d2a4] text-sm font-bold text-[#0d2b25] ${focusRing}`}>
+            <Link key={s.id} href={`/viajometro/destino/${id}/${s.id}`} style={{ left: `${s.pin[0]}%`, top: `${s.pin[1]}%` }} className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full bg-[#e6d2a4] text-sm font-bold text-mata ${focusRing}`}>
               {i + 1}<span className="sr-only">: {s.title}</span>
             </Link>
           ))}
@@ -58,14 +59,14 @@ export function City({ id }: { id: string }) {
 
   return (
     <article>
-      <section id="chegada" className="relative isolate flex overflow-hidden min-h-[calc(100svh-4rem)] flex-col justify-end bg-[#0a211c] px-4 pt-20 pb-10 text-white">
+      <section id="chegada" className="relative isolate flex overflow-hidden min-h-[calc(100svh-4rem)] flex-col justify-end bg-mata-fundo px-4 pt-20 pb-10 text-white">
         <Stage media={world?.arrival.media ?? { src: d.gallery[0], alt: d.name }} />
         <div className="mx-auto w-full max-w-6xl">
-          <Link href="/viajometro/destinos" className={`text-sm font-semibold underline ${focusRing}`}>‹ Destinos</Link>
+          <Link href="/viajometro/destinos" className={`text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="inline size-4" aria-hidden /> Destinos</Link>
           <p className="mt-3 text-sm font-semibold tracking-wide uppercase">{d.region} · {d.uf}</p>
           <h1 className="font-titulo text-6xl leading-[1.02] font-semibold sm:text-8xl">{d.name}</h1>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{world?.arrival.line ?? d.tagline}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-3xl bg-[#ffffff]/95 p-5 text-[#0d2b25] shadow-lg sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-3xl bg-white/95 p-5 text-mata shadow-lg sm:grid-cols-4">
             <div><dt className="text-xs">Nota do Viajômetro</dt><dd className="font-semibold">{grade(match.score)} / 10</dd></div>
             <div><dt className="text-xs">Melhor época</dt><dd className="font-semibold">{bestSeason(d)}</dd></div>
             <div><dt className="text-xs">Custo estimado</dt><dd className="font-semibold">~{brl(match.cost)}* / pessoa</dd></div>
@@ -73,16 +74,16 @@ export function City({ id }: { id: string }) {
           </dl>
           <div className="mt-4 flex flex-wrap gap-3">
             {world && (
-              <Link href={`/viajometro/destino/${id}/${world.scenes[0].id}`} className={`rounded-xl bg-[#a8420f] px-6 py-3 font-semibold text-white ${focusRing}`}>
+              <Link href={`/viajometro/destino/${id}/${world.scenes[0].id}`} className={`rounded-xl bg-urucum px-6 py-3 font-semibold text-white ${focusRing}`}>
                 Começar a visita
               </Link>
             )}
             <a href="#planejar" className={onStage}>Ir direto ao planejar</a>
             <button type="button" aria-pressed={compare.includes(id)} onClick={() => toggleCompare(id)} className={`${onStage} cursor-pointer`}>
-              {compare.includes(id) ? "☑" : "☐"} Comparar
+              {compare.includes(id) ? <SquareCheck className="size-4" aria-hidden /> : <Square className="size-4" aria-hidden />} Comparar
             </button>
             <button type="button" aria-pressed={saved.includes(id)} onClick={() => toggleSaved(id)} className={`${onStage} cursor-pointer`}>
-              {saved.includes(id) ? "♥" : "♡"} Quero ir
+              <Heart className="size-4" fill={saved.includes(id) ? "currentColor" : "none"} aria-hidden /> Quero ir
             </button>
           </div>
         </div>

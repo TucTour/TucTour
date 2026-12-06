@@ -10,12 +10,13 @@ import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
 import { Button, field, focusRing, Photo, TucSays } from "./ui";
+import { ArrowRight, Pause, Play } from "lucide-react";
 
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
 const never = () => () => {};
 
-const label = "text-xs font-bold tracking-wide text-[#173f35]/75 uppercase";
+const label = "text-xs font-bold tracking-wide text-mata-viva/75 uppercase";
 
 const STEPS = [
   ["Mês e orçamento", "Os filtros ficam sempre à vista, sem questionário."],
@@ -34,6 +35,16 @@ export function Home() {
   const [month, setMonth] = useState(prefs.month);
   const holiday = today ? nextHoliday(new Date(today)) : null;
   const trending = rank(prefs).slice(0, 4);
+  // One tile per style, each showing a different city: the best match not already on a tile.
+  const styleTiles = (() => {
+    const used = new Set<string>();
+    return Object.entries(VIBES).map(([id, name]) => {
+      const ranked = rank({ ...prefs, vibes: [id as Vibe] });
+      const pick = ranked.find((m) => !used.has(m.destination.id)) ?? ranked[0];
+      used.add(pick.destination.id);
+      return { id, name, photo: pick.destination.gallery[0] };
+    });
+  })();
 
   const see = (patch: Parameters<typeof update>[0] = {}) => {
     update(patch);
@@ -52,7 +63,7 @@ export function Home() {
 
   return (
     <>
-      <section className="relative isolate bg-[#173f35] text-white">
+      <section className="relative isolate bg-mata-viva text-white">
         {/* A fotografia: faixa curva no celular, grande arco assimétrico no desktop. */}
         <div className="absolute inset-x-0 top-0 -z-10 h-[30svh] lg:inset-y-0 lg:left-auto lg:h-full lg:w-[64%]">
           <div className="relative size-full overflow-hidden rounded-b-[3.5rem] lg:rounded-b-none lg:rounded-bl-[18rem] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]">
@@ -67,16 +78,16 @@ export function Home() {
               loop
               playsInline
             />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#173f35]/70 via-transparent to-[#173f35]/20 lg:bg-gradient-to-r lg:from-[#173f35]/60 lg:via-transparent lg:to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/70 via-transparent to-mata-viva/20 lg:bg-gradient-to-r lg:from-mata-viva/60 lg:via-transparent lg:to-transparent" />
           </div>
         </div>
         {/* Sol modernista sobre a foto, como o nascer do sol nas cataratas. */}
-        <div aria-hidden className="flutua absolute top-4 right-5 -z-10 size-12 rounded-full bg-[#e6b84b] lg:top-24 lg:right-[9%] lg:size-32" />
+        <div aria-hidden className="flutua absolute top-4 right-5 -z-10 size-12 rounded-full bg-sol lg:top-24 lg:right-[9%] lg:size-32" />
 
         <div className="mx-auto max-w-6xl px-4 pt-[calc(30svh+1.25rem)] lg:pt-32">
-          <p className="sobe text-xs font-bold tracking-[0.22em] text-[#e6b84b] uppercase">Viajômetro · ranking de {MONTHS[prefs.month]}</p>
+          <p className="sobe text-xs font-bold tracking-[0.22em] text-sol uppercase">Viajômetro · ranking de {MONTHS[prefs.month]}</p>
           <h1 className="sobe font-titulo mt-3 max-w-2xl text-4xl leading-[1.04] font-semibold text-balance sm:text-6xl lg:mt-4 lg:text-7xl" style={{ "--d": "120ms" } as CSSProperties}>
-            Descubra quanto custa <em className="font-normal text-[#e6b84b]">viver</em> uma viagem.
+            Descubra quanto custa <em className="font-normal text-sol">viver</em> uma viagem.
           </h1>
           <p className="sobe mt-3 max-w-md text-base text-white/90 lg:mt-5 lg:text-lg" style={{ "--d": "260ms" } as CSSProperties}>
             Ranking com clima, custo e época para o seu mês e o seu bolso. Sem cadastro.
@@ -88,7 +99,7 @@ export function Home() {
                 key={v}
                 type="button"
                 onClick={() => see({ vibes: [v] })}
-                className={`cursor-pointer rounded-full border border-white/50 bg-[#173f35]/40 px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-[#e6b84b] hover:bg-[#e6b84b] hover:text-[#173f35] ${focusRing}`}
+                className={`cursor-pointer rounded-full border border-white/50 bg-mata-viva/40 px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-sol hover:bg-sol hover:text-mata-viva ${focusRing}`}
               >
                 {VIBES[v]}
               </button>
@@ -139,28 +150,33 @@ export function Home() {
               </select>
             </label>
             <Button type="submit" variant="hot" className="group col-span-2 min-h-12 lg:col-span-1">
-              Ver destinos <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              Ver destinos <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </form>
-          <button type="button" onClick={toggleVideo} className={`mt-3 cursor-pointer rounded-full bg-[#173f35]/75 px-3 py-1.5 text-xs font-semibold text-white motion-reduce:hidden lg:absolute lg:-top-24 lg:right-4 ${focusRing}`}>
-            {paused ? "▶ Retomar vídeo" : "❚❚ Pausar vídeo"}
+          <button type="button" onClick={toggleVideo} className={`mt-3 cursor-pointer rounded-full bg-mata-viva/75 px-3 py-1.5 text-xs font-semibold text-white motion-reduce:hidden lg:absolute lg:-top-24 lg:right-4 ${focusRing}`}>
+            {paused ? <Play className="size-3.5" fill="currentColor" aria-hidden /> : <Pause className="size-3.5" fill="currentColor" aria-hidden />}{paused ? "Retomar vídeo" : "Pausar vídeo"}
           </button>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-20 px-4 pt-32 pb-16">
-        <section id="como-funciona" aria-labelledby="como-titulo" className="scroll-mt-28">
-          <h2 id="como-titulo" className="font-titulo text-3xl font-semibold sm:text-4xl">Como funciona</h2>
-          <ol className="mt-6 grid gap-8 sm:grid-cols-3">
+      <div className="mx-auto max-w-6xl space-y-24 px-4 pt-32 pb-24">
+        <section id="como-funciona" aria-labelledby="como-titulo" className="grid scroll-mt-28 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-urucum uppercase">A nota</p>
+            <h2 id="como-titulo" className="font-titulo mt-3 text-4xl leading-[1.05] font-semibold sm:text-5xl">
+              Uma nota, <em className="font-normal text-urucum">um motivo</em> para cada posição.
+            </h2>
+            <p className="mt-4 max-w-sm text-mata/75">A nota combina orçamento, época, clima, duração, distância, experiência e perfil.</p>
+          </div>
+          <ol className="divide-y divide-mata/12 border-y border-mata/12">
             {STEPS.map(([title, text], i) => (
-              <li key={title} className="border-t-2 border-[#173f35] pt-4">
-                <span aria-hidden className="font-titulo text-5xl font-semibold text-[#d76b45]">0{i + 1}</span>
-                <p className="mt-2 text-lg font-semibold">{title}</p>
-                <p className="mt-1">{text}</p>
+              <li key={title} className="grid grid-cols-[3.5rem_1fr] items-baseline gap-4 py-5 sm:grid-cols-[5rem_12rem_1fr]">
+                <span aria-hidden className="font-titulo text-4xl font-light text-brasa sm:text-5xl">0{i + 1}</span>
+                <p className="text-lg font-semibold">{title}</p>
+                <p className="col-start-2 text-mata/75 sm:col-start-auto">{text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-sm">A nota combina orçamento, época, clima, duração, distância, experiência e perfil.</p>
         </section>
 
         <section aria-labelledby="alta-titulo">
@@ -186,13 +202,15 @@ export function Home() {
               </Button>
             ))}
           </div>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-6 divide-y divide-mata/12 border-y border-mata/12">
             {rank({ ...prefs, month, vibes: [] }).slice(0, 3).map((m) => (
-              <li key={m.destination.id} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
-                <p className="font-semibold">{m.destination.name}, {m.destination.uf}</p>
-                <p className="text-sm">{m.destination.tagline}</p>
-                <Link href={`/viajometro/destino/${m.destination.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
-                  Ver destino
+              <li key={m.destination.id}>
+                <Link href={`/viajometro/destino/${m.destination.id}`} className={`group grid items-center gap-x-6 gap-y-1 py-5 sm:grid-cols-[16rem_1fr_auto] ${focusRing}`}>
+                  <span className="font-titulo text-2xl font-semibold">{m.destination.name}, {m.destination.uf}</span>
+                  <span className="text-mata/75">{m.destination.tagline}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-urucum">
+                    Ver destino <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -202,11 +220,11 @@ export function Home() {
         <section aria-labelledby="estilos-titulo">
           <h2 id="estilos-titulo" className="font-titulo text-3xl font-semibold sm:text-4xl">Explore por estilo</h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {Object.entries(VIBES).map(([id, name], i) => (
+            {styleTiles.map(({ id, name, photo }) => (
               <li key={id}>
                 <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] ${focusRing}`}>
-                  <Photo src={rank({ ...prefs, vibes: [id as Vibe] })[0].destination.gallery[i % 2]} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="16rem" />
-                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#173f35]/90 via-transparent to-transparent" />
+                  <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="16rem" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
                   <span className="font-titulo absolute inset-x-0 bottom-0 p-4 text-xl font-semibold text-white">{name}</span>
                 </button>
               </li>
@@ -214,11 +232,15 @@ export function Home() {
           </ul>
         </section>
 
-        <section className="rounded-3xl border border-[#0d2b25]/10 bg-white p-6">
-          <TucSays>Não sabe por onde começar? Eu ajudo a montar uma lista. É opcional: tudo aqui funciona sem mim.</TucSays>
-          <Button className="mt-4" onClick={() => setTucOpen(true)}>Conversar com o Tuc</Button>
-        </section>
       </div>
+
+      <section className="relative isolate overflow-hidden bg-mata-viva text-white">
+        <div aria-hidden className="flutua absolute -top-16 -right-16 -z-10 size-64 rounded-full bg-sol/90 sm:size-80" />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-14">
+          <TucSays tone="dark">Não sabe por onde começar? Eu ajudo a montar uma lista. É opcional: tudo aqui funciona sem mim.</TucSays>
+          <Button variant="hot" onClick={() => setTucOpen(true)}>Conversar com o Tuc</Button>
+        </div>
+      </section>
     </>
   );
 }
