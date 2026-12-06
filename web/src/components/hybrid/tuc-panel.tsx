@@ -44,7 +44,7 @@ export function TucPanel() {
     <aside
       role="dialog"
       aria-label="Conversa com o Tuc"
-      className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-[#0d2b25]/15 bg-[#f7f1e5] text-[#0d2b25] shadow-2xl"
+      className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-[#0d2b25]/15 bg-[#ffffff] text-[#0d2b25] shadow-2xl"
     >
       <header className="flex items-center gap-3 border-b border-[#0d2b25]/10 p-4">
         <Image src="/viajometro/tuc-pose-look.png" alt="" width={44} height={40} />
@@ -60,7 +60,7 @@ export function TucPanel() {
       </header>
       <ol className="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
         {talk.messages.map((m, i) => (
-          <li key={i} className={m.from === "you" ? "ml-8 rounded-2xl bg-[#0d2b25] p-3 text-white" : "mr-8 rounded-2xl bg-white p-3"}>
+          <li key={i} className={m.from === "you" ? "ml-8 rounded-2xl bg-[#0d2b25] p-3 text-white" : "mr-8 rounded-2xl border border-[#0d2b25]/10 bg-white p-3"}>
             <p>{m.text}</p>
             {m.block && <div className="mt-2 space-y-1">{card(m.block)}</div>}
           </li>

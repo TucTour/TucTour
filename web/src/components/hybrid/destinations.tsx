@@ -136,7 +136,7 @@ export function Destinations() {
         )}
 
         {!first ? (
-          <div className="mt-6 rounded-2xl bg-white p-8 text-center">
+          <div className="mt-6 rounded-2xl border border-[#0d2b25]/10 bg-white p-8 text-center">
             <p>Nenhum destino com esses filtros.</p>
             <Button variant="ghost" className="mt-4" onClick={clear}>Limpar filtros</Button>
           </div>
@@ -160,7 +160,7 @@ export function Destinations() {
         ) : (
           <>
             {summary && (
-              <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl bg-white p-4">
+              <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
                 <TucSays>
                   Com esses filtros, {first.destination.name} vem primeiro: {headline(first)}.
                 </TucSays>
@@ -169,7 +169,7 @@ export function Destinations() {
                 </Button>
               </div>
             )}
-            <article className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm sm:grid sm:grid-cols-2">
+            <article className="mt-5 overflow-hidden rounded-3xl border border-[#0d2b25]/10 bg-white shadow-sm sm:grid sm:grid-cols-2">
               <Photo src={first.destination.gallery[0]} alt={first.destination.name} className="aspect-[4/3] sm:aspect-auto sm:min-h-full" sizes="(min-width: 640px) 28rem, 100vw" priority />
               <div className="p-5">
                 <p className="text-sm font-semibold tracking-wide text-[#a8420f] uppercase">#1 em {MONTHS[prefs.month]}</p>

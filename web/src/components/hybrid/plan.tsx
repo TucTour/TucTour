@@ -84,7 +84,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             ))}
           </ul>
         ) : (
-          <p className="mt-3 rounded-2xl bg-white p-4 text-[#0d2b25]">Ainda não temos atrações cadastradas para {d.name}.</p>
+          <p className="mt-3 rounded-2xl border border-[#0d2b25]/10 bg-white p-4 text-[#0d2b25]">Ainda não temos atrações cadastradas para {d.name}.</p>
         )}
       </div>
 
@@ -157,13 +157,13 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             ["Custo médio", `~${brl(match.cost)}*`],
             ["Duração mínima", `${d.minDays} dias`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-white p-4">
+            <div key={label} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
               <dt className="text-sm">{label}</dt>
               <dd className="font-titulo text-xl font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-4 rounded-2xl bg-white p-4" aria-live="polite">
+        <div className="mt-4 rounded-2xl border border-[#0d2b25]/10 bg-white p-4" aria-live="polite">
           {here ? (
             <>
               <p className="font-semibold">✓ {d.name} é o destino da sua viagem</p>
@@ -191,7 +191,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         </p>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {productsFor(d, prefs.month).map((p) => (
-            <li key={p.term} className="rounded-2xl bg-white p-4">
+            <li key={p.term} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
               <p className="font-semibold first-letter:uppercase">{p.term}</p>
               <p className="text-sm">{p.why}</p>
               <a
@@ -220,7 +220,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         <h3 className="font-titulo text-xl font-semibold">Também combinam</h3>
         <ul className="mt-3 grid gap-4 sm:grid-cols-3">
           {similar(d, prefs).map((m) => (
-            <li key={m.destination.id} className="overflow-hidden rounded-2xl bg-white">
+            <li key={m.destination.id} className="overflow-hidden rounded-2xl border border-[#0d2b25]/10 bg-white">
               <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3]" sizes="20rem" />
               <div className="p-3">
                 <p className="font-semibold">{m.destination.name}, {m.destination.uf}</p>

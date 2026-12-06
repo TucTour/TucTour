@@ -31,7 +31,7 @@ export function City({ id }: { id: string }) {
     <>
       <section id="mapa" aria-labelledby="mapa-titulo" className="scroll-mt-32">
         <h3 id="mapa-titulo" className="font-titulo text-2xl font-semibold">Onde fica cada coisa</h3>
-        <div className="relative mt-4 aspect-[4/3] w-full max-w-2xl rounded-3xl bg-white/10 ring-1 ring-white/20">
+        <div className="relative mt-4 aspect-[4/3] w-full max-w-2xl rounded-3xl border border-[#0d2b25]/10 bg-white/10 ring-1 ring-white/20">
           <span className="absolute top-1/2 left-1/2 text-xs">{world.town}</span>
           {world.scenes.map((s, i) => (
             <Link key={s.id} href={`/viajometro/destino/${id}/${s.id}`} style={{ left: `${s.pin[0]}%`, top: `${s.pin[1]}%` }} className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full bg-[#e6d2a4] text-sm font-bold text-[#0d2b25] ${focusRing}`}>
@@ -64,7 +64,7 @@ export function City({ id }: { id: string }) {
           <p className="mt-3 text-sm font-semibold tracking-wide uppercase">{d.region} · {d.uf}</p>
           <h1 className="font-titulo text-6xl leading-[1.02] font-semibold sm:text-8xl">{d.name}</h1>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{world?.arrival.line ?? d.tagline}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-3xl bg-[#f7f1e5]/95 p-5 text-[#0d2b25] shadow-lg sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-3xl bg-[#ffffff]/95 p-5 text-[#0d2b25] shadow-lg sm:grid-cols-4">
             <div><dt className="text-xs">Nota do Viajômetro</dt><dd className="font-semibold">{grade(match.score)} / 10</dd></div>
             <div><dt className="text-xs">Melhor época</dt><dd className="font-semibold">{bestSeason(d)}</dd></div>
             <div><dt className="text-xs">Custo estimado</dt><dd className="font-semibold">~{brl(match.cost)}* / pessoa</dd></div>

@@ -11,7 +11,7 @@ export function DestinationCard({ match, position }: { match: Match; position: n
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#0d2b25]/10 bg-white shadow-sm">
       <div className="relative">
         <Photo src={d.gallery[0]} alt="" className="aspect-[4/3]" sizes="(min-width: 640px) 20rem, 100vw" />
         <span className="absolute top-2 left-2 rounded-full bg-white px-2 py-0.5 text-sm font-bold">#{position}</span>

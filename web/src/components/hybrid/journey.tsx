@@ -35,7 +35,7 @@ export function useActiveStage(): StageId | null {
 export function JourneyNav({ active }: { active: StageId | null }) {
   const at = STAGES.findIndex((s) => s.id === active);
   return (
-    <nav aria-label="Etapas da viagem" className="sticky top-[var(--shell-h,4rem)] z-20 border-b border-[#0d2b25]/10 bg-[#f7f1e5]/95 backdrop-blur">
+    <nav aria-label="Etapas da viagem" className="sticky top-[var(--shell-h,4rem)] z-20 border-b border-[#0d2b25]/10 bg-[#ffffff]/95 backdrop-blur">
       <ol className="mx-auto grid max-w-6xl grid-cols-3 gap-2 px-4 sm:gap-4">
         {STAGES.map((s, i) => (
           <li key={s.id}>
@@ -54,9 +54,9 @@ export function JourneyNav({ active }: { active: StageId | null }) {
 }
 
 const TONES = {
-  areia: { band: "bg-[#f7f1e5] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
+  areia: { band: "bg-[#ffffff] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
   mata: { band: "bg-[#0a211c] text-white", kicker: "text-[#e6d2a4]", lede: "text-white/85" },
-  argila: { band: "bg-[#f1e2cc] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
+  argila: { band: "bg-[#ffffff] text-[#0d2b25]", kicker: "text-[#a8420f]", lede: "text-[#0d2b25]/80" },
 } as const;
 
 /** One full-width band per step, with a big number that fills in when it is the step in view. */

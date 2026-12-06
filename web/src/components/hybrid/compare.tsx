@@ -98,7 +98,7 @@ export function Compare() {
               </tbody>
             </table>
           </div>
-          <div className="mt-6 rounded-2xl bg-white p-4">
+          <div className="mt-6 rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
             <TucSays>
               Para {MONTHS[prefs.month]}, {winner.destination.name} tem a maior nota.
               {cheapest !== winner && ` Se o foco for gastar menos, ${cheapest.destination.name} sai ~${brl(winner.cost - cheapest.cost)} mais em conta.`}

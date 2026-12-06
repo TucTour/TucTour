@@ -68,7 +68,7 @@ export function Home() {
           <p className="mt-3 max-w-xl text-white/85">Ranking com clima, custo e época. Sem cadastro.</p>
 
           <form
-            className="mt-8 grid gap-3 rounded-2xl bg-white p-4 text-[#0d2b25] sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:items-end"
+            className="mt-8 grid gap-3 rounded-2xl border border-[#0d2b25]/10 bg-white p-4 text-[#0d2b25] sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:items-end"
             onSubmit={(e) => {
               e.preventDefault();
               see();
@@ -134,7 +134,7 @@ export function Home() {
           <h2 id="como-titulo" className="font-titulo text-2xl font-semibold">Como funciona</h2>
           <ol className="mt-4 grid gap-4 sm:grid-cols-3">
             {STEPS.map(([title, text], i) => (
-              <li key={title} className="rounded-2xl bg-white p-4">
+              <li key={title} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
                 <p className="font-semibold">{i + 1}. {title}</p>
                 <p className="text-sm">{text}</p>
               </li>
@@ -168,7 +168,7 @@ export function Home() {
           </div>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {rank({ ...prefs, month, vibes: [] }).slice(0, 3).map((m) => (
-              <li key={m.destination.id} className="rounded-2xl bg-white p-4">
+              <li key={m.destination.id} className="rounded-2xl border border-[#0d2b25]/10 bg-white p-4">
                 <p className="font-semibold">{m.destination.name}, {m.destination.uf}</p>
                 <p className="text-sm">{m.destination.tagline}</p>
                 <Link href={`/viajometro/destino/${m.destination.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
@@ -193,7 +193,7 @@ export function Home() {
           </ul>
         </section>
 
-        <section className="rounded-3xl bg-white p-6">
+        <section className="rounded-3xl border border-[#0d2b25]/10 bg-white p-6">
           <TucSays>Não sabe por onde começar? Eu ajudo a montar uma lista. É opcional: tudo aqui funciona sem mim.</TucSays>
           <Button className="mt-4" onClick={() => setTucOpen(true)}>Conversar com o Tuc</Button>
         </section>

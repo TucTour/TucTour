@@ -53,8 +53,8 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div className="min-h-screen bg-[#f7f1e5] text-[#0d2b25]">
-      <header ref={header} className="sticky top-0 z-30 border-b border-[#0d2b25]/10 bg-[#f7f1e5]/95 backdrop-blur">
+    <div className="min-h-screen bg-[#ffffff] text-[#0d2b25]">
+      <header ref={header} className="sticky top-0 z-30 border-b border-[#0d2b25]/10 bg-[#ffffff]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <Link href="/viajometro" className={`flex items-center gap-2 ${focusRing}`}>
             <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
