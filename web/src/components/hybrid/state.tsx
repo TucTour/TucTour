@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import { askAbout, initialTalk, say, type Talk } from "@/lib/immersive/conversation";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
+import type { Mode } from "@/lib/tuc/trip";
 import type { Scene } from "@/data/immersive/worlds";
 
 export const MAX_COMPARE = 3;
@@ -15,6 +16,15 @@ interface Trip {
   toggleCompare: (id: string) => void;
   saved: string[];
   toggleSaved: (id: string) => void;
+  /** The destination the trip is being built for. Attractions, transport and products follow it. */
+  chosen: string | null;
+  choose: (id: string | null) => void;
+  picks: Record<string, string[]>;
+  togglePick: (destinationId: string, name: string) => void;
+  mode: Mode;
+  setMode: (mode: Mode) => void;
+  people: number;
+  setPeople: (people: number) => void;
   talk: Talk;
   tucOpen: boolean;
   setTucOpen: (open: boolean) => void;
@@ -29,6 +39,10 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
   const [compare, setCompare] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [picks, setPicks] = useState<Record<string, string[]>>({});
+  const [mode, setMode] = useState<Mode>("aviao");
+  const [people, setPeople] = useState(2);
   const [talk, setTalk] = useState<Talk>(initialTalk);
   const [tucOpen, setTucOpen] = useState(false);
 
@@ -39,6 +53,15 @@ export function TripProvider({ children }: { children: ReactNode }) {
     if (!saved.includes(id)) track("quero_ir", { destino: id });
     setSaved((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
   };
+  const choose = (id: string | null) => setChosen(id);
+  // Marking an attraction is choosing its destination: the summary never shows picks of another one.
+  const togglePick = (destinationId: string, name: string) => {
+    choose(destinationId);
+    setPicks((all) => {
+      const list = all[destinationId] ?? [];
+      return { ...all, [destinationId]: list.includes(name) ? list.filter((n) => n !== name) : [...list, name] };
+    });
+  };
   // The panel knows the filters on screen: the conversation starts from them.
   const ask = (text: string) => setTalk((t) => say({ ...t, prefs: { ...t.prefs, ...prefs } }, text));
   const askScene = (id: string, scene: Scene) => {
@@ -47,7 +70,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Context value={{ prefs, update, compare, toggleCompare, saved, toggleSaved, talk, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );

@@ -90,15 +90,22 @@ export function buildTermsSections(cfg: LegalConfig): LegalSection[] {
       ],
     },
     {
-      heading: "3. Uso adequado e propriedade intelectual",
+      heading: "3. Links de lojas e de pesquisa",
+      paragraphs: [
+        "O site abre buscas no Mercado Livre e no Google (voos, ônibus, rotas e mapas). Você sai da TucTour e passa a seguir as regras desses sites.",
+        "Quando houver identificador de afiliado configurado, a TucTour pode receber uma comissão por compras feitas a partir dos links do Mercado Livre, sem custo extra para você. As sugestões não alteram a nota nem a ordem dos destinos.",
+      ],
+    },
+    {
+      heading: "4. Uso adequado e propriedade intelectual",
       paragraphs: ["O conteúdo editorial, a metodologia das notas, o código e o layout pertencem à TucTour. Fotos e dados de terceiros seguem as próprias licenças, creditadas no site."],
     },
     {
-      heading: "4. Limitação de responsabilidade",
+      heading: "5. Limitação de responsabilidade",
       paragraphs: ["A TucTour não se responsabiliza por mudanças de clima, de preço, fechamento de atrativos ou falhas de serviços de terceiros."],
     },
     {
-      heading: "5. Contato e legislação aplicável",
+      heading: "6. Contato e legislação aplicável",
       paragraphs: [
         cfg.contactEmail ? `Dúvidas sobre estes termos: ${cfg.contactEmail}.` : "Em caso de dúvidas, use o canal de atendimento do site.",
         `Estes termos são regidos pelas leis do Brasil. Última atualização: ${cfg.lastUpdated}.`,

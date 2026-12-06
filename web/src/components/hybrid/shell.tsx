@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import credits from "@/data/tuc/credits.json";
+import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { Button, focusRing } from "./ui";
@@ -39,7 +40,7 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { saved, tucOpen, setTucOpen } = useTrip();
+  const { saved, tucOpen, setTucOpen, chosen } = useTrip();
   return (
     <div className="min-h-screen bg-[#fcf9f2] text-[#011e69]">
       <header className="sticky top-0 z-30 border-b border-[#011e69]/10 bg-[#fcf9f2]/95 backdrop-blur">
@@ -53,6 +54,11 @@ export function Shell({ children }: { children: ReactNode }) {
             <Nav />
           </Suspense>
           <div className="ml-auto flex items-center gap-3">
+            {chosen && (
+              <Link href={`/viajometro/destino/${chosen}#planejar`} className={`hidden text-sm font-semibold underline sm:block ${focusRing}`}>
+                Viagem: {byId(chosen)?.name}
+              </Link>
+            )}
             <Button variant="chip" pressed={tucOpen} onClick={() => setTucOpen(!tucOpen)}>
               Perguntar ao Tuc
             </Button>
