@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MONTHS, ORIGINS, type Destination, type OriginId, type Vibe } from "@/data/tuc/destinations";
+import { byId, MONTHS, ORIGINS, type Destination, type OriginId, type Vibe } from "@/data/tuc/destinations";
 import { worldById } from "@/data/immersive/worlds";
 import { brl, distanceKm, evaluate } from "@/lib/tuc/engine";
+import { track } from "@/lib/tuc/track";
+import { hasAffiliateId, mapsUrl, mercadoLivreUrl, MODES, productsFor, routeUrl, transportEstimate, type Mode } from "@/lib/tuc/trip";
 import { bestSeason, COMFORT, costOf, similar, weather, type Comfort } from "@/lib/tuc/facts";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
@@ -14,16 +16,22 @@ const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médi
 
 /** H5: the practical end of the city page. */
 export function Plan({ destination: d }: { destination: Destination }) {
-  const { prefs, update, saved, toggleSaved, compare, toggleCompare } = useTrip();
+  const { prefs, update, saved, toggleSaved, compare, toggleCompare, chosen, choose, picks, togglePick, mode, setMode, people, setPeople } = useTrip();
   const [comfort, setComfort] = useState<Comfort>("medio");
-  const [people, setPeople] = useState(2);
   const world = worldById(d.id);
   const match = evaluate(d, prefs);
-  const cost = costOf(d, prefs, comfort, people);
+  const stay = costOf(d, prefs, comfort, people).stay;
+  const transport = transportEstimate(d, prefs.origin, mode, people) * people;
+  const total = transport + stay;
+  const here = chosen === d.id;
+  const marked = picks[d.id] ?? [];
+  const attractions = world
+    ? world.scenes.map((s) => ({ name: s.title, detail: [s.duration, s.price, s.when].filter(Boolean).join(" · "), scene: s.id }))
+    : d.attractions.map((a) => ({ name: a.name, detail: a.text, scene: "" }));
   const mainVibes = (Object.keys(d.vibes) as Vibe[]).filter((v) => d.vibes[v] === 3);
   const rows: [string, number][] = [
-    ["Transporte (ida e volta)", cost.transport],
-    [`Hospedagem e dia a dia (${prefs.days} dias)`, cost.stay],
+    [`Transporte de ${MODES[mode].toLowerCase()} (ida e volta)`, transport],
+    [`Hospedagem e dia a dia (${prefs.days} dias)`, stay],
   ];
 
   return (
@@ -44,6 +52,24 @@ export function Plan({ destination: d }: { destination: Destination }) {
             </div>
           ))}
         </dl>
+        <div className="mt-4 rounded-2xl bg-white p-4" aria-live="polite">
+          {here ? (
+            <>
+              <p className="font-semibold">✓ {d.name} é o destino da sua viagem</p>
+              <dl className="mt-2 space-y-1 text-sm">
+                <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
+                <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
+                <div><dt className="inline font-semibold">Estimativa: </dt><dd className="inline">~{brl(total)}* no total</dd></div>
+              </dl>
+              <Link href="/viajometro/destinos" className={`mt-3 inline-block text-sm font-semibold underline ${focusRing}`}>Trocar destino</Link>
+            </>
+          ) : (
+            <>
+              <p>{chosen ? `Sua viagem é para ${byId(chosen)?.name}.` : "Você ainda não escolheu o destino da viagem."}</p>
+              <Button variant="hot" className="mt-2" onClick={() => choose(d.id)}>{chosen ? `Trocar para ${d.name}` : `Escolher ${d.name}`}</Button>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -75,26 +101,12 @@ export function Plan({ destination: d }: { destination: Destination }) {
               <Button key={level} variant="chip" pressed={comfort === level} onClick={() => setComfort(level)}>{LEVELS[level]}</Button>
             ))}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-            <label>
-              Saindo de
-              <select value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className={field}>
-                {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
-              </select>
-            </label>
-            <label>
-              Pessoas
-              <select value={people} onChange={(e) => setPeople(Number(e.target.value))} className={field}>
-                {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-            </label>
-          </div>
           <dl className="mt-3 space-y-1 text-sm">
             {rows.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
             ))}
             <div className="flex justify-between gap-3 border-t border-[#011e69]/20 pt-1 font-semibold">
-              <dt>Total para {people}</dt><dd>~{brl(cost.total)}*</dd>
+              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd>~{brl(total)}*</dd>
             </div>
           </dl>
         </div>
@@ -102,31 +114,91 @@ export function Plan({ destination: d }: { destination: Destination }) {
 
       <div>
         <h3 className="font-titulo text-xl font-semibold">O que fazer</h3>
-        <ul className="mt-3 divide-y divide-[#011e69]/10">
-          {world
-            ? world.scenes.map((s) => (
-                <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                  <div>
-                    <p className="font-semibold">{s.title}</p>
-                    <p className="text-sm">{[s.duration, s.price, s.when].filter(Boolean).join(" · ")}</p>
-                  </div>
-                  <Link href={`/viajometro/destino/${d.id}/${s.id}`} className={`font-semibold underline ${focusRing}`}>
-                    Ver cena<span className="sr-only"> {s.title}</span>
+        <p className="text-sm">Marque o que quer fazer. Exemplos ilustrativos, escritos à mão, sem fonte oficial.</p>
+        {attractions.length ? (
+          <ul className="mt-3 divide-y divide-[#011e69]/10">
+            {attractions.map((a) => (
+              <li key={a.name} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+                  <input type="checkbox" checked={marked.includes(a.name)} onChange={() => togglePick(d.id, a.name)} className="mt-1 size-5 shrink-0" />
+                  <span>
+                    <span className="block font-semibold">{a.name}</span>
+                    <span className="block text-sm">{a.detail}</span>
+                  </span>
+                </label>
+                {a.scene && (
+                  <Link href={`/viajometro/destino/${d.id}/${a.scene}`} className={`font-semibold underline ${focusRing}`}>
+                    Ver cena<span className="sr-only"> {a.name}</span>
                   </Link>
-                </li>
-              ))
-            : d.attractions.map((a) => (
-                <li key={a.name} className="py-3"><p className="font-semibold">{a.name}</p><p className="text-sm">{a.text}</p></li>
-              ))}
-        </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-2xl bg-white p-4">Ainda não temos atrações cadastradas para {d.name}.</p>
+        )}
       </div>
 
       <div>
         <h3 className="font-titulo text-xl font-semibold">Como chegar</h3>
-        <p>
-          {distanceKm(d, prefs.origin).toLocaleString("pt-BR")} km em linha reta de {ORIGINS[prefs.origin].name}; transporte
-          estimado em ~{brl(cost.transport / people)}* por pessoa, ida e volta.
+        <div className="mt-3 grid max-w-xl grid-cols-2 gap-3 text-sm">
+          <label>
+            Saindo de
+            <select value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className={field}>
+              {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
+            </select>
+          </label>
+          <label>
+            Pessoas
+            <select value={people} onChange={(e) => setPeople(Number(e.target.value))} className={field}>
+              {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Forma de chegar">
+          {(Object.keys(MODES) as Mode[]).map((m) => (
+            <Button key={m} variant="chip" pressed={mode === m} onClick={() => setMode(m)}>
+              {MODES[m]} · ~{brl(transportEstimate(d, prefs.origin, m, people))}*
+            </Button>
+          ))}
+        </div>
+        <p className="mt-2 text-sm">
+          {distanceKm(d, prefs.origin).toLocaleString("pt-BR")} km em linha reta de {ORIGINS[prefs.origin].name}. Valores por pessoa, ida e volta, estimados
+          pela distância: não são tarifa nem disponibilidade.
         </p>
+        <p className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href={routeUrl(d, prefs.origin, mode)} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>
+            Pesquisar {MODES[mode].toLowerCase()} até {d.name}<span className="sr-only"> (abre em nova aba)</span>
+          </a>
+          <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>
+            Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span>
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <h3 className="font-titulo text-xl font-semibold">Para levar</h3>
+        <p className="text-sm">
+          Sugestões pelo clima de {MONTHS[prefs.month]} e pelo estilo do destino. Cada uma abre a busca no Mercado Livre
+          {hasAffiliateId ? "; podemos receber uma comissão, sem custo extra para você" : ""}. Não mudam a nota nem a ordem.
+        </p>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {productsFor(d, prefs.month).map((p) => (
+            <li key={p.term} className="rounded-2xl bg-white p-4">
+              <p className="font-semibold first-letter:uppercase">{p.term}</p>
+              <p className="text-sm">{p.why}</p>
+              <a
+                href={mercadoLivreUrl(p.term)}
+                target="_blank"
+                rel={hasAffiliateId ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                onClick={() => track("clique_afiliado", { destino: d.id })}
+                className={`mt-1 inline-block text-sm font-semibold underline ${focusRing}`}
+              >
+                Buscar no Mercado Livre<span className="sr-only">: {p.term} (abre em nova aba)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
