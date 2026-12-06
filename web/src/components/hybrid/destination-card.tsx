@@ -37,7 +37,7 @@ export function DestinationCard({ match, position }: { match: Match; position: n
         <p className="text-sm">
           ~{brl(match.cost)}* · {prefs.days} dias
         </p>
-        <p className="text-sm text-[#011e69]/75">Tuc: {headline(match)}</p>
+        <p className="text-sm text-[#0d2b25]/75">Tuc: {headline(match)}</p>
         <details className="text-sm">
           <summary className="cursor-pointer font-semibold">Por que nº {position}</summary>
           <ul className="mt-1 space-y-1">

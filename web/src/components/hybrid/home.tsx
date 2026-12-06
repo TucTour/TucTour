@@ -48,7 +48,7 @@ export function Home() {
 
   return (
     <>
-      <section className="relative isolate bg-[#011038] text-white">
+      <section className="relative isolate bg-[#0a211c] text-white">
         <video
           ref={video}
           className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
@@ -59,7 +59,7 @@ export function Home() {
           loop
           playsInline
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#011038]/95 to-[#011038]/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a211c]/95 to-[#0a211c]/40" />
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
           <p className="text-sm font-semibold tracking-wide uppercase">Viajômetro · ranking de {MONTHS[prefs.month]}</p>
           <h1 className="font-titulo mt-3 max-w-3xl text-3xl font-semibold text-balance sm:text-5xl">
@@ -68,7 +68,7 @@ export function Home() {
           <p className="mt-3 max-w-xl text-white/85">Ranking com clima, custo e época. Sem cadastro.</p>
 
           <form
-            className="mt-8 grid gap-3 rounded-2xl bg-white p-4 text-[#011e69] sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:items-end"
+            className="mt-8 grid gap-3 rounded-2xl bg-white p-4 text-[#0d2b25] sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:items-end"
             onSubmit={(e) => {
               e.preventDefault();
               see();
@@ -186,7 +186,7 @@ export function Home() {
               <li key={id}>
                 <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`relative w-full cursor-pointer overflow-hidden rounded-2xl ${focusRing}`}>
                   <Photo src={rank({ ...prefs, vibes: [id as Vibe] })[0].destination.gallery[i % 2]} alt="" className="aspect-[4/3]" sizes="16rem" />
-                  <span className="absolute inset-x-0 bottom-0 bg-[#011038]/75 p-2 text-sm font-semibold text-white">{name}</span>
+                  <span className="absolute inset-x-0 bottom-0 bg-[#0a211c]/75 p-2 text-sm font-semibold text-white">{name}</span>
                 </button>
               </li>
             ))}

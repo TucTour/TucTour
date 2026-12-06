@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 
-export const focusRing = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f97316]";
+export const focusRing = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#e0602b]";
 
 export function Button({
   children,
@@ -24,12 +24,12 @@ export function Button({
   disabled?: boolean;
 }) {
   const styles = {
-    primary: "rounded-xl bg-[#011e69] px-5 py-3 text-white hover:bg-[#0137a1]",
-    hot: "rounded-xl bg-[#b84209] px-6 py-3 text-white hover:bg-[#011e69]",
-    ghost: "rounded-xl border border-[#011e69]/25 px-5 py-3 text-[#011e69] hover:border-[#011e69]",
+    primary: "rounded-xl bg-[#0d2b25] px-5 py-3 text-white hover:bg-[#1b6b52]",
+    hot: "rounded-xl bg-[#a8420f] px-6 py-3 text-white hover:bg-[#0d2b25]",
+    ghost: "rounded-xl border border-[#0d2b25]/25 px-5 py-3 text-[#0d2b25] hover:border-[#0d2b25]",
     chip: pressed
-      ? "rounded-full border border-[#011e69] bg-[#011e69] px-4 py-2 text-sm text-white"
-      : "rounded-full border border-[#011e69]/25 bg-white px-4 py-2 text-sm text-[#011e69] hover:border-[#011e69]",
+      ? "rounded-full border border-[#0d2b25] bg-[#0d2b25] px-4 py-2 text-sm text-white"
+      : "rounded-full border border-[#0d2b25]/25 bg-white px-4 py-2 text-sm text-[#0d2b25] hover:border-[#0d2b25]",
   }[variant];
   return (
     <button
@@ -58,7 +58,7 @@ export function Photo({
   priority?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-[#011e69]/10 ${className}`}>
+    <div className={`relative overflow-hidden bg-[#0d2b25]/10 ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" />
     </div>
   );
@@ -70,7 +70,7 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
     <div className="flex items-start gap-4">
       <Image src="/viajometro/tuc-pose-look.png" alt="Tuc, o tucano concierge" width={64} height={58} className="shrink-0" />
       <p
-        className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-[#011e69]"}`}
+        className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-[#0d2b25]"}`}
         aria-live="polite"
       >
         {children}
@@ -80,9 +80,9 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
 }
 
 export function Meter({ value, label }: { value: number; label: string }) {
-  const color = value >= 75 ? "#047857" : value >= 50 ? "#f59e0b" : "#b84209";
+  const color = value >= 75 ? "#047857" : value >= 50 ? "#f59e0b" : "#a8420f";
   return (
-    <div role="meter" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-[#011e69]/10">
+    <div role="meter" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-[#0d2b25]/10">
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, background: color }} />
     </div>
   );
@@ -92,12 +92,12 @@ export function Dial({ value }: { value: number }) {
   return (
     <div
       className="grid size-24 shrink-0 place-items-center rounded-full"
-      style={{ background: `conic-gradient(#f97316 ${value * 3.6}deg, #011e691a 0)` }}
+      style={{ background: `conic-gradient(#e0602b ${value * 3.6}deg, #0d2b251a 0)` }}
       aria-label={`Combina ${value}% com você`}
       role="img"
     >
       <div className="grid size-19 place-items-center rounded-full bg-white text-center">
-        <span className="font-titulo text-2xl font-semibold text-[#011e69] tabular-nums">{value}%</span>
+        <span className="font-titulo text-2xl font-semibold text-[#0d2b25] tabular-nums">{value}%</span>
       </div>
     </div>
   );
@@ -106,4 +106,4 @@ export function Dial({ value }: { value: number }) {
 /** The Viajômetro score as the screens show it: 0 to 10, one decimal. */
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-export const field = `mt-1 block w-full rounded-lg border border-[#011e69]/20 bg-white px-3 py-2 text-[#011e69] ${focusRing}`;
+export const field = `mt-1 block w-full rounded-lg border border-[#0d2b25]/20 bg-white px-3 py-2 text-[#0d2b25] ${focusRing}`;

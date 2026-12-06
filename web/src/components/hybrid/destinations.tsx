@@ -44,7 +44,7 @@ export function Destinations() {
     <section className="mx-auto max-w-6xl gap-8 px-4 py-8 pb-28 lg:grid lg:grid-cols-[15rem_1fr]">
       <div className="mb-6 lg:mb-0">
         {/* On a phone the results come first; the filters open on demand. */}
-        <button type="button" aria-expanded={filtering} aria-controls="filtros" onClick={() => setFiltering(!filtering)} className={`w-full cursor-pointer rounded-xl border border-[#011e69]/25 bg-white py-3 font-semibold lg:hidden ${focusRing}`}>
+        <button type="button" aria-expanded={filtering} aria-controls="filtros" onClick={() => setFiltering(!filtering)} className={`w-full cursor-pointer rounded-xl border border-[#0d2b25]/25 bg-white py-3 font-semibold lg:hidden ${focusRing}`}>
           {filtering ? "Fechar filtros" : "Filtros"}
         </button>
         <div id="filtros" className={`mt-3 space-y-4 text-sm lg:block ${filtering ? "" : "hidden"}`}>
@@ -56,7 +56,7 @@ export function Destinations() {
           </label>
           <label className="block">
             Orçamento por pessoa: <strong>{brl(prefs.budget)}</strong>
-            <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-[#b84209]" />
+            <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-[#a8420f]" />
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} />
@@ -77,7 +77,7 @@ export function Destinations() {
           </fieldset>
           <label className="block">
             Duração: <strong>{prefs.days} dias</strong>
-            <input type="range" min={2} max={10} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-[#b84209]" />
+            <input type="range" min={2} max={10} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-[#a8420f]" />
           </label>
           <label className="block">
             Região
@@ -143,7 +143,7 @@ export function Destinations() {
         ) : view === "mapa" ? (
           <>
             {/* ponytail: dots placed by latitude and longitude over Brazil's box; a map library if it must zoom. */}
-            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-3xl bg-[#011e69]/5" role="group" aria-label="Mapa ilustrativo dos destinos">
+            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-3xl bg-[#0d2b25]/5" role="group" aria-label="Mapa ilustrativo dos destinos">
               {matches.map((m) => (
                 <Link
                   key={m.destination.id}
@@ -172,7 +172,7 @@ export function Destinations() {
             <article className="mt-5 overflow-hidden rounded-3xl bg-white shadow-sm sm:grid sm:grid-cols-2">
               <Photo src={first.destination.gallery[0]} alt={first.destination.name} className="aspect-[4/3] sm:aspect-auto sm:min-h-full" sizes="(min-width: 640px) 28rem, 100vw" priority />
               <div className="p-5">
-                <p className="text-sm font-semibold tracking-wide text-[#b84209] uppercase">#1 em {MONTHS[prefs.month]}</p>
+                <p className="text-sm font-semibold tracking-wide text-[#a8420f] uppercase">#1 em {MONTHS[prefs.month]}</p>
                 <h2 className="font-titulo text-2xl font-semibold">{first.destination.name}, {first.destination.uf}</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div><dt>Nota</dt><dd className="font-semibold">{grade(first.score)}</dd></div>
@@ -182,7 +182,7 @@ export function Destinations() {
                 </dl>
                 <p className="mt-3 text-sm">Por que está em 1º: {headline(first)}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`rounded-xl bg-[#011e69] px-5 py-3 font-semibold text-white ${focusRing}`}>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`rounded-xl bg-[#0d2b25] px-5 py-3 font-semibold text-white ${focusRing}`}>
                     Ver cidade
                   </Link>
                   <Button variant="ghost" pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)}>
@@ -202,14 +202,14 @@ export function Destinations() {
       </div>
 
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#011e69]/10 bg-white p-3 shadow-lg">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#0d2b25]/10 bg-white p-3 shadow-lg">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <ul className="flex flex-wrap items-center gap-2" aria-label="Destinos marcados para comparar">
               {compare.map((id) => (
                 <li key={id}><Button variant="chip" onClick={() => toggleCompare(id)}>{byId(id)!.name} ✕</Button></li>
               ))}
             </ul>
-            <Link href="/viajometro/comparar" className={`rounded-xl bg-[#011e69] px-5 py-3 font-semibold text-white ${focusRing}`}>
+            <Link href="/viajometro/comparar" className={`rounded-xl bg-[#0d2b25] px-5 py-3 font-semibold text-white ${focusRing}`}>
               Comparar ({compare.length} de 3)
             </Link>
           </div>

@@ -71,18 +71,18 @@ export function Compare() {
                 {rows.map(([label, value, rank]) => {
                   const best = rank && Math.max(...matches.map(rank));
                   return (
-                    <tr key={label} className="border-t border-[#011e69]/10">
+                    <tr key={label} className="border-t border-[#0d2b25]/10">
                       <th scope="row" className="py-3 pr-2">{label}</th>
                       {matches.map((m) => (
                         <td key={m.destination.id} className="p-2 align-top">
                           {value(m)}
-                          {rank && rank(m) === best && <span className="block font-semibold text-[#b84209]">★ melhor</span>}
+                          {rank && rank(m) === best && <span className="block font-semibold text-[#a8420f]">★ melhor</span>}
                         </td>
                       ))}
                     </tr>
                   );
                 })}
-                <tr className="border-t border-[#011e69]/10">
+                <tr className="border-t border-[#0d2b25]/10">
                   <td />
                   {matches.map((m) => (
                     <td key={m.destination.id} className="space-y-2 p-2 align-top">

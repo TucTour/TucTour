@@ -76,7 +76,7 @@ export function Experiences() {
       <h1 className="font-titulo mb-4 text-3xl font-semibold">Passeios perto de você</h1>
       <TucSays>O que você quer fazer? Eu procuro lugares de verdade, e digo o que não sei.</TucSays>
 
-      <p id="outing-privacy" className="mt-6 text-sm text-[#011e69]/80">
+      <p id="outing-privacy" className="mt-6 text-sm text-[#0d2b25]/80">
         Não escreva dados pessoais: a frase pode ser lida por um serviço de IA externo. Sua localização só é usada na
         busca, não fica guardada.
       </p>
@@ -95,7 +95,7 @@ export function Experiences() {
           aria-describedby="outing-privacy"
           placeholder="Ex.: cachoeira até 100 km"
           maxLength={300}
-          className={`min-w-0 flex-1 rounded-xl border border-[#011e69]/25 bg-white px-4 py-3 ${focusRing}`}
+          className={`min-w-0 flex-1 rounded-xl border border-[#0d2b25]/25 bg-white px-4 py-3 ${focusRing}`}
         />
         <Button type="submit" variant="hot" disabled={!text.trim() || state.step === "loading"}>
           Procurar
@@ -131,7 +131,7 @@ export function Experiences() {
                 setNotice("");
                 if (e.target.value) void search({ municipality: Number(e.target.value) }, wanted, radius);
               }}
-              className={`min-w-0 flex-1 rounded-lg border border-[#011e69]/25 bg-white px-2 py-2 ${focusRing}`}
+              className={`min-w-0 flex-1 rounded-lg border border-[#0d2b25]/25 bg-white px-2 py-2 ${focusRing}`}
             >
               <option value="">Escolha</option>
               {towns.map((t) => (
@@ -194,17 +194,17 @@ function Results({ result, radius, widen }: { result: Recommendation; radius: nu
       <ol className="mt-3 space-y-3">
         {result.items.map((p) => (
           <li key={p.id}>
-            <details className="rounded-2xl border border-[#011e69]/15 bg-white p-4">
+            <details className="rounded-2xl border border-[#0d2b25]/15 bg-white p-4">
               <summary className={`cursor-pointer ${focusRing}`}>
                 <span className="font-titulo text-lg font-semibold">{p.name}</span>
-                <span className="block text-sm text-[#011e69]/75">
+                <span className="block text-sm text-[#0d2b25]/75">
                   {categoryName(p.category)}
                   {p.municipality ? ` · ${p.municipality.name}` : ""} · {p.distance_km.toLocaleString("pt-BR")} km
                 </span>
               </summary>
               <ul className="mt-3 space-y-1 text-sm">
                 {p.reasons.map((r) => (
-                  <li key={r.key} className={r.score === null ? "text-[#011e69]/60" : ""}>
+                  <li key={r.key} className={r.score === null ? "text-[#0d2b25]/60" : ""}>
                     {reasonMark(r.score)} {r.note}
                   </li>
                 ))}
@@ -214,7 +214,7 @@ function Results({ result, radius, widen }: { result: Recommendation; radius: nu
                   Ver no mapa
                 </a>
               </p>
-              <p className="mt-2 text-xs text-[#011e69]/70">
+              <p className="mt-2 text-xs text-[#0d2b25]/70">
                 Fonte:{" "}
                 {[p.source, ...p.also_from].map((s) => (
                   <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="mr-2 underline">

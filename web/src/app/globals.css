@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --marinho: #011e69;
-  --fundo: #fcf9f2;
+  --marinho: #0d2b25;
+  --fundo: #f7f1e5;
 }
 
 @theme inline {
@@ -16,4 +16,59 @@ body {
   background: var(--fundo);
   color: var(--marinho);
   font-family: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+}
+
+/* Neo-tropicalismo brasileiro: mata atlântica, areia de calçadão, urucum e ouro. */
+
+/* Cobogó (elemento vazado do modernismo brasileiro): círculos em grade, só como textura. */
+.cobogo {
+  background-image: radial-gradient(circle at 50% 50%, transparent 38%, currentColor 39%, currentColor 43%, transparent 44%);
+  background-size: 44px 44px;
+}
+
+/* Número da etapa: vazado quando inativo, preenchido na etapa da vez. */
+.etapa-numero-off {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.etapa-numero-on {
+  color: #e0602b;
+  -webkit-text-stroke: 1.5px #e0602b;
+}
+
+@keyframes aproximar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes convite {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.aproxima-devagar {
+  animation: aproximar 24s ease-out forwards;
+}
+
+.convite-rolar {
+  animation: convite 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aproxima-devagar,
+  .convite-rolar {
+    animation: none;
+  }
 }
