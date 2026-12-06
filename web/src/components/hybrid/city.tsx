@@ -31,9 +31,9 @@ export function City({ id }: { id: string }) {
 
   const fazerExtra = world ? (
     <>
-      <section id="mapa" aria-labelledby="mapa-titulo" className="scroll-mt-32">
-        <h3 id="mapa-titulo" className="font-titulo text-2xl font-semibold">Onde fica cada coisa</h3>
-        <div className="relative mt-4 aspect-[4/3] w-full max-w-2xl rounded-3xl border border-mata/10 bg-white/10 ring-1 ring-white/20">
+      <section id="mapa" aria-labelledby="mapa-titulo" className="grid scroll-mt-32 gap-x-10 gap-y-4 lg:grid-cols-[3fr_2fr]">
+        <h3 id="mapa-titulo" className="font-titulo text-2xl font-semibold lg:col-span-2">Onde fica cada coisa</h3>
+        <div className="relative aspect-[4/3] w-full rounded-xl border border-mata/10 bg-white/10 ring-1 ring-white/20">
           <span className="absolute top-1/2 left-1/2 text-xs">{world.town}</span>
           {world.scenes.map((s, i) => (
             <Link key={s.id} href={`/viajometro/destino/${id}/${s.id}`} style={{ left: `${s.pin[0]}%`, top: `${s.pin[1]}%` }} className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full bg-[#e6d2a4] text-sm font-bold text-mata ${focusRing}`}>
@@ -41,14 +41,16 @@ export function City({ id }: { id: string }) {
             </Link>
           ))}
         </div>
-        <ol className="mt-3 list-decimal pl-5 text-sm">{world.scenes.map((s) => <li key={s.id}>{s.title}</li>)}</ol>
-        <p className="text-xs">Ilustrativo, sem escala.</p>
+        <div className="self-center">
+          <ol className="list-decimal space-y-2 pl-6 font-titulo text-xl marker:font-sans marker:text-sm marker:text-white/60">{world.scenes.map((s) => <li key={s.id}>{s.title}</li>)}</ol>
+          <p className="mt-4 text-xs text-white/70">Ilustrativo, sem escala.</p>
+        </div>
       </section>
       <section id="historia" aria-labelledby="historia-titulo" className="scroll-mt-32">
         <h3 id="historia-titulo" className="font-titulo text-2xl font-semibold">De onde vem</h3>
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           {world.story.beats.map(([when, what]) => (
-            <div key={when} className="rounded-3xl border border-white/15 bg-white/10 p-5"><dt className="font-titulo text-lg font-semibold">{when}</dt><dd className="mt-1 text-sm">{what}</dd></div>
+            <div key={when} className="rounded-xl border border-white/15 bg-white/10 p-5"><dt className="font-titulo text-lg font-semibold">{when}</dt><dd className="mt-1 text-sm">{what}</dd></div>
           ))}
         </dl>
       </section>
@@ -59,14 +61,14 @@ export function City({ id }: { id: string }) {
 
   return (
     <article>
-      <section id="chegada" className="relative isolate flex overflow-hidden min-h-[calc(100svh-4rem)] flex-col justify-end bg-mata-fundo px-4 pt-20 pb-10 text-white">
+      <section id="chegada" className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem))] flex-col justify-end overflow-hidden bg-mata-fundo pt-20 pb-10 text-white">
         <Stage media={world?.arrival.media ?? { src: d.gallery[0], alt: d.name }} />
-        <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto w-full max-w-6xl px-4">
           <Link href="/viajometro/destinos" className={`text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="inline size-4" aria-hidden /> Destinos</Link>
           <p className="mt-3 text-sm font-semibold tracking-wide uppercase">{d.region} · {d.uf}</p>
           <h1 className="font-titulo text-6xl leading-[1.02] font-semibold sm:text-8xl">{d.name}</h1>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{world?.arrival.line ?? d.tagline}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-3xl bg-white/95 p-5 text-mata shadow-lg sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-lg bg-white/95 p-5 text-mata shadow-lg sm:grid-cols-4">
             <div><dt className="text-xs">Nota do Viajômetro</dt><dd className="font-semibold">{grade(match.score)} / 10</dd></div>
             <div><dt className="text-xs">Melhor época</dt><dd className="font-semibold">{bestSeason(d)}</dd></div>
             <div><dt className="text-xs">Custo estimado</dt><dd className="font-semibold">~{brl(match.cost)}* / pessoa</dd></div>

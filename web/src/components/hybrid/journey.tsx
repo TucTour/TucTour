@@ -55,7 +55,7 @@ export function JourneyNav({ active }: { active: StageId | null }) {
 
 const TONES = {
   areia: { band: "bg-white text-mata", kicker: "text-urucum", lede: "text-mata/80" },
-  mata: { band: "bg-mata-fundo text-white", kicker: "text-[#e6d2a4]", lede: "text-white/85" },
+  mata: { band: "bg-mata-fundo text-white [--num:#ffffff]", kicker: "text-[#e6d2a4]", lede: "text-white/85" },
   argila: { band: "bg-white text-mata", kicker: "text-urucum", lede: "text-mata/80" },
 } as const;
 
@@ -92,15 +92,15 @@ export function JourneyStage({
       )}
       <div aria-hidden className="cobogo pointer-events-none absolute inset-0 opacity-[0.045]" />
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
-        <header className="grid items-end gap-4 sm:grid-cols-[auto_1fr] sm:gap-10">
-          <span aria-hidden className={`font-titulo text-[6.5rem] leading-[0.8] font-semibold tracking-tighter transition-all duration-700 select-none sm:text-[11rem] ${active ? "etapa-numero-on" : "etapa-numero-off"}`}>
-            0{index}
-          </span>
+        <header className="grid items-end gap-4 sm:grid-cols-[1fr_auto] sm:gap-10">
           <div className="max-w-2xl pb-2">
             <p className={`text-xs font-bold tracking-[0.2em] uppercase ${t.kicker}`}>{kicker}</p>
-            <h2 id={`${id}-titulo`} className="font-titulo mt-2 text-3xl leading-[1.08] font-semibold sm:text-5xl">{title}</h2>
+            <h2 id={`${id}-titulo`} className="font-titulo mt-2 text-4xl leading-[1.05] font-semibold sm:text-5xl">{title}</h2>
             <p className={`mt-3 sm:text-lg ${t.lede}`}>{lede}</p>
           </div>
+          <span aria-hidden className={`font-titulo order-first text-[5.5rem] leading-[0.8] font-semibold tracking-tighter transition-all duration-700 select-none sm:order-none sm:text-[10rem] ${active ? "etapa-numero-on" : "etapa-numero-off"}`}>
+            0{index}
+          </span>
         </header>
         <div className="mt-10 space-y-10 sm:mt-14">{children}</div>
       </div>

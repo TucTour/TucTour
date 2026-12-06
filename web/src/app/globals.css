@@ -41,7 +41,7 @@ body {
 /* Número da etapa: vazado quando inativo, preenchido na etapa da vez. */
 .etapa-numero-off {
   color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 40%, transparent);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--num, #0d2b25) 45%, transparent);
 }
 
 .etapa-numero-on {

@@ -157,13 +157,13 @@ function Catalogue() {
               <strong key={matches.length} className="sobe-rapido inline-block tabular-nums">{matches.length}</strong> {matches.length === 1 ? "destino" : "destinos"} · {prefs.days} dias · até {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · saindo de {ORIGINS[prefs.origin].name}
             </p>
           </div>
-          <div className="flex flex-wrap items-end gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => setDiscovered(false)} className={`cursor-pointer text-sm underline ${focusRing}`}>Refazer as perguntas</button>
             <Button variant="chip" pressed={view === "grade"} onClick={() => setView("grade")}>Grade</Button>
             <Button variant="chip" pressed={view === "mapa"} onClick={() => { setView("mapa"); track("uso_catalogo"); }}>Mapa</Button>
-            <label className="text-sm">
+            <label className="flex items-center gap-2 text-sm font-semibold">
               Ordenar
-              <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} className={field}>
+              <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} className={`${field} mt-0! w-auto! font-normal`}>
                 <option value="nota">Maior nota</option>
                 <option value="custo">Menor custo</option>
                 <option value="nome">Nome</option>
@@ -182,7 +182,7 @@ function Catalogue() {
         )}
 
         {!first ? (
-          <div className="mt-8 rounded-[2rem] border border-mata/10 p-10 text-center">
+          <div className="mt-8 rounded-xl border border-mata/10 p-10 text-center">
             <p className="font-titulo text-2xl font-semibold">Nenhum destino com esses filtros.</p>
             <p className="mt-2 text-sm">Tente um orçamento maior, outra época ou menos experiências ao mesmo tempo.</p>
             <Button variant="ghost" className="mt-5" onClick={clear}>Limpar filtros</Button>
@@ -190,7 +190,7 @@ function Catalogue() {
         ) : view === "mapa" ? (
           <>
             {/* ponytail: dots placed by latitude and longitude over Brazil's box; a map library if it must zoom. */}
-            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-[2rem] bg-mata-viva/5" role="group" aria-label="Mapa ilustrativo dos destinos">
+            <div className="relative mt-6 aspect-square w-full max-w-xl rounded-xl bg-mata-viva/5" role="group" aria-label="Mapa ilustrativo dos destinos">
               {matches.map((m) => (
                 <Link
                   key={m.destination.id}
@@ -216,9 +216,9 @@ function Catalogue() {
                 </Button>
               </div>
             )}
-            <article className="relative isolate mt-5 flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-[2rem] text-white sm:min-h-[34rem]">
+            <article className="relative isolate mt-5 flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-xl text-white sm:min-h-[34rem]">
               <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1024px) 52rem, 100vw" priority /></div>
-              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-viva via-mata-viva/40 to-transparent" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/55 to-mata-fundo/25" />
               <div className="p-6 sm:p-10">
                 <p className="text-xs font-bold tracking-[0.22em] text-sol uppercase">#1 em {MONTHS[prefs.month]}</p>
                 <h2 className="font-titulo mt-2 text-5xl leading-none font-semibold sm:text-7xl">{first.destination.name}, {first.destination.uf}</h2>

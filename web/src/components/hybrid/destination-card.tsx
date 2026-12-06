@@ -12,7 +12,7 @@ export function DestinationCard({ match, position }: { match: Match; position: n
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-mata/10 bg-white">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
         <Photo src={d.gallery[0]} alt="" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 20rem, 100vw" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />

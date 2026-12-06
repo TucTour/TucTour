@@ -77,7 +77,7 @@ export function Experiences() {
     <section className="relative isolate overflow-hidden bg-mata-viva text-white">
       <div aria-hidden className="flutua absolute -top-16 -right-16 -z-10 size-52 rounded-full bg-sol/90 lg:right-20 lg:size-64" />
       <div aria-hidden className="absolute -bottom-24 left-[-6rem] -z-10 size-72 rounded-full bg-oceano" />
-      <div className="mx-auto max-w-5xl px-4 py-14 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
       <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">Passeios</p>
       <h1 className="font-titulo sobe mt-3 max-w-2xl text-5xl leading-[1.02] font-semibold sm:text-6xl">
         O que fazer <em className="font-normal text-sol">perto de você</em>
@@ -157,7 +157,7 @@ export function Experiences() {
       </div>
     </section>
 
-    {(notice || towns?.length === 0 || state.step !== "idle") && <section className="mx-auto max-w-5xl px-4 py-8">
+    {(notice || towns?.length === 0 || state.step !== "idle") && <section className="mx-auto max-w-6xl px-4 py-8">
       <div aria-live="polite">
         {notice && <p className="font-semibold">{notice}</p>}
         {towns?.length === 0 && <p>Ainda não há lugares publicados. Volte em breve.</p>}

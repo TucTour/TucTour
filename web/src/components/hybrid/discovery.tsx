@@ -179,7 +179,7 @@ export function Discovery() {
                           type="button"
                           aria-pressed={on}
                           onClick={() => toggleVibe(v)}
-                          className={`group relative cursor-pointer overflow-hidden rounded-3xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
+                          className={`group relative cursor-pointer overflow-hidden rounded-xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
                         >
                           <Photo src={rank({ ...DEFAULT_PREFS, vibes: [v] })[0].destination.gallery[i % 2]} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="10rem" />
                           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />

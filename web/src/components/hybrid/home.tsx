@@ -109,7 +109,7 @@ export function Home() {
 
         <div className="relative z-10 mx-auto mt-6 -mb-20 max-w-6xl px-4 lg:mt-14 lg:-mb-14">
           <form
-            className="sobe grid grid-cols-2 gap-3 rounded-[1.75rem] bg-white p-5 text-[#202925] shadow-2xl ring-1 ring-black/5 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] lg:items-end"
+            className="sobe grid grid-cols-2 gap-3 rounded-xl bg-white p-5 text-[#202925] shadow-2xl ring-1 ring-black/5 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] lg:items-end"
             style={{ "--d": "500ms" } as CSSProperties}
             onSubmit={(e) => {
               e.preventDefault();
@@ -222,7 +222,7 @@ export function Home() {
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {styleTiles.map(({ id, name, photo }) => (
               <li key={id}>
-                <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`group relative w-full cursor-pointer overflow-hidden rounded-[1.75rem] ${focusRing}`}>
+                <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`group relative w-full cursor-pointer overflow-hidden rounded-xl ${focusRing}`}>
                   <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="16rem" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
                   <span className="font-titulo absolute inset-x-0 bottom-0 p-4 text-xl font-semibold text-white">{name}</span>

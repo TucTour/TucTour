@@ -23,9 +23,9 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
   const next = world.scenes[index + 1];
 
   return (
-    <section className="relative isolate flex min-h-[85svh] flex-col justify-between overflow-hidden bg-mata-fundo p-4 pb-10 text-white">
+    <section className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem))] flex-col justify-between gap-16 overflow-hidden bg-mata-fundo py-5 pb-12 text-white">
       <Stage media={scene.media} />
-      <nav aria-label="Nesta cidade" className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 pr-28 text-sm font-semibold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
+      <nav aria-label="Nesta cidade" className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 pr-28 text-sm font-semibold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
         <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
         <span aria-hidden className="h-4 w-px bg-white/40" />
         <Link href={base} className={focusRing}>Chegada</Link>
@@ -33,7 +33,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
         <Link href={`${base}#historia`} className={focusRing}>História</Link>
         <Link href={`${base}#planejar`} className={focusRing}>Planejar</Link>
       </nav>
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-6xl px-4">
         <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">
           Experiência {index + 1} de {world.scenes.length} · {byId(id)!.name}
         </p>
