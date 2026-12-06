@@ -25,7 +25,7 @@ const STEPS = [
 
 /** H1: a complete page. Nothing here depends on talking to Tuc. */
 export function Home() {
-  const { prefs, update, setTucOpen } = useTrip();
+  const { prefs, update, setTucOpen, setDiscovered } = useTrip();
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -37,6 +37,7 @@ export function Home() {
 
   const see = (patch: Parameters<typeof update>[0] = {}) => {
     update(patch);
+    setDiscovered(true); // the hero form already asked the essentials
     track("descoberta_iniciada");
     router.push("/viajometro/destinos");
   };
