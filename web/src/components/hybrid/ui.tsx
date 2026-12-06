@@ -106,4 +106,4 @@ export function Dial({ value }: { value: number }) {
 /** The Viajômetro score as the screens show it: 0 to 10, one decimal. */
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-export const field = `mt-1 block w-full rounded-lg border border-[#0d2b25]/20 bg-white px-3 py-2 text-[#0d2b25] ${focusRing}`;
+export const field = `mt-1 block w-full rounded-lg border border-[#0d2b25]/20 bg-white px-3 py-2 text-[#0d2b25] transition-colors hover:border-[#0d2b25]/50 focus:border-[#a8420f] ${focusRing}`;

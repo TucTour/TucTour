@@ -86,3 +86,46 @@ body {
 .slide-progress {
   animation: encher linear forwards;
 }
+
+/* Entrada em cascata dos textos da capa e flutuar do sol: só quando o sistema permite movimento. */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.sobe {
+  opacity: 0;
+  animation: subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.flutua {
+  animation: flutuar 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobe {
+    opacity: 1;
+    animation: none;
+  }
+
+  .flutua {
+    animation: none;
+  }
+}

@@ -14,6 +14,7 @@ const fonteDosTitulos = Fraunces({
   variable: "--font-titulos",
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
