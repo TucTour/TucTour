@@ -1,21 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { byId, MONTHS, ORIGINS, type Destination, type OriginId, type Vibe } from "@/data/tuc/destinations";
 import { worldById } from "@/data/immersive/worlds";
 import { brl, distanceKm, evaluate } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { hasAffiliateId, mapsUrl, mercadoLivreUrl, MODES, productsFor, routeUrl, transportEstimate, type Mode } from "@/lib/tuc/trip";
 import { bestSeason, COMFORT, costOf, similar, weather, type Comfort } from "@/lib/tuc/facts";
+import { JourneyStage, type StageId } from "./journey";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
 import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
 
-/** H5: the practical end of the city page. */
-export function Plan({ destination: d }: { destination: Destination }) {
+/** H5: the three steps (when, what to do, how to get there) and then the decision, all on the city page. */
+export function Plan({ destination: d, active, fazerExtra }: { destination: Destination; active: StageId | null; fazerExtra?: ReactNode }) {
   const { prefs, update, saved, toggleSaved, compare, toggleCompare, chosen, choose, picks, togglePick, mode, setMode, people, setPeople } = useTrip();
   const [comfort, setComfort] = useState<Comfort>("medio");
   const world = worldById(d.id);
@@ -35,46 +36,9 @@ export function Plan({ destination: d }: { destination: Destination }) {
   ];
 
   return (
-    <section id="planejar" aria-labelledby="planejar-titulo" className="mx-auto max-w-6xl scroll-mt-28 space-y-10 px-4 py-10">
-      <div>
-        <h2 id="planejar-titulo" className="font-titulo text-3xl font-semibold">Planejar a viagem</h2>
-        <p>Resumo prático: o que você precisa para decidir.</p>
-        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            ["Nota do Viajômetro", grade(match.score)],
-            ["Melhor época", bestSeason(d)],
-            ["Custo médio", `~${brl(match.cost)}*`],
-            ["Duração mínima", `${d.minDays} dias`],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-white p-4">
-              <dt className="text-sm">{label}</dt>
-              <dd className="font-titulo text-xl font-semibold">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-4 rounded-2xl bg-white p-4" aria-live="polite">
-          {here ? (
-            <>
-              <p className="font-semibold">✓ {d.name} é o destino da sua viagem</p>
-              <dl className="mt-2 space-y-1 text-sm">
-                <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
-                <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
-                <div><dt className="inline font-semibold">Estimativa: </dt><dd className="inline">~{brl(total)}* no total</dd></div>
-              </dl>
-              <Link href="/viajometro/destinos" className={`mt-3 inline-block text-sm font-semibold underline ${focusRing}`}>Trocar destino</Link>
-            </>
-          ) : (
-            <>
-              <p>{chosen ? `Sua viagem é para ${byId(chosen)?.name}.` : "Você ainda não escolheu o destino da viagem."}</p>
-              <Button variant="hot" className="mt-2" onClick={() => choose(d.id)}>{chosen ? `Trocar para ${d.name}` : `Escolher ${d.name}`}</Button>
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-2">
+    <div>
+      <JourneyStage id="quando" index={1} tone="areia" active={active === "quando"} kicker="Etapa 1 · Quando ir" title={`A época certa para ${d.name}`} lede="Toque em um mês para ver a nota e o clima. As barras escuras são os melhores meses.">
         <div>
-          <h3 className="font-titulo text-xl font-semibold">Quando ir</h3>
           <div className="mt-3 grid grid-cols-12 items-end gap-1" role="group" aria-label="Nota mês a mês">
             {MONTHS.map((m, i) => {
               const score = evaluate(d, { ...prefs, month: i }).score;
@@ -82,7 +46,7 @@ export function Plan({ destination: d }: { destination: Destination }) {
                 <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} className={`cursor-pointer text-center ${focusRing}`}>
                   <span className="sr-only">{m}: nota {grade(score)}</span>
                   <span aria-hidden className="flex h-28 items-end">
-                    <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-[#f97316]" : d.bestMonths.includes(i) ? "bg-[#011e69]" : "bg-[#011e69]/25"}`} style={{ height: `${score}%` }} />
+                    <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-[#e0602b]" : d.bestMonths.includes(i) ? "bg-[#0d2b25]" : "bg-[#0d2b25]/25"}`} style={{ height: `${score}%` }} />
                   </span>
                   <span aria-hidden className="mt-1 block text-[11px] uppercase">{m.slice(0, 1)}</span>
                 </button>
@@ -93,30 +57,15 @@ export function Plan({ destination: d }: { destination: Destination }) {
             {MONTHS[prefs.month]}: nota {grade(match.score)}, {weather(d, prefs.month)}. Toque em outro mês para recalcular.
           </p>
         </div>
+      </JourneyStage>
 
-        <div>
-          <h3 className="font-titulo text-xl font-semibold">Quanto custa</h3>
-          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Perfil de gasto">
-            {(Object.keys(COMFORT) as Comfort[]).map((level) => (
-              <Button key={level} variant="chip" pressed={comfort === level} onClick={() => setComfort(level)}>{LEVELS[level]}</Button>
-            ))}
-          </div>
-          <dl className="mt-3 space-y-1 text-sm">
-            {rows.map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
-            ))}
-            <div className="flex justify-between gap-3 border-t border-[#011e69]/20 pt-1 font-semibold">
-              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd>~{brl(total)}*</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
+      <JourneyStage id="fazer" index={2} tone="mata" active={active === "fazer"} backdrop={{ src: world?.arrival.media.src ?? d.gallery[0], alt: "" }} kicker="Etapa 2 · O que fazer" title={`Dentro de ${d.name}`} lede={world?.arrival.line ?? d.tagline}>
+        {fazerExtra}
       <div>
-        <h3 className="font-titulo text-xl font-semibold">O que fazer</h3>
-        <p className="text-sm">Marque o que quer fazer. Exemplos ilustrativos, escritos à mão, sem fonte oficial.</p>
+        <h3 className="font-titulo text-2xl font-semibold">Marque o que quer fazer</h3>
+        <p className="text-sm">Exemplos ilustrativos, escritos à mão, sem fonte oficial.</p>
         {attractions.length ? (
-          <ul className="mt-3 divide-y divide-[#011e69]/10">
+          <ul className="mt-3 divide-y divide-white/15">
             {attractions.map((a) => (
               <li key={a.name} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
@@ -135,12 +84,15 @@ export function Plan({ destination: d }: { destination: Destination }) {
             ))}
           </ul>
         ) : (
-          <p className="mt-3 rounded-2xl bg-white p-4">Ainda não temos atrações cadastradas para {d.name}.</p>
+          <p className="mt-3 rounded-2xl bg-white p-4 text-[#0d2b25]">Ainda não temos atrações cadastradas para {d.name}.</p>
         )}
       </div>
 
+      </JourneyStage>
+
+      <JourneyStage id="chegar" index={3} tone="argila" active={active === "chegar"} kicker="Etapa 3 · Como chegar" title={`Rumo a ${d.name}`} lede="Escolha de onde sai e como vai. O custo se ajusta na hora.">
       <div>
-        <h3 className="font-titulo text-xl font-semibold">Como chegar</h3>
+        <h3 className="font-titulo text-2xl font-semibold">Saindo de onde?</h3>
         <div className="mt-3 grid max-w-xl grid-cols-2 gap-3 text-sm">
           <label>
             Saindo de
@@ -174,6 +126,61 @@ export function Plan({ destination: d }: { destination: Destination }) {
             Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span>
           </a>
         </p>
+      </div>
+
+      <div>
+          <h3 className="font-titulo text-xl font-semibold">Quanto custa</h3>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Perfil de gasto">
+            {(Object.keys(COMFORT) as Comfort[]).map((level) => (
+              <Button key={level} variant="chip" pressed={comfort === level} onClick={() => setComfort(level)}>{LEVELS[level]}</Button>
+            ))}
+          </div>
+          <dl className="mt-3 space-y-1 text-sm">
+            {rows.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
+            ))}
+            <div className="flex justify-between gap-3 border-t border-[#0d2b25]/20 pt-1 font-semibold">
+              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd>~{brl(total)}*</dd>
+            </div>
+          </dl>
+      </div>
+      </JourneyStage>
+
+      <section id="planejar" aria-labelledby="planejar-titulo" className="mx-auto max-w-6xl scroll-mt-28 space-y-10 px-4 py-16">
+      <div>
+        <h2 id="planejar-titulo" className="font-titulo text-4xl font-semibold">Planejar a viagem</h2>
+        <p>Resumo prático: o que você precisa para decidir.</p>
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Nota do Viajômetro", grade(match.score)],
+            ["Melhor época", bestSeason(d)],
+            ["Custo médio", `~${brl(match.cost)}*`],
+            ["Duração mínima", `${d.minDays} dias`],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-2xl bg-white p-4">
+              <dt className="text-sm">{label}</dt>
+              <dd className="font-titulo text-xl font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-4 rounded-2xl bg-white p-4" aria-live="polite">
+          {here ? (
+            <>
+              <p className="font-semibold">✓ {d.name} é o destino da sua viagem</p>
+              <dl className="mt-2 space-y-1 text-sm">
+                <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
+                <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
+                <div><dt className="inline font-semibold">Estimativa: </dt><dd className="inline">~{brl(total)}* no total</dd></div>
+              </dl>
+              <Link href="/viajometro/destinos" className={`mt-3 inline-block text-sm font-semibold underline ${focusRing}`}>Trocar destino</Link>
+            </>
+          ) : (
+            <>
+              <p>{chosen ? `Sua viagem é para ${byId(chosen)?.name}.` : "Você ainda não escolheu o destino da viagem."}</p>
+              <Button variant="hot" className="mt-2" onClick={() => choose(d.id)}>{chosen ? `Trocar para ${d.name}` : `Escolher ${d.name}`}</Button>
+            </>
+          )}
+        </div>
       </div>
 
       <div>
@@ -228,6 +235,7 @@ export function Plan({ destination: d }: { destination: Destination }) {
         <p className="mt-2 text-xs">* valores e médias ilustrativos do protótipo</p>
       </div>
       <TucSays>{d.intro[prefs.profile]}</TucSays>
-    </section>
+          </section>
+    </div>
   );
 }

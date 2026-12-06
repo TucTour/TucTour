@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import credits from "@/data/tuc/credits.json";
 import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
@@ -30,7 +30,7 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
           key={l.href}
           href={l.href}
           aria-current={path === l.href ? "page" : undefined}
-          className={`whitespace-nowrap py-1 aria-[current=page]:border-b-2 aria-[current=page]:border-[#f97316] ${focusRing}`}
+          className={`whitespace-nowrap py-1 aria-[current=page]:border-b-2 aria-[current=page]:border-[#e0602b] ${focusRing}`}
         >
           {l.label}
         </Link>
@@ -41,9 +41,20 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
 
 export function Shell({ children }: { children: ReactNode }) {
   const { saved, tucOpen, setTucOpen, chosen } = useTrip();
+  const header = useRef<HTMLElement>(null);
+  // The header wraps on small screens; sticky bars below it (city steps) follow its real height.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const sync = () => document.documentElement.style.setProperty("--shell-h", `${el.offsetHeight}px`);
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className="min-h-screen bg-[#fcf9f2] text-[#011e69]">
-      <header className="sticky top-0 z-30 border-b border-[#011e69]/10 bg-[#fcf9f2]/95 backdrop-blur">
+    <div className="min-h-screen bg-[#f7f1e5] text-[#0d2b25]">
+      <header ref={header} className="sticky top-0 z-30 border-b border-[#0d2b25]/10 bg-[#f7f1e5]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <Link href="/viajometro" className={`flex items-center gap-2 ${focusRing}`}>
             <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
@@ -71,7 +82,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#011e69]/70">
+      <footer className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#0d2b25]/70">
         <p>Protótipo demonstrativo: preços, clima e notas são ilustrativos. Nada é reservado.</p>
         <p className="mt-2 flex flex-wrap gap-4">
           <Link href="/viajometro#como-funciona" className="underline">Como funciona a nota</Link>
