@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { DESTINATIONS, MONTHS, ORIGINS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { allDestinations, allOrigins } from "@/lib/tuc/catalog";
 import { brl, DEFAULT_PREFS, type Climate } from "@/lib/tuc/engine";
 import { SORTS } from "@/lib/tuc/facts";
 import { useTrip } from "./state";
 import { Button, focusRing, Select } from "./ui";
 import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
 
-const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
+const REGIONS = [...new Set(allDestinations().map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 
 export type Sort = keyof typeof SORTS;
@@ -153,7 +154,7 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
             <label className="block">
               Saindo de
               <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })}>
-                {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
+                {allOrigins().map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
               </Select>
             </label>
             <label className="flex items-center gap-2">

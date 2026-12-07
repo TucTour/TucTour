@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { byId, MONTHS, ORIGINS, type Destination, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, type Destination, type Vibe } from "@/data/tuc/destinations";
+import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
 import { similar, weather } from "@/lib/tuc/facts";
 import { tripBudget } from "@/lib/tuc/journey";
@@ -33,7 +34,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <p className="text-xs font-bold tracking-[0.2em] text-sol uppercase">Etapa 4 · Resumo da viagem</p>
           <h1 id="resumo-titulo" className="font-titulo mt-2 text-5xl leading-[1.02] font-semibold sm:text-7xl">{d.name}, {d.uf}</h1>
-          <p className="mt-3 text-lg"><span className="capitalize">{MONTHS[prefs.month]}</span> · {prefs.days} dias · {people} {people === 1 ? "pessoa" : "pessoas"} · saindo de {ORIGINS[prefs.origin].name}</p>
+          <p className="mt-3 text-lg"><span className="capitalize">{MONTHS[prefs.month]}</span> · {prefs.days} dias · {people} {people === 1 ? "pessoa" : "pessoas"} · saindo de {originOf(prefs.origin).name}</p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div><dt className="text-sm text-white/75">Quanto vai custar?</dt><dd className="font-titulo text-3xl font-semibold">~{brl(budget.total)}</dd><dd className="text-sm text-white/75">{budget.partial ? "estimado, sem atividades" : "estimado"}</dd></div>
             <div><dt className="text-sm text-white/75">O que vou conhecer?</dt><dd className="font-titulo text-3xl font-semibold">{marked.length} {marked.length === 1 ? "lugar" : "lugares"}</dd><dd className="text-sm text-white/75">{marked.length ? "marcados por você" : "nenhum marcado ainda"}</dd></div>
@@ -52,7 +53,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
 
           <div>
             <div className="flex items-baseline justify-between gap-3"><h2 className="font-titulo text-3xl font-semibold">Como chegar</h2>{edit(2, "Mudar transporte")}</div>
-            <p className="mt-3">{MODES[mode]} saindo de {ORIGINS[prefs.origin].name}, para {people} {people === 1 ? "pessoa" : "pessoas"}: ~{brl(each)} por pessoa, ida e volta (estimativa). Tempo de viagem: sem dado.</p>
+            <p className="mt-3">{MODES[mode]} saindo de {originOf(prefs.origin).name}, para {people} {people === 1 ? "pessoa" : "pessoas"}: ~{brl(each)} por pessoa, ida e volta (estimativa). Tempo de viagem: sem dado.</p>
             <a href={routeUrl(d, prefs.origin, mode)} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-block text-sm font-semibold underline ${focusRing}`}>
               Pesquisar {MODES[mode].toLowerCase()} até {d.name}<span className="sr-only"> (abre em nova aba)</span>
             </a>
@@ -102,7 +103,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
               <>
                 <p className="font-semibold"><Check className="mr-1.5 inline size-5" aria-hidden />{d.name} é o destino da sua viagem</p>
                 <dl className="mt-2 space-y-1 text-sm">
-                  <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
+                  <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{originOf(prefs.origin).name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
                   <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
                 </dl>
                 <Link href="/viajometro/destinos" className={`mt-3 inline-block text-sm font-semibold underline ${focusRing}`}>Trocar destino</Link>

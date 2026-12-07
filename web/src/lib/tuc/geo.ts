@@ -1,4 +1,5 @@
-import { ORIGINS, type OriginId } from "@/data/tuc/destinations";
+import { type OriginId } from "@/data/tuc/destinations";
+import { allOrigins } from "@/lib/tuc/catalog";
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
@@ -15,8 +16,8 @@ export function nearestOrigin(lat: number | null | undefined, lng: number | null
   if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
   let best: OriginId | null = null;
   let bestKm = Infinity;
-  for (const [id, o] of Object.entries(ORIGINS) as [OriginId, { lat: number; lng: number }][]) {
-    const d = km(lat, lng, o.lat, o.lng);
+  for (const { id, lat: oLat, lng: oLng } of allOrigins()) {
+    const d = km(lat, lng, oLat, oLng);
     if (d < bestKm) { best = id; bestKm = d; }
   }
   return best;

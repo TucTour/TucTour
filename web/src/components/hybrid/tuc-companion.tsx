@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Heart } from "lucide-react";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
 import { useTucMotion } from "./tuc-motion";

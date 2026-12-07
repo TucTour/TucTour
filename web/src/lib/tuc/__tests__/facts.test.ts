@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byId, DESTINATIONS } from "@/data/tuc/destinations";
+import { byId, allDestinations } from "@/lib/tuc/catalog";
 import { DEFAULT_PREFS } from "../engine";
 import { costOf, filterDestinations, similar } from "../facts";
 
@@ -12,7 +12,7 @@ describe("filterDestinations", () => {
       expect(m.destination.vibes.natureza).toBeGreaterThanOrEqual(2);
       expect(m.cost).toBeLessThanOrEqual(2500);
     }
-    expect(filterDestinations(DEFAULT_PREFS, "", false, "nota")).toHaveLength(DESTINATIONS.length);
+    expect(filterDestinations(DEFAULT_PREFS, "", false, "nota")).toHaveLength(allDestinations().length);
   });
 });
 

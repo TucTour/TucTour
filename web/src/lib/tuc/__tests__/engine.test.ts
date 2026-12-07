@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { DEFAULT_PREFS, alternatives, criteria, evaluate, intentFromPreferences, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
 
 describe("interpret", () => {

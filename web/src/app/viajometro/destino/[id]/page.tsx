@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { City } from "@/components/hybrid/city";
-import { byId, DESTINATIONS } from "@/data/tuc/destinations";
+import { WORLDS } from "@/data/immersive/worlds";
+import { loadCatalog } from "@/lib/tuc/catalog-server";
 
-export const generateStaticParams = () => DESTINATIONS.map((d) => ({ id: d.id }));
-
-// Not indexed until a city has enough real content (ADR 0005).
-export async function generateMetadata({ params }: PageProps<"/viajometro/destino/[id]">): Promise<Metadata> {
-  const destination = byId((await params).id);
-  return { title: `${destination?.name ?? "Destino"} | Viajômetro`, robots: { index: false } };
+// Without the API at build time the immersive cities are still prerendered; any other id renders on demand.
+export async function generateStaticParams() {
+  const catalog = await loadCatalog();
+  return (catalog?.destinations ?? WORLDS).map((d) => ({ id: d.id }));
 }
 
-export default async function CidadePage({ params }: PageProps<"/viajometro/destino/[id]">) {
+// Not indexed until a city has enough real content (ADR 0005). The tab title carries the city name (see City).
+export const metadata: Metadata = { title: "Destino | Viajômetro", robots: { index: false } };
+
+async function Cidade({ params }: Pick<PageProps<"/viajometro/destino/[id]">, "params">) {
   const { id } = await params;
-  if (!byId(id)) notFound();
+  const catalog = await loadCatalog();
+  if (catalog && !catalog.destinations.some((d) => d.id === id)) notFound();
   return <City id={id} />;
+}
+
+export default function CidadePage({ params }: PageProps<"/viajometro/destino/[id]">) {
+  return (
+    <Suspense fallback={null}>
+      <Cidade params={params} />
+    </Suspense>
+  );
 }

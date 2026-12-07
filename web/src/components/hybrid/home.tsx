@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { MONTHS, ORIGINS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { allOrigins } from "@/lib/tuc/catalog";
 import { nextHoliday, rank } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
@@ -139,8 +140,8 @@ export function Home() {
             <label className={`${label} col-span-2 lg:col-span-1`}>
               Saindo de
               <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className="min-h-12">
-                {Object.entries(ORIGINS).map(([id, o]) => (
-                  <option key={id} value={id}>{o.name}</option>
+                {allOrigins().map((o) => (
+                  <option key={o.id} value={o.id}>{o.name}</option>
                 ))}
               </Select>
             </label>

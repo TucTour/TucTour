@@ -1,4 +1,5 @@
-import { byId, MONTHS } from "@/data/tuc/destinations";
+import { MONTHS } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 
 import { sceneKindOf, type SceneKind } from "@/lib/tuc/scene-kind";
 

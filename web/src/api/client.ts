@@ -1,4 +1,6 @@
 import type { components } from "./schema";
+import type { Destination, Origin } from "@/data/tuc/destinations";
+import type { Catalog } from "@/lib/tuc/catalog";
 
 /** Browser calls go to /api/*, which next.config.ts proxies to the API (API_URL stays server-side). */
 const BASE = "/api";
@@ -77,3 +79,9 @@ export const postInterpret = (text: string) =>
   );
 
 export const getWeather = (city: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/forecasts/${encodeURIComponent(city)}`);
+
+/** Destinations and departure cities, from the browser. */
+export const getCatalog = async (): Promise<Catalog> => {
+  const [destinations, origins] = await Promise.all([apiFetch<Destination[]>("/destinations"), apiFetch<Origin[]>("/origins")]);
+  return { destinations, origins };
+};

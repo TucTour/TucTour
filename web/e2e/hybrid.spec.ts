@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // REQ-2: discover, decide and visit without ever opening the Tuc panel.
 test("home to destinations to city to comparison without the conversation", async ({ page }) => {
@@ -296,4 +296,15 @@ test("city page shows the backend forecast, and nothing when the backend has non
 
   await page.goto("/viajometro/destino/florianopolis"); // no forecast for it in the backend
   await expect(page.getByText("Previsão hoje")).toHaveCount(0);
+});
+
+test("the catalogue is asked of the API: a failure shows a retry and then the screen", async ({ page }) => {
+  test.skip(!!process.env.E2E_API, "needs the server to start without the API");
+  let down = true;
+  await page.route("**/api/destinations", (route) => (down ? route.fulfill({ status: 503, json: { detail: "off" } }) : route.fallback()));
+  await page.goto("/viajometro");
+  await expect(page.getByText("Não consegui carregar os destinos")).toBeVisible();
+  down = false;
+  await page.getByRole("button", { name: "Tentar de novo" }).click();
+  await expect(page.getByRole("button", { name: "Ver destinos" })).toBeVisible();
 });

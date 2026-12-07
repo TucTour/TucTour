@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { DESTINATIONS, MONTHS, ORIGINS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, PROFILES, VIBES, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { allDestinations, allOrigins, originOf } from "@/lib/tuc/catalog";
 import { brl, DEFAULT_PREFS, rank, type Climate, type Prefs } from "@/lib/tuc/engine";
 import { filterDestinations } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
@@ -9,7 +10,7 @@ import { useTrip } from "./state";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
 
-const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
+const REGIONS = [...new Set(allDestinations().map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
@@ -159,9 +160,9 @@ export function Discovery() {
                 </Group>
                 <Group legend="Saindo de">
                   <div className="flex flex-wrap gap-2">
-                    {(Object.entries(ORIGINS) as [OriginId, (typeof ORIGINS)[OriginId]][]).map(([id, o]) => (
+                    {allOrigins().map(({ id, name }) => (
                       <Option key={id} pressed={draft.origin === id} onClick={() => set({ origin: id })} className="text-sm">
-                        {o.name}
+                        {name}
                       </Option>
                     ))}
                   </div>
@@ -215,7 +216,7 @@ export function Discovery() {
                 </Group>
                 <Group legend="Distância">
                   <Option pressed={draft.nearby} onClick={() => set({ nearby: !draft.nearby })}>
-                    Quero algo perto de {ORIGINS[draft.origin].name}
+                    Quero algo perto de {originOf(draft.origin).name}
                   </Option>
                 </Group>
               </>

@@ -1,7 +1,8 @@
 "use client";
 
+import { notFound } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { track } from "@/lib/tuc/track";
 import { Arrive } from "./arrive";
 import { Discover } from "./discover";
@@ -12,7 +13,8 @@ import { Summary } from "./summary";
 
 /** The city as a four-step journey: know it, explore it, decide how to arrive, review the trip. */
 export function City({ id }: { id: string }) {
-  const d = byId(id)!;
+  const d = byId(id);
+  if (!d) notFound(); // the API does not know this city
   const { steps, setStep } = useTrip();
   const step = steps[id] ?? 0;
   const root = useRef<HTMLElement>(null);
@@ -42,6 +44,7 @@ export function City({ id }: { id: string }) {
 
   return (
     <article ref={root} className={`${step === 0 ? "-mb-24" : ""} [&:fullscreen]:h-svh [&:fullscreen]:overflow-y-auto [&:fullscreen]:bg-white`}>
+      <title>{`${d.name} | Viajômetro`}</title>
       <JourneyNav step={step} go={go} full={full} onFullscreen={canFullscreen ? toggleFullscreen : undefined} />
       {step === 0 && <Discover d={d} onNext={() => go(1)} />}
       {step === 1 && <Explore d={d} onNext={() => go(2)} />}
