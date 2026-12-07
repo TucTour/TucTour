@@ -58,7 +58,7 @@ function TucLauncher() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { saved, chosen } = useTrip();
+  const { saved, chosen, setStep } = useTrip();
   const header = useRef<HTMLElement>(null);
   // The header wraps on small screens; sticky bars below it (city steps) follow its real height.
   useEffect(() => {
@@ -83,7 +83,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </Suspense>
           <div className="ml-auto flex items-center gap-3">
             {chosen && (
-              <Link href={`/viajometro/destino/${chosen}#planejar`} className={`hidden text-sm font-semibold underline sm:block ${focusRing}`}>
+              <Link href={`/viajometro/destino/${chosen}`} onClick={() => setStep(chosen, 3)} className={`hidden text-sm font-semibold underline sm:block ${focusRing}`}>
                 Viagem: {byId(chosen)?.name}
               </Link>
             )}

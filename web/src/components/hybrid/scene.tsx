@@ -17,7 +17,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
   const index = world.scenes.findIndex((s) => s.id === sceneId);
   const scene = world.scenes[index];
   const [heard, setHeard] = useState(false);
-  const { askScene } = useTrip();
+  const { askScene, setStep } = useTrip();
   const base = `/viajometro/destino/${id}`;
   const previous = world.scenes[index - 1];
   const next = world.scenes[index + 1];
@@ -28,10 +28,8 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
       <nav aria-label="Nesta cidade" className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 pr-28 text-sm font-semibold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
         <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
         <span aria-hidden className="h-4 w-px bg-white/40" />
-        <Link href={base} className={focusRing}>Chegada</Link>
-        <Link href={`${base}#mapa`} className={focusRing}>Mapa</Link>
-        <Link href={`${base}#historia`} className={focusRing}>História</Link>
-        <Link href={`${base}#planejar`} className={focusRing}>Planejar</Link>
+        <Link href={base} onClick={() => setStep(id, 0)} className={focusRing}>Conhecer</Link>
+        <Link href={base} onClick={() => setStep(id, 1)} className={focusRing}>Montar a viagem</Link>
       </nav>
       <div className="mx-auto w-full max-w-6xl px-4">
         <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">
@@ -44,7 +42,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
           {scene.duration && <li className="rounded-full bg-white/95 px-3 py-1 font-medium text-mata">Duração {scene.duration}</li>}
           {scene.when && <li className="rounded-full bg-white/95 px-3 py-1 font-medium text-mata">{scene.when}</li>}
         </ul>
-        <p className="mt-2 text-sm text-white/80">Valores estimados: confirme antes de ir.</p>
+        <p className="mt-2 text-sm text-white/80">Valores estimados.</p>
         {heard && (
           <div className="mt-4 max-w-xl rounded-xl bg-mata-fundo/80 p-4">
             <TucSays tone="dark">{scene.tuc}</TucSays>
@@ -59,7 +57,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
           {next ? (
             <Link href={`${base}/${next.id}`} className={`inline-flex items-center gap-2 rounded-lg bg-urucum px-6 py-3 font-semibold transition hover:bg-mata ${focusRing}`}>Próxima experiência <ChevronRight className="inline size-4" aria-hidden /></Link>
           ) : (
-            <Link href={`${base}#planejar`} className={`inline-flex items-center gap-2 rounded-lg bg-urucum px-6 py-3 font-semibold transition hover:bg-mata ${focusRing}`}>Planejar a viagem</Link>
+            <Link href={base} onClick={() => setStep(id, 1)} className={`inline-flex items-center gap-2 rounded-lg bg-urucum px-6 py-3 font-semibold transition hover:bg-mata ${focusRing}`}>Montar a viagem</Link>
           )}
           <button type="button" onClick={() => setHeard(true)} className={onStage}>Ouvir o Tuc</button>
         </div>
