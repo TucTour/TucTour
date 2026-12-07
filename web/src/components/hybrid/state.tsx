@@ -12,6 +12,14 @@ export const MAX_COMPARE = 3;
 interface Trip {
   prefs: Prefs;
   update: (patch: Partial<Prefs>) => void;
+  /** Filters of the catalogue that are not part of the ranking itself. */
+  region: string;
+  setRegion: (region: string) => void;
+  onlyFits: boolean;
+  setOnlyFits: (onlyFits: boolean) => void;
+  /** True once the discovery questions were answered (or skipped): the catalogue then opens filtered. */
+  discovered: boolean;
+  setDiscovered: (discovered: boolean) => void;
   compare: string[];
   toggleCompare: (id: string) => void;
   saved: string[];
@@ -37,6 +45,9 @@ const Context = createContext<Trip | null>(null);
 /** Lives in the layout, so filters, lists and the conversation survive moving between screens. */
 export function TripProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const [region, setRegion] = useState("");
+  const [onlyFits, setOnlyFits] = useState(false);
+  const [discovered, setDiscovered] = useState(false);
   const [compare, setCompare] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -70,7 +81,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Context value={{ prefs, update, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );

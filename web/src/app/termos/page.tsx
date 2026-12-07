@@ -18,7 +18,7 @@ export default function TermosPage() {
   return (
     <LegalDocument
       title="Termos de Uso"
-      intro="Regras de uso do Viajômetro e o que é ilustrativo."
+      intro="Regras de uso do Viajômetro."
       lastUpdated={LEGAL_CONFIG.lastUpdated}
       sections={sections}
     />

@@ -14,6 +14,7 @@ const fonteDosTitulos = Fraunces({
   variable: "--font-titulos",
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(URL_DO_SITE),
   title: "TucTour | Viajômetro: descubra quando ir e para onde viajar no Brasil",
   description:
-    "Ranking de destinos brasileiros por mês, orçamento e estilo, com valores ilustrativos.",
+    "Ranking de destinos brasileiros por mês, orçamento e estilo.",
   openGraph: {
     siteName: "TucTour | Viajômetro",
     locale: "pt_BR",

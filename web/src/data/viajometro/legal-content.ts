@@ -76,13 +76,13 @@ export function buildTermsSections(cfg: LegalConfig): LegalSection[] {
     {
       heading: "1. Sobre o serviço",
       paragraphs: [
-        `O Viajômetro ${cfg.brandName} é um protótipo gratuito e informativo para ajudar a escolher quando ir e para onde viajar no Brasil.`,
+        `O Viajômetro ${cfg.brandName} é um serviço gratuito e informativo para ajudar a escolher quando ir e para onde viajar no Brasil.`,
         ...controllerDetails,
       ],
     },
     {
       heading: "2. Natureza das notas, clima e preços",
-      paragraphs: ["Notas, climas, preços, durações, distâncias e mapas deste protótipo são ilustrativos. Não são cotação, oferta nem previsão do tempo."],
+      paragraphs: ["Notas, climas, preços, durações, distâncias e mapas do Viajômetro são estimativas. Não são cotação, oferta nem previsão do tempo."],
       bullets: [
         "Confirme preços, horários e condições com quem presta o serviço antes de ir.",
         "Passeios perto de você vêm de dados abertos do OpenStreetMap e podem estar desatualizados.",

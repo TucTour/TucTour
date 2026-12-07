@@ -62,7 +62,7 @@ export function Analytics() {
   if (consent !== null) return null;
 
   return (
-    <aside aria-label="Aviso de cookies de medição" className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-[#011e69]/15 bg-white p-4 text-sm shadow-xl">
+    <aside aria-label="Aviso de cookies de medição" className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-xl border border-mata/15 bg-white p-4 text-sm shadow-xl">
       <p className="min-w-0 flex-1">
         Usamos cookies de medição para entender o uso do site.{" "}
         <Link href="/privacidade" className="font-semibold underline">Saiba mais</Link>.

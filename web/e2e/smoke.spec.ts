@@ -10,6 +10,7 @@ const SCREENS = [
   "/viajometro/comparar",
   "/viajometro/passeios",
   "/privacidade",
+  "/creditos",
   "/termos",
 ];
 

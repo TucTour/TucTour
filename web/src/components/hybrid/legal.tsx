@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { LegalSection } from "@/data/viajometro/legal-content";
+import { ChevronLeft } from "lucide-react";
 
 export function LegalDocument({ title, intro, lastUpdated, sections }: { title: string; intro: string; lastUpdated: string; sections: LegalSection[] }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <nav aria-label="Documentos legais" className="flex flex-wrap gap-4 text-sm font-semibold">
-        <Link href="/viajometro" className="underline">‹ Viajômetro</Link>
+        <Link href="/viajometro" className="underline"><ChevronLeft className="inline size-4" aria-hidden /> Viajômetro</Link>
         <Link href="/privacidade" className="underline">Política de Privacidade</Link>
         <Link href="/termos" className="underline">Termos de Uso</Link>
       </nav>
