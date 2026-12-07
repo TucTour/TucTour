@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Destinations */
+        get: operations["list_destinations_destinations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/destinations/{destination_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Destination */
+        get: operations["get_destination_destinations__destination_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/events": {
         parameters: {
             query?: never;
@@ -106,6 +140,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/origins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Origins */
+        get: operations["list_origins_origins_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/places/municipalities": {
         parameters: {
             query?: never;
@@ -190,6 +241,63 @@ export interface components {
             windGustKnots: number;
             /** Windmaxknots */
             windMaxKnots: number;
+        };
+        /** DestinationOut */
+        DestinationOut: {
+            /** Attractions */
+            attractions: components["schemas"]["PickOut"][];
+            /** Bestmonths */
+            bestMonths: number[];
+            /** Culture */
+            culture: string;
+            /** Daily */
+            daily: number;
+            /** Fit */
+            fit: {
+                [key: string]: 1 | 2 | 3;
+            };
+            /** Food */
+            food: components["schemas"]["PickOut"][];
+            /** Gallery */
+            gallery: string[];
+            /**
+             * Hidden
+             * @default false
+             */
+            hidden?: boolean;
+            /** Id */
+            id: string;
+            /** Intro */
+            intro: {
+                [key: string]: string;
+            };
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Mindays */
+            minDays: number;
+            /** Name */
+            name: string;
+            /** Rain */
+            rain: number[];
+            /**
+             * Region
+             * @enum {string}
+             */
+            region: "Sul" | "Sudeste" | "Centro-Oeste" | "Nordeste";
+            /** Story */
+            story: string;
+            /** Tagline */
+            tagline: string;
+            /** Temps */
+            temps: number[];
+            /** Uf */
+            uf: string;
+            /** Vibes */
+            vibes: {
+                [key: string]: 1 | 2 | 3;
+            };
         };
         /** EventIn */
         EventIn: {
@@ -316,6 +424,29 @@ export interface components {
             name: string;
             /** Uf */
             uf: string;
+        };
+        /** OriginOut */
+        OriginOut: {
+            /** Id */
+            id: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Name */
+            name: string;
+        };
+        /**
+         * PickOut
+         * @description Attraction or dish that may be especially good for some profiles.
+         */
+        PickOut: {
+            /** For */
+            for?: ("casal" | "familia" | "amigos" | "solo")[] | null;
+            /** Name */
+            name: string;
+            /** Text */
+            text: string;
         };
         /** PlaceOut */
         PlaceOut: {
@@ -563,6 +694,57 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_destinations_destinations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DestinationOut"][];
+                };
+            };
+        };
+    };
+    get_destination_destinations__destination_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DestinationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_event_events_post: {
         parameters: {
             query?: never;
@@ -740,6 +922,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_origins_origins_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OriginOut"][];
                 };
             };
         };
