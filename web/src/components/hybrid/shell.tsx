@@ -74,8 +74,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <Button variant="chip" pressed={tucOpen} onClick={() => setTucOpen(!tucOpen)}>
               Perguntar ao Tuc
             </Button>
-            <span className="text-sm font-semibold" aria-label={`${saved.length} destinos na lista Quero ir`}>
-              <Heart className="mr-1 inline size-4" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
+            <span className="inline-flex items-center gap-1 text-sm font-semibold" aria-label={`${saved.length} destinos na lista Quero ir`}>
+              <Heart className="size-4" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
             </span>
           </div>
         </div>
