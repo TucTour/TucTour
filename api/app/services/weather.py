@@ -12,6 +12,8 @@ from typing import Any
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.schemas.weather import DailyForecast, ForecastOut
+from app.services import destinations
+from app.services.geo import distance_km
 
 log = get_logger("weather")
 CITIES: dict[str, dict[str, Any]] = json.loads(
@@ -74,8 +76,31 @@ def _or(value: float | None, fallback: float) -> float:
     return fallback if value is None else value
 
 
+NEAR_KM = 60  # a destination this close to a known city shares its spot (and its coast flag)
+
+
+def spot(key: str) -> dict[str, Any] | None:
+    """Where to forecast for a city slug or a destination id; None when the id is unknown."""
+    if key in CITIES:
+        return CITIES[key]
+    found = destinations.destination(key)
+    if found is None:
+        return None
+
+    def km(city: dict[str, Any]) -> float:
+        return distance_km(found.lat, found.lng, city["lat"], city["lng"])
+
+    near = min(CITIES.values(), key=km)
+    if km(near) <= NEAR_KM:
+        return near
+    # ponytail: no coast flag for a destination with no known city nearby, so no wave data.
+    return {"lat": found.lat, "lng": found.lng, "coastal": False}
+
+
 def _fetch(slug: str) -> ForecastOut:
-    city = CITIES[slug]
+    city = spot(slug)
+    if city is None:
+        raise KeyError(slug)
     where = {
         "latitude": f"{city['lat']:.4f}",
         "longitude": f"{city['lng']:.4f}",

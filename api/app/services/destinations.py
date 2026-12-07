@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.schemas.destination import CatalogFile, DestinationOut, OriginOut
+from app.services.geo import distance_km
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "destinations.json"
 
@@ -23,6 +24,10 @@ def destinations() -> list[DestinationOut]:
 
 def origins() -> list[OriginOut]:
     return catalog().origins
+
+
+def nearest_origin(lat: float, lng: float) -> OriginOut | None:
+    return min(origins(), key=lambda o: distance_km(lat, lng, o.lat, o.lng), default=None)
 
 
 def destination(destination_id: str) -> DestinationOut | None:

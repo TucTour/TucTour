@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { askAbout, initialTalk, say, type Talk } from "@/lib/immersive/conversation";
 import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
-import { nearestOrigin } from "@/lib/tuc/geo";
+import { getNearestOrigin } from "@/api/client";
 import { track } from "@/lib/tuc/track";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
@@ -87,9 +87,9 @@ export function TripProvider({ children }: { children: ReactNode }) {
     let live = true;
     fetch("/api/geo")
       .then((res) => (res.ok ? (res.json() as Promise<{ lat: number | null; lng: number | null }>) : null))
-      .then((geo) => {
-        const origin = geo && nearestOrigin(geo.lat, geo.lng);
-        if (live && origin && !pickedOrigin.current) setPrefs((p) => ({ ...p, origin }));
+      .then((geo) => (geo && geo.lat !== null && geo.lng !== null ? getNearestOrigin(geo.lat, geo.lng) : null))
+      .then((origin) => {
+        if (live && origin && !pickedOrigin.current) setPrefs((p) => ({ ...p, origin: origin.id }));
       })
       .catch(() => {}); // no answer: the default stays
     return () => { live = false; };

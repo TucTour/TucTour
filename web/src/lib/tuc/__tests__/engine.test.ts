@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { byId } from "@/lib/tuc/catalog";
-import { DEFAULT_PREFS, alternatives, criteria, evaluate, intentFromPreferences, interpret, nextHoliday, rank, tripCost } from "@/lib/tuc/engine";
+import { DEFAULT_PREFS, alternatives, criteria, evaluate, intentFromPreferences, interpret, rank, tripCost } from "@/lib/tuc/engine";
 
 describe("interpret", () => {
   it("reads budget, profile, days and month from free text", () => {
@@ -93,12 +93,5 @@ describe("criteria", () => {
     const open = criteria(gramado, { ...DEFAULT_PREFS, climate: "qualquer", vibes: [] });
     expect(open.map((c) => c.key)).toEqual(["orcamento", "epoca", "clima", "duracao", "distancia", "experiencia", "perfil"]);
     expect(open.filter((c) => c.weight === 0).map((c) => c.key)).toEqual(["clima", "experiencia"]);
-  });
-});
-
-describe("nextHoliday", () => {
-  it("skips holidays closer than two weeks", () => {
-    expect(nextHoliday(new Date("2026-12-15T12:00:00Z")).name).toBe("Ano-Novo");
-    expect(nextHoliday(new Date("2026-12-02T12:00:00Z")).name).toBe("Natal");
   });
 });

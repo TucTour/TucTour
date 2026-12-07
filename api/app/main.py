@@ -5,7 +5,17 @@ from app.core.bodylimit import BodyLimitMiddleware
 from app.core.config import settings
 from app.core.errors import init_error_tracking
 from app.core.requests import RequestContextMiddleware
-from app.routes import destinations, events, guides, health, interpret, leads, places, weather
+from app.routes import (
+    destinations,
+    events,
+    guides,
+    health,
+    holidays,
+    interpret,
+    leads,
+    places,
+    weather,
+)
 
 init_error_tracking()
 app = FastAPI(title="TucTour API")
@@ -26,3 +36,4 @@ app.include_router(weather.router, tags=["forecasts"], prefix="/forecasts")
 app.include_router(places.router, tags=["places"], prefix="/places")
 app.include_router(destinations.router, tags=["destinations"], prefix="/destinations")
 app.include_router(destinations.origins_router, tags=["origins"], prefix="/origins")
+app.include_router(holidays.router, tags=["holidays"], prefix="/holidays")
