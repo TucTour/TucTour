@@ -33,11 +33,11 @@ test.use({ viewport: { width: 390, height: 844 } });
 // The API has its own tests: here it is a fixed answer.
 async function fakeApi(page: Page) {
   const sent: Record<string, unknown>[] = [];
-  await page.route("**/api/v1/interpret", (route) => route.fulfill({ status: 500, body: "boom" }));
-  await page.route("**/api/v1/places/municipalities", (route) =>
+  await page.route("**/api/interpretations", (route) => route.fulfill({ status: 500, body: "boom" }));
+  await page.route("**/api/places/municipalities", (route) =>
     route.fulfill({ json: [{ code: 2507507, name: "João Pessoa", uf: "PB", places: 3 }] }),
   );
-  await page.route("**/api/v1/places/recommend", (route) => {
+  await page.route("**/api/places/recommend", (route) => {
     sent.push(route.request().postDataJSON());
     return route.fulfill({
       json: {
