@@ -84,6 +84,202 @@
         "title": "DailyForecast",
         "type": "object"
       },
+      "DestinationOut": {
+        "properties": {
+          "attractions": {
+            "items": {
+              "$ref": "#/components/schemas/PickOut"
+            },
+            "title": "Attractions",
+            "type": "array"
+          },
+          "bestMonths": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Bestmonths",
+            "type": "array"
+          },
+          "culture": {
+            "title": "Culture",
+            "type": "string"
+          },
+          "daily": {
+            "exclusiveMinimum": 0.0,
+            "title": "Daily",
+            "type": "integer"
+          },
+          "fit": {
+            "additionalProperties": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "casal",
+                "familia",
+                "amigos",
+                "solo"
+              ]
+            },
+            "title": "Fit",
+            "type": "object"
+          },
+          "food": {
+            "items": {
+              "$ref": "#/components/schemas/PickOut"
+            },
+            "title": "Food",
+            "type": "array"
+          },
+          "gallery": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Gallery",
+            "type": "array"
+          },
+          "hidden": {
+            "default": false,
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "intro": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "casal",
+                "familia",
+                "amigos",
+                "solo"
+              ]
+            },
+            "title": "Intro",
+            "type": "object"
+          },
+          "lat": {
+            "maximum": 6.0,
+            "minimum": -34.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": -34.0,
+            "minimum": -74.0,
+            "title": "Lng",
+            "type": "number"
+          },
+          "minDays": {
+            "exclusiveMinimum": 0.0,
+            "title": "Mindays",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rain": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 12,
+            "title": "Rain",
+            "type": "array"
+          },
+          "region": {
+            "enum": [
+              "Sul",
+              "Sudeste",
+              "Centro-Oeste",
+              "Nordeste"
+            ],
+            "title": "Region",
+            "type": "string"
+          },
+          "story": {
+            "title": "Story",
+            "type": "string"
+          },
+          "tagline": {
+            "title": "Tagline",
+            "type": "string"
+          },
+          "temps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 12,
+            "title": "Temps",
+            "type": "array"
+          },
+          "uf": {
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Uf",
+            "type": "string"
+          },
+          "vibes": {
+            "additionalProperties": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "praia",
+                "natureza",
+                "serra",
+                "romance",
+                "descanso",
+                "aventura",
+                "cultura",
+                "gastronomia"
+              ]
+            },
+            "title": "Vibes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "uf",
+          "region",
+          "lat",
+          "lng",
+          "tagline",
+          "daily",
+          "minDays",
+          "vibes",
+          "fit",
+          "temps",
+          "rain",
+          "bestMonths",
+          "gallery",
+          "story",
+          "culture",
+          "attractions",
+          "food",
+          "intro"
+        ],
+        "title": "DestinationOut",
+        "type": "object"
+      },
       "EventIn": {
         "additionalProperties": false,
         "properties": {
@@ -416,6 +612,73 @@
           "uf"
         ],
         "title": "MunicipalityOut",
+        "type": "object"
+      },
+      "OriginOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lng"
+        ],
+        "title": "OriginOut",
+        "type": "object"
+      },
+      "PickOut": {
+        "description": "Attraction or dish that may be especially good for some profiles.",
+        "properties": {
+          "for": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "casal",
+                    "familia",
+                    "amigos",
+                    "solo"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "For"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "text"
+        ],
+        "title": "PickOut",
         "type": "object"
       },
       "PlaceOut": {
@@ -1248,6 +1511,73 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/destinations": {
+      "get": {
+        "operationId": "list_destinations_destinations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DestinationOut"
+                  },
+                  "title": "Response List Destinations Destinations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Destinations",
+        "tags": [
+          "destinations"
+        ]
+      }
+    },
+    "/destinations/{destination_id}": {
+      "get": {
+        "operationId": "get_destination_destinations__destination_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Destination",
+        "tags": [
+          "destinations"
+        ]
+      }
+    },
     "/events": {
       "post": {
         "operationId": "post_event_events_post",
@@ -1476,6 +1806,31 @@
         "summary": "Post Lead",
         "tags": [
           "leads"
+        ]
+      }
+    },
+    "/origins": {
+      "get": {
+        "operationId": "list_origins_origins_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OriginOut"
+                  },
+                  "title": "Response List Origins Origins Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Origins",
+        "tags": [
+          "origins"
         ]
       }
     },
