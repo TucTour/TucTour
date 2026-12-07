@@ -68,8 +68,8 @@ export function Photo({
 /** TUC speaking: mascot plus one short line. Deliberately not a chat bubble thread. */
 export function TucSays({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   return (
-    <div className="flex items-start gap-4">
-      <Image src="/viajometro/tuc-pose-look.png" alt="Tuc, o tucano concierge" width={64} height={58} className="shrink-0" />
+    <div className={`border-l-4 pl-4 ${tone === "dark" ? "border-sol" : "border-urucum"}`}>
+      <p className={`text-xs font-bold tracking-widest uppercase ${tone === "dark" ? "text-sol" : "text-urucum"}`}>Tuc</p>
       <p
         className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-mata"}`}
         aria-live="polite"

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { byId, MONTHS, ORIGINS, PROFILES } from "@/data/tuc/destinations";
 import { brl } from "@/lib/tuc/engine";
@@ -112,7 +111,6 @@ function Catalogue() {
             </div>
           </article>
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
-            <Image src="/viajometro/tuc-pose-look.png" alt="" width={40} height={36} className="shrink-0" />
             <span><strong>Tuc:</strong> {headline(first)}.</span>
           </p>
 

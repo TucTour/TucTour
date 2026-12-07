@@ -153,3 +153,35 @@ test("destinations on a phone: filters open as a panel and apply", async ({ page
   await page.getByRole("button", { name: /^Ver \d+ destino/ }).click();
   await expect(page.getByRole("list", { name: "Filtros ativos" })).toBeVisible();
 });
+
+// The Tuc is a character that lives on the page: one at a time, scenery by context, the Tuca on couple trips.
+test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lands", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro/destino/bonito");
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(0);
+  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "agua");
+  await expect(page.getByRole("button", { name: "Perguntar ao Tuc" })).toHaveCount(0);
+
+  await page.goto("/viajometro/destino/gramado");
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "serra");
+
+  // perched -> flying -> perched again, and the page stays clickable
+  await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "flying", { timeout: 15_000 });
+  await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "perched", { timeout: 10_000 });
+  await page.getByRole("button", { name: "Vamos montar sua viagem" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /O que você quer conhecer em Gramado/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  await expect(page.getByRole("dialog", { name: "Conversa com o Tuc" })).toBeVisible();
+  await expect(birds("tuc")).toHaveCount(0);
+});
+
+test("Tuc stays still with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/viajometro/destino/bonito");
+  await page.waitForTimeout(6000);
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
+});

@@ -174,7 +174,6 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
           {more && slide.extra && <div className={`${glass} sobe-rapido max-h-72 overflow-y-auto`}>{slide.extra}</div>}
           {index === 0 && (
             <p className={`${glass} flex items-center gap-3 text-sm`}>
-              <Image src="/viajometro/tuc-pose-look.png" alt="" width={40} height={36} className="shrink-0" />
               <span><strong>Tuc:</strong> {world?.arrival.tuc ?? d.intro[prefs.profile]}</span>
             </p>
           )}

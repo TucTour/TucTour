@@ -170,3 +170,30 @@ body {
     animation: none;
   }
 }
+
+/* Coração que sobe quando o Tuc e a Tuca pousam juntos. */
+@keyframes coracao {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -64px) scale(1.15); }
+}
+
+.tuc-coracao {
+  animation: coracao 2.2s ease-out forwards;
+}
+
+@keyframes fio {
+  to { stroke-dashoffset: -24; }
+}
+
+.tuc-agua {
+  stroke-dasharray: 8 16;
+  animation: fio 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuc-coracao,
+  .tuc-agua {
+    animation: none;
+  }
+}
