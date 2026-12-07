@@ -8,14 +8,14 @@ import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
 
-export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "row" }) {
+export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "row" | "wide" }) {
   const row = layout === "row";
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
     <article className={`group flex w-full overflow-hidden rounded-xl border border-mata/10 bg-white ${row ? "flex-col sm:flex-row" : "flex-col"}`}>
       <div className={`relative isolate overflow-hidden ${row ? "sm:w-[44%] sm:shrink-0" : ""}`}>
-        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${row ? "aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-72" : "aspect-[4/5]"}`} sizes={row ? "(min-width: 640px) 24rem, 100vw" : "(min-width: 640px) 20rem, 100vw"} />
+        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${row ? "aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-72" : layout === "wide" ? "aspect-[16/11]" : "aspect-[4/5]"}`} sizes={row ? "(min-width: 640px) 24rem, 100vw" : "(min-width: 640px) 20rem, 100vw"} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
         <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button

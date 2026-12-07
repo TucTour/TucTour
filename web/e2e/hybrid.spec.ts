@@ -98,7 +98,10 @@ test("destinations: answer the questions, see the filters applied, edit and clea
   await expect(page.getByRole("heading", { level: 1, name: "Destinos para dezembro" })).toBeVisible();
   const active = page.getByRole("list", { name: "Filtros ativos" });
   for (const label of ["Praia", "Calor", "Sul"]) await expect(active.getByRole("button", { name: new RegExp(`^${label}`) })).toBeVisible();
-  await expect(page.locator("#filtros").getByRole("button", { name: "Família com crianças", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "Todos os filtros" }).click(); // the full panel mirrors the answers
+  await expect(page.getByRole("dialog", { name: "Todos os filtros" }).getByRole("button", { name: "Família com crianças", pressed: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText(/Florianópolis/).first()).toBeVisible();
 
 
@@ -114,12 +117,12 @@ test("destinations: answer the questions, see the filters applied, edit and clea
   await expect(page.getByRole("list", { name: "Filtros ativos" })).toHaveCount(0);
 });
 
-test("destinations on a phone: filters open as a sheet and apply", async ({ page }) => {
+test("destinations on a phone: filters open as a panel and apply", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/viajometro/destinos");
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
-  await page.getByRole("button", { name: /^Filtros/ }).click();
-  await page.getByRole("button", { name: "Praia" }).click();
+  await page.getByRole("button", { name: "Todos os filtros" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Praia" }).click();
   await page.getByRole("button", { name: /^Ver \d+ destino/ }).click();
   await expect(page.getByRole("list", { name: "Filtros ativos" })).toBeVisible();
 });
