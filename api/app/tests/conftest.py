@@ -3,11 +3,15 @@
 import os
 import subprocess
 import sys
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 
 import psycopg
 import pytest
+from fastapi.routing import APIRoute
 from psycopg import sql
+from starlette.types import Receive, Scope, Send
+
+from app.tests import route_inventory
 
 ADMIN_URL = os.environ.get("TEST_ADMIN_URL", "postgresql://tuctour:tuctour@localhost:5432/postgres")
 TEST_DB = "tuctour_test"
@@ -31,3 +35,42 @@ def db_url() -> Iterator[str]:
         env={**os.environ, "DATABASE_URL": DB_URL},
     )
     yield DB_URL
+
+
+reached: set[route_inventory.Route] = set()
+_during_test: set[route_inventory.Route] = set()
+
+
+@pytest.fixture(autouse=True)
+def _record_routes(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    original = APIRoute.handle
+
+    async def handle(self: APIRoute, scope: Scope, receive: Receive, send: Send) -> None:
+        _during_test.add((scope["method"], self.path))
+        await original(self, scope, receive, send)
+
+    monkeypatch.setattr(APIRoute, "handle", handle)
+    _during_test.clear()
+    yield
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(
+    item: pytest.Item, call: pytest.CallInfo[None]
+) -> Generator[None, pytest.TestReport, pytest.TestReport]:
+    report = yield
+    if report.when == "call" and report.passed:
+        reached.update(_during_test)
+    return report
+
+
+def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+    if not route_inventory.enforced() or session.config.option.markexpr or exitstatus != 0:
+        return  # a partial run (-m unit) or a run that already failed says nothing about coverage
+    left = route_inventory.missing(reached)
+    if left:
+        writer = session.config.get_terminal_writer()
+        writer.line("Routes without a passing test:", red=True)
+        for method, path in left:
+            writer.line(f"  {method} {path}")
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
