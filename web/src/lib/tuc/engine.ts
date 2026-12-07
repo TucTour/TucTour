@@ -40,6 +40,9 @@ export const DEFAULT_PREFS: Prefs = {
   novelty: false,
 };
 
+/** The month the traveller is in (0 = January), read when called so it is never a stale constant. */
+export const currentMonth = () => new Date().getMonth();
+
 export const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -60,7 +63,7 @@ export function tripCost(d: Destination, p: Pick<Prefs, "origin" | "days">) {
   return { transport, stay, total: transport + stay };
 }
 
-export interface Criterion {
+interface Criterion {
   key: "orcamento" | "epoca" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
   label: string;
   score: number;
@@ -179,7 +182,7 @@ export function evaluate(d: Destination, p: Prefs): Match {
 export const rank = (p: Prefs): Match[] =>
   DESTINATIONS.map((d) => evaluate(d, p)).sort((a, b) => b.score - a.score || a.cost - b.cost);
 
-export interface Tip {
+interface Tip {
   text: string;
   action: string;
   patch?: Partial<Prefs>;

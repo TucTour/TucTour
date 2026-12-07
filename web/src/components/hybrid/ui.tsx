@@ -81,30 +81,6 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
   );
 }
 
-export function Meter({ value, label }: { value: number; label: string }) {
-  const color = value >= 75 ? "#047857" : value >= 50 ? "#f59e0b" : "#a8420f";
-  return (
-    <div role="meter" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-mata/10">
-      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, background: color }} />
-    </div>
-  );
-}
-
-export function Dial({ value }: { value: number }) {
-  return (
-    <div
-      className="grid size-24 shrink-0 place-items-center rounded-full"
-      style={{ background: `conic-gradient(#e0602b ${value * 3.6}deg, #0d2b251a 0)` }}
-      aria-label={`Combina ${value}% com você`}
-      role="img"
-    >
-      <div className="grid size-19 place-items-center rounded-full bg-white text-center">
-        <span className="font-titulo text-2xl font-semibold text-mata tabular-nums">{value}%</span>
-      </div>
-    </div>
-  );
-}
-
 /** The Viajômetro score as the screens show it: 0 to 10, one decimal. */
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
