@@ -205,7 +205,6 @@ function Art({ kind }: { kind: SceneKind }) {
           <g fill="none" stroke="#54321a" strokeLinecap="round"><path d="M300 90C294 100 290 108 282 116" strokeWidth="5" /><path d="M264 86C254 80 248 78 238 74" strokeWidth="4" /></g>
           {[[238, 87, -150, 0.5, "#2f8f5f"], [248, 91, 150, 0.45, "#1f6b4a"], [234, 82, -110, 0.5, "#3a9a63"], [268, 84, -120, 0.4, "#2f8f5f"]].map(([x, y, a, sc, f], i) => leaf(x as number, y as number, a as number, sc as number, f as string, i))}
           {flower(256, 78, 0.55, "#ffb347", 0)}{flower(226, 93, 0.4, "#ff7a59", 1)}{flower(330, 80, 0.35, "#ffd166", 2)}
-          <g className="tuc-deriva"><path d="M300 44c-6-8-14-6-14 2s8 8 14 4c6 4 14 4 14-4s-8-10-14-2Z" fill="#ff8a3d" opacity="0.9" /><path d="M300 44V52" stroke="#33200f" strokeWidth="1.4" /></g>
         </>
       );
   }
