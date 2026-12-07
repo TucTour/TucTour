@@ -26,7 +26,7 @@ export function City({ id }: { id: string }) {
   };
 
   return (
-    <article>
+    <article className={step === 0 ? "-mb-24" : undefined}>
       <JourneyNav step={step} go={go} />
       {step === 0 && <Discover d={d} onNext={() => go(1)} />}
       {step === 1 && <Explore d={d} onNext={() => go(2)} />}
