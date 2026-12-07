@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e3e6ec;--acc:#2f6fed;--ok:#16a34a;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--ink:#e6e9ef;--mut:#9aa3b2;--line:#2d3440;--acc:#6b9bff;--ok:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cfg{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.cfg label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+input[type=number]{width:80px}
+button{cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.del{color:var(--bad)}
+button.ic{padding:2px 7px;line-height:1.2}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.card.mvp{border-left:4px solid var(--ok)}
+.cut{border-top:3px dashed var(--ok);color:var(--ok);font-weight:700;text-align:center;margin:14px 0;padding-top:4px}
+.badge{font-size:11px;font-weight:700;color:#fff;background:var(--ok);border-radius:4px;padding:1px 6px}
+.card.drag{opacity:.4}
+.card.over{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rank{font-weight:700;color:var(--acc);min-width:28px}
+.handle{cursor:grab;color:var(--mut);user-select:none;padding:0 4px}
+.name{flex:1;min-width:160px;font-weight:600}
+.mut{color:var(--mut);font-size:13px}
+.tot{font-size:13px;color:var(--mut)}
+.warn{color:var(--bad)}
+.task{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:5px 0 5px 36px;border-top:1px dashed var(--line)}
+.task .name{font-weight:400}
+.task.done .name{text-decoration:line-through;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.over{background:var(--bad)}
+.sh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+.sh h2{font-size:17px;margin:0}
+.sf{margin-top:8px;font-weight:600;font-size:14px}
+.empty{color:var(--mut);font-style:italic;padding:6px 0}
+#print{display:none}
+/* print */
+#print h1{font-size:20px}
+#print h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #999}
+#print table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+#print th,#print td{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
+#print tr.f td{background:#eee;font-weight:700}
+#print .blk{break-inside:avoid;margin-bottom:10px}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .wrap{display:none}
+  #print{display:block;padding:0}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📅 Roadmap</h1>
+    <div><button class="pri" data-a="print">Exportar PDF</button></div>
+  </header>
+  <div class="cfg">
+    <label>Início da Etapa 1 (opcional, mostra datas)<input type="date" id="start"></label>
+    <label>Nº de etapas<input type="number" id="nsp" min="1" max="52"></label>
+    <label>Capacidade por etapa (h, opcional)<input type="number" id="cap" min="0" step="1"></label>
+    <span class="tot" id="sum"></span>
+  </div>
+  <div class="tabs">
+    <button data-a="tab" data-v="prio">Prioridades</button>
+    <button data-a="tab" data-v="sprint">Etapas</button>
+  </div>
+  <div id="app"></div>
+</div>
+<div id="print"></div>
+
+<script>
+const KEY = 'roadmap.v6';
+const uid = () => Math.random().toString(36).slice(2, 9);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',') + ' h';
+
+// Dados reais: issues do GitHub LorenzoMarty/TucTour (#4–#64), agrupadas por capacidade.
+// Horas calibradas no histórico real (sessões do Claude Code 29/10–30/11 + PRs do GitHub):
+// - Log Tax: 223 PRs mergeados (mediana 200 linhas) em ~32 h de sessão = ~0,15 h/PR. Uso 0,5 h/PR (3x, p/ CI, review, limites de uso e integrações novas).
+// - Tamanho em PRs (#45): S=1, M=1–2, L=3–5, XL=6+ → S=0,5h, M=1h, L=2h, XL=4h.
+// - Sem datas fixas: as etapas são a ordem de dependência (o que vem antes do quê), não semanas. Início e capacidade são opcionais.
+// Issues sem tamanho (#48–#64): tamanho assumido.
+const H = { S: 0.5, M: 1, L: 2, XL: 4 };
+function defaults() {
+  // [nº issue, título, tamanho, sprint]
+  const F = (name, mvp, rows) => ({ id: uid(), name, est: 0, mvp, tasks: rows.map(([n, t, z, sp]) => ({ id: uid(), name: `#${n} ${t}`, est: H[z], sprint: sp, done: false })) });
+  // MVP = go-live do Viajômetro (decisão de 01/12/2026, "sentido A": radar de clima + PDF de leads + afiliados).
+  // Transacional (guia, reserva, pagamento, WhatsApp) fica na fase 2, depois do corte.
+  const feats = [
+      F('Fundação: API, banco e CI', true, [
+        [4, 'Criar o serviço FastAPI em api/ (Poetry, ruff, mypy, pytest, Docker)', 'M', 1],
+        [5, 'Job da API no CI e no pre-commit', 'S', 1],
+        [6, 'Modelo de dados e migrações (leads, guias, passeios, reservas) com RLS', 'L', 1],
+        [21, 'Corrigir as 2 vulnerabilidades do Dependabot', 'S', 1]]),
+      F('Experiência do Viajômetro (UX)', true, [
+        [26, 'Auditoria de UX e tokens de design (Impeccable)', 'M', 1],
+        [33, 'Refazer o fluxo da home (buscar, datas, resultado) mobile-first', 'L', 2],
+        [34, 'Página da cidade com hierarquia clara (nota, datas, PDF, guia)', 'M', 3]]),
+      F('Leads, PDF e LGPD', true, [
+        [7, 'POST /v1/leads (porta da rota do Next) sem perder dado', 'M', 2],
+        [8, 'Cliente tipado da API e proxy /api/v1 no Next', 'M', 2],
+        [9, 'Ligar o formulário de PDF à API e remover a rota antiga', 'S', 3],
+        [35, 'Modal do PDF e captura de lead com estados claros', 'S', 3],
+        [19, 'LGPD: versão do consentimento, exclusão e retenção', 'M', 3]]),
+      F('Afiliados, conteúdo e go-live', true, [
+        [49, 'Plano de segurança dos dados e da arquitetura', 'M', 3],
+        [51, 'Cronograma de lançamento do MVP e fases seguintes', 'S', 3],
+        [23, 'Testes dos pilares da nota, ranking e links de afiliados', 'L', 4],
+        [52, 'Implementar e validar links de afiliados', 'M', 4],
+        [43, 'Trocar dados demo por conteúdo real (textos legais, rótulos demo)', 'L', 5],
+        [42, 'E2E das jornadas críticas (começar por lead e PDF)', 'L', 5],
+        [44, 'Staging e produção (web + API + banco), domínio e smoke', 'M', 5]]),
+      F('Guias e passeios (login e cadastro)', false, [
+        [50, 'Estratégia de acesso aos ~43 mil guias do Cadastur', 'M', 6],
+        [10, 'Autenticação do guia com JWT do Supabase', 'M', 6],
+        [11, 'Guias e passeios (CRUD, onboarding, página pública)', 'L', 7]]),
+      F('Reserva e comissão', false, [
+        [13, 'Reservas (criar, agenda, anti-furo, D-15)', 'L', 7],
+        [57, 'Comissão dinâmica (22% portal, 12% Instagram, 14,5% avulso, +8% expresso)', 'M', 7],
+        [39, 'Planejador → roteiro → reserva de ponta a ponta', 'L', 9]]),
+      F('Pagamento com retenção', false, [
+        [14, 'Pagamento com retenção e liberação ao guia após o passeio', 'XL', 8],
+        [40, 'Tela de fechamento integrada ao pagamento', 'L', 9]]),
+      F('Guias verificados e avisos', false, [
+        [12, 'Importar e verificar guias pelo Cadastur', 'L', 10],
+        [15, 'Avisos por WhatsApp (lead, reserva, lembrete D-15)', 'L', 10],
+        [36, 'Página do guia e cadastro pelo WhatsApp', 'L', 11],
+        [41, 'Painel do guia (agenda, reservas, repasses)', 'L', 11],
+        [58, 'Ranking de guias e despacho (cascata de mérito, diamante)', 'M', 12],
+        [59, 'Substituição automática de guia às 06:30', 'M', 12]]),
+      F('Clima, planejador e operação da API', false, [
+        [16, 'Previsão de clima e ondas no servidor com cache', 'M', 10],
+        [20, 'Cabeçalhos de segurança e escape do JSON-LD', 'S', 10],
+        [17, 'Base do planejador no servidor', 'M', 11],
+        [18, 'Logs estruturados, erros e deploy da API', 'M', 12]]),
+      F('Qualidade do frontend (refactors)', false, [
+        [22, 'Apagar código morto e arquivos sem uso', 'S', 12],
+        [24, 'Quebrar daily-score-engine.ts (2.227 linhas)', 'L', 12],
+        [25, 'Quebrar city-adapter.ts (2.890 linhas)', 'M', 13],
+        [27, 'Quebrar ViajometroHome, DailyScoreCalendar e CityDestinationView', 'L', 13],
+        [28, 'Eliminar os 23 avisos do React 19', 'L', 13],
+        [29, 'Validar e versionar o localStorage', 'S', 13],
+        [31, 'Hospedar as fotos das cidades (sair do Unsplash)', 'M', 14],
+        [32, 'Acessibilidade com axe no e2e', 'M', 14],
+        [37, 'Consolidar componentes de UI e estados', 'M', 14],
+        [38, 'Orçamento de desempenho com Lighthouse', 'M', 14]]),
+      F('Documentos e estratégia', false, [
+        [48, 'Registro da marca TucTour (INPI)', 'S', 14],
+        [54, 'Estimativa de custos do projeto', 'S', 14],
+        [63, 'Decidir estratégia das páginas SEO (289 estáticas)', 'S', 14]]),
+      F('Pós-MVP (P2)', false, [
+        [60, 'Pacotes, combos e Seguro Climático', 'L', 0],
+        [61, 'Assistente Tuc no WhatsApp', 'L', 0],
+        [62, 'Agenda espelhada Google/Apple do guia', 'L', 0],
+        [64, 'Portal de embaixadores e parceiros de confiança', 'L', 0],
+        [30, 'Trocar prefixo bv- por tt-', 'M', 0],
+        [53, 'Levantamento de verbas públicas e parcerias', 'M', 0],
+        [55, 'Refinar o mascote Tuc', 'M', 0],
+        [56, 'Rotina semanal de reuniões do time', 'S', 0]]),
+  ];
+  const last = Math.max(...feats.flatMap(f => f.tasks.map(t => t.sprint)));
+  return { start: '', n: Math.min(52, last), cap: 0, tab: 'prio', features: feats };
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !Array.isArray(S.features)) S = defaults();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const sumTasks = f => f.tasks.reduce((a, t) => a + num(t.est), 0);
+const effEst = f => num(f.est) || sumTasks(f);
+const spLabel = k => {
+  if (!k) return 'Sem etapa';
+  if (!S.start) return `Etapa ${k}`;
+  const a = new Date(S.start + 'T00:00:00'); a.setDate(a.getDate() + 7 * (k - 1));
+  const b = new Date(a); b.setDate(b.getDate() + 6);
+  const f = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  return `Etapa ${k} (${f(a)} – ${f(b)})`;
+};
+const mvpFs = () => S.features.filter(f => f.mvp);
+const mvpInfo = () => {
+  const ts = mvpFs().flatMap(f => f.tasks), h = ts.reduce((a, t) => a + num(t.est), 0);
+  const last = ts.length && ts.every(t => t.sprint) ? Math.max(...ts.map(t => t.sprint)) : 0;
+  return { h, last };
+};
+const spOpts = (cur, mixed) => `<option value="0"${cur === 0 && !mixed ? ' selected' : ''}>Sem etapa</option>` +
+  Array.from({ length: S.n }, (_, i) => `<option value="${i + 1}"${cur === i + 1 ? ' selected' : ''}>Etapa ${i + 1}</option>`).join('') +
+  (mixed ? '<option value="mixed" selected disabled>Misto</option>' : '');
+
+function render() {
+  $('#start').value = S.start; $('#nsp').value = S.n; $('#cap').value = S.cap;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tab));
+  const total = S.features.reduce((a, f) => a + effEst(f), 0);
+  const m = mvpInfo();
+  $('#sum').textContent = `${S.features.length} features · total ${fmt(total)} · MVP ${fmt(m.h)}${m.last ? ' · pronto ao fim da Etapa ' + m.last : ''}`;
+  $('#app').innerHTML = S.tab === 'prio' ? viewPrio() : viewSprint();
+  $('#print').innerHTML = printHtml();
+  save();
+}
+
+function viewPrio() {
+  const mh = mvpInfo().h;
+  const cards = S.features.map((f, i) => {
+    const st = sumTasks(f), diff = num(f.est) && st && Math.abs(num(f.est) - st) > 0.001;
+    const sps = [...new Set(f.tasks.map(t => t.sprint))];
+    const done = f.tasks.filter(t => t.done).length;
+    const cut = i > 0 && !f.mvp && S.features[i - 1].mvp ? `<div class="cut">✂ CORTE DO MVP — tudo acima é o mínimo para lançar (${fmt(mh)})</div>` : '';
+    return cut + `<div class="card${f.mvp ? ' mvp' : ''}" draggable="true" data-f="${f.id}">
+      <div class="frow">
+        <span class="handle" title="Arraste para reordenar">⠿</span>
+        <span class="rank">#${i + 1}</span>
+        <input class="name" data-e="fname" data-f="${f.id}" value="${esc(f.name)}" placeholder="Nome da feature">
+        <label class="mut"><input type="checkbox" data-e="fmvp" data-f="${f.id}" ${f.mvp ? 'checked' : ''}> MVP</label>
+        <label class="mut">Estimativa <input type="number" min="0" step="0.5" data-e="fest" data-f="${f.id}" value="${f.est || ''}" placeholder="${st || 0}"> h</label>
+        <select data-e="fsprint" data-f="${f.id}" ${f.tasks.length ? '' : 'disabled'} title="Atribui todas as partes">${spOpts(sps.length === 1 ? sps[0] : 0, sps.length > 1)}</select>
+        <button class="ic" data-a="up" data-f="${f.id}" ${i === 0 ? 'disabled' : ''} title="Subir prioridade">↑</button>
+        <button class="ic" data-a="down" data-f="${f.id}" ${i === S.features.length - 1 ? 'disabled' : ''} title="Descer prioridade">↓</button>
+        <button class="ic del" data-a="delf" data-f="${f.id}" title="Excluir feature">✕</button>
+      </div>
+      <div class="tot">Soma das partes: <b>${fmt(st)}</b> · Total da feature: <b>${fmt(effEst(f))}</b> · ${done}/${f.tasks.length} concluídas
+        ${diff ? `<span class="warn"> · estimativa difere da soma das partes</span>` : ''}</div>
+      ${f.tasks.map(t => `<div class="task${t.done ? ' done' : ''}">
+        <input type="checkbox" data-e="tdone" data-f="${f.id}" data-t="${t.id}" ${t.done ? 'checked' : ''}>
+        <input class="name" data-e="tname" data-f="${f.id}" data-t="${t.id}" value="${esc(t.name)}" placeholder="Nome da parte">
+        <input type="number" min="0" step="0.5" data-e="test" data-f="${f.id}" data-t="${t.id}" value="${t.est || ''}"> h
+        <select data-e="tsprint" data-f="${f.id}" data-t="${t.id}">${spOpts(t.sprint)}</select>
+        <button class="ic del" data-a="delt" data-f="${f.id}" data-t="${t.id}" title="Excluir parte">✕</button>
+      </div>`).join('')}
+      <div style="padding-left:36px;margin-top:6px"><button data-a="addt" data-f="${f.id}">+ Parte</button></div>
+    </div>`;
+  }).join('');
+  return cards + `<button class="pri" data-a="addf">+ Nova feature</button>`;
+}
+
+// itens de uma etapa: [{f, tasks}] na ordem de prioridade
+const bySprint = k => S.features.map(f => ({ f, tasks: f.tasks.filter(t => t.sprint === k) })).filter(x => x.tasks.length);
+
+function viewSprint() {
+  return Array.from({ length: S.n + 1 }, (_, k) => k).map(k => {
+    const items = bySprint(k), h = items.reduce((a, x) => a + x.tasks.reduce((b, t) => b + num(t.est), 0), 0);
+    const mvpEnd = k && k === mvpInfo().last;
+    const pct = S.cap ? Math.min(100, h / S.cap * 100) : 0, over = k && S.cap && h > S.cap;
+    return `<div class="card"><div class="sh"><h2>${spLabel(k)}</h2>
+      ${mvpEnd ? '<span class="badge">🚀 MVP completo ao fim desta etapa</span>' : ''}<span class="tot ${over ? 'warn' : ''}">${fmt(h)}${k && S.cap ? ` / ${fmt(S.cap)}${over ? ' — acima da capacidade' : ''}` : ''}</span></div>
+      ${k && S.cap ? `<div class="bar"><i class="${over ? 'over' : ''}" style="width:${pct}%"></i></div>` : ''}
+      ${items.length ? items.map(x => `<div class="sf">${esc(x.f.name || '(sem nome)')} ${x.f.mvp ? '<span class="badge">MVP</span>' : ''} <span class="mut">#${S.features.indexOf(x.f) + 1}</span></div>` +
+        x.tasks.map(t => `<div class="task${t.done ? ' done' : ''}" style="padding-left:12px">
+          <input type="checkbox" data-e="tdone" data-f="${x.f.id}" data-t="${t.id}" ${t.done ? 'checked' : ''}>
+          <span class="name">${esc(t.name || '(sem nome)')}</span><span class="mut">${fmt(num(t.est))}</span>
+          <select data-e="tsprint" data-f="${x.f.id}" data-t="${t.id}">${spOpts(t.sprint)}</select></div>`).join('')).join('')
+      : '<div class="empty">Nada planejado.</div>'}</div>`;
+  }).join('');
+}
+
+function printHtml() {
+  const rows = S.features.map((f, i) => (i > 0 && !f.mvp && S.features[i - 1].mvp ? `<tr><td colspan="4" style="text-align:center;font-weight:700;border-top:3px dashed #000">✂ CORTE DO MVP — acima: mínimo para lançar (${fmt(mvpInfo().h)})</td></tr>` : '') + `<tr class="f"><td>${i + 1}</td><td>${esc(f.name)}${f.mvp ? ' [MVP]' : ''}</td><td>${fmt(effEst(f))}</td><td></td></tr>` +
+    f.tasks.map(t => `<tr><td></td><td>${t.done ? '✔ ' : '☐ '}${esc(t.name)}</td><td>${fmt(num(t.est))}</td><td>${t.sprint ? 'Etapa ' + t.sprint : '—'}</td></tr>`).join('')).join('');
+  const sp = Array.from({ length: S.n + 1 }, (_, k) => k).map(k => {
+    const items = bySprint(k); if (!items.length && !k) return '';
+    const h = items.reduce((a, x) => a + x.tasks.reduce((b, t) => b + num(t.est), 0), 0);
+    return `<div class="blk"><h2>${spLabel(k)} — ${fmt(h)}${k && S.cap ? ' de ' + fmt(S.cap) : ''}${k && k === mvpInfo().last ? ' — 🚀 MVP COMPLETO' : ''}</h2>` +
+      (items.length ? `<table><tr><th>Feature</th><th>Parte</th><th>Estimativa</th></tr>${items.map(x => x.tasks.map((t, j) =>
+        `<tr><td>${j ? '' : esc(x.f.name) + ' (#' + (S.features.indexOf(x.f) + 1) + ')'}</td><td>${t.done ? '✔ ' : ''}${esc(t.name)}</td><td>${fmt(num(t.est))}</td></tr>`).join('')).join('')}</table>` : '<p>Nada planejado.</p>') + '</div>';
+  }).join('');
+  return `<h1>Roadmap</h1><div>Gerado em ${new Date().toLocaleDateString('pt-BR')} · ${S.features.length} features · total ${fmt(S.features.reduce((a, f) => a + effEst(f), 0))}</div>
+    <h2>Features por prioridade</h2><table><tr><th>#</th><th>Feature / Parte</th><th>Estimativa</th><th>Etapa</th></tr>${rows}</table>
+    <h2>Plano por etapa</h2>${sp}`;
+}
+
+const F = id => S.features.find(f => f.id === id);
+const T = (f, id) => F(f).tasks.find(t => t.id === id);
+const move = (id, d) => { const i = S.features.findIndex(f => f.id === id), j = i + d; if (j < 0 || j >= S.features.length) return; const [x] = S.features.splice(i, 1); S.features.splice(j, 0, x); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const { a, f, t, v } = b.dataset;
+  if (a === 'print') { window.print(); return; }
+  if (a === 'tab') S.tab = v;
+  else if (a === 'addf') S.features.push({ id: uid(), name: 'Nova feature', est: 0, mvp: false, tasks: [] });
+  else if (a === 'addt') F(f).tasks.push({ id: uid(), name: 'Nova parte', est: 1, sprint: 0, done: false });
+  else if (a === 'up') move(f, -1);
+  else if (a === 'down') move(f, 1);
+  else if (a === 'delf') { if (!confirm(`Excluir a feature "${F(f).name}" e suas partes?`)) return; S.features = S.features.filter(x => x.id !== f); }
+  else if (a === 'delt') F(f).tasks = F(f).tasks.filter(x => x.id !== t);
+  render();
+});
+
+document.addEventListener('change', e => {
+  const el = e.target, { e: k, f, t } = el.dataset, v = el.value;
+  if (el.id === 'start') S.start = v || S.start;
+  else if (el.id === 'nsp') { S.n = Math.min(52, Math.max(1, parseInt(v) || 1)); S.features.forEach(x => x.tasks.forEach(y => { if (y.sprint > S.n) y.sprint = 0; })); }
+  else if (el.id === 'cap') S.cap = num(v);
+  else if (k === 'fname') F(f).name = v;
+  else if (k === 'fmvp') F(f).mvp = el.checked;
+  else if (k === 'fest') F(f).est = num(v);
+  else if (k === 'fsprint') F(f).tasks.forEach(x => x.sprint = parseInt(v));
+  else if (k === 'tname') T(f, t).name = v;
+  else if (k === 'test') T(f, t).est = num(v);
+  else if (k === 'tsprint') T(f, t).sprint = parseInt(v);
+  else if (k === 'tdone') T(f, t).done = el.checked;
+  else return;
+  render();
+});
+
+// drag-and-drop de features
+let dragId = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('.card[data-f]'); if (!c || e.target.closest('input,select,button')) return; dragId = c.dataset.f; c.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); });
+document.addEventListener('dragover', e => { const c = e.target.closest?.('.card[data-f]'); if (!c || !dragId) return; e.preventDefault(); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); c.classList.add('over'); });
+document.addEventListener('drop', e => {
+  const c = e.target.closest?.('.card[data-f]'); if (!c || !dragId) return; e.preventDefault();
+  const from = S.features.findIndex(f => f.id === dragId), to = S.features.findIndex(f => f.id === c.dataset.f);
+  if (from !== to) { const [x] = S.features.splice(from, 1); S.features.splice(to, 0, x); }
+  dragId = null; render();
+});
+document.addEventListener('dragend', () => { dragId = null; render(); });
+
+render();
+</script>
+</body>
+</html>

@@ -10,20 +10,17 @@ from app.routes import events, guides, health, interpret, leads, places, weather
 init_error_tracking()
 app = FastAPI(title="TucTour API")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","))
-app.add_middleware(BodyLimitMiddleware, path_prefix="/v1/leads", max_bytes=leads.MAX_BODY_BYTES)
-app.add_middleware(BodyLimitMiddleware, path_prefix="/v1/events", max_bytes=events.MAX_BODY_BYTES)
+app.add_middleware(BodyLimitMiddleware, path_prefix="/leads", max_bytes=leads.MAX_BODY_BYTES)
+app.add_middleware(BodyLimitMiddleware, path_prefix="/events", max_bytes=events.MAX_BODY_BYTES)
 app.add_middleware(
-    BodyLimitMiddleware, path_prefix="/v1/interpret", max_bytes=interpret.MAX_BODY_BYTES
+    BodyLimitMiddleware, path_prefix="/interpretations", max_bytes=interpret.MAX_BODY_BYTES
 )
-app.add_middleware(
-    BodyLimitMiddleware, path_prefix="/v1/places", max_bytes=places.MAX_BODY_BYTES
-)
+app.add_middleware(BodyLimitMiddleware, path_prefix="/places", max_bytes=places.MAX_BODY_BYTES)
 app.add_middleware(RequestContextMiddleware)  # added last, so it wraps all of the above
-app.include_router(health.router)
-app.include_router(health.router, prefix="/v1")
-app.include_router(leads.router)
-app.include_router(events.router)
-app.include_router(interpret.router)
-app.include_router(guides.router)
-app.include_router(weather.router)
-app.include_router(places.router)
+app.include_router(health.router, tags=["health"], prefix="/health")
+app.include_router(leads.router, tags=["leads"], prefix="/leads")
+app.include_router(events.router, tags=["events"], prefix="/events")
+app.include_router(interpret.router, tags=["interpretations"], prefix="/interpretations")
+app.include_router(guides.router, tags=["guides"], prefix="/guides")
+app.include_router(weather.router, tags=["forecasts"], prefix="/forecasts")
+app.include_router(places.router, tags=["places"], prefix="/places")

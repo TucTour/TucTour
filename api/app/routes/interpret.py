@@ -7,7 +7,7 @@ from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
 from app.schemas.preferences import InterpretIn, InterpretOut, Preferences
 
-router = APIRouter(prefix="/v1")
+router = APIRouter()
 log = get_logger("interpret")
 MAX_BODY_BYTES = 2 * 1024  # enforced by BodyLimitMiddleware (see main.py)
 limiter = RateLimiter(settings.interpret_per_minute, name="interpret", redis_url=settings.redis_url)
@@ -40,7 +40,7 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
 
 
-@router.post("/interpret", response_model=InterpretOut, dependencies=[Depends(rate_limit)])
+@router.post("", response_model=InterpretOut, dependencies=[Depends(rate_limit)])
 def post_interpret(body: InterpretIn) -> InterpretOut:
     # The traveller's text is never logged or stored.
     try:

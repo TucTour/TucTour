@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.logging import get_logger
 from app.schemas.guide import GuideOut
 
-router = APIRouter(prefix="/v1/guias")
+router = APIRouter()
 log = get_logger("guides")
 GuideUser = Annotated[User, Depends(require_role("guia", "admin"))]
 

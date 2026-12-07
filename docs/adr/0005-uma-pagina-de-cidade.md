@@ -16,6 +16,6 @@ cidades com conteúdo suficiente (regra mínima a definir), começando pela Para
 
 ## Consequências
 
-- Sai a captura de nome e WhatsApp pelo PDF; `/v1/leads` fica sem tela.
+- Sai a captura de nome e WhatsApp pelo PDF; `/leads` (antes `/v1/leads`) fica sem tela.
 - Endereços publicados passam a redirecionar para `/viajometro`.
 - Encerra a #63.

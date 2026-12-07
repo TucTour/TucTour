@@ -38,7 +38,7 @@ def model_says(monkeypatch: pytest.MonkeyPatch, content: str) -> list[urllib.req
 
 def test_phrase_becomes_preferences(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     sent = model_says(monkeypatch, '{"vibes": ["praia"], "month": 6, "budget": 4000, "days": null}')
-    got: dict[str, Any] = client.post("/v1/interpret", json=PHRASE).json()["preferences"]
+    got: dict[str, Any] = client.post("/interpretations", json=PHRASE).json()["preferences"]
     assert (got["vibes"], got["month"], got["budget"], got["days"]) == (["praia"], 6, 4000, None)
     assert sent[0].get_header("Authorization") == "Bearer test-key"
 
@@ -47,7 +47,7 @@ def test_outing_filters_pass_through(client: TestClient, monkeypatch: pytest.Mon
     said = {"categories": ["waterfall"], "when": "today", "radius_km": 50, "hours": 3}
     said |= {"price": "free", "children": True, "accessible": True}
     model_says(monkeypatch, json.dumps(said))
-    got: dict[str, Any] = client.post("/v1/interpret", json=PHRASE).json()["preferences"]
+    got: dict[str, Any] = client.post("/interpretations", json=PHRASE).json()["preferences"]
     assert {key: got[key] for key in said} == said
     assert (got["budget"], got["month"], got["vibes"]) == (None, None, None)  # not said
 
@@ -61,7 +61,7 @@ def test_places_made_up_by_the_model_are_dropped(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     model_says(monkeypatch, '{"destination": "atlantida", "month": 6}')
-    res = client.post("/v1/interpret", json=PHRASE)
+    res = client.post("/interpretations", json=PHRASE)
     assert "atlantida" not in res.text
     assert res.json()["preferences"]["month"] == 6
 
@@ -74,7 +74,7 @@ def test_unusable_answer_falls_back(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, content: str
 ) -> None:
     model_says(monkeypatch, content)
-    res = client.post("/v1/interpret", json=PHRASE)
+    res = client.post("/interpretations", json=PHRASE)
     assert (res.status_code, res.json()) == (200, {"preferences": None})
 
 
@@ -86,20 +86,20 @@ def test_slow_or_out_of_quota_model_falls_back(
         raise failure
 
     monkeypatch.setattr("urllib.request.urlopen", boom)
-    assert client.post("/v1/interpret", json=PHRASE).json() == {"preferences": None}
+    assert client.post("/interpretations", json=PHRASE).json() == {"preferences": None}
 
 
 def test_without_a_key_nothing_is_sent(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "llm_api_key", "")
     sent = model_says(monkeypatch, '{"month": 6}')
-    assert client.post("/v1/interpret", json=PHRASE).json() == {"preferences": None}
+    assert client.post("/interpretations", json=PHRASE).json() == {"preferences": None}
     assert sent == []
 
 
 def test_input_limits_and_rate_limit(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    assert client.post("/v1/interpret", json={"text": "x" * 301}).status_code == 422
-    assert client.post("/v1/interpret", json={"text": "x" * 3000}).status_code == 413
+    assert client.post("/interpretations", json={"text": "x" * 301}).status_code == 422
+    assert client.post("/interpretations", json={"text": "x" * 3000}).status_code == 413
     monkeypatch.setattr(interpret, "limiter", RateLimiter(limit=1))
     model_says(monkeypatch, '{"month": 6}')
-    codes = [client.post("/v1/interpret", json=PHRASE).status_code for _ in range(2)]
+    codes = [client.post("/interpretations", json=PHRASE).status_code for _ in range(2)]
     assert codes == [200, 429]

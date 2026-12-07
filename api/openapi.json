@@ -1248,31 +1248,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
-    "/health": {
-      "get": {
-        "operationId": "health_health_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "title": "Response Health Health Get",
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "summary": "Health"
-      }
-    },
-    "/v1/events": {
+    "/events": {
       "post": {
-        "operationId": "post_event_v1_events_post",
+        "operationId": "post_event_events_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1298,12 +1276,57 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Post Event"
+        "summary": "Post Event",
+        "tags": [
+          "events"
+        ]
       }
     },
-    "/v1/guias/{guide_id}": {
+    "/forecasts/{destination}": {
       "get": {
-        "operationId": "get_guide_v1_guias__guide_id__get",
+        "operationId": "get_forecast_forecasts__destination__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "title": "Destination",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Forecast",
+        "tags": [
+          "forecasts"
+        ]
+      }
+    },
+    "/guides/{guide_id}": {
+      "get": {
+        "operationId": "get_guide_guides__guide_id__get",
         "parameters": [
           {
             "in": "path",
@@ -1343,12 +1366,15 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Get Guide"
+        "summary": "Get Guide",
+        "tags": [
+          "guides"
+        ]
       }
     },
-    "/v1/health": {
+    "/health": {
       "get": {
-        "operationId": "health_v1_health_get",
+        "operationId": "health_health_get",
         "responses": {
           "200": {
             "content": {
@@ -1357,7 +1383,7 @@
                   "additionalProperties": {
                     "type": "string"
                   },
-                  "title": "Response Health V1 Health Get",
+                  "title": "Response Health Health Get",
                   "type": "object"
                 }
               }
@@ -1365,12 +1391,15 @@
             "description": "Successful Response"
           }
         },
-        "summary": "Health"
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
       }
     },
-    "/v1/interpret": {
+    "/interpretations": {
       "post": {
-        "operationId": "post_interpret_v1_interpret_post",
+        "operationId": "post_interpret_interpretations_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1403,12 +1432,15 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Post Interpret"
+        "summary": "Post Interpret",
+        "tags": [
+          "interpretations"
+        ]
       }
     },
-    "/v1/leads": {
+    "/leads": {
       "post": {
-        "operationId": "post_lead_v1_leads_post",
+        "operationId": "post_lead_leads_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1441,12 +1473,15 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Post Lead"
+        "summary": "Post Lead",
+        "tags": [
+          "leads"
+        ]
       }
     },
-    "/v1/places/municipalities": {
+    "/places/municipalities": {
       "get": {
-        "operationId": "list_municipalities_v1_places_municipalities_get",
+        "operationId": "list_municipalities_places_municipalities_get",
         "responses": {
           "200": {
             "content": {
@@ -1455,7 +1490,7 @@
                   "items": {
                     "$ref": "#/components/schemas/MunicipalityCountOut"
                   },
-                  "title": "Response List Municipalities V1 Places Municipalities Get",
+                  "title": "Response List Municipalities Places Municipalities Get",
                   "type": "array"
                 }
               }
@@ -1463,12 +1498,15 @@
             "description": "Successful Response"
           }
         },
-        "summary": "List Municipalities"
+        "summary": "List Municipalities",
+        "tags": [
+          "places"
+        ]
       }
     },
-    "/v1/places/recommend": {
+    "/places/recommend": {
       "post": {
-        "operationId": "recommend_places_v1_places_recommend_post",
+        "operationId": "recommend_places_places_recommend_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1501,12 +1539,15 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Recommend Places"
+        "summary": "Recommend Places",
+        "tags": [
+          "places"
+        ]
       }
     },
-    "/v1/places/search": {
+    "/places/search": {
       "post": {
-        "operationId": "search_places_v1_places_search_post",
+        "operationId": "search_places_places_search_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1539,46 +1580,10 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Search Places"
-      }
-    },
-    "/v1/weather/{cidade}": {
-      "get": {
-        "operationId": "get_weather_v1_weather__cidade__get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cidade",
-            "required": true,
-            "schema": {
-              "title": "Cidade",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForecastOut"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Get Weather"
+        "summary": "Search Places",
+        "tags": [
+          "places"
+        ]
       }
     }
   }

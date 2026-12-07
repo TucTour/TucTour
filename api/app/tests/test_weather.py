@@ -53,45 +53,45 @@ def test_every_known_city_has_coordinates() -> None:
 
 
 def test_coastal_city_gets_waves(source: Source) -> None:
-    day = client.get(f"/v1/weather/{COAST}").json()["days"][0]
+    day = client.get(f"/forecasts/{COAST}").json()["days"][0]
     assert (day["tempMaxC"], day["weatherLabel"], day["waveHeightMaxM"]) == (30, "Céu limpo", 1.25)
     assert len(source.urls) == 2
 
 
 def test_inland_city_does_not_ask_for_waves(source: Source) -> None:
-    assert client.get(f"/v1/weather/{INLAND}").json()["days"][0]["waveHeightMaxM"] is None
+    assert client.get(f"/forecasts/{INLAND}").json()["days"][0]["waveHeightMaxM"] is None
     assert len(source.urls) == 1
 
 
 def test_second_call_within_the_ttl_stays_inside(source: Source) -> None:
-    client.get(f"/v1/weather/{INLAND}")
-    client.get(f"/v1/weather/{INLAND}")
+    client.get(f"/forecasts/{INLAND}")
+    client.get(f"/forecasts/{INLAND}")
     assert len(source.urls) == 1
 
 
 def test_source_failure_serves_the_old_answer_as_stale(
     source: Source, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    assert client.get(f"/v1/weather/{INLAND}").json()["stale"] is False
+    assert client.get(f"/forecasts/{INLAND}").json()["stale"] is False
     monkeypatch.setattr(settings, "weather_ttl_s", 0)
     source.down = True
-    res = client.get(f"/v1/weather/{INLAND}")
+    res = client.get(f"/forecasts/{INLAND}")
     assert (res.status_code, res.json()["stale"]) == (200, True)
 
 
 def test_failure_with_nothing_cached_is_503(source: Source) -> None:
     source.down = True
-    assert client.get(f"/v1/weather/{INLAND}").status_code == 503
+    assert client.get(f"/forecasts/{INLAND}").status_code == 503
 
 
 def test_cut_off_response_is_a_source_failure(source: Source) -> None:
     source.down, source.error = True, IncompleteRead(b"")
-    assert client.get(f"/v1/weather/{INLAND}").status_code == 503
+    assert client.get(f"/forecasts/{INLAND}").status_code == 503
 
 
 def test_waves_failing_keeps_the_weather(source: Source) -> None:
     source.marine_down = True
-    res = client.get(f"/v1/weather/{COAST}")
+    res = client.get(f"/forecasts/{COAST}")
     assert (res.status_code, res.json()["days"][0]["waveHeightMaxM"]) == (200, None)
 
 
@@ -99,11 +99,11 @@ def test_commercial_key_uses_the_customer_host(
     source: Source, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(settings, "open_meteo_api_key", "k")
-    client.get(f"/v1/weather/{INLAND}")
+    client.get(f"/forecasts/{INLAND}")
     assert source.urls[0].startswith("https://customer-api.open-meteo.com/")
     assert "apikey=k" in source.urls[0]
 
 
 def test_unknown_city_is_404(source: Source) -> None:
-    assert client.get("/v1/weather/atlantida").status_code == 404
+    assert client.get("/forecasts/atlantida").status_code == 404
     assert source.urls == []

@@ -1,4 +1,4 @@
-"""POST /v1/places/search against a real PostGIS (see app/core/places.py)."""
+"""POST /places/search against a real PostGIS (see app/core/places.py)."""
 
 from collections.abc import Iterator
 from typing import Any
@@ -52,7 +52,7 @@ def client(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]
 
 
 def search(client: TestClient, **body: object) -> dict[str, object]:
-    res = client.post("/v1/places/search", json=body)
+    res = client.post("/places/search", json=body)
     assert res.status_code == 200, res.text
     answer: dict[str, object] = res.json()
     return answer
@@ -127,7 +127,7 @@ def test_no_suggestion_when_nothing_exists(client: TestClient) -> None:
 def test_search_from_a_municipality(client: TestClient) -> None:
     answer = search(client, municipality=2504603, radius_km=5)
     assert (names(answer), answer["origin"]) == (["Vizinha"], "municipality_estimate")
-    unknown = client.post("/v1/places/search", json={"municipality": 2500106})
+    unknown = client.post("/places/search", json={"municipality": 2500106})
     assert unknown.status_code == 404
 
 
@@ -153,7 +153,7 @@ def test_position_is_not_logged(client: TestClient, capfd: pytest.CaptureFixture
 )
 def test_invalid_search_is_422(monkeypatch: pytest.MonkeyPatch, body: dict[str, object]) -> None:
     monkeypatch.setattr(places, "limiter", RateLimiter(limit=100))
-    assert TestClient(app).post("/v1/places/search", json=body).status_code == 422
+    assert TestClient(app).post("/places/search", json=body).status_code == 422
 
 
 @pytest.mark.unit
@@ -164,12 +164,12 @@ def test_database_down_is_503_and_limit_is_429(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr("app.core.places.search", boom)
     monkeypatch.setattr(places, "limiter", RateLimiter(limit=1))
     client = TestClient(app)
-    assert client.post("/v1/places/search", json=JOAO_PESSOA).status_code == 503
-    assert client.post("/v1/places/search", json=JOAO_PESSOA).status_code == 429
+    assert client.post("/places/search", json=JOAO_PESSOA).status_code == 503
+    assert client.post("/places/search", json=JOAO_PESSOA).status_code == 429
 
 
 def recommend(client: TestClient, **body: object) -> dict[str, Any]:
-    res = client.post("/v1/places/recommend", json=body)
+    res = client.post("/places/recommend", json=body)
     assert res.status_code == 200, res.text
     answer: dict[str, Any] = res.json()
     return answer
@@ -205,7 +205,7 @@ def test_recommend_says_when_it_does_not_know(client: TestClient) -> None:
 
 @pytest.mark.integration
 def test_municipalities_with_something_to_show(client: TestClient) -> None:
-    res = client.get("/v1/places/municipalities")
+    res = client.get("/places/municipalities")
     assert res.json() == [
         {"code": 2504603, "name": "Conde", "uf": "PB", "places": 1},
         {"code": 2507507, "name": "João Pessoa", "uf": "PB", "places": 2},
@@ -214,7 +214,7 @@ def test_municipalities_with_something_to_show(client: TestClient) -> None:
 
 @pytest.mark.integration
 def test_recommend_unknown_municipality_is_404(client: TestClient) -> None:
-    res = client.post("/v1/places/recommend", json={"municipality": 2500106})
+    res = client.post("/places/recommend", json={"municipality": 2500106})
     assert res.status_code == 404
 
 
@@ -227,5 +227,5 @@ def test_recommend_and_list_without_database_are_503(monkeypatch: pytest.MonkeyP
     monkeypatch.setattr("app.core.recommendations.recommend", boom)
     monkeypatch.setattr("app.core.places.municipalities", boom)
     client = TestClient(app)
-    assert client.post("/v1/places/recommend", json=JOAO_PESSOA).status_code == 503
-    assert client.get("/v1/places/municipalities").status_code == 503
+    assert client.post("/places/recommend", json=JOAO_PESSOA).status_code == 503
+    assert client.get("/places/municipalities").status_code == 503
