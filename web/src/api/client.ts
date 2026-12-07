@@ -75,3 +75,5 @@ export const postInterpret = (text: string) =>
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) },
     6_000,
   );
+
+export const getWeather = (city: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/weather/${encodeURIComponent(city)}`);
