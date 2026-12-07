@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { getPlaceMunicipalities, postInterpret, postRecommend, type Recommendation } from "@/api/client";
 import { categoryName, mapUrl, outingPreferences, reasonMark, type OutingPreferences } from "@/lib/tuc/experiences";
 import { intentFromPreferences, interpret } from "@/lib/tuc/engine";
-import { Button, focusRing, TucSays } from "./ui";
+import { Button, focusRing, Select, TucSays } from "./ui";
 
 const SUGGESTIONS = ["Quero conhecer uma cachoeira", "Quero uma praia", "Quero conhecer a história de uma cidade"];
 const DEFAULT_RADIUS_KM = 50;
@@ -135,13 +135,14 @@ export function Experiences() {
         {towns && towns.length > 0 && (
           <label className="flex items-center gap-2 text-sm text-white">
             ou uma cidade
-            <select
+            <Select
+              wrapperClassName="min-w-0 flex-1"
+              icon={MapPin}
               value={origin && "municipality" in origin ? origin.municipality : ""}
               onChange={(e) => {
                 setNotice("");
                 if (e.target.value) void search({ municipality: Number(e.target.value) }, wanted, radius);
               }}
-              className={`min-w-0 flex-1 rounded-lg border border-mata/25 bg-white px-2 py-2 ${focusRing}`}
             >
               <option value="">Escolha</option>
               {towns.map((t) => (
@@ -149,7 +150,7 @@ export function Experiences() {
                   {t.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
       </div>

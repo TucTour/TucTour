@@ -345,8 +345,8 @@ export function TucCompanion() {
   const path = usePathname();
   const id = destinationOf(path);
   const d = id ? byId(id) : undefined;
-  const picking = path.startsWith("/viajometro/destinos");
-  // The group follows the traveller's company: on the destination list it is the chosen profile; on a city, only where the city fits it best.
+  const picking = path === "/viajometro" || path.startsWith("/viajometro/destinos");
+  // The group follows the traveller's company: on the home form and the destination list it is the chosen profile; on a city, only where the city fits it best.
   const company: Company = (picking || (d && d.fit[prefs.profile] === 3)) && (prefs.profile === "casal" || prefs.profile === "familia") ? prefs.profile : "solo";
   const step = id ? (steps[id] ?? 0) : 0;
   const chapter = useMemo(() => chapterFor(path, step, company), [path, step, company]);

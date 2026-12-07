@@ -197,3 +197,31 @@ body {
     animation: none;
   }
 }
+
+/* Detalhes vivos dos cenários do Tuc: vento, neve, ondas, vagalumes. Todos desligam com reduzir movimento. */
+@keyframes deriva {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14px, -6px); }
+}
+@keyframes queda {
+  from { transform: translateY(-8px); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translateY(70px); opacity: 0; }
+}
+@keyframes onda {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-16px); }
+}
+@keyframes pisca {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.tuc-deriva { animation: deriva 9s ease-in-out infinite; }
+.tuc-queda { animation: queda 4.5s linear infinite; }
+.tuc-onda { animation: onda 5s ease-in-out infinite; }
+.tuc-pisca { animation: pisca 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tuc-deriva, .tuc-queda, .tuc-onda, .tuc-pisca { animation: none; }
+}
