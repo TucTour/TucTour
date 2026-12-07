@@ -90,3 +90,11 @@ export const getCatalog = async (): Promise<Catalog> => {
   const [destinations, origins] = await Promise.all([apiFetch<Destination[]>("/destinations"), apiFetch<Origin[]>("/origins")]);
   return { destinations, origins };
 };
+
+/** Scores, filters and orders destinations for a traveller's preferences. */
+export const postRanking = (query: components["schemas"]["RankingIn"]) =>
+  apiFetch<components["schemas"]["RankingOut"]>("/rankings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(query),
+  });

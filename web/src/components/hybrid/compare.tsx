@@ -2,19 +2,25 @@
 
 import Link from "next/link";
 import { MONTHS } from "@/data/tuc/destinations";
-import { byId, allDestinations } from "@/lib/tuc/catalog";
-import { brl, distanceKm, evaluate, rank, type Match } from "@/lib/tuc/engine";
-import { bestSeason, headline, weather } from "@/lib/tuc/facts";
+import { allDestinations } from "@/lib/tuc/catalog";
+import { brl, distanceKm } from "@/lib/tuc/engine";
+import { bestSeason, weather } from "@/lib/tuc/facts";
+import type { Match } from "@/lib/tuc/ranking";
+import { RankingStatus } from "./ranking-status";
 import { MAX_COMPARE, useTrip } from "./state";
+import { useRankings } from "./use-ranking";
 import { Button, focusRing, grade, Photo, Select, TucSays } from "./ui";
 import { CalendarDays, ChevronRight, Heart, Plus, Star } from "lucide-react";
 
 /** H7: up to three side by side, with the best of each row marked. */
 export function Compare() {
   const { prefs, update, compare, toggleCompare, saved, toggleSaved } = useTrip();
-  const matches = compare.map((id) => evaluate(byId(id)!, prefs));
+  // The chosen ones, and three others to start from; the server answers both at once.
+  const { lists, error, retry } = useRankings([{ prefs, ids: compare }, { prefs, exclude: compare, limit: 3 }]);
+  const chosen = new Map((lists?.[0] ?? []).map((m) => [m.destination.id, m]));
+  const matches = compare.flatMap((id) => chosen.get(id) ?? []); // in the order they were marked
   const winner = [...matches].sort((a, b) => b.score - a.score)[0];
-  const suggestions = rank(prefs).filter((m) => !compare.includes(m.destination.id)).slice(0, 3);
+  const suggestions = lists?.[1] ?? [];
   const cheapest = [...matches].sort((a, b) => a.cost - b.cost)[0];
 
   // value shown, and the number that decides the star (higher wins); null: nothing to compare
@@ -25,7 +31,7 @@ export function Compare() {
     ["Custo estimado / pessoa", (m) => `~${brl(m.cost)}`, (m) => -m.cost],
     ["Dias mínimos", (m) => String(m.destination.minDays), null],
     ["Distância de você", (m) => `${distanceKm(m.destination, prefs.origin).toLocaleString("pt-BR")} km`, (m) => -distanceKm(m.destination, prefs.origin)],
-    ["Combina com você", headline, null],
+    ["Combina com você", (m) => m.headline, null],
   ];
 
   return (
@@ -42,7 +48,7 @@ export function Compare() {
             {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
           </Select>
         </label>
-        {matches.length < MAX_COMPARE && (
+        {compare.length < MAX_COMPARE && (
           <label className="text-sm font-semibold">
             Adicionar destino
             <Select icon={Plus} value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)}>
@@ -53,7 +59,9 @@ export function Compare() {
         )}
       </div>
 
-      {matches.length < 2 ? (
+      {!lists ? (
+        <RankingStatus error={error} retry={retry} />
+      ) : matches.length < 2 ? (
         <div className="mt-10">
           <TucSays>Escolha pelo menos dois destinos e eu coloco lado a lado.</TucSays>
           <h2 className="font-titulo mt-10 text-2xl font-semibold">Para começar, em {MONTHS[prefs.month]}</h2>

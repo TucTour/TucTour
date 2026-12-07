@@ -2,15 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { MONTHS, PROFILES, VIBES, type Profile, type Vibe } from "@/data/tuc/destinations";
-import { allDestinations, allOrigins, originOf } from "@/lib/tuc/catalog";
-import { brl, DEFAULT_PREFS, rank, type Climate, type Prefs } from "@/lib/tuc/engine";
-import { filterDestinations } from "@/lib/tuc/facts";
+import { allOrigins, allRegions, originOf } from "@/lib/tuc/catalog";
+import { brl, DEFAULT_PREFS, type Climate, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { useTrip } from "./state";
+import { useRanking, useRankings } from "./use-ranking";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
 
-const REGIONS = [...new Set(allDestinations().map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
@@ -45,6 +44,33 @@ const Group = ({ legend, children }: { legend: string; children: ReactNode }) =>
   </fieldset>
 );
 
+/** One tile per style, each with the photo of the city that fits it best. */
+function VibeTiles({ vibes, toggle }: { vibes: Vibe[]; toggle: (v: Vibe) => void }) {
+  const keys = Object.keys(VIBES) as Vibe[];
+  const { lists } = useRankings(keys.map((v) => ({ prefs: { ...DEFAULT_PREFS, vibes: [v] }, limit: 1 })));
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {keys.map((v, i) => {
+        const on = vibes.includes(v);
+        const photo = lists?.[i][0]?.destination.gallery[i % 2];
+        return (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggle(v)}
+                  className={`group relative cursor-pointer overflow-hidden rounded-xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
+                >
+                  {photo ? <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="10rem" /> : <span aria-hidden className="block aspect-[3/4] bg-white/15" />}
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+                  <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-base font-semibold">{on && <Check className="mr-1.5 inline size-4" aria-hidden />}{VIBES[v]}</span>
+                </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /** H2, first stage: four short questions that fill the same filters the catalogue already has. */
 export function Discovery() {
   const { prefs, update, region: savedRegion, setRegion, onlyFits: savedFits, setOnlyFits, setDiscovered } = useTrip();
@@ -54,7 +80,8 @@ export function Discovery() {
   const [region, setDraftRegion] = useState(savedRegion);
   const [onlyFits, setDraftFits] = useState(savedFits);
   const set = (patch: Partial<Prefs>) => setDraft((d) => ({ ...d, ...patch }));
-  const count = filterDestinations(draft, region, onlyFits, "nota").length;
+  const { matches: counted } = useRanking({ prefs: draft, region, onlyFits, matchVibes: true });
+  const count = counted?.length ?? 0;
   const last = step === STEPS.length - 1;
 
   const finish = (skip = false) => {
@@ -173,24 +200,7 @@ export function Discovery() {
             {step === 2 && (
               <>
                 <Group legend="Experiências">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {(Object.keys(VIBES) as Vibe[]).map((v, i) => {
-                      const on = draft.vibes.includes(v);
-                      return (
-                        <button
-                          key={v}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => toggleVibe(v)}
-                          className={`group relative cursor-pointer overflow-hidden rounded-xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
-                        >
-                          <Photo src={rank({ ...DEFAULT_PREFS, vibes: [v] })[0].destination.gallery[i % 2]} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="10rem" />
-                          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
-                          <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-base font-semibold">{on && <Check className="mr-1.5 inline size-4" aria-hidden />}{VIBES[v]}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <VibeTiles vibes={draft.vibes} toggle={toggleVibe} />
                 </Group>
                 <Group legend="Clima">
                   <div className="flex flex-wrap gap-2">
@@ -209,7 +219,7 @@ export function Discovery() {
                 <Group legend="Região">
                   <div className="flex flex-wrap gap-2">
                     <Option pressed={region === ""} onClick={() => setDraftRegion("")}>Qualquer uma</Option>
-                    {REGIONS.map((r) => (
+                    {allRegions().map((r) => (
                       <Option key={r} pressed={region === r} onClick={() => setDraftRegion(r)}>{r}</Option>
                     ))}
                   </div>

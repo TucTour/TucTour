@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { MONTHS } from "@/data/tuc/destinations";
-import { brl, type Match } from "@/lib/tuc/engine";
-import { headline } from "@/lib/tuc/facts";
+import { brl } from "@/lib/tuc/engine";
+import type { Match } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
@@ -40,7 +40,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
         <p className={row ? "font-titulo text-2xl font-semibold" : "text-sm"}>
           ~{brl(match.cost)} <span className={row ? "font-sans text-sm font-normal text-mata/75" : ""}>· {prefs.days} dias</span>
         </p>
-        <p className="text-sm text-mata/75">Tuc: {headline(match)}</p>
+        <p className="text-sm text-mata/75">Tuc: {match.headline}</p>
         <details className="text-sm">
           <summary className="cursor-pointer font-semibold">Por que nº {position}</summary>
           <ul className="mt-1 space-y-1">
