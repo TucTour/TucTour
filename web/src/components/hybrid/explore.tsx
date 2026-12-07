@@ -125,7 +125,7 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 pr-20 shadow-lg lg:hidden">
+      <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 pr-20 shadow-lg lg:hidden">
         <button type="button" onClick={onNext} className={`w-full cursor-pointer rounded-xl bg-urucum px-5 py-3 font-semibold text-white ${focusRing}`}>
           Continuar: como chegar ({marked.length})
         </button>
