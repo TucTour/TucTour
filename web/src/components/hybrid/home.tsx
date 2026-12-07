@@ -9,8 +9,8 @@ import { nextHoliday, rank } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
-import { Button, field, focusRing, Photo, TucSays } from "./ui";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { Button, field, focusRing, Photo } from "./ui";
+import { ArrowRight } from "lucide-react";
 
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
@@ -26,10 +26,9 @@ const STEPS = [
 
 /** H1: a complete page. Nothing here depends on talking to Tuc. */
 export function Home() {
-  const { prefs, update, setTucOpen, setDiscovered } = useTrip();
+  const { prefs, update, setDiscovered } = useTrip();
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
   // The date only exists in the browser: the prerendered page has no "next holiday".
   const today = useSyncExternalStore(never, () => new Date().toDateString(), () => null);
   const [month, setMonth] = useState(prefs.month);
@@ -51,14 +50,6 @@ export function Home() {
     setDiscovered(true); // the hero form already asked the essentials
     track("descoberta_iniciada");
     router.push("/viajometro/destinos");
-  };
-
-  const toggleVideo = () => {
-    const el = video.current;
-    if (!el) return;
-    if (el.paused) void el.play();
-    else el.pause();
-    setPaused(!paused);
   };
 
   return (
@@ -90,7 +81,6 @@ export function Home() {
             Ranking com clima, custo e época para o seu mês e o seu bolso. Sem cadastro.
           </p>
           <p className="sobe -mx-4 mt-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 text-sm whitespace-nowrap [scrollbar-width:none] lg:mx-0 lg:mt-6 lg:flex-wrap lg:overflow-visible lg:px-0" style={{ "--d": "380ms" } as CSSProperties}>
-            <span className="text-white/80">Comece por:</span>
             {(["praia", "serra", "natureza", "gastronomia"] as Vibe[]).map((v) => (
               <button
                 key={v}
@@ -150,9 +140,6 @@ export function Home() {
               Ver destinos <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </form>
-          <button type="button" onClick={toggleVideo} className={`mt-3 cursor-pointer rounded-full bg-mata-viva/75 px-3 py-1.5 text-xs font-semibold text-white motion-reduce:hidden lg:absolute lg:-top-24 lg:right-4 ${focusRing}`}>
-            {paused ? <Play className="size-3.5" fill="currentColor" aria-hidden /> : <Pause className="size-3.5" fill="currentColor" aria-hidden />}{paused ? "Retomar vídeo" : "Pausar vídeo"}
-          </button>
         </div>
       </section>
 
@@ -186,7 +173,6 @@ export function Home() {
               <li key={m.destination.id} className="flex"><DestinationCard match={m} position={i + 1} /></li>
             ))}
           </ol>
-          <p className="mt-2 text-xs">* valores ilustrativos do protótipo</p>
         </section>
 
         <section id="calendario" aria-labelledby="calendario-titulo" className="scroll-mt-28">
@@ -230,14 +216,6 @@ export function Home() {
         </section>
 
       </div>
-
-      <section className="relative isolate overflow-hidden bg-mata-viva text-white">
-        <div aria-hidden className="flutua absolute -top-16 -right-16 -z-10 size-64 rounded-full bg-sol/90 sm:size-80" />
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-14">
-          <TucSays tone="dark">Não sabe por onde começar? Eu ajudo a montar uma lista. É opcional: tudo aqui funciona sem mim.</TucSays>
-          <Button variant="hot" onClick={() => setTucOpen(true)}>Conversar com o Tuc</Button>
-        </div>
-      </section>
     </>
   );
 }

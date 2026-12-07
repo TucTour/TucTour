@@ -44,7 +44,6 @@ export function City({ id }: { id: string }) {
         </div>
         <div className="self-center">
           <ol className="list-decimal space-y-2 pl-6 font-titulo text-xl marker:font-sans marker:text-sm marker:text-white/60">{world.scenes.map((s) => <li key={s.id}>{s.title}</li>)}</ol>
-          <p className="mt-4 text-xs text-white/70">Ilustrativo, sem escala.</p>
         </div>
       </section>
       <section id="historia" aria-labelledby="historia-titulo" className="scroll-mt-32">
@@ -72,7 +71,7 @@ export function City({ id }: { id: string }) {
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-lg bg-white/95 p-5 text-mata shadow-lg sm:grid-cols-4">
             <div><dt className="text-xs">Nota do Viajômetro</dt><dd className="font-semibold">{grade(match.score)} / 10</dd></div>
             <div><dt className="text-xs">Melhor época</dt><dd className="font-semibold">{bestSeason(d)}</dd></div>
-            <div><dt className="text-xs">Custo estimado</dt><dd className="font-semibold">~{brl(match.cost)}* / pessoa</dd></div>
+            <div><dt className="text-xs">Custo estimado</dt><dd className="font-semibold">~{brl(match.cost)} / pessoa</dd></div>
             <div><dt className="text-xs">Clima em {MONTHS[prefs.month]}</dt><dd className="font-semibold">{weather(d, prefs.month)}</dd></div>
           </dl>
           <div className="mt-4 flex flex-wrap gap-3">

@@ -21,7 +21,7 @@ export function Compare() {
     ["Nota do Viajômetro", (m) => grade(m.score), (m) => m.score],
     ["Melhor época", (m) => bestSeason(m.destination), null],
     [`Clima em ${MONTHS[prefs.month]}`, (m) => weather(m.destination, prefs.month), (m) => -m.destination.rain[prefs.month]],
-    ["Custo estimado / pessoa", (m) => `~${brl(m.cost)}*`, (m) => -m.cost],
+    ["Custo estimado / pessoa", (m) => `~${brl(m.cost)}`, (m) => -m.cost],
     ["Dias mínimos", (m) => String(m.destination.minDays), null],
     ["Distância de você", (m) => `${distanceKm(m.destination, prefs.origin).toLocaleString("pt-BR")} km`, (m) => -distanceKm(m.destination, prefs.origin)],
     ["Combina com você", headline, null],
@@ -128,7 +128,6 @@ export function Compare() {
               {cheapest !== winner && ` Se o foco for gastar menos, ${cheapest.destination.name} sai ~${brl(winner.cost - cheapest.cost)} mais em conta.`}
             </TucSays>
           </div>
-          <p className="mt-2 text-xs">* valores ilustrativos do protótipo</p>
         </>
       )}
     </section>

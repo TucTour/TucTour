@@ -265,7 +265,7 @@ function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed
     if (has(/quanto|preco|custa|valor/)) {
       const c = tripCost(destination(id), talk.prefs);
       return {
-        messages: [tuc(`Para ${name(id)}, estimo ${brl(c.total)} por pessoa: ${brl(c.transport)} de transporte e ${brl(c.stay)} de estadia por ${talk.prefs.days} dias. São valores ilustrativos, não cotação.`)],
+        messages: [tuc(`Para ${name(id)}, estimo ${brl(c.total)} por pessoa: ${brl(c.transport)} de transporte e ${brl(c.stay)} de estadia por ${talk.prefs.days} dias. São valores estimados, não cotação.`)],
         chips: about(id),
         mood: "ask",
       };
@@ -294,7 +294,7 @@ function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed
     }
     if (has(/reserv|vaga|disponi|hotel|hosped|voo|passagem/)) {
       return {
-        messages: [tuc("Essa eu não invento: neste protótipo não tenho vaga, voo nem preço em tempo real. Posso mostrar a estimativa e a melhor época.")],
+        messages: [tuc("Essa eu não invento: não tenho vaga, voo nem preço em tempo real. Posso mostrar a estimativa e a melhor época.")],
         chips: [{ label: "Quanto custa?" }, { label: "Quando é melhor ir?" }, enter(id)],
         mood: "ask",
       };
@@ -342,7 +342,7 @@ function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed
   }
 
   return {
-    messages: [tuc("Essa eu ainda não sei responder neste protótipo. Mas posso falar de lugar, preço, época e comida.")],
+    messages: [tuc("Essa eu ainda não sei responder. Mas posso falar de lugar, preço, época e comida.")],
     chips: id ? about(id) : START,
     mood: "ask",
   };

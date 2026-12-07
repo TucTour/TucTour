@@ -38,7 +38,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
       </div>
       <div className={`flex flex-1 flex-col gap-2 ${row ? "p-5 sm:p-7" : "p-4"}`}>
         <p className={row ? "font-titulo text-2xl font-semibold" : "text-sm"}>
-          ~{brl(match.cost)}* <span className={row ? "font-sans text-sm font-normal text-mata/75" : ""}>· {prefs.days} dias</span>
+          ~{brl(match.cost)} <span className={row ? "font-sans text-sm font-normal text-mata/75" : ""}>· {prefs.days} dias</span>
         </p>
         <p className="text-sm text-mata/75">Tuc: {headline(match)}</p>
         <details className="text-sm">

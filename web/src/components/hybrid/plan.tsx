@@ -65,7 +65,6 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         {fazerExtra}
       <div>
         <h3 className="font-titulo text-2xl font-semibold">Marque o que quer fazer</h3>
-        <p className="text-sm">Exemplos ilustrativos, escritos à mão, sem fonte oficial.</p>
         {attractions.length ? (
           <ul className="mt-3 divide-y divide-white/15">
             {attractions.map((a) => (
@@ -112,13 +111,13 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Forma de chegar">
           {(Object.keys(MODES) as Mode[]).map((m) => (
             <Button key={m} variant="chip" pressed={mode === m} onClick={() => setMode(m)}>
-              {MODES[m]} · ~{brl(transportEstimate(d, prefs.origin, m, people))}*
+              {MODES[m]} · ~{brl(transportEstimate(d, prefs.origin, m, people))}
             </Button>
           ))}
         </div>
         <p className="mt-2 text-sm">
           {distanceKm(d, prefs.origin).toLocaleString("pt-BR")} km em linha reta de {ORIGINS[prefs.origin].name}. Valores por pessoa, ida e volta, estimados
-          pela distância: não são tarifa nem disponibilidade.
+          pela distância.
         </p>
         <p className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
           <a href={routeUrl(d, prefs.origin, mode)} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>
@@ -142,7 +141,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
               <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
             ))}
             <div className="flex justify-between gap-3 border-t border-mata/20 pt-1 font-semibold">
-              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd><CountUp value={total} format={(n) => `~${brl(Math.round(n))}*`} /></dd>
+              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd><CountUp value={total} format={(n) => `~${brl(Math.round(n))}`} /></dd>
             </div>
           </dl>
       </div>
@@ -157,7 +156,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
           {[
             ["Nota do Viajômetro", grade(match.score)],
             ["Melhor época", bestSeason(d)],
-            ["Custo médio", `~${brl(match.cost)}*`],
+            ["Custo médio", `~${brl(match.cost)}`],
             ["Duração mínima", `${d.minDays} dias`],
           ].map(([label, value]) => (
             <div key={label} className="sm:px-6 sm:first:pl-0">
@@ -173,7 +172,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
               <dl className="mt-2 space-y-1 text-sm">
                 <div><dt className="inline font-semibold">Saindo de: </dt><dd className="inline">{ORIGINS[prefs.origin].name}, de {MODES[mode].toLowerCase()}, para {people} {people === 1 ? "pessoa" : "pessoas"}</dd></div>
                 <div><dt className="inline font-semibold">Atrações: </dt><dd className="inline">{marked.length ? marked.join(", ") : "nenhuma marcada ainda"}</dd></div>
-                <div><dt className="inline font-semibold">Estimativa: </dt><dd className="inline">~{brl(total)}* no total</dd></div>
+                <div><dt className="inline font-semibold">Estimativa: </dt><dd className="inline">~{brl(total)} no total</dd></div>
               </dl>
               <Link href="/viajometro/destinos" className={`mt-3 inline-block text-sm font-semibold underline ${focusRing}`}>Trocar destino</Link>
             </>
@@ -227,7 +226,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
               <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3] rounded-lg" sizes="24rem" />
               <div className="pt-3">
                 <p className="font-titulo text-xl font-semibold">{m.destination.name}, {m.destination.uf}</p>
-                <p className="text-sm">Nota {grade(m.score)} · ~{brl(m.cost)}*</p>
+                <p className="text-sm">Nota {grade(m.score)} · ~{brl(m.cost)}</p>
                 <Link href={`/viajometro/destino/${m.destination.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
                   Abrir<span className="sr-only"> {m.destination.name}</span>
                 </Link>
@@ -235,7 +234,6 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs">* valores e médias ilustrativos do protótipo</p>
       </div>
       <TucSays>{d.intro[prefs.profile]}</TucSays>
           </section>

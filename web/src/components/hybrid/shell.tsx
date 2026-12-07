@@ -4,11 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
-import credits from "@/data/tuc/credits.json";
 import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
-import { Button, focusRing } from "./ui";
+import { focusRing } from "./ui";
 import { Heart } from "lucide-react";
 
 function Nav() {
@@ -17,7 +16,6 @@ function Nav() {
   const links = [
     { href: "/viajometro", label: "Início" },
     { href: "/viajometro/destinos", label: "Destinos" },
-    { href: "/viajometro#calendario", label: "Calendário" },
     { href: "/viajometro/comparar", label: compare.length ? `Comparar (${compare.length})` : "Comparar" },
   ];
   return <Links links={links} path={path} />;
@@ -40,8 +38,27 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
   );
 }
 
+/** Tuc waiting in the corner: one tap opens the conversation layer, which stays optional. */
+function TucLauncher() {
+  const { tucOpen, setTucOpen, compare } = useTrip();
+  if (tucOpen) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => setTucOpen(true)}
+      aria-label="Perguntar ao Tuc"
+      className={`group fixed right-4 z-30 grid size-16 cursor-pointer place-items-center rounded-full bg-white shadow-lg ring-1 ring-mata/10 transition-all hover:-translate-y-0.5 active:scale-95 sm:right-6 sm:size-[4.5rem] ${compare.length ? "bottom-24" : "bottom-4 sm:bottom-6"} ${focusRing}`}
+    >
+      <Image src="/viajometro/tuc-pose-look.png" alt="" width={48} height={44} className="transition-transform group-hover:-rotate-6" />
+      <span aria-hidden className="pointer-events-none absolute right-full mr-3 hidden rounded-lg bg-mata px-3 py-2 text-sm font-semibold whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
+        Pergunte ao Tuc
+      </span>
+    </button>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
-  const { saved, tucOpen, setTucOpen, chosen } = useTrip();
+  const { saved, chosen } = useTrip();
   const header = useRef<HTMLElement>(null);
   // The header wraps on small screens; sticky bars below it (city steps) follow its real height.
   useEffect(() => {
@@ -57,9 +74,8 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-white text-mata">
       <header ref={header} className="sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-          <Link href="/viajometro" className={`flex items-center gap-2 ${focusRing}`}>
-            <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
-            <span className="font-titulo text-xl font-semibold">Viajômetro</span>
+          <Link href="/viajometro" aria-label="TucTour, início" className={`flex items-center ${focusRing}`}>
+            <Image src="/viajometro/logo-tuctour-horizontal.png" alt="" width={404} height={180} priority className="-my-2 h-14 w-auto" />
           </Link>
           {/* The current path is only known at request time on dynamic routes. */}
           <Suspense fallback={null}>
@@ -71,9 +87,6 @@ export function Shell({ children }: { children: ReactNode }) {
                 Viagem: {byId(chosen)?.name}
               </Link>
             )}
-            <Button variant="chip" pressed={tucOpen} onClick={() => setTucOpen(!tucOpen)}>
-              Perguntar ao Tuc
-            </Button>
             <span className="inline-flex items-center gap-1 text-sm font-semibold" aria-label={`${saved.length} destinos na lista Quero ir`}>
               <Heart className="size-4" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
             </span>
@@ -87,11 +100,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="flex items-center gap-2 text-white">
-              <Image src="/viajometro/tuc-perched-official.png" alt="" width={34} height={32} />
-              <span className="font-titulo text-2xl font-semibold">Viajômetro</span>
+            <p className="inline-flex rounded-lg bg-white px-3 py-1">
+              <Image src="/viajometro/logo-tuctour-horizontal.png" alt="TucTour" width={404} height={180} className="h-12 w-auto" />
             </p>
-            <p className="mt-4 max-w-md text-sm">Protótipo demonstrativo: preços, clima e notas são ilustrativos. Nada é reservado.</p>
+            <p className="mt-4 max-w-md text-sm">Descubra quando ir, para onde e quanto custa viajar pelo Brasil.</p>
           </div>
           <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-white">
             <Link href="/viajometro/destinos" className={`w-fit hover:text-sol ${focusRing}`}>Destinos</Link>
@@ -100,23 +112,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/viajometro/comparar" className={`w-fit hover:text-sol ${focusRing}`}>Comparar</Link>
             <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
             <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
+            <Link href="/creditos" className={`w-fit hover:text-sol ${focusRing}`}>Créditos</Link>
           </nav>
-          <details className="border-t border-white/15 pt-6 text-sm lg:col-span-2">
-            <summary className={`w-fit cursor-pointer ${focusRing}`}>Créditos das fotos (Wikimedia Commons)</summary>
-            <ul className="mt-3 grid gap-1 text-white/70 sm:grid-cols-2 lg:grid-cols-3">
-              {credits.map((c) => (
-                <li key={c.file}>
-                  <a href={c.source} target="_blank" rel="noreferrer" className="underline">
-                    {c.artist}
-                  </a>{" "}
-                  · {c.license}
-                </li>
-              ))}
-            </ul>
-          </details>
         </div>
       </footer>
 
+      <TucLauncher />
       <TucPanel />
     </div>
   );
