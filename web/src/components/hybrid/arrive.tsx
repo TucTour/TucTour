@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ORIGINS, type Destination, type OriginId } from "@/data/tuc/destinations";
+import { type Destination, type OriginId } from "@/data/tuc/destinations";
+import { allOrigins, originOf } from "@/lib/tuc/catalog";
 import { brl, distanceKm } from "@/lib/tuc/engine";
 import { COMFORT, type Comfort } from "@/lib/tuc/facts";
 import { tripBudget } from "@/lib/tuc/journey";
@@ -35,7 +36,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
         <label>
           Saindo de
           <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })}>
-            {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
+            {allOrigins().map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
           </Select>
         </label>
         <label>
@@ -80,7 +81,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
         })}
       </ul>
       <p className="mt-3 max-w-3xl text-sm text-mata/70">
-        Valores estimados pela distância em linha reta de {ORIGINS[prefs.origin].name}: não são tarifa nem disponibilidade. A pesquisa abre a busca real, onde você vê preços e horários de verdade.{" "}
+        Valores estimados pela distância em linha reta de {originOf(prefs.origin).name}: não são tarifa nem disponibilidade. A pesquisa abre a busca real, onde você vê preços e horários de verdade.{" "}
         <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`font-semibold underline ${focusRing}`}>Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span></a>
       </p>
 

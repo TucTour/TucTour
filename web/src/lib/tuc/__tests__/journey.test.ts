@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { worldById } from "@/data/immersive/worlds";
 import { DEFAULT_PREFS } from "../engine";
 import { buildItinerary, placesFor, tripBudget } from "../journey";

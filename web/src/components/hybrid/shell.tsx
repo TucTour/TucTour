@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { TucCompanion } from "./tuc-companion";
 import { useTucMotion } from "./tuc-motion";
 import { useTrip } from "./state";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { byId } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { worldById } from "@/data/immersive/worlds";
 import { Stage } from "./media";
 import { useTrip } from "./state";

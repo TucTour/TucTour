@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { byId, MONTHS, ORIGINS, PROFILES } from "@/data/tuc/destinations";
+import { MONTHS, PROFILES } from "@/data/tuc/destinations";
+import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
 import { filterDestinations, headline, weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
@@ -46,7 +47,7 @@ function Catalogue() {
       <div className="mt-2 mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <h1 className="font-titulo text-4xl font-semibold sm:text-5xl">Destinos para {MONTHS[prefs.month]}</h1>
         <p className="text-sm" aria-live="polite">
-          <strong key={matches.length} className="sobe-rapido inline-block tabular-nums">{matches.length}</strong> {matches.length === 1 ? "destino" : "destinos"} · {prefs.days} dias · até {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · saindo de {ORIGINS[prefs.origin].name}
+          <strong key={matches.length} className="sobe-rapido inline-block tabular-nums">{matches.length}</strong> {matches.length === 1 ? "destino" : "destinos"} · {prefs.days} dias · até {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · saindo de {originOf(prefs.origin).name}
           <span aria-hidden> · </span>
           <button type="button" onClick={() => setDiscovered(false)} className={`cursor-pointer underline ${focusRing}`}>Refazer as perguntas</button>
         </p>

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { byId, MONTHS } from "@/data/tuc/destinations";
+import { MONTHS } from "@/data/tuc/destinations";
+import { byId } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
 import type { Block } from "@/lib/immersive/conversation";
 import { useTrip } from "./state";

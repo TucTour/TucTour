@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byId, DESTINATIONS } from "@/data/tuc/destinations";
+import { byId, allDestinations } from "@/lib/tuc/catalog";
 import { mercadoLivreUrl, productsFor, routeUrl, transportEstimate } from "../trip";
 
 const bonito = byId("bonito")!;
@@ -32,7 +32,7 @@ describe("transportEstimate", () => {
 
 describe("productsFor", () => {
   it("gives every destination and month some products, without repeats", () => {
-    for (const d of DESTINATIONS)
+    for (const d of allDestinations())
       for (let m = 0; m < 12; m++) {
         const terms = productsFor(d, m).map((p) => p.term);
         expect(terms.length).toBeGreaterThan(0);

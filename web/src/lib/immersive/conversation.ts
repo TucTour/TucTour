@@ -1,6 +1,7 @@
 // Tuc's scripted conversation: pure functions, so context and replies are testable.
 
-import { byId, MONTHS, ORIGINS, PROFILES, type Destination } from "@/data/tuc/destinations";
+import { MONTHS, PROFILES, type Destination } from "@/data/tuc/destinations";
+import { byId, originOf } from "@/lib/tuc/catalog";
 import { worldById, WORLDS, type Interest, type Scene } from "@/data/immersive/worlds";
 import { brl, DEFAULT_PREFS, distanceKm, interpret, tripCost, type Prefs } from "@/lib/tuc/engine";
 
@@ -128,7 +129,7 @@ export function reasons(id: string, prefs: Prefs, interests: Interest[]): string
 const enter = (id: string, scene?: string, label = `Entrar em ${name(id)}`): Chip => ({ label, open: { id, scene } });
 
 const assumption = (p: Prefs) =>
-  `Estou supondo ${p.days} dias em ${MONTHS[p.month]}, saindo de ${ORIGINS[p.origin].name}, com ${brl(p.budget)}. É só me corrigir.`;
+  `Estou supondo ${p.days} dias em ${MONTHS[p.month]}, saindo de ${originOf(p.origin).name}, com ${brl(p.budget)}. É só me corrigir.`;
 
 const about = (id: string): Chip[] => [
   enter(id),
@@ -301,7 +302,7 @@ function answer(talk: Talk, raw: string, extra: { interests: Interest[]; changed
     }
     if (has(/longe|distancia|chegar/)) {
       return {
-        messages: [tuc(`${name(id)} fica a cerca de ${distanceKm(destination(id), talk.prefs.origin).toLocaleString("pt-BR")} km de ${ORIGINS[talk.prefs.origin].name}, em linha reta. Rotas e voos eu não tenho aqui.`)],
+        messages: [tuc(`${name(id)} fica a cerca de ${distanceKm(destination(id), talk.prefs.origin).toLocaleString("pt-BR")} km de ${originOf(talk.prefs.origin).name}, em linha reta. Rotas e voos eu não tenho aqui.`)],
         chips: about(id),
         mood: "ask",
       };

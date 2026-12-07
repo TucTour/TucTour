@@ -1,5 +1,6 @@
 // Facts the screens print, derived from the example data. Everything here is illustrative.
-import { DESTINATIONS, MONTHS, type Destination } from "@/data/tuc/destinations";
+import { MONTHS, type Destination } from "@/data/tuc/destinations";
+import { allDestinations } from "@/lib/tuc/catalog";
 import { evaluate, rank, tripCost, type Match, type Prefs } from "./engine";
 
 const rainLabel = (mm: number) => (mm < 100 ? "pouca chuva" : mm < 180 ? "chuva média" : "muita chuva");
@@ -39,7 +40,7 @@ export function filterDestinations(prefs: Prefs, region: string, onlyFits: boole
 }
 
 export const similar = (d: Destination, prefs: Prefs) =>
-  DESTINATIONS.filter((o) => o.id !== d.id && Object.keys(o.vibes).some((v) => (d.vibes[v as keyof Destination["vibes"]] ?? 0) >= 2))
+  allDestinations().filter((o) => o.id !== d.id && Object.keys(o.vibes).some((v) => (d.vibes[v as keyof Destination["vibes"]] ?? 0) >= 2))
     .map((o) => evaluate(o, prefs))
     .sort(SORTS.nota)
     .slice(0, 3);

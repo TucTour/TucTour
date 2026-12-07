@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { byId, DESTINATIONS, MONTHS } from "@/data/tuc/destinations";
+import { MONTHS } from "@/data/tuc/destinations";
+import { byId, allDestinations } from "@/lib/tuc/catalog";
 import { brl, distanceKm, evaluate, rank, type Match } from "@/lib/tuc/engine";
 import { bestSeason, headline, weather } from "@/lib/tuc/facts";
 import { MAX_COMPARE, useTrip } from "./state";
@@ -46,7 +47,7 @@ export function Compare() {
             Adicionar destino
             <Select icon={Plus} value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)}>
               <option value="">Escolha</option>
-              {DESTINATIONS.filter((d) => !compare.includes(d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+              {allDestinations().filter((d) => !compare.includes(d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
             </Select>
           </label>
         )}

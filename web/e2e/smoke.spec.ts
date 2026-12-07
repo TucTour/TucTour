@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // REQ-1: every published screen of the hybrid model renders.
 const SCREENS = [

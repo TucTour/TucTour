@@ -1,16 +1,7 @@
 // Predefined "intelligence" of the Viajômetro discovery module: keyword intent parsing and weighted scoring.
 
-import {
-  DESTINATIONS,
-  MONTHS,
-  ORIGINS,
-  PROFILES,
-  VIBES,
-  type Destination,
-  type OriginId,
-  type Profile,
-  type Vibe,
-} from "@/data/tuc/destinations";
+import { MONTHS, PROFILES, VIBES, type Destination, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { allDestinations, originOf } from "@/lib/tuc/catalog";
 import type { components } from "@/api/schema";
 
 export type Climate = "qualquer" | "calor" | "ameno" | "frio";
@@ -47,7 +38,7 @@ export const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 export function distanceKm(d: Destination, origin: OriginId): number {
-  const o = ORIGINS[origin];
+  const o = originOf(origin);
   const rad = Math.PI / 180;
   const a =
     Math.sin(((d.lat - o.lat) * rad) / 2) ** 2 +
@@ -136,7 +127,7 @@ export function criteria(d: Destination, p: Prefs): Criterion[] {
     label: "Distância",
     weight: p.nearby ? 3 : 0.5,
     score: clamp(100 - Math.max(0, km - 300) / 14),
-    note: `${km.toLocaleString("pt-BR")} km de ${ORIGINS[p.origin].name}`,
+    note: `${km.toLocaleString("pt-BR")} km de ${originOf(p.origin).name}`,
   });
 
   const sum = p.vibes.reduce((acc, v) => acc + (d.vibes[v] ?? 0), 0);
@@ -180,7 +171,7 @@ export function evaluate(d: Destination, p: Prefs): Match {
 }
 
 export const rank = (p: Prefs): Match[] =>
-  DESTINATIONS.map((d) => evaluate(d, p)).sort((a, b) => b.score - a.score || a.cost - b.cost);
+  allDestinations().map((d) => evaluate(d, p)).sort((a, b) => b.score - a.score || a.cost - b.cost);
 
 interface Tip {
   text: string;

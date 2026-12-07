@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { byId, DESTINATIONS, type Destination } from "@/data/tuc/destinations";
+import { type Destination } from "@/data/tuc/destinations";
+import { byId, allDestinations } from "@/lib/tuc/catalog";
 import { sceneKindOf } from "../scene-kind";
 
 describe("sceneKindOf", () => {
@@ -17,7 +18,7 @@ describe("sceneKindOf", () => {
   });
 
   it("gives every destination a scenery", () => {
-    for (const d of DESTINATIONS) expect(sceneKindOf(d)).toBeTruthy();
+    for (const d of allDestinations()) expect(sceneKindOf(d)).toBeTruthy();
   });
 
   it("fits a city the app has never seen, from its data alone", () => {
