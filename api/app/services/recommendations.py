@@ -1,8 +1,8 @@
 """Candidates from the database, order from app/recommend."""
 
-from app.core import places
 from app.recommend.ranking import VIBE_CATEGORIES, Candidate, rank
 from app.schemas.place import ReasonOut, RecommendedOut, RecommendIn, RecommendOut
+from app.services import places
 
 # ponytail: only the nearest CANDIDATES are ranked; a confirmed match farther than that is missed.
 CANDIDATES = 300

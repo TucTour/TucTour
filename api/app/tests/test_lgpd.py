@@ -1,8 +1,8 @@
 import psycopg
 import pytest
 
-from app.core.lgpd import excluir_por_whatsapp, hash_whatsapp, purgar_expirados
 from app.lgpd_cli import main
+from app.services.lgpd import excluir_por_whatsapp, hash_whatsapp, purgar_expirados
 
 
 def _lead(conn: psycopg.Connection, whatsapp: str, age_days: int = 0) -> None:

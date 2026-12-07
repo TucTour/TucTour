@@ -161,7 +161,7 @@ def test_database_down_is_503_and_limit_is_429(monkeypatch: pytest.MonkeyPatch) 
     def boom(query: object) -> None:
         raise psycopg.OperationalError("down")
 
-    monkeypatch.setattr("app.core.places.search", boom)
+    monkeypatch.setattr("app.services.places.search", boom)
     monkeypatch.setattr(places, "limiter", RateLimiter(limit=1))
     client = TestClient(app)
     assert client.post("/places/search", json=JOAO_PESSOA).status_code == 503
@@ -224,8 +224,8 @@ def test_recommend_and_list_without_database_are_503(monkeypatch: pytest.MonkeyP
         raise psycopg.OperationalError("down")
 
     monkeypatch.setattr(places, "limiter", RateLimiter(limit=10))
-    monkeypatch.setattr("app.core.recommendations.recommend", boom)
-    monkeypatch.setattr("app.core.places.municipalities", boom)
+    monkeypatch.setattr("app.services.recommendations.recommend", boom)
+    monkeypatch.setattr("app.services.places.municipalities", boom)
     client = TestClient(app)
     assert client.post("/places/recommend", json=JOAO_PESSOA).status_code == 503
     assert client.get("/places/municipalities").status_code == 503

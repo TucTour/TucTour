@@ -9,8 +9,8 @@ import argparse
 import psycopg
 
 from app.core.config import settings
-from app.core.lgpd import excluir_por_whatsapp, purgar_expirados
 from app.schemas.lead import normalizar_whatsapp
+from app.services.lgpd import excluir_por_whatsapp, purgar_expirados
 
 
 def main(argv: list[str] | None = None) -> int:
