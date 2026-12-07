@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { byId } from "@/data/tuc/destinations";
+import { TucCompanion } from "./tuc-companion";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { focusRing } from "./ui";
@@ -35,25 +36,6 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
         </Link>
       ))}
     </nav>
-  );
-}
-
-/** Tuc waiting in the corner: one tap opens the conversation layer, which stays optional. */
-function TucLauncher() {
-  const { tucOpen, setTucOpen, compare } = useTrip();
-  if (tucOpen) return null;
-  return (
-    <button
-      type="button"
-      onClick={() => setTucOpen(true)}
-      aria-label="Perguntar ao Tuc"
-      className={`group fixed right-4 z-30 grid size-16 cursor-pointer place-items-center rounded-full bg-white shadow-lg ring-1 ring-mata/10 transition-all hover:-translate-y-0.5 active:scale-95 sm:right-6 sm:size-[4.5rem] ${compare.length ? "bottom-24" : "bottom-4 sm:bottom-6"} ${focusRing}`}
-    >
-      <Image src="/viajometro/tuc-pose-look.png" alt="" width={48} height={44} className="transition-transform group-hover:-rotate-6" />
-      <span aria-hidden className="pointer-events-none absolute right-full mr-3 hidden rounded-lg bg-mata px-3 py-2 text-sm font-semibold whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
-        Pergunte ao Tuc
-      </span>
-    </button>
   );
 }
 
@@ -117,7 +99,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <TucLauncher />
+      <TucCompanion />
       <TucPanel />
     </div>
   );

@@ -130,7 +130,7 @@ function Catalogue() {
       )}
 
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
+        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <ul className="flex flex-wrap items-center gap-2" aria-label="Destinos marcados para comparar">
               {compare.map((id) => (
