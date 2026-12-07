@@ -8,13 +8,14 @@ import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
 
-export function DestinationCard({ match, position }: { match: Match; position: number }) {
+export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "row" }) {
+  const row = layout === "row";
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
-      <div className="relative isolate overflow-hidden">
-        <Photo src={d.gallery[0]} alt="" className="aspect-[4/5] transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 20rem, 100vw" />
+    <article className={`group flex w-full overflow-hidden rounded-xl border border-mata/10 bg-white ${row ? "flex-col sm:flex-row" : "flex-col"}`}>
+      <div className={`relative isolate overflow-hidden ${row ? "sm:w-[44%] sm:shrink-0" : ""}`}>
+        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${row ? "aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-72" : "aspect-[4/5]"}`} sizes={row ? "(min-width: 640px) 24rem, 100vw" : "(min-width: 640px) 20rem, 100vw"} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
         <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button
@@ -35,9 +36,9 @@ export function DestinationCard({ match, position }: { match: Match; position: n
           </span>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-sm">
-          ~{brl(match.cost)}* · {prefs.days} dias
+      <div className={`flex flex-1 flex-col gap-2 ${row ? "p-5 sm:p-7" : "p-4"}`}>
+        <p className={row ? "font-titulo text-2xl font-semibold" : "text-sm"}>
+          ~{brl(match.cost)}* <span className={row ? "font-sans text-sm font-normal text-mata/75" : ""}>· {prefs.days} dias</span>
         </p>
         <p className="text-sm text-mata/75">Tuc: {headline(match)}</p>
         <details className="text-sm">

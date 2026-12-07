@@ -209,7 +209,7 @@ function Results({ result, radius, widen }: { result: Recommendation; radius: nu
       <ol className="mt-3 space-y-3">
         {result.items.map((p) => (
           <li key={p.id}>
-            <details className="rounded-2xl border border-mata/15 bg-white p-4">
+            <details className="rounded-xl border border-mata/15 bg-white p-4">
               <summary className={`cursor-pointer ${focusRing}`}>
                 <span className="font-titulo text-lg font-semibold">{p.name}</span>
                 <span className="block text-sm text-mata/75">

@@ -85,7 +85,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
             ))}
           </ul>
         ) : (
-          <p className="mt-3 rounded-2xl border border-mata/10 bg-white p-4 text-mata">Ainda não temos atrações cadastradas para {d.name}.</p>
+          <p className="mt-3 rounded-xl border border-mata/10 bg-white p-4 text-mata">Ainda não temos atrações cadastradas para {d.name}.</p>
         )}
       </div>
 
@@ -149,22 +149,23 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
 
       <section id="planejar" aria-labelledby="planejar-titulo" className="mx-auto max-w-6xl scroll-mt-28 space-y-10 px-4 py-16">
       <div>
-        <h2 id="planejar-titulo" className="font-titulo text-4xl font-semibold">Planejar a viagem</h2>
-        <p>Resumo prático: o que você precisa para decidir.</p>
-        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <p className="text-xs font-semibold tracking-[0.2em] text-urucum uppercase">Decisão</p>
+        <h2 id="planejar-titulo" className="font-titulo mt-2 text-4xl leading-[1.05] font-semibold sm:text-5xl">Planejar a viagem</h2>
+        <p className="mt-2 text-mata/75">Resumo prático: o que você precisa para decidir.</p>
+        <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-mata/12 py-6 sm:grid-cols-4 sm:divide-x sm:divide-mata/12">
           {[
             ["Nota do Viajômetro", grade(match.score)],
             ["Melhor época", bestSeason(d)],
             ["Custo médio", `~${brl(match.cost)}*`],
             ["Duração mínima", `${d.minDays} dias`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-mata/10 bg-white p-4">
-              <dt className="text-sm">{label}</dt>
-              <dd className="font-titulo text-xl font-semibold">{value}</dd>
+            <div key={label} className="sm:px-6 sm:first:pl-0">
+              <dt className="text-xs font-semibold tracking-wide text-mata/70 uppercase">{label}</dt>
+              <dd className="font-titulo mt-1 text-2xl font-semibold sm:text-3xl">{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-4 rounded-2xl border border-mata/10 bg-white p-4" aria-live="polite">
+        <div className="mt-8 border-l-4 border-brasa py-1 pl-5" aria-live="polite">
           {here ? (
             <>
               <p className="font-semibold"><Check className="mr-1.5 inline size-5" aria-hidden />{d.name} é o destino da sua viagem</p>
@@ -185,22 +186,22 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
       </div>
 
       <div>
-        <h3 className="font-titulo text-xl font-semibold">Para levar</h3>
-        <p className="text-sm">
+        <h3 className="font-titulo text-2xl font-semibold">Para levar</h3>
+        <p className="mt-1 max-w-3xl text-sm text-mata/75">
           Sugestões pelo clima de {MONTHS[prefs.month]} e pelo estilo do destino. Cada uma abre a busca no Mercado Livre
           {hasAffiliateId ? "; podemos receber uma comissão, sem custo extra para você" : ""}. Não mudam a nota nem a ordem.
         </p>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 divide-y divide-mata/12 border-y border-mata/12">
           {productsFor(d, prefs.month).map((p) => (
-            <li key={p.term} className="rounded-2xl border border-mata/10 bg-white p-4">
+            <li key={p.term} className="grid items-baseline gap-x-6 gap-y-1 py-4 sm:grid-cols-[14rem_1fr_auto]">
               <p className="font-semibold first-letter:uppercase">{p.term}</p>
-              <p className="text-sm">{p.why}</p>
+              <p className="text-sm text-mata/75">{p.why}</p>
               <a
                 href={mercadoLivreUrl(p.term)}
                 target="_blank"
                 rel={hasAffiliateId ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                 onClick={() => track("clique_afiliado", { destino: d.id })}
-                className={`mt-1 inline-block text-sm font-semibold underline ${focusRing}`}
+                className={`inline-flex items-center gap-1 text-sm font-semibold text-urucum underline ${focusRing}`}
               >
                 Buscar no Mercado Livre<span className="sr-only">: {p.term} (abre em nova aba)</span>
               </a>
@@ -218,13 +219,13 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
       <KnownQuestion destinationId={d.id} />
 
       <div>
-        <h3 className="font-titulo text-xl font-semibold">Também combinam</h3>
-        <ul className="mt-3 grid gap-4 sm:grid-cols-3">
+        <h3 className="font-titulo text-2xl font-semibold">Também combinam</h3>
+        <ul className="mt-4 grid gap-5 sm:grid-cols-3">
           {similar(d, prefs).map((m) => (
-            <li key={m.destination.id} className="overflow-hidden rounded-2xl border border-mata/10 bg-white">
-              <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3]" sizes="20rem" />
-              <div className="p-3">
-                <p className="font-semibold">{m.destination.name}, {m.destination.uf}</p>
+            <li key={m.destination.id}>
+              <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3] rounded-lg" sizes="24rem" />
+              <div className="pt-3">
+                <p className="font-titulo text-xl font-semibold">{m.destination.name}, {m.destination.uf}</p>
                 <p className="text-sm">Nota {grade(m.score)} · ~{brl(m.cost)}*</p>
                 <Link href={`/viajometro/destino/${m.destination.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
                   Abrir<span className="sr-only"> {m.destination.name}</span>

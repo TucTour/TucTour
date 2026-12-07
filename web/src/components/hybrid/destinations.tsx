@@ -239,9 +239,9 @@ function Catalogue() {
                 </div>
               </div>
             </article>
-            <ol className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3" start={2}>
+            <ol className="mt-6 grid gap-5" start={2}>
               {rest.map((m, i) => (
-                <li key={m.destination.id} className="flex"><DestinationCard match={m} position={i + 2} /></li>
+                <li key={m.destination.id} className="flex"><DestinationCard match={m} position={i + 2} layout="row" /></li>
               ))}
             </ol>
           </div>

@@ -46,7 +46,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
         </ul>
         <p className="mt-2 text-sm text-white/80">Valores estimados: confirme antes de ir.</p>
         {heard && (
-          <div className="mt-4 max-w-xl rounded-2xl bg-mata-fundo/80 p-4">
+          <div className="mt-4 max-w-xl rounded-xl bg-mata-fundo/80 p-4">
             <TucSays tone="dark">{scene.tuc}</TucSays>
             <p className="mt-2 flex gap-3">
               <button type="button" onClick={() => askScene(id, scene)} className={onStage}>Perguntar sobre isso</button>

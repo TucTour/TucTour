@@ -61,7 +61,7 @@ export function TucPanel() {
       </header>
       <ol className="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
         {talk.messages.map((m, i) => (
-          <li key={i} className={m.from === "you" ? "ml-8 rounded-2xl bg-mata p-3 text-white" : "mr-8 rounded-2xl border border-mata/10 bg-white p-3"}>
+          <li key={i} className={m.from === "you" ? "ml-8 rounded-xl bg-mata p-3 text-white" : "mr-8 rounded-xl border border-mata/10 bg-white p-3"}>
             <p>{m.text}</p>
             {m.block && <div className="mt-2 space-y-1">{card(m.block)}</div>}
           </li>
