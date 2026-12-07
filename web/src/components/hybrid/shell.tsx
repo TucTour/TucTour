@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { byId } from "@/data/tuc/destinations";
+import { TucCompanion } from "./tuc-companion";
+import { useTucMotion } from "./tuc-motion";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { focusRing } from "./ui";
@@ -38,27 +40,18 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
   );
 }
 
-/** Tuc waiting in the corner: one tap opens the conversation layer, which stays optional. */
-function TucLauncher() {
-  const { tucOpen, setTucOpen, compare } = useTrip();
-  if (tucOpen) return null;
+/** Tuc flies on his own; this stops it for people who find moving things distracting. */
+function MotionToggle() {
+  const [on, toggle] = useTucMotion();
   return (
-    <button
-      type="button"
-      onClick={() => setTucOpen(true)}
-      aria-label="Perguntar ao Tuc"
-      className={`group fixed right-4 z-30 grid size-16 cursor-pointer place-items-center rounded-full bg-white shadow-lg ring-1 ring-mata/10 transition-all hover:-translate-y-0.5 active:scale-95 sm:right-6 sm:size-[4.5rem] ${compare.length ? "bottom-24" : "bottom-4 sm:bottom-6"} ${focusRing}`}
-    >
-      <Image src="/viajometro/tuc-pose-look.png" alt="" width={48} height={44} className="transition-transform group-hover:-rotate-6" />
-      <span aria-hidden className="pointer-events-none absolute right-full mr-3 hidden rounded-lg bg-mata px-3 py-2 text-sm font-semibold whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
-        Pergunte ao Tuc
-      </span>
+    <button type="button" onClick={toggle} aria-pressed={!on} className={`w-fit cursor-pointer text-left hover:text-sol ${focusRing}`}>
+      {on ? "Deixar o Tuc parado" : "Deixar o Tuc voar"}
     </button>
   );
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { saved, chosen } = useTrip();
+  const { saved, chosen, setStep } = useTrip();
   const header = useRef<HTMLElement>(null);
   // The header wraps on small screens; sticky bars below it (city steps) follow its real height.
   useEffect(() => {
@@ -83,7 +76,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </Suspense>
           <div className="ml-auto flex items-center gap-3">
             {chosen && (
-              <Link href={`/viajometro/destino/${chosen}#planejar`} className={`hidden text-sm font-semibold underline sm:block ${focusRing}`}>
+              <Link href={`/viajometro/destino/${chosen}`} onClick={() => setStep(chosen, 3)} className={`hidden text-sm font-semibold underline sm:block ${focusRing}`}>
                 Viagem: {byId(chosen)?.name}
               </Link>
             )}
@@ -113,11 +106,14 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
             <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
             <Link href="/creditos" className={`w-fit hover:text-sol ${focusRing}`}>Créditos</Link>
+            <MotionToggle />
           </nav>
         </div>
       </footer>
 
-      <TucLauncher />
+      <Suspense fallback={null}>
+        <TucCompanion />
+      </Suspense>
       <TucPanel />
     </div>
   );

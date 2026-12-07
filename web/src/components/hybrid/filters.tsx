@@ -5,8 +5,8 @@ import { DESTINATIONS, MONTHS, ORIGINS, PROFILES, VIBES, type OriginId, type Pro
 import { brl, DEFAULT_PREFS, type Climate } from "@/lib/tuc/engine";
 import { SORTS } from "@/lib/tuc/facts";
 import { useTrip } from "./state";
-import { Button, field, focusRing } from "./ui";
-import { ChevronDown, LayoutGrid, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
+import { Button, focusRing, Select } from "./ui";
+import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
 
 const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
@@ -145,16 +145,16 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
             </div>
             <label className="block">
               Região
-              <select value={region} onChange={(e) => setRegion(e.target.value)} className={field}>
+              <Select icon={Compass} value={region} onChange={(e) => setRegion(e.target.value)}>
                 <option value="">Todas</option>
                 {REGIONS.map((r) => <option key={r}>{r}</option>)}
-              </select>
+              </Select>
             </label>
             <label className="block">
               Saindo de
-              <select value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className={field}>
+              <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })}>
                 {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
-              </select>
+              </Select>
             </label>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={prefs.nearby} onChange={(e) => update({ nearby: e.target.checked })} className="size-4 accent-urucum" />
@@ -208,11 +208,11 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
         <div className="ml-auto flex items-center gap-2">
           <label className="flex items-center gap-2 text-sm">
             <span className="sr-only">Ordenar</span>
-            <select aria-label="Ordenar" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={`${field} mt-0! w-auto! rounded-full! py-2! text-sm`}>
+            <Select compact aria-label="Ordenar" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
               <option value="nota">Maior nota</option>
               <option value="custo">Menor custo</option>
               <option value="nome">Nome</option>
-            </select>
+            </Select>
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (

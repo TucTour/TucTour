@@ -8,8 +8,8 @@ test("home to destinations to city to comparison without the conversation", asyn
   await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
 
   await page.getByRole("link", { name: "Ver cidade" }).first().click();
-  await expect(page.getByRole("heading", { name: "Planejar a viagem" })).toBeVisible();
-  await page.getByRole("button", { name: /Comparar com outro/ }).click();
+  await expect(page.getByRole("navigation", { name: "Etapas da viagem" })).toBeVisible();
+  await page.getByRole("button", { name: "Comparar" }).first().click();
 
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Comparar (1)" }).click();
   await page.getByLabel("Adicionar destino").selectOption("bonito");
@@ -29,22 +29,47 @@ test("a scene shows its facts and the panel opens with that context", async ({ p
   await expect(panel).toHaveCount(0);
 });
 
-// Phase 1: choose the destination, its attractions, how to get there and what to bring.
-test("trip: choose, mark attractions, pick transport, see products", async ({ page }) => {
+const steps = (page: import("@playwright/test").Page) => page.getByRole("navigation", { name: "Etapas da viagem" });
+
+// The four-step journey: know, explore, arrive, summary, with one shared state.
+test("trip: explore, route by day, pick transport, see it all in the summary", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/viajometro/destino/bonito");
+  await expect(page.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
+
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await expect(page.getByText("Você ainda não escolheu o destino")).toBeVisible();
 
-  // marking an attraction chooses its destination and lands in the summary
-  await page.getByRole("checkbox", { name: /Flutuar com as piraputangas/ }).check();
+  // marking a place chooses its destination and lands in the summary
+  await steps(page).getByRole("button", { name: /Explorar/ }).click();
+  await page.getByRole("button", { name: /Adicionar ao roteiro.*Flutuar com as piraputangas/ }).click();
+  await page.getByRole("button", { name: /Adicionar ao roteiro.*Gruta do Lago Azul/ }).click();
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await expect(page.getByText("Bonito é o destino da sua viagem")).toBeVisible();
   await expect(page.locator("dd", { hasText: "Flutuar com as piraputangas" })).toBeVisible();
-  await page.getByRole("checkbox", { name: /Flutuar com as piraputangas/ }).uncheck();
+
+  // the day chosen in the plan is the day in the summary
+  await steps(page).getByRole("button", { name: /Explorar/ }).click();
+  await page.getByLabel("Dia de Flutuar com as piraputangas").selectOption("2");
+  await page.getByLabel("Dia de Descer à Gruta do Lago Azul").selectOption("2");
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
+  await expect(page.getByText(/Dia 2\s*· 2 lugares/)).toBeVisible();
+
+  // unmarking updates the summary
+  await steps(page).getByRole("button", { name: /Explorar/ }).click();
+  await page.getByRole("button", { name: "Remover Flutuar com as piraputangas" }).click();
+  await page.getByRole("button", { name: "Remover Descer à Gruta do Lago Azul" }).click();
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await expect(page.getByText("nenhuma marcada ainda")).toBeVisible();
 
   // transport: the choice shows in the summary and the search link carries origin and destination
-  await page.getByRole("button", { name: /^Carro/ }).click();
+  await steps(page).getByRole("button", { name: /Como chegar/ }).click();
+  const before = await page.getByText(/^~R\$/).first().textContent();
+  await page.getByRole("button", { name: /^Ir de carro/ }).click();
+  await expect(page.getByText(/Total estimado para 2 pessoas/)).toBeVisible();
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await expect(page.getByText(/de carro, para 2 pessoas/)).toBeVisible();
+  expect(before).toBeTruthy();
   const href = await page.getByRole("link", { name: /Pesquisar carro até Bonito/ }).getAttribute("href");
   expect(href).toContain("travelmode=driving");
 
@@ -52,27 +77,29 @@ test("trip: choose, mark attractions, pick transport, see products", async ({ pa
   const ml = page.getByRole("link", { name: /Buscar no Mercado Livre/ }).first();
   expect(await ml.getAttribute("href")).toMatch(/^https:\/\/lista\.mercadolivre\.com\.br\/[a-z0-9-]+$/);
 
-  // swap the destination: the next stages follow
-  // client-side navigation: the trip lives in memory
+  // swap the destination: client-side navigation keeps the trip in memory
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Destinos" }).click();
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
   await page.getByRole("link", { name: /Ver cidade\s*Gramado/ }).click();
+  await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await page.getByRole("button", { name: "Trocar para Gramado" }).click();
   await expect(page.getByText("Gramado é o destino da sua viagem")).toBeVisible();
 });
 
-test("city showcase: slides change on demand, pause holds, and it loops", async ({ page }) => {
+test("city presentation: chapters change on demand and the first slide carries the facts", async ({ page }) => {
   await page.goto("/viajometro/destino/bonito");
-  const showcase = page.getByRole("region", { name: "Lugares de Bonito" });
-  const title = showcase.getByRole("heading", { level: 2 });
-  await expect(title).toHaveText("Flutuar com as piraputangas");
-  await showcase.getByRole("button", { name: "Próximo lugar" }).click();
-  await expect(title).toHaveText("Descer à Gruta do Lago Azul");
-  await showcase.getByRole("button", { name: "Lugar anterior" }).click();
-  await showcase.getByRole("button", { name: "Lugar anterior" }).click();
-  await expect(title).toHaveText("Sopa que se come de garfo");
-  await showcase.getByRole("button", { name: /Pausar/ }).click();
-  await expect(showcase.getByRole("button", { name: /Retomar/ })).toBeVisible();
+  const show = page.getByRole("region", { name: "Conhecer Bonito" });
+  await expect(show.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
+  await expect(show.getByText("Nota do Viajômetro")).toBeVisible();
+  await show.getByRole("button", { name: "Próximo capítulo" }).click();
+  await expect(show.getByRole("heading", { level: 2, name: "De onde vem" })).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(show.getByText("Cultura e arquitetura · 3 de")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await show.getByRole("button", { name: "Capítulo anterior" }).click();
+  await expect(show.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
+  await show.getByRole("button", { name: "Vamos montar sua viagem" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /O que você quer conhecer em Bonito/ })).toBeVisible();
 });
 
 // Discovery: the questions come first and their answers land in the catalogue filters.
@@ -125,4 +152,104 @@ test("destinations on a phone: filters open as a panel and apply", async ({ page
   await page.getByRole("dialog").getByRole("button", { name: "Praia" }).click();
   await page.getByRole("button", { name: /^Ver \d+ destino/ }).click();
   await expect(page.getByRole("list", { name: "Filtros ativos" })).toBeVisible();
+});
+
+// The Tuc is a character that lives on the page: one at a time, scenery by context, the Tuca on couple trips.
+test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lands", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro/destino/bonito");
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(0);
+  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "agua");
+  await expect(page.getByRole("button", { name: "Perguntar ao Tuc" })).toHaveCount(0);
+
+  await page.goto("/viajometro/destino/gramado");
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "serra");
+
+  // perched -> flying -> perched again, and the page stays clickable
+  await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "flying", { timeout: 15_000 });
+  await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "perched", { timeout: 10_000 });
+  await page.getByRole("button", { name: "Vamos montar sua viagem" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /O que você quer conhecer em Gramado/ })).toBeVisible();
+
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  await expect(page.getByRole("dialog", { name: "Conversa com o Tuc" })).toBeVisible();
+  await expect(birds("tuc")).toHaveCount(0);
+});
+
+test("Tuc stays still with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/viajometro/destino/bonito");
+  await page.waitForTimeout(6000);
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
+});
+
+test("Tuc: panel opens on the city he is in, focus comes back, scene pages keep their own story", async ({ page }) => {
+  await page.goto("/viajometro/destino/bonito");
+  const bubble = page.getByRole("status");
+  await expect(bubble).toContainText("Bem-vindo a Bonito");
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  const panel = page.getByRole("dialog", { name: "Conversa com o Tuc" });
+  await expect(panel).toContainText("Estamos em Bonito");
+  await expect(page.getByLabel("Escreva para o Tuc")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Conversar com o Tuc" })).toBeFocused();
+  await expect(bubble).toHaveText(""); // the story page is not told twice in a visit
+
+  // a city without a conversation world opens the general talk instead of failing
+  await page.goto("/viajometro/destino/tiradentes");
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await page.goto("/viajometro/destino/bonito/flutuacao");
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveCount(1);
+  await expect(bubble).toHaveText("");
+});
+
+test("Tuc: the visitor can stop him from flying and the choice is kept", async ({ page }) => {
+  await page.goto("/viajometro");
+  await page.getByRole("button", { name: "Deixar o Tuc parado" }).click();
+  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(6000);
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toBeVisible();
+});
+
+test("Tuc on the destination list brings the Tuca for a couple and the Tuca and two chicks for a family", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(0);
+
+  await page.getByRole("button", { name: /Quem vai/ }).click();
+  await page.getByRole("button", { name: "Família" }).first().click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(2);
+
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /Quem vai/ }).click();
+  await page.getByRole("button", { name: "Amigos" }).first().click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(0);
+});
+
+test("home form: the Quem vai select changes who flies with Tuc", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro");
+  const who = page.getByLabel("Quem vai");
+  await expect(who).toHaveValue("casal");
+  await expect(birds("tuca")).toHaveCount(1);
+  await who.selectOption("familia");
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(2);
+  await who.selectOption("solo");
+  await expect(birds("tuca")).toHaveCount(0);
+  await expect(birds("tuc")).toHaveCount(1);
 });

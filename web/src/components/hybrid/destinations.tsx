@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { byId, MONTHS, ORIGINS, PROFILES } from "@/data/tuc/destinations";
 import { brl } from "@/lib/tuc/engine";
@@ -112,7 +111,6 @@ function Catalogue() {
             </div>
           </article>
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
-            <Image src="/viajometro/tuc-pose-look.png" alt="" width={40} height={36} className="shrink-0" />
             <span><strong>Tuc:</strong> {headline(first)}.</span>
           </p>
 
@@ -130,7 +128,7 @@ function Catalogue() {
       )}
 
       {compare.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
+        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <ul className="flex flex-wrap items-center gap-2" aria-label="Destinos marcados para comparar">
               {compare.map((id) => (

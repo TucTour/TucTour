@@ -4,8 +4,9 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import { askAbout, initialTalk, say, type Talk } from "@/lib/immersive/conversation";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
+import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
-import type { Scene } from "@/data/immersive/worlds";
+import { worldById, type Scene } from "@/data/immersive/worlds";
 
 export const MAX_COMPARE = 3;
 
@@ -29,6 +30,15 @@ interface Trip {
   choose: (id: string | null) => void;
   picks: Record<string, string[]>;
   togglePick: (destinationId: string, name: string) => void;
+  /** Day (1-based) the traveller chose for a marked place; places not listed here are spread automatically. */
+  assigned: Record<string, Record<string, number>>;
+  setDay: (destinationId: string, name: string, day: number | null) => void;
+  resetDays: (destinationId: string) => void;
+  /** Where each city is in the four-step journey (0 know, 1 explore, 2 arrive, 3 summary). */
+  steps: Record<string, number>;
+  setStep: (destinationId: string, step: number) => void;
+  comfort: Comfort;
+  setComfort: (comfort: Comfort) => void;
   mode: Mode;
   setMode: (mode: Mode) => void;
   people: number;
@@ -37,7 +47,7 @@ interface Trip {
   tucOpen: boolean;
   setTucOpen: (open: boolean) => void;
   ask: (text: string) => void;
-  askScene: (id: string, scene: Scene) => void;
+  askScene: (id: string, scene: Scene | null) => void;
 }
 
 const Context = createContext<Trip | null>(null);
@@ -52,6 +62,9 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [chosen, setChosen] = useState<string | null>(null);
   const [picks, setPicks] = useState<Record<string, string[]>>({});
+  const [assigned, setAssigned] = useState<Record<string, Record<string, number>>>({});
+  const [steps, setSteps] = useState<Record<string, number>>({});
+  const [comfort, setComfort] = useState<Comfort>("medio");
   const [mode, setMode] = useState<Mode>("aviao");
   const [people, setPeople] = useState(2);
   const [talk, setTalk] = useState<Talk>(initialTalk);
@@ -73,15 +86,25 @@ export function TripProvider({ children }: { children: ReactNode }) {
       return { ...all, [destinationId]: list.includes(name) ? list.filter((n) => n !== name) : [...list, name] };
     });
   };
+  const setDay = (destinationId: string, name: string, day: number | null) =>
+    setAssigned((all) => {
+      const next = { ...all[destinationId] };
+      if (day === null) delete next[name];
+      else next[name] = day;
+      return { ...all, [destinationId]: next };
+    });
+  const resetDays = (destinationId: string) => setAssigned((all) => ({ ...all, [destinationId]: {} }));
+  const setStep = (destinationId: string, step: number) => setSteps((all) => ({ ...all, [destinationId]: step }));
   // The panel knows the filters on screen: the conversation starts from them.
   const ask = (text: string) => setTalk((t) => say({ ...t, prefs: { ...t.prefs, ...prefs } }, text));
-  const askScene = (id: string, scene: Scene) => {
-    setTalk((t) => askAbout(t, id, scene));
+  const askScene = (id: string, scene: Scene | null) => {
+    // Only five cities have a conversation world; for the others the panel opens on the general talk.
+    if (worldById(id)) setTalk((t) => askAbout(t, id, scene));
     setTucOpen(true);
   };
 
   return (
-    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );
