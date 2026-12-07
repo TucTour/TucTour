@@ -14,6 +14,7 @@ from app.routes import (
     interpret,
     leads,
     places,
+    rankings,
     weather,
 )
 
@@ -37,3 +38,4 @@ app.include_router(places.router, tags=["places"], prefix="/places")
 app.include_router(destinations.router, tags=["destinations"], prefix="/destinations")
 app.include_router(destinations.origins_router, tags=["origins"], prefix="/origins")
 app.include_router(holidays.router, tags=["holidays"], prefix="/holidays")
+app.include_router(rankings.router, tags=["rankings"], prefix="/rankings")

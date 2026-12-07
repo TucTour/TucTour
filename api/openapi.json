@@ -1,6 +1,48 @@
 {
   "components": {
     "schemas": {
+      "CriterionOut": {
+        "properties": {
+          "key": {
+            "enum": [
+              "orcamento",
+              "epoca",
+              "clima",
+              "duracao",
+              "distancia",
+              "experiencia",
+              "perfil"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "score",
+          "weight",
+          "note"
+        ],
+        "title": "CriterionOut",
+        "type": "object"
+      },
       "DailyForecast": {
         "properties": {
           "isoDate": {
@@ -580,6 +622,56 @@
           "id"
         ],
         "title": "LeadOut",
+        "type": "object"
+      },
+      "MatchOut": {
+        "properties": {
+          "cost": {
+            "title": "Cost",
+            "type": "integer"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionOut"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "destinationId": {
+            "title": "Destinationid",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "scoreByMonth": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorebymonth"
+          }
+        },
+        "required": [
+          "destinationId",
+          "score",
+          "cost",
+          "headline",
+          "criteria"
+        ],
+        "title": "MatchOut",
         "type": "object"
       },
       "MunicipalityCountOut": {
@@ -1182,6 +1274,207 @@
           }
         },
         "title": "Preferences",
+        "type": "object"
+      },
+      "PrefsIn": {
+        "description": "What the traveller asked for; the web's `Prefs`.",
+        "properties": {
+          "budget": {
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "climate": {
+            "default": "qualquer",
+            "enum": [
+              "qualquer",
+              "calor",
+              "ameno",
+              "frio"
+            ],
+            "title": "Climate",
+            "type": "string"
+          },
+          "days": {
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "month": {
+            "maximum": 11.0,
+            "minimum": 0.0,
+            "title": "Month",
+            "type": "integer"
+          },
+          "nearby": {
+            "default": false,
+            "title": "Nearby",
+            "type": "boolean"
+          },
+          "novelty": {
+            "default": false,
+            "title": "Novelty",
+            "type": "boolean"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "profile": {
+            "enum": [
+              "casal",
+              "familia",
+              "amigos",
+              "solo"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "vibes": {
+            "items": {
+              "enum": [
+                "praia",
+                "natureza",
+                "serra",
+                "romance",
+                "descanso",
+                "aventura",
+                "cultura",
+                "gastronomia"
+              ],
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Vibes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "origin",
+          "budget",
+          "month",
+          "days",
+          "profile"
+        ],
+        "title": "PrefsIn",
+        "type": "object"
+      },
+      "RankingIn": {
+        "properties": {
+          "exclude": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Exclude",
+            "type": "array"
+          },
+          "ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ids"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "match_vibes": {
+            "default": false,
+            "title": "Match Vibes",
+            "type": "boolean"
+          },
+          "only_fits": {
+            "default": false,
+            "title": "Only Fits",
+            "type": "boolean"
+          },
+          "prefs": {
+            "$ref": "#/components/schemas/PrefsIn"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Sul",
+                  "Sudeste",
+                  "Centro-Oeste",
+                  "Nordeste"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "similar_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similar To"
+          },
+          "sort": {
+            "default": "nota",
+            "enum": [
+              "nota",
+              "custo",
+              "nome"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "with_months": {
+            "default": false,
+            "title": "With Months",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "prefs"
+        ],
+        "title": "RankingIn",
+        "type": "object"
+      },
+      "RankingOut": {
+        "properties": {
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchOut"
+            },
+            "title": "Matches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "matches"
+        ],
+        "title": "RankingOut",
         "type": "object"
       },
       "ReasonOut": {
@@ -2064,6 +2357,47 @@
         "summary": "Search Places",
         "tags": [
           "places"
+        ]
+      }
+    },
+    "/rankings": {
+      "post": {
+        "operationId": "create_ranking_rankings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankingIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Ranking",
+        "tags": [
+          "rankings"
         ]
       }
     }
