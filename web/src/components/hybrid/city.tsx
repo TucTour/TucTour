@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { byId } from "@/data/tuc/destinations";
 import { track } from "@/lib/tuc/track";
 import { Arrive } from "./arrive";
@@ -15,6 +15,21 @@ export function City({ id }: { id: string }) {
   const d = byId(id)!;
   const { steps, setStep } = useTrip();
   const step = steps[id] ?? 0;
+  const root = useRef<HTMLElement>(null);
+  const canFullscreen = useSyncExternalStore(() => () => {}, () => document.fullscreenEnabled, () => false);
+  const full = useSyncExternalStore(
+    (notify) => {
+      document.addEventListener("fullscreenchange", notify);
+      return () => document.removeEventListener("fullscreenchange", notify);
+    },
+    () => !!root.current && document.fullscreenElement === root.current,
+    () => false,
+  );
+  // The whole journey goes fullscreen, so every step stays one click away.
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void root.current?.requestFullscreen();
+  };
 
   useEffect(() => {
     track("destino_aberto", { destino: id });
@@ -22,12 +37,12 @@ export function City({ id }: { id: string }) {
 
   const go = (next: number) => {
     setStep(id, next);
-    window.scrollTo({ top: 0 });
+    (document.fullscreenElement ?? window).scrollTo({ top: 0 });
   };
 
   return (
-    <article className={step === 0 ? "-mb-24" : undefined}>
-      <JourneyNav step={step} go={go} />
+    <article ref={root} className={`${step === 0 ? "-mb-24" : ""} [&:fullscreen]:h-svh [&:fullscreen]:overflow-y-auto [&:fullscreen]:bg-white`}>
+      <JourneyNav step={step} go={go} full={full} onFullscreen={canFullscreen ? toggleFullscreen : undefined} />
       {step === 0 && <Discover d={d} onNext={() => go(1)} />}
       {step === 1 && <Explore d={d} onNext={() => go(2)} />}
       {step === 2 && <Arrive d={d} onNext={() => go(3)} />}
