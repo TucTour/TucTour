@@ -73,10 +73,12 @@ export function Discovery() {
   const toggleVibe = (v: Vibe) => set({ vibes: draft.vibes.includes(v) ? draft.vibes.filter((x) => x !== v) : [...draft.vibes, v] });
 
   return (
-    <section aria-labelledby="descoberta-titulo" className="relative isolate overflow-hidden bg-mata-viva text-white">
-      <div aria-hidden className="flutua absolute -top-14 -right-10 -z-10 size-36 rounded-full bg-sol lg:-top-24 lg:right-12 lg:size-56" />
-      <div aria-hidden className="absolute -bottom-32 -left-24 -z-10 size-80 rounded-full bg-oceano" />
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-16">
+    <section aria-labelledby="descoberta-titulo" className="relative isolate -mb-24 flex min-h-[calc(100svh-var(--shell-h,4rem)+6rem)] flex-col overflow-hidden bg-mata-viva pb-24 text-white">
+      <div aria-hidden className="cobogo absolute inset-0 -z-20 text-white/6" />
+      <div aria-hidden className="flutua absolute -top-20 -right-16 -z-10 size-48 rounded-full bg-sol lg:-top-40 lg:right-[6%] lg:size-96" />
+      <div aria-hidden className="absolute -bottom-40 -left-32 -z-10 size-96 rounded-full bg-oceano lg:size-[32rem]" />
+      <div aria-hidden className="absolute -right-20 -bottom-20 -z-10 size-44 rounded-full bg-brasa/80 lg:-right-24 lg:-bottom-24 lg:size-96" />
+      <div className="mx-auto grid w-full flex-1 max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-16">
         <div>
           <ol className="flex gap-2" aria-label="Progresso">
             {STEPS.map((s, i) => (
