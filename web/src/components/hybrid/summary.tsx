@@ -12,11 +12,11 @@ import { Itinerary } from "./itinerary";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
-import { Check, Heart } from "lucide-react";
+import { Check } from "lucide-react";
 
 /** Step 4: everything planned in one place, answering "does this trip fit?". */
 export function Summary({ d, go }: { d: Destination; go: (step: number) => void }) {
-  const { prefs, update, saved, toggleSaved, compare, toggleCompare, chosen, choose, picks, mode, people, comfort } = useTrip();
+  const { prefs, update, compare, toggleCompare, chosen, choose, picks, mode, people, comfort } = useTrip();
   const budget = tripBudget(d, prefs, mode, people, comfort);
   const marked = picks[d.id] ?? [];
   const here = chosen === d.id;
@@ -116,7 +116,6 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="hot" pressed={saved.includes(d.id)} onClick={() => toggleSaved(d.id)}><Heart className="mr-1.5 inline size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden />Quero ir</Button>
             <Button variant="ghost" pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)}>Comparar com outro</Button>
           </div>
           <Link href="/viajometro/destinos" onClick={() => update({ vibes: mainVibes })} className={`inline-block text-sm font-semibold underline ${focusRing}`}>Ver destinos parecidos</Link>

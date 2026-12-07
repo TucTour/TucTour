@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
 import { brl, evaluate } from "@/lib/tuc/engine";
 import { bestSeason, weather } from "@/lib/tuc/facts";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
-import { ArrowRight, ChevronLeft, ChevronRight, Heart, Info, Maximize, Minimize, Pause, Play, Square, SquareCheck, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
 
 interface Slide {
   key: string;
@@ -79,25 +79,11 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
 /** Step 1: the destination as a full-screen presentation, one chapter per slide. */
 export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
   const world = worldById(d.id);
-  const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
+  const { prefs, compare, toggleCompare } = useTrip();
   const match = evaluate(d, prefs);
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
   const touch = useRef(0);
-  const root = useRef<HTMLElement>(null);
-  const canFullscreen = useSyncExternalStore(() => () => {}, () => document.fullscreenEnabled, () => false);
-  const full = useSyncExternalStore(
-    (notify) => {
-      document.addEventListener("fullscreenchange", notify);
-      return () => document.removeEventListener("fullscreenchange", notify);
-    },
-    () => document.fullscreenElement === root.current && root.current !== null,
-    () => false,
-  );
-  const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void root.current?.requestFullscreen();
-  };
 
   const pool = [...(world ? [world.arrival.media, world.story.media, ...world.scenes.map((s) => s.media)] : []), ...d.gallery.map((src) => ({ src, alt: d.name }))].filter((m, i, all) => all.findIndex((o) => o.src === m.src) === i);
   const sceneMedia = (interest: "cultura" | "comida") => world?.scenes.find((s) => s.interests.includes(interest))?.media;
@@ -146,7 +132,6 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
 
   return (
     <section
-      ref={root}
       aria-roledescription="apresentação"
       aria-label={`Conhecer ${d.name}`}
       onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
@@ -154,7 +139,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
         const dx = e.changedTouches[0].clientX - touch.current;
         if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
       }}
-      className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] [&:fullscreen]:min-h-svh flex-col justify-between overflow-hidden bg-mata-fundo text-white"
+      className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] in-[:fullscreen]:min-h-[calc(100svh-3.4rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white"
     >
       {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
@@ -162,16 +147,8 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5">
         <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
         <div className="flex gap-2">
-          {canFullscreen && (
-            <button type="button" onClick={toggleFullscreen} aria-pressed={full} className={pill}>
-              {full ? <Minimize className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />} {full ? "Sair da tela cheia" : "Tela cheia"}
-            </button>
-          )}
           <button type="button" aria-pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)} className={pill}>
             {compare.includes(d.id) ? <SquareCheck className="size-4" aria-hidden /> : <Square className="size-4" aria-hidden />} Comparar
-          </button>
-          <button type="button" aria-pressed={saved.includes(d.id)} onClick={() => toggleSaved(d.id)} className={pill}>
-            <Heart className="size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden /> Quero ir
           </button>
         </div>
       </div>
