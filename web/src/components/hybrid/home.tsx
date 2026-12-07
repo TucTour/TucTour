@@ -3,19 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins } from "@/lib/tuc/catalog";
-import { nextHoliday, rank } from "@/lib/tuc/engine";
+import { rank } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
+import { useNextHoliday } from "./use-holiday";
 import { Button, focusRing, Photo, Select } from "./ui";
 import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
-
-const never = () => () => {};
 
 const label = "text-xs font-bold tracking-wide text-mata-viva/75 uppercase";
 
@@ -30,10 +29,8 @@ export function Home() {
   const { prefs, update, setDiscovered } = useTrip();
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
-  // The date only exists in the browser: the prerendered page has no "next holiday".
-  const today = useSyncExternalStore(never, () => new Date().toDateString(), () => null);
   const [month, setMonth] = useState(prefs.month);
-  const holiday = today ? nextHoliday(new Date(today)) : null;
+  const holiday = useNextHoliday();
   const trending = rank(prefs).slice(0, 4);
   // One tile per style, each showing a different city: the best match not already on a tile.
   const styleTiles = (() => {

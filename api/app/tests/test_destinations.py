@@ -30,6 +30,32 @@ def test_gets_one_destination_and_knows_when_it_does_not_exist() -> None:
     assert client.get("/destinations/atlantida").status_code == 404
 
 
+@pytest.mark.parametrize(
+    ("lat", "lng", "origin"),
+    [
+        (-29.68, -53.8, "poa"),  # Santa Maria
+        (-29.17, -51.52, "poa"),  # Caxias do Sul
+        (-3.73, -38.52, "rec"),  # Fortaleza
+        (-23.0, -46.0, "sao"),
+    ],
+)
+def test_the_nearest_origin_is_the_closest_departure_city(
+    lat: float, lng: float, origin: str
+) -> None:
+    res = client.get("/origins/nearest", params={"lat": lat, "lng": lng})
+    assert res.json()["id"] == origin
+
+
+BAD_POSITIONS = [{"lat": 120, "lng": -50}, {"lat": "x", "lng": -50}, {"lat": -29}, {}]
+
+
+@pytest.mark.parametrize("params", BAD_POSITIONS)
+def test_the_nearest_origin_rejects_a_missing_or_invalid_position(
+    params: dict[str, object],
+) -> None:
+    assert client.get("/origins/nearest", params=params).status_code == 422  # type: ignore[arg-type]
+
+
 def test_lists_the_origins() -> None:
     res = client.get("/origins")
     assert res.status_code == 200

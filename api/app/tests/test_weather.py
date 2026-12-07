@@ -7,10 +7,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core import weather
 from app.core.cidades import CIDADE_SLUGS
 from app.core.config import settings
 from app.main import app
+from app.services import weather
 
 pytestmark = pytest.mark.unit
 client = TestClient(app)
@@ -102,6 +102,21 @@ def test_commercial_key_uses_the_customer_host(
     client.get(f"/forecasts/{INLAND}")
     assert source.urls[0].startswith("https://customer-api.open-meteo.com/")
     assert "apikey=k" in source.urls[0]
+
+
+def test_a_destination_id_forecasts_at_the_known_city_next_to_it(source: Source) -> None:
+    assert client.get("/forecasts/gramado").status_code == 200
+    assert "latitude=-29.3746" in source.urls[0]  # the city spot, not the destination's own point
+
+
+def test_a_destination_far_from_every_city_uses_its_own_coordinates(source: Source) -> None:
+    assert client.get("/forecasts/tiradentes").status_code == 200
+    assert "latitude=-21.1100" in source.urls[0]
+    assert len(source.urls) == 1  # no coast flag: no waves asked
+
+
+def test_a_destination_on_the_coast_gets_waves_from_the_city_beside_it(source: Source) -> None:
+    assert client.get("/forecasts/milagres").json()["days"][0]["waveHeightMaxM"] == 1.25
 
 
 def test_unknown_city_is_404(source: Source) -> None:

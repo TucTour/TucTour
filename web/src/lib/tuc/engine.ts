@@ -406,31 +406,3 @@ const reply = (heard: string[]) =>
   heard.length
     ? `Entendi: você ${heard.join(", ")}. Só preciso de mais um pouco.`
     : "Adoro uma folha em branco. Vou fazer algumas perguntas rápidas.";
-
-// Brazilian long weekends, enough for the prototype's horizon.
-const HOLIDAYS: [string, string][] = [
-  ["2026-12-25", "Natal"],
-  ["2027-01-01", "Ano-Novo"],
-  ["2027-02-09", "Carnaval"],
-  ["2027-03-26", "Sexta-feira Santa"],
-  ["2027-04-21", "Tiradentes"],
-  ["2027-05-27", "Corpus Christi"],
-  ["2027-09-07", "Independência"],
-  ["2027-10-12", "Nossa Senhora Aparecida"],
-  ["2027-11-02", "Finados"],
-  ["2027-11-15", "Proclamação da República"],
-  ["2027-12-25", "Natal"],
-];
-
-export function nextHoliday(today: Date) {
-  const iso = today.toISOString().slice(0, 10);
-  // Skip dates too close to organise a trip.
-  const soon = new Date(today.getTime() + 14 * 86_400_000).toISOString().slice(0, 10);
-  const [date, name] = HOLIDAYS.find(([d]) => d >= soon) ?? HOLIDAYS.find(([d]) => d >= iso) ?? HOLIDAYS[0];
-  const when = new Date(`${date}T12:00:00`);
-  return {
-    name,
-    month: when.getMonth(),
-    label: when.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }),
-  };
-}

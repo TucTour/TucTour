@@ -76,7 +76,14 @@ export const postInterpret = (text: string) =>
     6_000,
   );
 
-export const getWeather = (city: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/forecasts/${encodeURIComponent(city)}`);
+/** Forecast for a destination id (the API knows where each one is). */
+export const getWeather = (destinationId: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/forecasts/${encodeURIComponent(destinationId)}`);
+
+/** The departure city closest to a position. */
+export const getNearestOrigin = (lat: number, lng: number) => apiFetch<Origin>(`/origins/nearest?lat=${lat}&lng=${lng}`);
+
+/** The next holiday worth a trip, as of an ISO date. */
+export const getNextHoliday = (date: string) => apiFetch<components["schemas"]["HolidayOut"]>(`/holidays/next?date=${date}`);
 
 /** Destinations and departure cities, from the browser. */
 export const getCatalog = async (): Promise<Catalog> => {

@@ -420,6 +420,25 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "HolidayOut": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "date"
+        ],
+        "title": "HolidayOut",
+        "type": "object"
+      },
       "InterpretIn": {
         "properties": {
           "text": {
@@ -1727,6 +1746,57 @@
         ]
       }
     },
+    "/holidays/next": {
+      "get": {
+        "description": "The next holiday worth planning a trip around, as of `date` (default: today).",
+        "operationId": "get_next_holiday_holidays_next_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HolidayOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Next Holiday",
+        "tags": [
+          "holidays"
+        ]
+      }
+    },
     "/interpretations": {
       "post": {
         "operationId": "post_interpret_interpretations_post",
@@ -1829,6 +1899,62 @@
           }
         },
         "summary": "List Origins",
+        "tags": [
+          "origins"
+        ]
+      }
+    },
+    "/origins/nearest": {
+      "get": {
+        "description": "The departure city closest to a position, which is never logged or stored.",
+        "operationId": "get_nearest_origin_origins_nearest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lng",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lng",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OriginOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Nearest Origin",
         "tags": [
           "origins"
         ]
