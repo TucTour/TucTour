@@ -13,6 +13,7 @@ import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
 import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
 import { Check, Heart } from "lucide-react";
+import { CountUp } from "./effects";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
 
@@ -141,7 +142,7 @@ export function Plan({ destination: d, active, fazerExtra }: { destination: Dest
               <div key={label} className="flex justify-between gap-3"><dt>{label}</dt><dd>~{brl(value)}</dd></div>
             ))}
             <div className="flex justify-between gap-3 border-t border-mata/20 pt-1 font-semibold">
-              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd>~{brl(total)}*</dd>
+              <dt>Total para {people} ({MODES[mode].toLowerCase()})</dt><dd><CountUp value={total} format={(n) => `~${brl(Math.round(n))}*`} /></dd>
             </div>
           </dl>
       </div>

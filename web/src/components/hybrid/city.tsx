@@ -14,6 +14,7 @@ import { Showcase } from "./showcase";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 import { ChevronLeft, Heart, Square, SquareCheck } from "lucide-react";
+import { ScrambleText } from "./effects";
 
 const onStage = `rounded-full border border-white/60 bg-mata-fundo/60 px-4 py-2 text-sm font-semibold text-white ${focusRing}`;
 
@@ -66,7 +67,7 @@ export function City({ id }: { id: string }) {
         <div className="mx-auto w-full max-w-6xl px-4">
           <Link href="/viajometro/destinos" className={`text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="inline size-4" aria-hidden /> Destinos</Link>
           <p className="mt-3 text-sm font-semibold tracking-wide uppercase">{d.region} · {d.uf}</p>
-          <h1 className="font-titulo text-6xl leading-[1.02] font-semibold sm:text-8xl">{d.name}</h1>
+          <h1 className="font-titulo text-6xl leading-[1.02] font-semibold sm:text-8xl"><ScrambleText>{d.name}</ScrambleText></h1>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{world?.arrival.line ?? d.tagline}</p>
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-lg bg-white/95 p-5 text-mata shadow-lg sm:grid-cols-4">
             <div><dt className="text-xs">Nota do Viajômetro</dt><dd className="font-semibold">{grade(match.score)} / 10</dd></div>

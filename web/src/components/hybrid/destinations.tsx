@@ -11,6 +11,7 @@ import { useTrip } from "./state";
 import { Discovery } from "./discovery";
 import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
 import { ArrowRight, Check, ChevronRight, X } from "lucide-react";
+import { CountUp } from "./effects";
 
 const REGIONS = [...new Set(DESTINATIONS.map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
@@ -225,7 +226,7 @@ function Catalogue() {
                 <p className="mt-3 max-w-lg">Por que está em 1º: {headline(first)}</p>
                 <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
                   <div><dt className="text-white/75">Nota</dt><dd className="font-titulo text-2xl font-semibold">{grade(first.score)}</dd></div>
-                  <div><dt className="text-white/75">Custo estimado</dt><dd className="font-titulo text-2xl font-semibold">~{brl(first.cost)}*</dd></div>
+                  <div><dt className="text-white/75">Custo estimado</dt><dd className="font-titulo text-2xl font-semibold"><CountUp value={first.cost} format={(n) => `~${brl(Math.round(n))}*`} /></dd></div>
                   <div><dt className="text-white/75">Clima</dt><dd className="font-titulo text-2xl font-semibold">{weather(first.destination, prefs.month)}</dd></div>
                   <div><dt className="text-white/75">Mínimo</dt><dd className="font-titulo text-2xl font-semibold">{first.destination.minDays} dias</dd></div>
                 </dl>
