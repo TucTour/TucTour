@@ -8,8 +8,8 @@ import { tripBudget } from "@/lib/tuc/journey";
 import { mapsUrl, MODES, ROAD, routeUrl, transportEstimate, type Mode } from "@/lib/tuc/trip";
 import { CountUp } from "./effects";
 import { useTrip } from "./state";
-import { field, focusRing } from "./ui";
-import { ArrowRight, Bus, Car, Check, Plane } from "lucide-react";
+import { focusRing, Select } from "./ui";
+import { ArrowRight, Bus, Car, Check, MapPin, Plane, Users } from "lucide-react";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
 const ICONS: Record<Mode, ReactNode> = { aviao: <Plane className="size-6" aria-hidden />, onibus: <Bus className="size-6" aria-hidden />, carro: <Car className="size-6" aria-hidden /> };
@@ -34,15 +34,15 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
       <div className="mt-6 grid max-w-xl grid-cols-2 gap-4 text-sm">
         <label>
           Saindo de
-          <select value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className={field}>
+          <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })}>
             {Object.entries(ORIGINS).map(([id, o]) => <option key={id} value={id}>{o.name}</option>)}
-          </select>
+          </Select>
         </label>
         <label>
           Pessoas
-          <select value={people} onChange={(e) => setPeople(Number(e.target.value))} className={field}>
+          <Select icon={Users} value={people} onChange={(e) => setPeople(Number(e.target.value))}>
             {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
+          </Select>
         </label>
       </div>
 

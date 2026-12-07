@@ -5,8 +5,8 @@ import { byId, DESTINATIONS, MONTHS } from "@/data/tuc/destinations";
 import { brl, distanceKm, evaluate, rank, type Match } from "@/lib/tuc/engine";
 import { bestSeason, headline, weather } from "@/lib/tuc/facts";
 import { MAX_COMPARE, useTrip } from "./state";
-import { Button, field, focusRing, grade, Photo, TucSays } from "./ui";
-import { ChevronRight, Heart, Plus, Star } from "lucide-react";
+import { Button, focusRing, grade, Photo, Select, TucSays } from "./ui";
+import { CalendarDays, ChevronRight, Heart, Plus, Star } from "lucide-react";
 
 /** H7: up to three side by side, with the best of each row marked. */
 export function Compare() {
@@ -37,17 +37,17 @@ export function Compare() {
       <div className="mt-6 flex flex-wrap items-end gap-4">
         <label className="text-sm font-semibold">
           Mês de referência
-          <select value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className={`${field} capitalize`}>
+          <Select icon={CalendarDays} value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className="capitalize">
             {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
-          </select>
+          </Select>
         </label>
         {matches.length < MAX_COMPARE && (
           <label className="text-sm font-semibold">
             Adicionar destino
-            <select value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)} className={field}>
+            <Select icon={Plus} value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)}>
               <option value="">Escolha</option>
               {DESTINATIONS.filter((d) => !compare.includes(d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-            </select>
+            </Select>
           </label>
         )}
       </div>

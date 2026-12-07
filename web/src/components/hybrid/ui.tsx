@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { ReactNode, SelectHTMLAttributes } from "react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 
 
 export const focusRing = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brasa";
@@ -108,3 +109,26 @@ export function Dial({ value }: { value: number }) {
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export const field = `mt-1 block w-full rounded-lg border border-mata/20 bg-white px-3 py-2 text-mata transition-colors hover:border-mata/50 focus:border-urucum ${focusRing}`;
+
+/**
+ * The one select of the site: the browser's arrow is replaced by ours, an optional icon names the field,
+ * and hover, focus and disabled look the same on every screen. `compact` is the inline version (sort, day).
+ */
+export function Select({ icon: Icon, compact, wrapperClassName = "", className = "", children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { icon?: LucideIcon; compact?: boolean; wrapperClassName?: string }) {
+  return (
+    <span className={`relative ${compact ? "inline-block" : "block"} ${wrapperClassName}`}>
+      {Icon && <Icon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-urucum" />}
+      <select
+        {...props}
+        className={
+          compact
+            ? `block cursor-pointer appearance-none rounded-full border border-mata/20 bg-white py-2 pr-9 pl-4 text-sm font-semibold text-mata transition-colors hover:border-mata/50 focus:border-urucum disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${className}`
+            : `${field} cursor-pointer appearance-none pr-10 font-medium hover:bg-mata/3 disabled:cursor-not-allowed disabled:opacity-50 ${Icon ? "pl-10" : ""} ${className}`
+        }
+      >
+        {children}
+      </select>
+      <ChevronDown aria-hidden className={`pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-mata/60 ${compact ? "" : "mt-0.5"}`} />
+    </span>
+  );
+}

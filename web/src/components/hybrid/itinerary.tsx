@@ -5,7 +5,7 @@ import type { Destination } from "@/data/tuc/destinations";
 import { buildItinerary, placesFor } from "@/lib/tuc/journey";
 import { worldById } from "@/data/immersive/worlds";
 import { useTrip } from "./state";
-import { field, focusRing } from "./ui";
+import { focusRing, Select } from "./ui";
 import { X } from "lucide-react";
 
 /** The marked places spread over the days. `editable` adds the day selector and the remove button. */
@@ -40,9 +40,9 @@ export function Itinerary({ d, editable }: { d: Destination; editable?: boolean 
                         <>
                           <label className="shrink-0">
                             <span className="sr-only">Dia de {name}</span>
-                            <select value={i + 1} onChange={(e) => setDay(d.id, name, Number(e.target.value))} className={`${field} mt-0! w-auto! py-1! text-sm`}>
+                            <Select compact value={i + 1} onChange={(e) => setDay(d.id, name, Number(e.target.value))}>
                               {plan.map((_, n) => <option key={n} value={n + 1}>Dia {n + 1}</option>)}
-                            </select>
+                            </Select>
                           </label>
                           <button type="button" onClick={() => togglePick(d.id, name)} aria-label={`Remover ${name}`} className={`grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border border-mata/20 hover:bg-mata/5 ${focusRing}`}><X className="size-4" aria-hidden /></button>
                         </>

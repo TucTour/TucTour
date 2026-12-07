@@ -239,3 +239,17 @@ test("Tuc on the destination list brings the Tuca for a couple and the Tuca and 
   await expect(birds("tuc")).toHaveCount(1);
   await expect(birds("tuca")).toHaveCount(0);
 });
+
+test("home form: the Quem vai select changes who flies with Tuc", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro");
+  const who = page.getByLabel("Quem vai");
+  await expect(who).toHaveValue("casal");
+  await expect(birds("tuca")).toHaveCount(1);
+  await who.selectOption("familia");
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(2);
+  await who.selectOption("solo");
+  await expect(birds("tuca")).toHaveCount(0);
+  await expect(birds("tuc")).toHaveCount(1);
+});

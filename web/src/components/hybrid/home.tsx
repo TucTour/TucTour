@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { MONTHS, ORIGINS, VIBES, type OriginId, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, ORIGINS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { nextHoliday, rank } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
-import { Button, field, focusRing, Photo } from "./ui";
-import { ArrowRight } from "lucide-react";
+import { Button, focusRing, Photo, Select } from "./ui";
+import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 
 const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
@@ -96,7 +96,7 @@ export function Home() {
 
         <div className="relative z-10 mx-auto mt-6 -mb-20 max-w-6xl px-4 lg:mt-14 lg:-mb-14">
           <form
-            className="sobe grid grid-cols-2 gap-3 rounded-xl bg-white p-5 text-[#202925] shadow-2xl ring-1 ring-black/5 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] lg:items-end"
+            className="sobe grid grid-cols-2 gap-3 rounded-xl bg-white p-5 text-[#202925] shadow-2xl ring-1 ring-black/5 lg:grid-cols-3 lg:items-end"
             style={{ "--d": "500ms" } as CSSProperties}
             onSubmit={(e) => {
               e.preventDefault();
@@ -105,36 +105,44 @@ export function Home() {
           >
             <label className={label}>
               Quando?
-              <select value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className={`${field} min-h-12 capitalize`}>
+              <Select icon={CalendarDays} value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className="min-h-12 capitalize">
                 {MONTHS.map((m, i) => (
                   <option key={m} value={i}>{m}</option>
                 ))}
-              </select>
+              </Select>
             </label>
             <label className={label}>
               Orçamento por pessoa
-              <select value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className={`${field} min-h-12`}>
+              <Select icon={Wallet} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="min-h-12">
                 {[...new Set([...BUDGETS, prefs.budget])].sort((a, b) => a - b).map((b) => (
                   <option key={b} value={b}>Até R$ {b.toLocaleString("pt-BR")}</option>
                 ))}
-              </select>
+              </Select>
+            </label>
+            <label className={label}>
+              Quem vai
+              <Select icon={Users} value={prefs.profile} onChange={(e) => update({ profile: e.target.value as Profile })} className="min-h-12">
+                {Object.entries(PROFILES).map(([id, name]) => (
+                  <option key={id} value={id}>{name}</option>
+                ))}
+              </Select>
             </label>
             <label className={label}>
               Estilo
-              <select value={prefs.vibes[0] ?? ""} onChange={(e) => update({ vibes: e.target.value ? [e.target.value as Vibe] : [] })} className={`${field} min-h-12`}>
+              <Select icon={Sparkles} value={prefs.vibes[0] ?? ""} onChange={(e) => update({ vibes: e.target.value ? [e.target.value as Vibe] : [] })} className="min-h-12">
                 <option value="">Qualquer um</option>
                 {Object.entries(VIBES).map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
                 ))}
-              </select>
+              </Select>
             </label>
-            <label className={label}>
+            <label className={`${label} col-span-2 lg:col-span-1`}>
               Saindo de
-              <select value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className={`${field} min-h-12`}>
+              <Select icon={MapPin} value={prefs.origin} onChange={(e) => update({ origin: e.target.value as OriginId })} className="min-h-12">
                 {Object.entries(ORIGINS).map(([id, o]) => (
                   <option key={id} value={id}>{o.name}</option>
                 ))}
-              </select>
+              </Select>
             </label>
             <Button type="submit" variant="hot" className="group col-span-2 min-h-12 lg:col-span-1">
               Ver destinos <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
@@ -143,7 +151,7 @@ export function Home() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-24 px-4 pt-32 pb-24">
+      <div className="mx-auto max-w-6xl space-y-24 px-4 pt-40 pb-24">
         <section id="como-funciona" aria-labelledby="como-titulo" className="grid scroll-mt-28 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-urucum uppercase">A nota</p>
