@@ -6,7 +6,7 @@ import { DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
-import type { Scene } from "@/data/immersive/worlds";
+import { worldById, type Scene } from "@/data/immersive/worlds";
 
 export const MAX_COMPARE = 3;
 
@@ -47,7 +47,7 @@ interface Trip {
   tucOpen: boolean;
   setTucOpen: (open: boolean) => void;
   ask: (text: string) => void;
-  askScene: (id: string, scene: Scene) => void;
+  askScene: (id: string, scene: Scene | null) => void;
 }
 
 const Context = createContext<Trip | null>(null);
@@ -97,8 +97,9 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const setStep = (destinationId: string, step: number) => setSteps((all) => ({ ...all, [destinationId]: step }));
   // The panel knows the filters on screen: the conversation starts from them.
   const ask = (text: string) => setTalk((t) => say({ ...t, prefs: { ...t.prefs, ...prefs } }, text));
-  const askScene = (id: string, scene: Scene) => {
-    setTalk((t) => askAbout(t, id, scene));
+  const askScene = (id: string, scene: Scene | null) => {
+    // Only five cities have a conversation world; for the others the panel opens on the general talk.
+    if (worldById(id)) setTalk((t) => askAbout(t, id, scene));
     setTucOpen(true);
   };
 

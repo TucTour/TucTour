@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { byId, MONTHS } from "@/data/tuc/destinations";
 import { brl } from "@/lib/tuc/engine";
 import type { Block } from "@/lib/immersive/conversation";
@@ -14,6 +14,11 @@ import { X } from "lucide-react";
 export function TucPanel() {
   const { talk, tucOpen, setTucOpen, ask, prefs, toggleCompare, compare } = useTrip();
   const [text, setText] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (tucOpen) field.current?.focus();
+  }, [tucOpen]);
 
   useEffect(() => {
     if (!tucOpen) return;
@@ -96,6 +101,7 @@ export function TucPanel() {
           }}
         >
           <input
+            ref={field}
             value={text}
             onChange={(e) => setText(e.target.value)}
             aria-label="Escreva para o Tuc"

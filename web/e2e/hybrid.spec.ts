@@ -185,3 +185,36 @@ test("Tuc stays still with reduced motion", async ({ page }) => {
   await page.waitForTimeout(6000);
   await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
 });
+
+test("Tuc: panel opens on the city he is in, focus comes back, scene pages keep their own story", async ({ page }) => {
+  await page.goto("/viajometro/destino/bonito");
+  const bubble = page.getByRole("status");
+  await expect(bubble).toContainText("Bem-vindo a Bonito");
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  const panel = page.getByRole("dialog", { name: "Conversa com o Tuc" });
+  await expect(panel).toContainText("Estamos em Bonito");
+  await expect(page.getByLabel("Escreva para o Tuc")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Conversar com o Tuc" })).toBeFocused();
+  await expect(bubble).toHaveText(""); // the story page is not told twice in a visit
+
+  // a city without a conversation world opens the general talk instead of failing
+  await page.goto("/viajometro/destino/tiradentes");
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await page.goto("/viajometro/destino/bonito/flutuacao");
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveCount(1);
+  await expect(bubble).toHaveText("");
+});
+
+test("Tuc: the visitor can stop him from flying and the choice is kept", async ({ page }) => {
+  await page.goto("/viajometro");
+  await page.getByRole("button", { name: "Deixar o Tuc parado" }).click();
+  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(6000);
+  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toBeVisible();
+});

@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
+import { useTucMotion } from "./tuc-motion";
 import { TucAnimatedRig, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
 import { chapterFor, destinationOf, Scene, sceneFor, type Chapter } from "./tuc-scene";
 
@@ -37,6 +38,10 @@ interface Bird {
   el: HTMLDivElement | null;
   inner: HTMLDivElement | null;
 }
+
+/** Pages of the story already told in this visit; survives the panel closing and the scenery changing. */
+const told = new Set<string>();
+let refocus = false;
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 const useMedia = (query: string, server: boolean) =>
@@ -87,10 +92,11 @@ function pickTarget(current: Target, wide: boolean, lift: number): Target {
   return options[Math.floor(Math.random() * options.length)];
 }
 
-function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter | null; scene: ReturnType<typeof sceneFor> }) {
-  const { setTucOpen } = useTrip();
+function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Chapter | null; scene: ReturnType<typeof sceneFor>; city: string | null }) {
+  const { setTucOpen, askScene } = useTrip();
+  const [motion] = useTucMotion();
   const wide = useMedia("(min-width: 640px)", true);
-  const still = useMedia(reducedQuery, true);
+  const still = useMedia(reducedQuery, true) || !motion;
   const size = wide ? 84 : 72;
   const [modes, setModes] = useState<[TucRigMode, TucRigMode]>(["perched", "perched"]);
   const [idles, setIdles] = useState<[TucIdleBehavior, TucIdleBehavior]>(["calm", "calm"]);
@@ -101,13 +107,15 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
   const [progress] = useState(() => [{ current: 0 }, { current: 0 }]);
   const birds = useRef<[Bird, Bird]>([newBird(progress[0]), newBird(progress[1])]);
   const bubbleEl = useRef<HTMLDivElement>(null);
-  const seen = useRef(new Set<string>());
+  const liftRef = useRef(0);
+  const button = useRef<HTMLButtonElement>(null);
+  const wantFocus = useRef(false);
   const queued = useRef<{ line: string; at: number } | null>(null);
   const chapterRef = useRef(chapter);
 
   // Fixed bars at the bottom of a screen (compare, continue) push the scenery up instead of hiding under it.
   useEffect(() => {
-    const measure = () => setLift(document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0);
+    const measure = () => { liftRef.current = document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0; setLift(liftRef.current); }
     measure();
     const t = setInterval(measure, 400);
     return () => clearInterval(t);
@@ -116,11 +124,17 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
   // A new page of the story queues one short line, once per visit.
   useEffect(() => {
     chapterRef.current = chapter;
-    if (chapter && !seen.current.has(chapter.key)) {
-      seen.current.add(chapter.key);
+    if (chapter && !told.has(chapter.key)) {
+      told.add(chapter.key);
       queued.current = { line: chapter.line, at: performance.now() + 900 };
     }
   }, [chapter]);
+
+  // Coming back from the conversation, focus returns to Tuc instead of vanishing with him.
+  useEffect(() => {
+    wantFocus.current = refocus;
+    refocus = false;
+  }, []);
 
   // The game loop: perched -> takeoff -> flying -> landing -> perched, on the page's own things.
   useEffect(() => {
@@ -145,16 +159,16 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
     };
 
     const tick = (now: number) => {
-      const lead = pointOf(tuc.target, wide, lift);
+      const lead = pointOf(tuc.target, wide, liftRef.current);
       for (const b of partners) {
-        const here = pointOf(b.target, wide, lift);
+        const here = pointOf(b.target, wide, liftRef.current);
         const dest = destOf(b, here);
         if (b.pending && now >= b.pending.at && b.phase === "perched") {
           b.target = b.pending.target;
           b.pending = null;
           b.phase = "takeoff";
           b.until = now + 260;
-          const to = destOf(b, pointOf(b.target, wide, lift));
+          const to = destOf(b, pointOf(b.target, wide, liftRef.current));
           if (to) b.facingRight = to.x >= b.pos.x;
           set(b === tuca ? 1 : 0, "takeoff");
         } else if (b.phase === "perched") {
@@ -195,9 +209,12 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
         }
         // The other one in a couple faces its partner while perched.
         if (b.phase === "perched" && couple) b.facingRight = b === tuca ? sideOf(lead ?? b.pos) < 0 : sideOf(lead ?? b.pos) > 0;
-        if (b.el) b.el.style.transform = `translate(${(b.pos.x - size / 2).toFixed(1)}px, ${(b.pos.y - size + FEET).toFixed(1)}px)`;
+        if (b.el) { b.el.style.visibility = "visible"; b.el.style.transform = `translate(${(b.pos.x - size / 2).toFixed(1)}px, ${(b.pos.y - size + FEET).toFixed(1)}px)`; }
         if (b.inner) b.inner.style.transform = b.facingRight ? "" : "scaleX(-1)";
       }
+
+      // The button only becomes focusable once Tuc is on screen (he starts hidden until placed).
+      if (wantFocus.current && button.current && tuc.el?.style.visibility === "visible") { wantFocus.current = false; button.current.focus(); }
 
       if (tuc.phase === "perched" && !still) {
         if (now > nextIdle) {
@@ -207,8 +224,8 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
           nextIdle = now + rand(3000, 5500);
         }
         // Leave when the time is up, or when what he stands on scrolled out of view.
-        if ((now > nextDepart || !lead) && !tuc.pending) {
-          const target = pickTarget(tuc.target, wide, lift);
+        if ((now > nextDepart || !lead) && !tuc.pending && !document.querySelector('[role="dialog"]')) {
+          const target = pickTarget(tuc.target, wide, liftRef.current);
           depart(tuc, target, now);
           if (couple) depart(tuca, target, now + 380);
           nextDepart = now + 20000;
@@ -235,28 +252,32 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [couple, still, wide, size, lift]);
+  }, [couple, still, wide, size]);
 
-  const open = () => setTucOpen(true);
+  const open = () => {
+    refocus = true;
+    if (city) askScene(city, null);
+    setTucOpen(true);
+  };
   const bird = (i: 0 | 1, variant: "tuc" | "tuca") => (
     <div
       key={variant}
       ref={(el) => { birds.current[i].el = el; }}
       aria-hidden={i === 1 ? true : undefined}
       className="pointer-events-none absolute top-0 left-0 will-change-transform"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, visibility: "hidden" }}
     >
       <div ref={(el) => { birds.current[i].inner = el; }}>
         <TucAnimatedRig mode={modes[i]} idleBehavior={idles[i]} lookOffset={{ x: 0, y: 0 }} progressRef={progress[i]} sizePx={size} replayKey={replay} variant={variant} />
       </div>
       {i === 0 && (
-        <button type="button" onClick={open} aria-label="Conversar com o Tuc" title="Conversar com o Tuc" className={`pointer-events-auto absolute top-[22%] left-[26%] h-[62%] w-[48%] cursor-pointer rounded-full ${focusRing}`} />
+        <button ref={button} type="button" onClick={open} aria-label="Conversar com o Tuc" title="Conversar com o Tuc" className={`pointer-events-auto absolute top-[22%] left-[26%] h-[62%] w-[48%] cursor-pointer rounded-full ${focusRing}`} />
       )}
     </div>
   );
 
   return (
-    <div data-tuc-skip aria-live="polite" className="pointer-events-none fixed inset-0 z-30">
+    <div data-tuc-skip className="pointer-events-none fixed inset-0 z-30 print:hidden">
       <div className="absolute right-0 transition-[bottom] duration-300" style={{ width: wide ? W : NARROW, height: H, bottom: lift }}>
         <Scene kind={scene} width={wide ? W : NARROW} height={H} />
       </div>
@@ -265,7 +286,7 @@ function Stage({ couple, chapter, scene }: { couple: boolean; chapter: Chapter |
       {hearts.map((h) => (
         <Heart key={h.id} aria-hidden fill="currentColor" className="tuc-coracao absolute size-4 text-urucum" style={{ left: h.x, top: h.y }} onAnimationEnd={() => setHearts((all) => all.filter((x) => x.id !== h.id))} />
       ))}
-      <div ref={bubbleEl} className="absolute top-0 left-0 w-max max-w-[min(16rem,calc(100vw-2rem))]">
+      <div ref={bubbleEl} role="status" className="absolute top-0 left-0 w-max max-w-[min(16rem,calc(100vw-2rem))]">
         {bubble && <p className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mata shadow-lg ring-1 ring-mata/10">{bubble}</p>}
       </div>
     </div>
@@ -282,5 +303,5 @@ export function TucCompanion() {
   const step = id ? (steps[id] ?? 0) : 0;
   const chapter = useMemo(() => chapterFor(path, step, couple), [path, step, couple]);
   if (tucOpen) return null;
-  return <Stage key={couple ? "casal" : "solo"} couple={couple} chapter={chapter} scene={sceneFor(path)} />;
+  return <Stage key={couple ? "casal" : "solo"} couple={couple} chapter={chapter} scene={sceneFor(path)} city={d?.id ?? null} />;
 }

@@ -34,6 +34,8 @@ const STEP_LINES = [
 export function chapterFor(path: string, step: number, couple: boolean): Chapter | null {
   const id = destinationOf(path);
   const d = id ? byId(id) : undefined;
+  // Scene pages (/destino/bonito/flutuacao) tell their own story; the four steps belong to the city page only.
+  if (id && path.split("/").filter(Boolean).length > 3) return null;
   if (d) {
     const s = Math.min(Math.max(step, 0), 3);
     const months = d.bestMonths.length ? ` Melhor época: ${d.bestMonths.map((m) => MONTHS[m].toLowerCase()).slice(0, 3).join(", ")}.` : "";
