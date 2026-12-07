@@ -282,14 +282,14 @@ test("without a position the departure city keeps its default and a chosen one w
 });
 
 test("city page shows the backend forecast, and nothing when the backend has none", async ({ page }) => {
-  await page.route("**/api/v1/weather/gramado-canela-rs", (route) =>
+  await page.route("**/api/forecasts/gramado-canela-rs", (route) =>
     route.fulfill({ json: { fetched_at: "2026-12-07T12:00:00Z", stale: false, days: [{ isoDate: "2026-12-07", tempMinC: 14, tempMaxC: 24, precipitationMm: 0, precipitationProbPct: 40, windMaxKnots: 8, windGustKnots: 14, uvIndexMax: 8, weatherCode: 3, weatherLabel: "Tempo nublado", waveHeightMaxM: null, swellHeightMaxM: null }] } }),
   );
   await page.goto("/viajometro/destino/gramado");
   await expect(page.getByText("Previsão hoje")).toBeVisible();
   await expect(page.getByText("14–24 °C · Tempo nublado · chuva 40%")).toBeVisible();
 
-  await page.route("**/api/v1/weather/bonito-ms", (route) => route.fulfill({ status: 503, json: { detail: "Previsão indisponível agora." } }));
+  await page.route("**/api/forecasts/bonito-ms", (route) => route.fulfill({ status: 503, json: { detail: "Previsão indisponível agora." } }));
   await page.goto("/viajometro/destino/bonito");
   await expect(page.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
   await expect(page.getByText("Previsão hoje")).toHaveCount(0);

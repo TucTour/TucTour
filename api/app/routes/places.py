@@ -13,7 +13,7 @@ from app.schemas.place import (
     RecommendOut,
 )
 
-router = APIRouter(prefix="/v1")
+router = APIRouter()
 log = get_logger("places")
 MAX_BODY_BYTES = 1024  # enforced by BodyLimitMiddleware (see main.py)
 limiter = RateLimiter(settings.places_per_minute, name="places", redis_url=settings.redis_url)
@@ -24,7 +24,7 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(429, "Muitas buscas. Tente de novo em instantes.")
 
 
-@router.post("/places/search", response_model=PlaceSearchOut, dependencies=[Depends(rate_limit)])
+@router.post("/search", response_model=PlaceSearchOut, dependencies=[Depends(rate_limit)])
 def search_places(query: PlaceSearchIn) -> PlaceSearchOut:
     try:
         return places.search(query)
@@ -35,7 +35,7 @@ def search_places(query: PlaceSearchIn) -> PlaceSearchOut:
         raise HTTPException(503, "Busca indisponível agora.") from None
 
 
-@router.post("/places/recommend", response_model=RecommendOut, dependencies=[Depends(rate_limit)])
+@router.post("/recommend", response_model=RecommendOut, dependencies=[Depends(rate_limit)])
 def recommend_places(query: RecommendIn) -> RecommendOut:
     # The position and the preferences are used here and never logged or stored.
     try:
@@ -48,7 +48,7 @@ def recommend_places(query: RecommendIn) -> RecommendOut:
 
 
 @router.get(
-    "/places/municipalities",
+    "/municipalities",
     response_model=list[MunicipalityCountOut],
     dependencies=[Depends(rate_limit)],
 )

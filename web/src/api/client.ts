@@ -1,7 +1,7 @@
 import type { components } from "./schema";
 
-/** Browser calls go to /api/v1/*, which next.config.ts proxies to the API (API_URL stays server-side). */
-const BASE = "/api/v1";
+/** Browser calls go to /api/*, which next.config.ts proxies to the API (API_URL stays server-side). */
+const BASE = "/api";
 const TIMEOUT_MS = 10_000;
 
 export class ApiError extends Error {
@@ -69,9 +69,9 @@ export const getPlaceMunicipalities = () =>
 /** Short timeout: the traveller is waiting and the predefined answers are always there. */
 export const postInterpret = (text: string) =>
   apiFetch<components["schemas"]["InterpretOut"]>(
-    "/interpret",
+    "/interpretations",
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) },
     6_000,
   );
 
-export const getWeather = (city: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/weather/${encodeURIComponent(city)}`);
+export const getWeather = (city: string) => apiFetch<components["schemas"]["ForecastOut"]>(`/forecasts/${encodeURIComponent(city)}`);

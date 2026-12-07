@@ -6,8 +6,7 @@ from app.main import app
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("path", ["/health", "/v1/health"])
-def test_health_returns_ok(path: str) -> None:
-    res = TestClient(app).get(path)
+def test_health_returns_ok() -> None:
+    res = TestClient(app).get("/health")
     assert res.status_code == 200
     assert res.json() == {"status": "ok"}

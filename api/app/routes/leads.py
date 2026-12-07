@@ -8,7 +8,7 @@ from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
 from app.schemas.lead import LeadIn, LeadOut
 
-router = APIRouter(prefix="/v1")
+router = APIRouter()
 log = get_logger("leads")
 MAX_BODY_BYTES = 8 * 1024  # enforced by BodyLimitMiddleware (see main.py)
 limiter = RateLimiter(settings.leads_per_minute, name="leads", redis_url=settings.redis_url)
@@ -37,7 +37,7 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
 
 
-@router.post("/leads", response_model=LeadOut, dependencies=[Depends(rate_limit)])
+@router.post("", response_model=LeadOut, dependencies=[Depends(rate_limit)])
 def post_lead(lead: LeadIn) -> LeadOut:
     if lead.website:  # honeypot hit: pretend success, store nothing
         return LeadOut(id=str(uuid.uuid4()))

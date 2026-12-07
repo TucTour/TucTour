@@ -6,7 +6,7 @@ from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
 from app.schemas.event import EventIn
 
-router = APIRouter(prefix="/v1")
+router = APIRouter()
 log = get_logger("events")
 MAX_BODY_BYTES = 1024  # enforced by BodyLimitMiddleware (see main.py)
 limiter = RateLimiter(settings.events_per_minute, name="events", redis_url=settings.redis_url)
@@ -25,7 +25,7 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
 
 
-@router.post("/events", status_code=204, dependencies=[Depends(rate_limit)])
+@router.post("", status_code=204, dependencies=[Depends(rate_limit)])
 def post_event(event: EventIn) -> None:
     try:
         save_event(event)

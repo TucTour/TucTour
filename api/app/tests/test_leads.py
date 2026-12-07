@@ -43,7 +43,7 @@ def saved(monkeypatch: pytest.MonkeyPatch) -> list[LeadIn]:
 
 @pytest.mark.unit
 def test_valid_lead_returns_only_ok_and_id(client: TestClient, saved: list[LeadIn]) -> None:
-    res = client.post("/v1/leads", json=VALID)
+    res = client.post("/leads", json=VALID)
     assert res.status_code == 200
     assert res.json() == {"ok": True, "id": str(uuid.UUID(int=1))}
     assert saved[0].whatsapp == "5583999991234"
@@ -64,26 +64,26 @@ def test_valid_lead_returns_only_ok_and_id(client: TestClient, saved: list[LeadI
 def test_invalid_payload_is_422(
     client: TestClient, saved: list[LeadIn], patch: dict[str, object]
 ) -> None:
-    res = client.post("/v1/leads", json={**VALID, **patch})
+    res = client.post("/leads", json={**VALID, **patch})
     assert res.status_code == 422
     assert saved == []
 
 
 @pytest.mark.unit
 def test_malformed_json_is_422(client: TestClient) -> None:
-    assert client.post("/v1/leads", content=b"{oops").status_code == 422
+    assert client.post("/leads", content=b"{oops").status_code == 422
 
 
 @pytest.mark.unit
 def test_honeypot_is_accepted_but_not_stored(client: TestClient, saved: list[LeadIn]) -> None:
-    res = client.post("/v1/leads", json={**VALID, "website": "http://spam"})
+    res = client.post("/leads", json={**VALID, "website": "http://spam"})
     assert res.status_code == 200
     assert saved == []
 
 
 @pytest.mark.unit
 def test_body_over_8kb_is_413(client: TestClient, saved: list[LeadIn]) -> None:
-    res = client.post("/v1/leads", json={**VALID, "nome": "x" * 9000})
+    res = client.post("/leads", json={**VALID, "nome": "x" * 9000})
     assert res.status_code == 413
     assert saved == []
 
@@ -97,7 +97,7 @@ def test_database_failure_is_503_and_logged(
 
     monkeypatch.setattr(leads, "salvar_lead", boom)
     logging.getLogger("leads").addHandler(caplog.handler)
-    res = client.post("/v1/leads", json=VALID)
+    res = client.post("/leads", json=VALID)
     assert res.status_code == 503
     assert [r.getMessage() for r in caplog.records] == ["lead insert failed"]
     assert "Ana" not in caplog.text  # no personal data in logs
@@ -105,7 +105,7 @@ def test_database_failure_is_503_and_logged(
 
 @pytest.mark.unit
 def test_rate_limit_is_429(client: TestClient, saved: list[LeadIn]) -> None:
-    codes = [client.post("/v1/leads", json=VALID).status_code for _ in range(5)]
+    codes = [client.post("/leads", json=VALID).status_code for _ in range(5)]
     assert codes == [200, 200, 200, 429, 429]
 
 
@@ -114,7 +114,7 @@ def test_lead_and_consent_version_are_persisted(
     client: TestClient, db_url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(settings, "database_url", db_url)
-    res = client.post("/v1/leads", json=VALID)
+    res = client.post("/leads", json=VALID)
     assert res.status_code == 200
     with psycopg.connect(db_url) as conn:
         row = conn.execute(
@@ -131,6 +131,6 @@ def test_streamed_body_over_8kb_is_413(client: TestClient, saved: list[LeadIn]) 
         for _ in range(10):
             yield b" " * 1024
 
-    res = client.post("/v1/leads", content=chunks())
+    res = client.post("/leads", content=chunks())
     assert res.status_code == 413
     assert saved == []

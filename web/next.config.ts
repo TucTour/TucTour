@@ -59,11 +59,11 @@ const nextConfig: NextConfig = {
     ].map((source) => ({ source, destination: "/viajometro", permanent: true }));
   },
   async rewrites() {
-    // /api/v1/* -> FastAPI. API_URL is server-only (read at build time by Next).
+    // /api/* -> FastAPI (/api/geo is a route of this app and wins over the rewrite). API_URL is server-only (read at build time by Next).
     const apiUrl = (process.env.API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
     if (!URL.canParse(apiUrl)) throw new Error(`API_URL must be a full URL (http://host:port), got "${apiUrl}"`);
     return [
-      { source: "/api/v1/:path*", destination: `${apiUrl}/v1/:path*` }
+      { source: "/api/:path*", destination: `${apiUrl}/:path*` }
     ];
   },
 };

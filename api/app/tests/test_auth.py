@@ -16,7 +16,7 @@ from app.routes import guides
 
 SECRET = secrets.token_hex(32)  # throwaway, new on every run
 OWNER, STRANGER, GUIDE = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
-PATH = f"/v1/guias/{GUIDE}"
+PATH = f"/guides/{GUIDE}"
 
 
 def token(user: uuid.UUID = OWNER, role: str | None = "guia", **overrides: Any) -> str:

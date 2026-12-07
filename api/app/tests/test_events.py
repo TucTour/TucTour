@@ -43,7 +43,7 @@ def client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     ],
 )
 def test_invalid_event_is_422(client: TestClient, payload: dict[str, str]) -> None:
-    assert client.post("/v1/events", json={"sessao": SESSION, **payload}).status_code == 422
+    assert client.post("/events", json={"sessao": SESSION, **payload}).status_code == 422
 
 
 @pytest.mark.unit
@@ -52,7 +52,7 @@ def test_database_failure_is_503(client: TestClient, monkeypatch: pytest.MonkeyP
         raise psycopg.OperationalError("down")
 
     monkeypatch.setattr(events, "save_event", boom)
-    res = client.post("/v1/events", json={"sessao": SESSION, "nome": "uso_catalogo"})
+    res = client.post("/events", json={"sessao": SESSION, "nome": "uso_catalogo"})
     assert res.status_code == 503
 
 
@@ -61,13 +61,13 @@ def test_rate_limit_is_429(client: TestClient, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(events, "limiter", RateLimiter(limit=1))
     monkeypatch.setattr(events, "save_event", lambda event: None)
     body = {"sessao": SESSION, "nome": "uso_catalogo"}
-    assert [client.post("/v1/events", json=body).status_code for _ in range(2)] == [204, 429]
+    assert [client.post("/events", json=body).status_code for _ in range(2)] == [204, 429]
 
 
 @pytest.mark.unit
 def test_body_over_1kb_is_413(client: TestClient) -> None:
     body = {"sessao": SESSION, "nome": "uso_catalogo", "destino": "x" * 2000}
-    assert client.post("/v1/events", json=body).status_code == 413
+    assert client.post("/events", json=body).status_code == 413
 
 
 @pytest.mark.integration
@@ -76,7 +76,7 @@ def test_every_journey_event_is_stored(
 ) -> None:
     monkeypatch.setattr(settings, "database_url", db_url)
     for event in JOURNEY:
-        assert client.post("/v1/events", json={"sessao": SESSION, **event}).status_code == 204
+        assert client.post("/events", json={"sessao": SESSION, **event}).status_code == 204
     with psycopg.connect(db_url) as conn:
         rows = conn.execute(
             "SELECT nome, destino, valor FROM eventos WHERE sessao = %s ORDER BY id", (SESSION,)

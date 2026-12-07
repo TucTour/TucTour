@@ -22,7 +22,7 @@ HONEYPOT = {
 
 def post(client: TestClient, forwarded: str) -> int:
     headers = {"X-Forwarded-For": forwarded}
-    return client.post("/v1/leads", json=HONEYPOT, headers=headers).status_code
+    return client.post("/leads", json=HONEYPOT, headers=headers).status_code
 
 
 @pytest.fixture

@@ -4,6 +4,57 @@
  */
 
 export interface paths {
+    "/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Event */
+        post: operations["post_event_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/forecasts/{destination}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Forecast */
+        get: operations["get_forecast_forecasts__destination__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/guides/{guide_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Guide */
+        get: operations["get_guide_guides__guide_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -21,58 +72,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Post Event */
-        post: operations["post_event_v1_events_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/guias/{guide_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Guide */
-        get: operations["get_guide_v1_guias__guide_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["health_v1_health_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/interpret": {
+    "/interpretations": {
         parameters: {
             query?: never;
             header?: never;
@@ -82,14 +82,14 @@ export interface paths {
         get?: never;
         put?: never;
         /** Post Interpret */
-        post: operations["post_interpret_v1_interpret_post"];
+        post: operations["post_interpret_interpretations_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/leads": {
+    "/leads": {
         parameters: {
             query?: never;
             header?: never;
@@ -99,14 +99,14 @@ export interface paths {
         get?: never;
         put?: never;
         /** Post Lead */
-        post: operations["post_lead_v1_leads_post"];
+        post: operations["post_lead_leads_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/places/municipalities": {
+    "/places/municipalities": {
         parameters: {
             query?: never;
             header?: never;
@@ -114,7 +114,7 @@ export interface paths {
             cookie?: never;
         };
         /** List Municipalities */
-        get: operations["list_municipalities_v1_places_municipalities_get"];
+        get: operations["list_municipalities_places_municipalities_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -123,7 +123,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/places/recommend": {
+    "/places/recommend": {
         parameters: {
             query?: never;
             header?: never;
@@ -133,14 +133,14 @@ export interface paths {
         get?: never;
         put?: never;
         /** Recommend Places */
-        post: operations["recommend_places_v1_places_recommend_post"];
+        post: operations["recommend_places_places_recommend_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/places/search": {
+    "/places/search": {
         parameters: {
             query?: never;
             header?: never;
@@ -150,24 +150,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Search Places */
-        post: operations["search_places_v1_places_search_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/weather/{cidade}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Weather */
-        get: operations["get_weather_v1_weather__cidade__get"];
-        put?: never;
-        post?: never;
+        post: operations["search_places_places_search_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -580,29 +563,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    health_health_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
-                };
-            };
-        };
-    };
-    post_event_v1_events_post: {
+    post_event_events_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -633,7 +594,38 @@ export interface operations {
             };
         };
     };
-    get_guide_v1_guias__guide_id__get: {
+    get_forecast_forecasts__destination__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ForecastOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_guide_guides__guide_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -664,7 +656,7 @@ export interface operations {
             };
         };
     };
-    health_v1_health_get: {
+    health_health_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -686,7 +678,7 @@ export interface operations {
             };
         };
     };
-    post_interpret_v1_interpret_post: {
+    post_interpret_interpretations_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -719,7 +711,7 @@ export interface operations {
             };
         };
     };
-    post_lead_v1_leads_post: {
+    post_lead_leads_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -752,7 +744,7 @@ export interface operations {
             };
         };
     };
-    list_municipalities_v1_places_municipalities_get: {
+    list_municipalities_places_municipalities_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -772,7 +764,7 @@ export interface operations {
             };
         };
     };
-    recommend_places_v1_places_recommend_post: {
+    recommend_places_places_recommend_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -805,7 +797,7 @@ export interface operations {
             };
         };
     };
-    search_places_v1_places_search_post: {
+    search_places_places_search_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -825,37 +817,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlaceSearchOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_weather_v1_weather__cidade__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                cidade: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ForecastOut"];
                 };
             };
             /** @description Validation Error */

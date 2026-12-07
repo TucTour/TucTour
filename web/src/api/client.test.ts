@@ -13,11 +13,11 @@ afterEach(() => {
 });
 
 describe("apiFetch", () => {
-  it("returns the parsed body and prefixes /api/v1", async () => {
+  it("returns the parsed body and prefixes /api", async () => {
     const fetchMock = vi.fn<Fetch>(() => json(200, { status: "ok" }));
     vi.stubGlobal("fetch", fetchMock);
     expect(await apiFetch("/health")).toEqual({ status: "ok" });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/v1/health");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/health");
   });
 
   it("turns a 422 detail list into a readable ApiError", async () => {
@@ -64,7 +64,7 @@ describe("postEvent", () => {
     vi.stubGlobal("fetch", fetchMock);
     await postEvent({ sessao: "00000000-0000-4000-8000-000000000000", nome: "uso_catalogo" });
     const [url, init] = fetchMock.mock.calls[0] ?? [];
-    expect(url).toBe("/api/v1/events");
+    expect(url).toBe("/api/events");
     expect(init?.method).toBe("POST");
   });
 });
