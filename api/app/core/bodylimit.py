@@ -1,5 +1,6 @@
-from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from app.core.errors import error_response
 
 
 class BodyLimitMiddleware:
@@ -14,7 +15,7 @@ class BodyLimitMiddleware:
         if scope["type"] != "http" or not scope["path"].startswith(self.path_prefix):
             await self.app(scope, receive, send)
             return
-        too_big = JSONResponse({"detail": "Corpo grande demais"}, status_code=413)
+        too_big = error_response(413, "Corpo grande demais")
         declared = dict(scope["headers"]).get(b"content-length", b"")
         if declared.isdigit() and int(declared) > self.max_bytes:
             await too_big(scope, receive, send)

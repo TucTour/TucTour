@@ -25,7 +25,7 @@ export const test = base.extend<{ catalog: void }>({
           return route.fulfill({ json: nearest });
         });
         await page.route("**/api/holidays/next*", (route) => route.fulfill({ json: { name: "Ano-Novo", date: "2027-01-01" } }));
-        await page.route("**/api/forecasts/*", (route) => route.fulfill({ status: 404, json: { detail: "Destino desconhecido" } }));
+        await page.route("**/api/forecasts/*", (route) => route.fulfill({ status: 404, json: { message: "Destino desconhecido" } }));
         // Scoring lives in the API (its tests cover it); here only the narrowing, with a flat grade.
         await page.route("**/api/rankings", (route) => {
           const q = route.request().postDataJSON();

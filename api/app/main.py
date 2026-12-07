@@ -1,9 +1,11 @@
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.exceptions import HTTPException
 
 from app.core.bodylimit import BodyLimitMiddleware
 from app.core.config import settings
-from app.core.errors import init_error_tracking
+from app.core.errors import http_error, init_error_tracking, validation_error
 from app.core.requests import RequestContextMiddleware
 from app.routes import (
     destinations,
@@ -17,9 +19,12 @@ from app.routes import (
     rankings,
     weather,
 )
+from app.schemas.error import ErrorOut
 
 init_error_tracking()
-app = FastAPI(title="TucTour API")
+app = FastAPI(title="TucTour API", responses={422: {"model": ErrorOut}})
+app.add_exception_handler(HTTPException, http_error)
+app.add_exception_handler(RequestValidationError, validation_error)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","))
 app.add_middleware(BodyLimitMiddleware, path_prefix="/leads", max_bytes=leads.MAX_BODY_BYTES)
 app.add_middleware(BodyLimitMiddleware, path_prefix="/events", max_bytes=events.MAX_BODY_BYTES)
