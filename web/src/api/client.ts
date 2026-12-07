@@ -66,8 +66,6 @@ export const postRecommend = (query: Partial<components["schemas"]["RecommendIn"
 export const getPlaceMunicipalities = () =>
   apiFetch<components["schemas"]["MunicipalityCountOut"][]>("/places/municipalities");
 
-export type ModelPreferences = components["schemas"]["Preferences"];
-
 /** Short timeout: the traveller is waiting and the predefined answers are always there. */
 export const postInterpret = (text: string) =>
   apiFetch<components["schemas"]["InterpretOut"]>(

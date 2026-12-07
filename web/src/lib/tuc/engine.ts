@@ -63,7 +63,7 @@ export function tripCost(d: Destination, p: Pick<Prefs, "origin" | "days">) {
   return { transport, stay, total: transport + stay };
 }
 
-export interface Criterion {
+interface Criterion {
   key: "orcamento" | "epoca" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
   label: string;
   score: number;
@@ -182,7 +182,7 @@ export function evaluate(d: Destination, p: Prefs): Match {
 export const rank = (p: Prefs): Match[] =>
   DESTINATIONS.map((d) => evaluate(d, p)).sort((a, b) => b.score - a.score || a.cost - b.cost);
 
-export interface Tip {
+interface Tip {
   text: string;
   action: string;
   patch?: Partial<Prefs>;
