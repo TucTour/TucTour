@@ -7,21 +7,36 @@ import { byId } from "@/data/tuc/destinations";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
 import { useTucMotion } from "./tuc-motion";
-import { TucAnimatedRig, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
-import { chapterFor, destinationOf, Scene, sceneFor, type Chapter } from "./tuc-scene";
+import { TucAnimatedRig, type TucCharacterVariant, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
+import { chapterFor, destinationOf, Scene, sceneFor, type Chapter, type Company } from "./tuc-scene";
 
 const W = 440;
 const H = 150;
 const NARROW = 250;
-const FEET = 9; // the toes sink a little into what Tuc stands on
+const FEET = 9; // the toes sink a little into what he stands on (at full size)
 const TOP_SAFE = 130; // below the sticky header and the journey stepper
 const IDLE: TucIdleBehavior[] = ["look_at_user", "scratch_beak", "chirp", "wing_warmup", "proud_tail", "calm"];
 /** Things on the page Tuc can land on: titles, cards, destination links and large images. */
 const PERCHES = "main h1, main h2, main article, main a[href*='/viajometro/destino/'], main img";
+/** Anything a bird must not cover: text, controls and content images. */
+const CONTENT = "a, button, input, select, textarea, label, summary, video, svg, [role='button']";
 
 interface P { x: number; y: number }
 type Phase = "perched" | "takeoff" | "flying" | "landing";
+interface Surface { x: number; y: number; left: number; right: number }
 type Target = { home: true } | { home?: false; el: HTMLElement; fx: number; text: boolean };
+
+interface Member { variant: TucCharacterVariant; scale: number; off: number; delay: number; weave: number }
+/** Who flies with Tuc: the Tuca on a couple trip, the Tuca and two chicks on a family trip. */
+const CREW: Record<Company, Member[]> = {
+  solo: [],
+  casal: [{ variant: "tuca", scale: 1, off: 66, delay: 380, weave: 26 }],
+  familia: [
+    { variant: "tuca", scale: 1, off: 66, delay: 380, weave: 26 },
+    { variant: "chick", scale: 0.62, off: 128, delay: 560, weave: 16 },
+    { variant: "chick", scale: 0.62, off: 168, delay: 740, weave: 12 },
+  ],
+};
 
 interface Bird {
   phase: Phase;
@@ -32,7 +47,6 @@ interface Bird {
   pos: P;
   target: Target;
   pending: { at: number; target: Target } | null;
-  weave: number;
   facingRight: boolean;
   progress: { current: number };
   el: HTMLDivElement | null;
@@ -57,65 +71,100 @@ const useMedia = (query: string, server: boolean) =>
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const smooth = (t: number) => t * t * (3 - 2 * t);
-const newBird = (progress: { current: number }): Bird => ({ phase: "perched", until: 0, t0: 0, dur: 1400, from: { x: 0, y: 0 }, pos: { x: 0, y: 0 }, target: { home: true }, pending: null, weave: 0, facingRight: false, progress, el: null, inner: null });
+const newBird = (progress: { current: number }): Bird => ({ phase: "perched", until: 0, t0: 0, dur: 1400, from: { x: 0, y: 0 }, pos: { x: 0, y: 0 }, target: { home: true }, pending: null, facingRight: false, progress, el: null, inner: null });
 
-/** Where the feet go for a target, in viewport pixels. `null` when it is out of view and he should leave. */
-function pointOf(t: Target, wide: boolean, lift: number): P | null {
-  if (t.home) return { x: innerWidth - (wide ? W : NARROW) + (wide ? 330 : 140), y: innerHeight - lift - H + 83 };
-  if (!t.el.isConnected) return null;
-  let r = t.el.getBoundingClientRect();
-  if (t.text) {
-    const range = document.createRange();
-    range.selectNodeContents(t.el);
-    const text = range.getBoundingClientRect();
-    if (text.width > 0) r = text;
+const hasOwnText = (el: Element) => [...el.childNodes].some((n) => n.nodeType === 3 && !!n.textContent?.trim());
+
+/** True when something a bird must not stand on or cover is at this point. */
+function blocked(x: number, y: number): boolean {
+  const hit = document.elementFromPoint(x, y);
+  if (!hit || hit.closest("[data-tuc-skip]")) return false;
+  if (hit.closest(CONTENT) || hasOwnText(hit)) return true;
+  // A content image is in the way; a full-screen background photo is not.
+  const img = hit.closest("img");
+  if (img) {
+    const r = img.getBoundingClientRect();
+    return r.width * r.height < innerWidth * innerHeight * 0.4;
   }
-  const x = r.left + r.width * t.fx;
-  if (r.width < 1 || r.top < TOP_SAFE || r.top > innerHeight - 70 || x < 40 || x > innerWidth - 40) return null;
-  return { x, y: r.top };
+  return false;
 }
 
-function pickTarget(current: Target, wide: boolean, lift: number): Target {
-  const seen = new Set<Element>();
-  const options: Target[] = [];
-  for (const el of document.querySelectorAll<HTMLElement>(PERCHES)) {
-    if (seen.has(el) || el.closest("[data-tuc-skip]") || (!current.home && current.el === el)) continue;
-    seen.add(el);
-    const r = el.getBoundingClientRect();
-    if (r.width < 110 || r.height < 24) continue;
-    const text = /^H[12]$/.test(el.tagName);
-    const t: Target = { el, fx: rand(0.2, 0.7), text };
-    if (pointOf(t, wide, lift)) options.push(t);
+/**
+ * Where the group's feet go for a target, or null when it is not a place to land: out of view, hidden,
+ * covered by something else, not wide enough for everyone, or with text or controls where the birds would stand.
+ */
+function surfaceOf(t: Target, span: number, wide: boolean, lift: number, size: number): Surface | null {
+  if (t.home) return { x: innerWidth - W + (span ? 250 : 330), y: innerHeight - lift - H + 83, left: 0, right: innerWidth };
+  const el = t.el;
+  if (!el.isConnected || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return null;
+  let r = el.getBoundingClientRect();
+  if (t.text) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    if (text.width > 0) r = text; // a title is only as wide as its words
   }
-  // Mostly pages' own things; now and then he goes back to his scenery.
+  if (r.width < span + 70 || r.top < TOP_SAFE || r.top > innerHeight - 70) return null;
+  const left = Math.max(r.left, 24) + 12;
+  const right = Math.min(r.right, innerWidth - 24) - 12;
+  const x = left + (right - left - span) * t.fx;
+  if (x < left || x + span > right) return null;
+  const y = r.top;
+  // The feet must rest on this element (not under a header or an overlay) and the body must have free air above.
+  for (const px of span ? [x, x + span] : [x]) {
+    const feet = document.elementFromPoint(px, y + 3);
+    if (!feet || !(el.contains(feet) || feet.closest("[data-tuc-skip]"))) return null;
+  }
+  // Free air where the bodies are: at the feet's side edges just above the toes, and mid-body in the middle.
+  for (const [px, dy] of [[x - 10, 14], [x + span + 10, 14], [x + span / 2, 14], [x + span / 2, size * 0.55]]) if (blocked(px, y - dy)) return null;
+  return { x, y, left, right };
+}
+
+function pickTarget(current: Target, span: number, wide: boolean, lift: number, size: number): Target {
+  const els = [...document.querySelectorAll<HTMLElement>(PERCHES)].filter((el) => !el.closest("[data-tuc-skip]") && (current.home || current.el !== el));
+  for (let i = els.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [els[i], els[j]] = [els[j], els[i]]; }
+  const options: Target[] = [];
+  for (const el of els.slice(0, 14)) {
+    const r = el.getBoundingClientRect();
+    if (r.top < TOP_SAFE || r.top > innerHeight - 70) continue;
+    const text = /^H[12]$/.test(el.tagName);
+    for (let k = 0; k < 3; k++) {
+      const t: Target = { el, fx: rand(0, 1), text };
+      if (surfaceOf(t, span, wide, lift, size)) { options.push(t); break; }
+    }
+    if (options.length >= 5) break;
+  }
+  // Mostly the page's own things; now and then he goes back to his scenery.
   if (!options.length || (!current.home && Math.random() < 0.3)) return { home: true };
   return options[Math.floor(Math.random() * options.length)];
 }
 
-function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Chapter | null; scene: ReturnType<typeof sceneFor>; city: string | null }) {
+function Stage({ company, chapter, scene, city }: { company: Company; chapter: Chapter | null; scene: ReturnType<typeof sceneFor>; city: string | null }) {
   const { setTucOpen, askScene } = useTrip();
   const [motion] = useTucMotion();
   const wide = useMedia("(min-width: 640px)", true);
   const still = useMedia(reducedQuery, true) || !motion;
   const size = wide ? 84 : 72;
-  const [modes, setModes] = useState<[TucRigMode, TucRigMode]>(["perched", "perched"]);
-  const [idles, setIdles] = useState<[TucIdleBehavior, TucIdleBehavior]>(["calm", "calm"]);
+  const crew = CREW[company];
+  const span = crew.length ? crew[crew.length - 1].off : 0;
+  const count = 1 + crew.length;
+  const [modes, setModes] = useState<TucRigMode[]>(() => Array(count).fill("perched"));
+  const [idles, setIdles] = useState<TucIdleBehavior[]>(() => Array(count).fill("calm"));
   const [replay, setReplay] = useState(0);
   const [bubble, setBubble] = useState<string | null>(null);
   const [hearts, setHearts] = useState<{ id: number; x: number; y: number }[]>([]);
   const [lift, setLift] = useState(0);
-  const [progress] = useState(() => [{ current: 0 }, { current: 0 }]);
-  const birds = useRef<[Bird, Bird]>([newBird(progress[0]), newBird(progress[1])]);
+  const [progress] = useState(() => Array.from({ length: 4 }, () => ({ current: 0 })));
+  const birds = useRef<Bird[]>(progress.map(newBird));
   const bubbleEl = useRef<HTMLDivElement>(null);
+  const queued = useRef<{ line: string; at: number } | null>(null);
   const liftRef = useRef(0);
   const button = useRef<HTMLButtonElement>(null);
   const wantFocus = useRef(false);
-  const queued = useRef<{ line: string; at: number } | null>(null);
-  const chapterRef = useRef(chapter);
 
   // Fixed bars at the bottom of a screen (compare, continue) push the scenery up instead of hiding under it.
   useEffect(() => {
-    const measure = () => { liftRef.current = document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0; setLift(liftRef.current); }
+    const measure = () => { liftRef.current = document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0; setLift(liftRef.current); };
     measure();
     const t = setInterval(measure, 400);
     return () => clearInterval(t);
@@ -123,7 +172,6 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
 
   // A new page of the story queues one short line, once per visit.
   useEffect(() => {
-    chapterRef.current = chapter;
     if (chapter && !told.has(chapter.key)) {
       told.add(chapter.key);
       queued.current = { line: chapter.line, at: performance.now() + 900 };
@@ -136,41 +184,36 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
     refocus = false;
   }, []);
 
-  // The game loop: perched -> takeoff -> flying -> landing -> perched, on the page's own things.
+  // The game loop: perched -> takeoff -> flying -> landing -> perched, on places that can really hold them.
   useEffect(() => {
-    const [tuc, tuca] = birds.current;
-    const set = (i: 0 | 1, m: TucRigMode) => setModes((all) => (all[i] === m ? all : i ? [all[0], m] : [m, all[1]]));
+    const all = birds.current.slice(0, count);
+    const tuc = all[0];
+    const set = (i: number, m: TucRigMode) => setModes((cur) => (cur[i] === m ? cur : cur.map((x, k) => (k === i ? m : x))));
     const now0 = performance.now();
-    const partners = couple ? [tuc, tuca] : [tuc];
-    for (const b of birds.current) { b.phase = "perched"; b.target = { home: true }; b.pending = null; }
+    for (const b of all) { b.phase = "perched"; b.target = { home: true }; b.pending = null; }
     let nextDepart = now0 + 4500;
     let nextIdle = now0 + 2200;
     let nextHeart = 0;
     let bubbleUntil = 0;
     let heartId = 0;
     let raf = 0;
-
-    // Tuca lands beside Tuc, on the side that has room.
-    const sideOf = (p: P) => (p.x + 66 <= innerWidth - 30 ? 66 : -66);
-    const destOf = (b: Bird, lead: P | null): P | null => (lead ? { x: lead.x + (b === tuca ? sideOf(lead) : 0), y: lead.y } : null);
-
-    const depart = (b: Bird, target: Target, at: number) => {
-      b.pending = { at, target };
-    };
+    const sizeOf = (i: number) => (i === 0 ? size : Math.round(size * crew[i - 1].scale));
 
     const tick = (now: number) => {
-      const lead = pointOf(tuc.target, wide, liftRef.current);
-      for (const b of partners) {
-        const here = pointOf(b.target, wide, liftRef.current);
-        const dest = destOf(b, here);
+      const lift = liftRef.current;
+      const lead = surfaceOf(tuc.target, span, wide, lift, size);
+      all.forEach((b, i) => {
+        const m = i ? crew[i - 1] : null;
+        const sf = i === 0 ? lead : surfaceOf(b.target, span, wide, lift, size);
+        const dest: P | null = sf ? { x: sf.x + (m ? m.off : 0), y: sf.y } : null;
         if (b.pending && now >= b.pending.at && b.phase === "perched") {
           b.target = b.pending.target;
           b.pending = null;
           b.phase = "takeoff";
           b.until = now + 260;
-          const to = destOf(b, pointOf(b.target, wide, liftRef.current));
-          if (to) b.facingRight = to.x >= b.pos.x;
-          set(b === tuca ? 1 : 0, "takeoff");
+          const next = surfaceOf(b.target, span, wide, lift, size);
+          if (next) b.facingRight = next.x + (m ? m.off : 0) >= b.pos.x;
+          set(i, "takeoff");
         } else if (b.phase === "perched") {
           if (dest) b.pos = dest;
         } else if (b.phase === "takeoff") {
@@ -180,8 +223,7 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
             b.from = { ...b.pos };
             const to = dest ?? b.pos;
             b.dur = Math.min(Math.max(Math.hypot(to.x - b.from.x, to.y - b.from.y) * 2, 900), 1800);
-            b.weave = b === tuca ? 26 : 0;
-            set(b === tuca ? 1 : 0, "flying");
+            set(i, "flying");
           }
         } else if (b.phase === "flying") {
           const to = dest ?? b.from;
@@ -193,25 +235,29 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
           const u = 1 - e;
           b.pos = {
             x: u * u * b.from.x + 2 * u * e * cx + e * e * to.x,
-            y: u * u * b.from.y + 2 * u * e * cy + e * e * to.y + Math.sin(p * Math.PI * 4) * b.weave * Math.sin(p * Math.PI),
+            y: u * u * b.from.y + 2 * u * e * cy + e * e * to.y + (m ? Math.sin(p * Math.PI * 4 + i) * m.weave * Math.sin(p * Math.PI) : 0),
           };
           b.progress.current = p;
           b.facingRight = to.x >= b.from.x;
           if (p >= 1) {
             b.phase = "landing";
             b.until = now + 480;
-            set(b === tuca ? 1 : 0, "landing");
+            set(i, "landing");
           }
         } else if (now >= b.until) {
           b.phase = "perched";
-          set(b === tuca ? 1 : 0, "perched");
-          if (b === tuc) { nextDepart = now + (couple ? rand(5000, 8000) : rand(7000, 12000)); nextIdle = now + 1200; }
+          set(i, "perched");
+          if (i === 0) { nextDepart = now + (crew.length ? rand(5000, 8000) : rand(7000, 12000)); nextIdle = now + 1200; }
         }
-        // The other one in a couple faces its partner while perched.
-        if (b.phase === "perched" && couple) b.facingRight = b === tuca ? sideOf(lead ?? b.pos) < 0 : sideOf(lead ?? b.pos) > 0;
-        if (b.el) { b.el.style.visibility = "visible"; b.el.style.transform = `translate(${(b.pos.x - size / 2).toFixed(1)}px, ${(b.pos.y - size + FEET).toFixed(1)}px)`; }
+        // Perched together, the group faces each other: Tuc towards the others, the others towards Tuc.
+        if (b.phase === "perched" && crew.length) b.facingRight = !m;
+        if (b.el) {
+          const s = sizeOf(i);
+          b.el.style.visibility = "visible";
+          b.el.style.transform = `translate(${(b.pos.x - s / 2).toFixed(1)}px, ${(b.pos.y - s + FEET * (s / 84)).toFixed(1)}px)`;
+        }
         if (b.inner) b.inner.style.transform = b.facingRight ? "" : "scaleX(-1)";
-      }
+      });
 
       // The button only becomes focusable once Tuc is on screen (he starts hidden until placed).
       if (wantFocus.current && button.current && tuc.el?.style.visibility === "visible") { wantFocus.current = false; button.current.focus(); }
@@ -219,22 +265,22 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
       if (tuc.phase === "perched" && !still) {
         if (now > nextIdle) {
           const pick = (): TucIdleBehavior => IDLE[Math.floor(Math.random() * IDLE.length)];
-          setIdles([pick(), pick()]);
+          setIdles(all.map(pick));
           setReplay((k) => k + 1);
           nextIdle = now + rand(3000, 5500);
         }
-        // Leave when the time is up, or when what he stands on scrolled out of view.
+        // Leave when the time is up, or when what he stands on stopped being a place to stand.
         if ((now > nextDepart || !lead) && !tuc.pending && !document.querySelector('[role="dialog"]')) {
-          const target = pickTarget(tuc.target, wide, liftRef.current);
-          depart(tuc, target, now);
-          if (couple) depart(tuca, target, now + 380);
+          const target = pickTarget(tuc.target, span, wide, lift, size);
+          all.forEach((b, i) => { b.pending = { at: now + (i ? crew[i - 1].delay : 0), target }; });
           nextDepart = now + 20000;
         }
       }
 
-      if (couple && !still && tuc.phase === "perched" && tuca.phase === "perched" && now > nextHeart) {
+      const mate = all[1];
+      if (mate && !still && tuc.phase === "perched" && mate.phase === "perched" && now > nextHeart) {
         nextHeart = now + 2300;
-        setHearts((all) => [...all.slice(-2), { id: ++heartId, x: (tuc.pos.x + tuca.pos.x) / 2, y: tuc.pos.y - size + 8 }]);
+        setHearts((cur) => [...cur.slice(-2), { id: ++heartId, x: (tuc.pos.x + mate.pos.x) / 2, y: tuc.pos.y - size + 8 }]);
       }
 
       // One short line per page, when Tuc is settled; it fades by itself.
@@ -252,23 +298,23 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [couple, still, wide, size]);
+  }, [company, count, span, crew, still, wide, size]);
 
   const open = () => {
     refocus = true;
     if (city) askScene(city, null);
     setTucOpen(true);
   };
-  const bird = (i: 0 | 1, variant: "tuc" | "tuca") => (
+  const bird = (i: number, variant: TucCharacterVariant, s: number) => (
     <div
-      key={variant}
+      key={`${variant}${i}`}
       ref={(el) => { birds.current[i].el = el; }}
-      aria-hidden={i === 1 ? true : undefined}
+      aria-hidden={i ? true : undefined}
       className="pointer-events-none absolute top-0 left-0 will-change-transform"
-      style={{ width: size, height: size, visibility: "hidden" }}
+      style={{ width: s, height: s, visibility: "hidden" }}
     >
       <div ref={(el) => { birds.current[i].inner = el; }}>
-        <TucAnimatedRig mode={modes[i]} idleBehavior={idles[i]} lookOffset={{ x: 0, y: 0 }} progressRef={progress[i]} sizePx={size} replayKey={replay} variant={variant} />
+        <TucAnimatedRig mode={modes[i] ?? "perched"} idleBehavior={idles[i] ?? "calm"} lookOffset={{ x: 0, y: 0 }} progressRef={progress[i]} sizePx={s} replayKey={replay} variant={variant} />
       </div>
       {i === 0 && (
         <button ref={button} type="button" onClick={open} aria-label="Conversar com o Tuc" title="Conversar com o Tuc" className={`pointer-events-auto absolute top-[22%] left-[26%] h-[62%] w-[48%] cursor-pointer rounded-full ${focusRing}`} />
@@ -281,10 +327,10 @@ function Stage({ couple, chapter, scene, city }: { couple: boolean; chapter: Cha
       <div className="absolute right-0 transition-[bottom] duration-300" style={{ width: wide ? W : NARROW, height: H, bottom: lift }}>
         <Scene kind={scene} width={wide ? W : NARROW} height={H} />
       </div>
-      {couple && bird(1, "tuca")}
-      {bird(0, "tuc")}
+      {crew.map((m, k) => bird(k + 1, m.variant, Math.round(size * m.scale))).reverse()}
+      {bird(0, "tuc", size)}
       {hearts.map((h) => (
-        <Heart key={h.id} aria-hidden fill="currentColor" className="tuc-coracao absolute size-4 text-urucum" style={{ left: h.x, top: h.y }} onAnimationEnd={() => setHearts((all) => all.filter((x) => x.id !== h.id))} />
+        <Heart key={h.id} aria-hidden fill="currentColor" className="tuc-coracao absolute size-4 text-urucum" style={{ left: h.x, top: h.y }} onAnimationEnd={() => setHearts((cur) => cur.filter((x) => x.id !== h.id))} />
       ))}
       <div ref={bubbleEl} role="status" className="absolute top-0 left-0 w-max max-w-[min(16rem,calc(100vw-2rem))]">
         {bubble && <p className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mata shadow-lg ring-1 ring-mata/10">{bubble}</p>}
@@ -299,9 +345,11 @@ export function TucCompanion() {
   const path = usePathname();
   const id = destinationOf(path);
   const d = id ? byId(id) : undefined;
-  const couple = !!d && prefs.profile === "casal" && d.fit.casal === 3;
+  const picking = path.startsWith("/viajometro/destinos");
+  // The group follows the traveller's company: on the destination list it is the chosen profile; on a city, only where the city fits it best.
+  const company: Company = (picking || (d && d.fit[prefs.profile] === 3)) && (prefs.profile === "casal" || prefs.profile === "familia") ? prefs.profile : "solo";
   const step = id ? (steps[id] ?? 0) : 0;
-  const chapter = useMemo(() => chapterFor(path, step, couple), [path, step, couple]);
+  const chapter = useMemo(() => chapterFor(path, step, company), [path, step, company]);
   if (tucOpen) return null;
-  return <Stage key={couple ? "casal" : "solo"} couple={couple} chapter={chapter} scene={sceneFor(path)} city={d?.id ?? null} />;
+  return <Stage key={company} company={company} chapter={chapter} scene={sceneFor(path)} city={d?.id ?? null} />;
 }

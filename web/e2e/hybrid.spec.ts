@@ -218,3 +218,24 @@ test("Tuc: the visitor can stop him from flying and the choice is kept", async (
   await page.reload();
   await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toBeVisible();
 });
+
+test("Tuc on the destination list brings the Tuca for a couple and the Tuca and two chicks for a family", async ({ page }) => {
+  const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(0);
+
+  await page.getByRole("button", { name: /Quem vai/ }).click();
+  await page.getByRole("button", { name: "Família" }).first().click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(1);
+  await expect(birds("chick")).toHaveCount(2);
+
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /Quem vai/ }).click();
+  await page.getByRole("button", { name: "Amigos" }).first().click();
+  await expect(birds("tuc")).toHaveCount(1);
+  await expect(birds("tuca")).toHaveCount(0);
+});
