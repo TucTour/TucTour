@@ -48,6 +48,8 @@ interface TucAnimatedRigProps {
   idleBehavior: TucIdleBehavior;
   lookOffset: { x: number; y: number };
   flightProgress?: number;
+  /** Read every frame instead of `flightProgress`, so a flight does not re-render React. */
+  progressRef?: { current: number };
   isHovered?: boolean;
   sizePx?: number;
   replayKey?: number;
@@ -63,6 +65,7 @@ interface RigRuntimeState {
   idleBehavior: TucIdleBehavior;
   lookOffset: { x: number; y: number };
   flightProgress: number;
+  progressRef?: { current: number };
   isHovered: boolean;
   replayKey: number;
   expressiveGaze: boolean;
@@ -90,6 +93,7 @@ export function TucAnimatedRig({
   idleBehavior,
   lookOffset,
   flightProgress = 0,
+  progressRef,
   isHovered = false,
   sizePx = 74,
   replayKey = 0,
@@ -104,6 +108,7 @@ export function TucAnimatedRig({
     idleBehavior,
     lookOffset,
     flightProgress,
+    progressRef,
     isHovered,
     replayKey,
     expressiveGaze,
@@ -120,6 +125,7 @@ export function TucAnimatedRig({
       idleBehavior,
       lookOffset,
       flightProgress,
+      progressRef,
       isHovered,
       replayKey,
       expressiveGaze,
@@ -261,7 +267,7 @@ export function TucAnimatedRig({
         targetWingAngle = -14 * crouch;
         targetTailTilt = crouch * 10;
       } else if (st.mode === "flying") {
-        const fp = clamp(st.flightProgress, 0, 1);
+        const fp = clamp(st.progressRef ? st.progressRef.current : st.flightProgress, 0, 1);
         targetBodyY = Math.sin(fp * Math.PI * 4) * 5;
         targetBodyTilt = 8 - smoothstep(0.75, 1, fp) * 8;
         targetWingSpread = 1;
