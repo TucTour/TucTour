@@ -81,9 +81,6 @@ export function Home() {
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/70 via-transparent to-mata-viva/20 lg:bg-gradient-to-r lg:from-mata-viva/60 lg:via-transparent lg:to-transparent" />
           </div>
         </div>
-        {/* Sol modernista sobre a foto, como o nascer do sol nas cataratas. */}
-        <div aria-hidden className="flutua absolute top-4 right-5 -z-10 size-12 rounded-full bg-sol lg:top-24 lg:right-[9%] lg:size-32" />
-
         <div className="mx-auto max-w-6xl px-4 pt-[calc(30svh+1.25rem)] lg:pt-32">
           <p className="sobe text-xs font-bold tracking-[0.22em] text-sol uppercase">Viajômetro · ranking de {MONTHS[prefs.month]}</p>
           <h1 className="sobe font-titulo mt-3 max-w-2xl text-4xl leading-[1.04] font-semibold text-balance sm:text-6xl lg:mt-4 lg:text-7xl" style={{ "--d": "120ms" } as CSSProperties}>
