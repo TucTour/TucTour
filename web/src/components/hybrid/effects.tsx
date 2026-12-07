@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-// Two effects modelled on Magic UI's Hyper Text and Number Ticker, rewritten without `motion`:
+// A number ticker modelled on Magic UI's, rewritten without `motion`:
 // the final value is always what the server renders and what a screen reader hears.
 
 const QUERY = "(prefers-reduced-motion: reduce)";
@@ -24,38 +24,6 @@ function tween(ms: number, step: (t: number) => void) {
   };
   id = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(id);
-}
-
-const LOWER = "abcdefghijklmnopqrstuvwxyz";
-const noise = (ch: string) => {
-  const set = ch === ch.toUpperCase() ? LOWER.toUpperCase() : LOWER;
-  return set[Math.floor(Math.random() * set.length)];
-};
-
-/** Text that decodes left to right on load. Keeps its case, fonts and final size (no layout shift). */
-export function ScrambleText({ children, duration = 900, delay = 0 }: { children: string; duration?: number; delay?: number }) {
-  const [shown, setShown] = useState(children);
-  useEffect(() => {
-    if (reducedMotion()) return;
-    let cancel = () => {};
-    const wait = setTimeout(() => {
-      cancel = tween(duration, (t) => {
-        const settled = t * children.length;
-        setShown([...children].map((ch, i) => (i < settled || !/\p{L}/u.test(ch) ? ch : noise(ch))).join(""));
-      });
-    }, delay);
-    return () => {
-      clearTimeout(wait);
-      cancel();
-    };
-  }, [children, duration, delay]);
-  return (
-    <span className="relative inline-block">
-      {/* The real text reserves the size and is what assistive tech reads; the overlay is the show. */}
-      <span className="opacity-0">{children}</span>
-      <span aria-hidden className="absolute inset-0">{shown}</span>
-    </span>
-  );
 }
 
 /** A number that counts up when it scrolls into view and glides to its new value when it changes. */
