@@ -3,7 +3,7 @@ import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { allDestinations } from "@/lib/tuc/catalog";
 import { evaluate, rank, tripCost, type Match, type Prefs } from "./engine";
 
-export const rainLabel = (mm: number) => (mm < 100 ? "pouca chuva" : mm < 180 ? "chuva média" : "muita chuva");
+const rainLabel = (mm: number) => (mm < 100 ? "pouca chuva" : mm < 180 ? "chuva média" : "muita chuva");
 
 export const weather = (d: Destination, month: number) => `${d.temps[month]}° · ${rainLabel(d.rain[month])}`;
 
