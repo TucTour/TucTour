@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { askAbout, initialTalk, say, type Talk } from "@/lib/immersive/conversation";
-import { DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
+import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
+import type { OriginId } from "@/data/tuc/destinations";
 import { track } from "@/lib/tuc/track";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
@@ -54,7 +55,12 @@ const Context = createContext<Trip | null>(null);
 
 /** Lives in the layout, so filters, lists and the conversation survive moving between screens. */
 export function TripProvider({ children }: { children: ReactNode }) {
-  const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const [chosenPrefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  // Until the traveller picks a month, it is the real one (the server snapshot only covers the first paint).
+  const now = useSyncExternalStore(() => () => {}, currentMonth, () => DEFAULT_PREFS.month);
+  const [pickedMonth, setPickedMonth] = useState<number | null>(null);
+  const pickedOrigin = useRef(false);
+  const prefs = useMemo<Prefs>(() => ({ ...chosenPrefs, month: pickedMonth ?? now }), [chosenPrefs, pickedMonth, now]);
   const [region, setRegion] = useState("");
   const [onlyFits, setOnlyFits] = useState(false);
   const [discovered, setDiscovered] = useState(false);
@@ -70,7 +76,23 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [talk, setTalk] = useState<Talk>(initialTalk);
   const [tucOpen, setTucOpen] = useState(false);
 
-  const update = useCallback((patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch })), []);
+  const update = useCallback((patch: Partial<Prefs>) => {
+    if (patch.month !== undefined) setPickedMonth(patch.month);
+    if (patch.origin !== undefined) pickedOrigin.current = true;
+    setPrefs((p) => ({ ...p, ...patch }));
+  }, []);
+
+  // Where the traveller is leaving from comes from the server's view of the request; a choice made meanwhile wins.
+  useEffect(() => {
+    let live = true;
+    fetch("/api/geo")
+      .then((res) => (res.ok ? (res.json() as Promise<{ origin: OriginId | null }>) : null))
+      .then((geo) => {
+        if (live && geo?.origin && !pickedOrigin.current) setPrefs((p) => ({ ...p, origin: geo.origin as OriginId }));
+      })
+      .catch(() => {}); // no answer: the default stays
+    return () => { live = false; };
+  }, []);
   const toggleCompare = (id: string) =>
     setCompare((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id].slice(-MAX_COMPARE)));
   const toggleSaved = (id: string) => {

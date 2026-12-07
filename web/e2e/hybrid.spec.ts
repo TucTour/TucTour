@@ -253,3 +253,47 @@ test("home form: the Quem vai select changes who flies with Tuc", async ({ page 
   await expect(birds("tuca")).toHaveCount(0);
   await expect(birds("tuc")).toHaveCount(1);
 });
+
+test("home form starts on the real current month and keeps a month the traveller picks", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-07T12:00:00-03:00"));
+  await page.goto("/viajometro");
+  const month = page.getByLabel("Quando?");
+  await expect(month).toHaveValue("11"); // December, not the July of the old constant
+  await month.selectOption("2");
+  await page.getByRole("link", { name: "Destinos" }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: /Destinos para março/ }).or(page.getByText(/Pergunta 1 de 4/))).toBeVisible();
+});
+
+test.describe("departure city from the request", () => {
+  test.use({ extraHTTPHeaders: { "x-vercel-ip-latitude": "-29.68", "x-vercel-ip-longitude": "-53.80" } });
+
+  test("a visitor in Rio Grande do Sul leaves from Porto Alegre, not São Paulo", async ({ page }) => {
+    await page.goto("/viajometro");
+    await expect(page.getByLabel("Saindo de")).toHaveValue("poa");
+  });
+});
+
+test("without a position the departure city keeps its default and a chosen one wins", async ({ page }) => {
+  await page.goto("/viajometro");
+  const from = page.getByLabel("Saindo de");
+  await expect(from).toHaveValue("sao");
+  await from.selectOption("rec");
+  await expect(from).toHaveValue("rec");
+});
+
+test("city page shows the backend forecast, and nothing when the backend has none", async ({ page }) => {
+  await page.route("**/api/forecasts/gramado-canela-rs", (route) =>
+    route.fulfill({ json: { fetched_at: "2026-12-07T12:00:00Z", stale: false, days: [{ isoDate: "2026-12-07", tempMinC: 14, tempMaxC: 24, precipitationMm: 0, precipitationProbPct: 40, windMaxKnots: 8, windGustKnots: 14, uvIndexMax: 8, weatherCode: 3, weatherLabel: "Tempo nublado", waveHeightMaxM: null, swellHeightMaxM: null }] } }),
+  );
+  await page.goto("/viajometro/destino/gramado");
+  await expect(page.getByText("Previsão hoje")).toBeVisible();
+  await expect(page.getByText("14–24 °C · Tempo nublado · chuva 40%")).toBeVisible();
+
+  await page.route("**/api/forecasts/bonito-ms", (route) => route.fulfill({ status: 503, json: { detail: "Previsão indisponível agora." } }));
+  await page.goto("/viajometro/destino/bonito");
+  await expect(page.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
+  await expect(page.getByText("Previsão hoje")).toHaveCount(0);
+
+  await page.goto("/viajometro/destino/florianopolis"); // no forecast for it in the backend
+  await expect(page.getByText("Previsão hoje")).toHaveCount(0);
+});
