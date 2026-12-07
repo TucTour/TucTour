@@ -60,7 +60,7 @@ export function buildItinerary(picks: string[], days: number, assigned: Record<s
   return plan;
 }
 
-export interface BudgetLine {
+interface BudgetLine {
   label: string;
   /** Total for the group, or `null` when there is no data (never zero). */
   value: number | null;

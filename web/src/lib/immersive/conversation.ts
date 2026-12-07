@@ -5,7 +5,7 @@ import { byId, originOf } from "@/lib/tuc/catalog";
 import { worldById, WORLDS, type Interest, type Scene } from "@/data/immersive/worlds";
 import { brl, DEFAULT_PREFS, distanceKm, interpret, tripCost, type Prefs } from "@/lib/tuc/engine";
 
-export interface Chip {
+interface Chip {
   label: string;
   /** What gets said when tapped. Defaults to the label. */
   say?: string;
@@ -84,7 +84,7 @@ function strength(id: string, interests: Interest[]) {
 }
 
 /** Interests first; budget, season and profile break ties. */
-export function suggest(prefs: Prefs, interests: Interest[], exclude: string[] = []): Destination[] {
+function suggest(prefs: Prefs, interests: Interest[], exclude: string[] = []): Destination[] {
   const value = (id: string) => {
     const d = destination(id);
     return (

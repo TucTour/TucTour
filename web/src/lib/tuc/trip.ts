@@ -45,7 +45,7 @@ export function mercadoLivreUrl(term: string, ids: { tool: string; word: string 
 
 export const hasAffiliateId = ID.tool !== "" && ID.word !== "";
 
-export interface Product {
+interface Product {
   term: string;
   why: string;
 }
