@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 import { MONTHS, PROFILES } from "@/data/tuc/destinations";
 import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
-import { filterDestinations, headline, weather } from "@/lib/tuc/facts";
+import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
 import { Discovery } from "./discovery";
+import { RankingStatus } from "./ranking-status";
+import { useRanking } from "./use-ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
 import { ArrowRight, Check, ChevronRight, Heart, X } from "lucide-react";
@@ -26,7 +28,8 @@ function Catalogue() {
   const [sort, setSort] = useState<Sort>("nota");
   const [view, setView] = useState<View>("grade");
   const clear = useClearFilters();
-  const matches = filterDestinations(prefs, region, onlyFits, sort);
+  const { matches: list, error, retry } = useRanking({ prefs, region, onlyFits, matchVibes: true, sort });
+  const matches = list ?? [];
   const [first, ...rest] = matches;
 
   const topId = first?.destination.id;
@@ -55,7 +58,9 @@ function Catalogue() {
 
       <FilterBar count={matches.length} sort={sort} setSort={setSort} view={view} setView={setView} />
 
-      {!first ? (
+      {!list ? (
+        <RankingStatus error={error} retry={retry} />
+      ) : !first ? (
         <div className="mt-8 rounded-xl border border-mata/10 p-10 text-center">
           <p className="font-titulo text-2xl font-semibold">Nenhum destino com esses filtros.</p>
           <p className="mt-2 text-sm">Tente um orçamento maior, outra época ou menos experiências ao mesmo tempo.</p>
@@ -112,7 +117,7 @@ function Catalogue() {
             </div>
           </article>
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
-            <span><strong>Tuc:</strong> {headline(first)}.</span>
+            <span><strong>Tuc:</strong> {first.headline}.</span>
           </p>
 
           {rest.length > 0 && (

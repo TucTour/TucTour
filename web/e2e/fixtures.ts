@@ -26,6 +26,16 @@ export const test = base.extend<{ catalog: void }>({
         });
         await page.route("**/api/holidays/next*", (route) => route.fulfill({ json: { name: "Ano-Novo", date: "2027-01-01" } }));
         await page.route("**/api/forecasts/*", (route) => route.fulfill({ status: 404, json: { detail: "Destino desconhecido" } }));
+        // Scoring lives in the API (its tests cover it); here only the narrowing, with a flat grade.
+        await page.route("**/api/rankings", (route) => {
+          const q = route.request().postDataJSON();
+          const matches = [...catalog.destinations]
+            .reverse() // a fixed order, so no screen depends on the real grades
+            .filter((d: { id: string; region: string }) => (!q.ids || q.ids.includes(d.id)) && !q.exclude.includes(d.id) && (!q.region || d.region === q.region) && d.id !== q.similar_to)
+            .slice(0, q.limit ?? undefined)
+            .map((d: { id: string; tagline: string }) => ({ destinationId: d.id, score: 80, cost: 1000, headline: d.tagline, criteria: [], scoreByMonth: q.with_months ? Array(12).fill(80) : null }));
+          return route.fulfill({ json: { matches } });
+        });
       }
       await use();
     },

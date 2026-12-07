@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
-import { brl, evaluate } from "@/lib/tuc/engine";
+import { brl } from "@/lib/tuc/engine";
 import { bestSeason, weather } from "@/lib/tuc/facts";
 import { useForecast } from "./use-forecast";
+import { useRanking } from "./use-ranking";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
@@ -26,14 +27,14 @@ interface Slide {
 const glass = "rounded-xl bg-mata-fundo/65 p-4 text-white ring-1 ring-white/15 backdrop-blur-md";
 const pill = `inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/60 bg-mata-fundo/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-mata ${focusRing}`;
 
-function MonthChart({ d }: { d: Destination }) {
+/** `scores`: the grade of each month for this traveller, from the ranking; flat bars until it arrives. */
+function MonthChart({ d, scores }: { d: Destination; scores?: number[] }) {
   const { prefs, update } = useTrip();
-  const match = evaluate(d, prefs);
   return (
     <div className={`${glass} max-w-xl`}>
       <div className="grid grid-cols-12 items-end gap-1" role="group" aria-label="Nota mês a mês">
         {MONTHS.map((m, i) => {
-          const score = evaluate(d, { ...prefs, month: i }).score;
+          const score = scores?.[i] ?? 0;
           return (
             <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} className={`cursor-pointer text-center ${focusRing}`}>
               <span className="sr-only">{m}: nota {grade(score)}</span>
@@ -46,7 +47,7 @@ function MonthChart({ d }: { d: Destination }) {
         })}
       </div>
       <p className="mt-3 text-sm" aria-live="polite">
-        <span className="capitalize">{MONTHS[prefs.month]}</span>: nota {grade(match.score)}, {weather(d, prefs.month)}. As barras douradas são os melhores meses.
+        <span className="capitalize">{MONTHS[prefs.month]}</span>: nota {scores ? grade(scores[prefs.month]) : "…"}, {weather(d, prefs.month)}. As barras douradas são os melhores meses.
       </p>
     </div>
   );
@@ -81,7 +82,7 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
 export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
   const world = worldById(d.id);
   const { prefs, compare, toggleCompare } = useTrip();
-  const match = evaluate(d, prefs);
+  const match = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const forecast = useForecast(d.id);
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
@@ -96,7 +97,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   const slides: Slide[] = [
     {
       key: "geral", kicker: "Visão geral", title: d.name, lede: world?.arrival.line ?? d.tagline, media: world?.arrival.media ?? pool[0],
-      facts: [["Nota do Viajômetro", `${grade(match.score)} / 10`], ["Melhor época", bestSeason(d)], ["Custo estimado", `~${brl(match.cost)} / pessoa`], ...(forecast === null ? [] : [["Previsão hoje", forecast ?? "carregando…"] as [string, string]])],
+      facts: [["Nota do Viajômetro", match ? `${grade(match.score)} / 10` : "…"], ["Melhor época", bestSeason(d)], ["Custo estimado", match ? `~${brl(match.cost)} / pessoa` : "…"], ...(forecast === null ? [] : [["Previsão hoje", forecast ?? "carregando…"] as [string, string]])],
     },
     {
       key: "historia", kicker: "História", title: "De onde vem", lede: d.story, media: world?.story.media ?? pool[1 % pool.length],
@@ -110,7 +111,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
         <ul className="space-y-2 text-sm">{world.scenes.map((s) => <li key={s.id}><Link href={`/viajometro/destino/${d.id}/${s.id}`} className={`font-semibold underline ${focusRing}`}>{s.title}</Link>: {s.line}</li>)}</ul>
       ) : list(d.attractions),
     },
-    { key: "quando", kicker: "Clima e melhor época", title: `Quando ir a ${d.name}`, lede: `Os melhores meses: ${bestSeason(d)}.`, media: pool[5 % pool.length], body: <MonthChart d={d} /> },
+    { key: "quando", kicker: "Clima e melhor época", title: `Quando ir a ${d.name}`, lede: `Os melhores meses: ${bestSeason(d)}.`, media: pool[5 % pool.length], body: <MonthChart d={d} scores={match?.scoreByMonth} /> },
   ];
 
   const go = (i: number) => {

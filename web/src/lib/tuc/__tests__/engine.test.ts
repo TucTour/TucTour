@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byId } from "@/lib/tuc/catalog";
-import { DEFAULT_PREFS, alternatives, criteria, evaluate, intentFromPreferences, interpret, rank, tripCost } from "@/lib/tuc/engine";
+import { intentFromPreferences, interpret } from "@/lib/tuc/engine";
 
 describe("interpret", () => {
   it("reads budget, profile, days and month from free text", () => {
@@ -64,34 +63,5 @@ describe("outing filters without a model", () => {
   it("separates the filters the model read from the preferences", () => {
     const intent = intentFromPreferences({ days: 3, when: "today", categories: [], price: null });
     expect([intent.patch, intent.filters]).toEqual([{ days: 3 }, { when: "today" }]);
-  });
-});
-
-describe("ranking", () => {
-  it("puts beaches first for a summer beach trip", () => {
-    const top = rank({ ...DEFAULT_PREFS, month: 0, vibes: ["praia"], budget: 5000 })[0];
-    expect(top.destination.vibes.praia).toBe(3);
-  });
-
-  it("penalises destinations over budget and offers a way out", () => {
-    const gramado = byId("gramado")!;
-    const tight = { ...DEFAULT_PREFS, budget: 2200, days: 5 };
-    expect(tripCost(gramado, tight).total).toBeGreaterThan(tight.budget);
-    expect(evaluate(gramado, tight).score).toBeLessThan(evaluate(gramado, { ...tight, budget: 9000 }).score);
-    expect(alternatives(gramado, tight).some((t) => t.destinationId)).toBe(true);
-  });
-
-  it("suggests a better month out of season", () => {
-    const tips = alternatives(byId("veadeiros")!, { ...DEFAULT_PREFS, month: 0, budget: 9000 });
-    expect(tips[0].patch).toEqual({ month: 4 });
-  });
-});
-
-describe("criteria", () => {
-  it("always explains the seven criteria, without scoring what was not asked", () => {
-    const gramado = byId("gramado")!;
-    const open = criteria(gramado, { ...DEFAULT_PREFS, climate: "qualquer", vibes: [] });
-    expect(open.map((c) => c.key)).toEqual(["orcamento", "epoca", "clima", "duracao", "distancia", "experiencia", "perfil"]);
-    expect(open.filter((c) => c.weight === 0).map((c) => c.key)).toEqual(["clima", "experiencia"]);
   });
 });

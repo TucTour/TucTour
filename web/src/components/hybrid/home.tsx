@@ -6,11 +6,12 @@ import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins } from "@/lib/tuc/catalog";
-import { rank } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
+import { RankingStatus } from "./ranking-status";
 import { useTrip } from "./state";
 import { useNextHoliday } from "./use-holiday";
+import { useRanking, useRankings } from "./use-ranking";
 import { Button, focusRing, Photo, Select } from "./ui";
 import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 
@@ -31,17 +32,21 @@ export function Home() {
   const video = useRef<HTMLVideoElement>(null);
   const [month, setMonth] = useState(prefs.month);
   const holiday = useNextHoliday();
-  const trending = rank(prefs).slice(0, 4);
+  const vibeIds = Object.keys(VIBES) as Vibe[];
+  // The top four, then the ranking for each style: one answer for the whole page.
+  const { lists: home, error, retry } = useRankings([{ prefs, limit: 4 }, ...vibeIds.map((id) => ({ prefs: { ...prefs, vibes: [id] } }))]);
+  const trending = home?.[0] ?? [];
   // One tile per style, each showing a different city: the best match not already on a tile.
   const styleTiles = (() => {
     const used = new Set<string>();
-    return Object.entries(VIBES).map(([id, name]) => {
-      const ranked = rank({ ...prefs, vibes: [id as Vibe] });
+    return vibeIds.map((id, i) => {
+      const ranked = home?.[i + 1] ?? [];
       const pick = ranked.find((m) => !used.has(m.destination.id)) ?? ranked[0];
-      used.add(pick.destination.id);
-      return { id, name, photo: pick.destination.gallery[0] };
+      if (pick) used.add(pick.destination.id);
+      return { id, name: VIBES[id], photo: pick?.destination.gallery[0] };
     });
   })();
+  const ofMonth = useRanking({ prefs: { ...prefs, month, vibes: [] }, limit: 3 }).matches ?? [];
 
   const see = (patch: Parameters<typeof update>[0] = {}) => {
     update(patch);
@@ -174,11 +179,15 @@ export function Home() {
             <h2 id="alta-titulo" className="font-titulo text-3xl font-semibold sm:text-4xl">Em alta para {MONTHS[prefs.month]}</h2>
             <Link href="/viajometro/destinos" className={`font-semibold underline ${focusRing}`}>Ver ranking completo</Link>
           </div>
-          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {trending.map((m, i) => (
-              <li key={m.destination.id} className="flex"><DestinationCard match={m} position={i + 1} /></li>
-            ))}
-          </ol>
+          {home ? (
+            <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {trending.map((m, i) => (
+                <li key={m.destination.id} className="flex"><DestinationCard match={m} position={i + 1} /></li>
+              ))}
+            </ol>
+          ) : (
+            <RankingStatus error={error} retry={retry} />
+          )}
         </section>
 
         <section id="calendario" aria-labelledby="calendario-titulo" className="scroll-mt-28">
@@ -192,7 +201,7 @@ export function Home() {
             ))}
           </div>
           <ul className="mt-6 divide-y divide-mata/12 border-y border-mata/12">
-            {rank({ ...prefs, month, vibes: [] }).slice(0, 3).map((m) => (
+            {ofMonth.map((m) => (
               <li key={m.destination.id}>
                 <Link href={`/viajometro/destino/${m.destination.id}`} className={`group grid items-center gap-x-6 gap-y-1 py-5 sm:grid-cols-[16rem_1fr_auto] ${focusRing}`}>
                   <span className="font-titulo text-2xl font-semibold">{m.destination.name}, {m.destination.uf}</span>
@@ -212,7 +221,7 @@ export function Home() {
             {styleTiles.map(({ id, name, photo }) => (
               <li key={id}>
                 <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`group relative w-full cursor-pointer overflow-hidden rounded-xl ${focusRing}`}>
-                  <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="16rem" />
+                  {photo ? <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="16rem" /> : <span aria-hidden className="block aspect-[3/4] bg-mata-viva/20" />}
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
                   <span className="font-titulo absolute inset-x-0 bottom-0 p-4 text-xl font-semibold text-white">{name}</span>
                 </button>

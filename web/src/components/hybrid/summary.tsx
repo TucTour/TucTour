@@ -5,19 +5,22 @@ import Link from "next/link";
 import { MONTHS, type Destination, type Vibe } from "@/data/tuc/destinations";
 import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
-import { similar, weather } from "@/lib/tuc/facts";
+import { weather } from "@/lib/tuc/facts";
 import { tripBudget } from "@/lib/tuc/journey";
 import { track } from "@/lib/tuc/track";
 import { hasAffiliateId, mercadoLivreUrl, MODES, productsFor, routeUrl, transportEstimate } from "@/lib/tuc/trip";
 import { Itinerary } from "./itinerary";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
+import { useRanking } from "./use-ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check } from "lucide-react";
 
 /** Step 4: everything planned in one place, answering "does this trip fit?". */
 export function Summary({ d, go }: { d: Destination; go: (step: number) => void }) {
   const { prefs, update, compare, toggleCompare, chosen, choose, picks, mode, people, comfort } = useTrip();
+  // Secondary content: on a failure it is left out rather than shown broken.
+  const similar = useRanking({ prefs, similarTo: d.id, limit: 3 }).matches ?? [];
   const budget = tripBudget(d, prefs, mode, people, comfort);
   const marked = picks[d.id] ?? [];
   const here = chosen === d.id;
@@ -124,10 +127,10 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
         </aside>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pb-16">
+      {similar.length > 0 && <div className="mx-auto max-w-6xl px-4 pb-16">
         <h2 className="font-titulo text-2xl font-semibold">Também combinam</h2>
         <ul className="mt-4 grid gap-5 sm:grid-cols-3">
-          {similar(d, prefs).map((m) => (
+          {similar.map((m) => (
             <li key={m.destination.id}>
               <Photo src={m.destination.gallery[0]} alt="" className="aspect-[4/3] rounded-lg" sizes="24rem" />
               <div className="pt-3">
@@ -138,7 +141,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
             </li>
           ))}
         </ul>
-      </div>
+      </div>}
     </section>
   );
 }

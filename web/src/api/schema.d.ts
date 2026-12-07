@@ -248,10 +248,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rankings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Ranking */
+        post: operations["create_ranking_rankings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CriterionOut */
+        CriterionOut: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "orcamento" | "epoca" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
+            /** Label */
+            label: string;
+            /** Note */
+            note: string;
+            /** Score */
+            score: number;
+            /** Weight */
+            weight: number;
+        };
         /** DailyForecast */
         DailyForecast: {
             /**
@@ -455,6 +488,21 @@ export interface components {
              */
             ok?: boolean;
         };
+        /** MatchOut */
+        MatchOut: {
+            /** Cost */
+            cost: number;
+            /** Criteria */
+            criteria: components["schemas"]["CriterionOut"][];
+            /** Destinationid */
+            destinationId: string;
+            /** Headline */
+            headline: string;
+            /** Score */
+            score: number;
+            /** Scorebymonth */
+            scoreByMonth?: number[] | null;
+        };
         /** MunicipalityCountOut */
         MunicipalityCountOut: {
             /** Code */
@@ -623,6 +671,83 @@ export interface components {
             vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[] | null;
             /** When */
             when?: ("today" | "weekend") | null;
+        };
+        /**
+         * PrefsIn
+         * @description What the traveller asked for; the web's `Prefs`.
+         */
+        PrefsIn: {
+            /** Budget */
+            budget: number;
+            /**
+             * Climate
+             * @default qualquer
+             * @enum {string}
+             */
+            climate?: "qualquer" | "calor" | "ameno" | "frio";
+            /** Days */
+            days: number;
+            /** Month */
+            month: number;
+            /**
+             * Nearby
+             * @default false
+             */
+            nearby?: boolean;
+            /**
+             * Novelty
+             * @default false
+             */
+            novelty?: boolean;
+            /** Origin */
+            origin: string;
+            /**
+             * Profile
+             * @enum {string}
+             */
+            profile: "casal" | "familia" | "amigos" | "solo";
+            /** Vibes */
+            vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[];
+        };
+        /** RankingIn */
+        RankingIn: {
+            /** Exclude */
+            exclude?: string[];
+            /** Ids */
+            ids?: string[] | null;
+            /** Limit */
+            limit?: number | null;
+            /**
+             * Match Vibes
+             * @default false
+             */
+            match_vibes?: boolean;
+            /**
+             * Only Fits
+             * @default false
+             */
+            only_fits?: boolean;
+            prefs: components["schemas"]["PrefsIn"];
+            /** Region */
+            region?: ("Sul" | "Sudeste" | "Centro-Oeste" | "Nordeste") | null;
+            /** Similar To */
+            similar_to?: string | null;
+            /**
+             * Sort
+             * @default nota
+             * @enum {string}
+             */
+            sort?: "nota" | "custo" | "nome";
+            /**
+             * With Months
+             * @default false
+             */
+            with_months?: boolean;
+        };
+        /** RankingOut */
+        RankingOut: {
+            /** Matches */
+            matches: components["schemas"]["MatchOut"][];
         };
         /** ReasonOut */
         ReasonOut: {
@@ -1132,6 +1257,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlaceSearchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_ranking_rankings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RankingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RankingOut"];
                 };
             };
             /** @description Validation Error */

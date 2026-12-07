@@ -15,6 +15,7 @@ export const setCatalog = (catalog: Catalog) => {
 
 export const allDestinations = () => current.destinations;
 export const allOrigins = () => current.origins;
+export const allRegions = () => [...new Set(current.destinations.map((d) => d.region))];
 export const byId = (id: string) => current.destinations.find((d) => d.id === id);
 
 /** The city the traveller leaves from. Throws on an id the API does not know, which would be a bug. */

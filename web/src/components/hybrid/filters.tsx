@@ -2,17 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
-import { allDestinations, allOrigins } from "@/lib/tuc/catalog";
+import { allOrigins, allRegions } from "@/lib/tuc/catalog";
 import { brl, DEFAULT_PREFS, type Climate } from "@/lib/tuc/engine";
-import { SORTS } from "@/lib/tuc/facts";
+import type { Sort } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, Select } from "./ui";
 import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
 
-const REGIONS = [...new Set(allDestinations().map((d) => d.region))];
 const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 
-export type Sort = keyof typeof SORTS;
+export type { Sort };
 export type View = "grade" | "mapa";
 
 /** Resets every filter but where the trip starts from, exactly as the old sidebar did. */
@@ -148,7 +147,7 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
               Região
               <Select icon={Compass} value={region} onChange={(e) => setRegion(e.target.value)}>
                 <option value="">Todas</option>
-                {REGIONS.map((r) => <option key={r}>{r}</option>)}
+                {allRegions().map((r) => <option key={r}>{r}</option>)}
               </Select>
             </label>
             <label className="block">

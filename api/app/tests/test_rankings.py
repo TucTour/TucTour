@@ -1,0 +1,90 @@
+"""The server ranks like the web did: ranking_golden.json was written by the web engine."""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+pytestmark = pytest.mark.unit
+client = TestClient(app)
+GOLDEN: dict[str, Any] = json.loads(
+    (Path(__file__).parent / "data" / "ranking_golden.json").read_text("utf-8")
+)
+
+
+def ask(prefs: dict[str, Any], **extra: Any) -> list[dict[str, Any]]:
+    res = client.post("/rankings", json={"prefs": prefs, **extra})
+    assert res.status_code == 200, res.text
+    return list(res.json()["matches"])
+
+
+def test_ranks_like_the_web_did() -> None:
+    for case in GOLDEN["cases"]:
+        got = ask(case["prefs"])
+        assert [(m["destinationId"], m["score"], m["cost"]) for m in got] == [
+            (w["id"], w["score"], w["cost"]) for w in case["rank"]
+        ], case["prefs"]
+        for mine, web in zip(got, case["rank"], strict=True):
+            if "criteria" in web:  # the first cases carry every note, headline and weight
+                assert mine["headline"] == web["headline"]
+                assert mine["criteria"] == web["criteria"]
+
+
+def test_filters_and_sorts_like_the_web_did() -> None:
+    for case in GOLDEN["filters"]:
+        got = ask(
+            case["prefs"],
+            region=case["region"] or None,
+            only_fits=case["onlyFits"],
+            match_vibes=True,
+            sort=case["sort"],
+        )
+        assert [m["destinationId"] for m in got] == case["ids"], case
+
+
+def test_similar_destinations_like_the_web_did() -> None:
+    for case in GOLDEN["similar"]:
+        got = ask(case["prefs"], similar_to=case["to"], limit=3)
+        assert [(m["destinationId"], m["score"], m["cost"]) for m in got] == [
+            (w["id"], w["score"], w["cost"]) for w in case["matches"]
+        ], case
+
+
+def test_score_of_every_month_like_the_web_did() -> None:
+    for case in GOLDEN["months"]:
+        (got,) = ask(case["prefs"], ids=[case["id"]], with_months=True)
+        assert got["scoreByMonth"] == case["scores"]
+
+
+def test_ids_exclude_and_limit_narrow_the_answer() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+    assert {m["destinationId"] for m in ask(prefs, ids=["bonito", "gramado"])} == {
+        "bonito",
+        "gramado",
+    }
+    assert "bonito" not in {m["destinationId"] for m in ask(prefs, exclude=["bonito"])}
+    assert len(ask(prefs, limit=2)) == 2
+    assert (
+        "scoreByMonth" in ask(prefs, limit=1)[0] and ask(prefs, limit=1)[0]["scoreByMonth"] is None
+    )
+
+
+def test_a_destination_is_never_similar_to_itself() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+    assert "bonito" not in {m["destinationId"] for m in ask(prefs, similar_to="bonito")}
+
+
+def test_rejects_what_it_cannot_rank() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+    assert client.post("/rankings", json={"prefs": {**prefs, "origin": "xxx"}}).status_code == 422
+    assert client.post("/rankings", json={"prefs": {**prefs, "month": 12}}).status_code == 422
+    assert client.post("/rankings", json={"prefs": {**prefs, "budget": 0}}).status_code == 422
+    assert client.post("/rankings", json={"prefs": {**prefs, "vibes": ["x"]}}).status_code == 422
+    assert (
+        client.post("/rankings", json={"prefs": prefs, "similar_to": "atlantida"}).status_code
+        == 404
+    )

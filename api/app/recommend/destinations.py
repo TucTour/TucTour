@@ -1,0 +1,242 @@
+"""Scores, filters and orders destinations for a traveller's preferences. Pure: no I/O.
+
+Seven weighted criteria, each 0-100. A criterion the traveller did not ask for (climate,
+experience) has weight 0: it is explained but never scored. Cost is a straight-line
+estimate, not a fare.
+
+This is a port of the web's former engine (`lib/tuc/engine.ts`, `facts.ts`); the golden file
+`tests/data/ranking_golden.json` was written by that code, and the tests require the same order,
+scores and notes.
+"""
+
+import math
+import unicodedata
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+
+from app.schemas.destination import DestinationOut, OriginOut
+from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
+
+MONTHS = [
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+]  # fmt: skip
+PROFILES = {
+    "casal": "Casal",
+    "familia": "Família com crianças",
+    "amigos": "Amigos",
+    "solo": "Só eu",
+}
+VIBES = {
+    "praia": "Praia",
+    "natureza": "Natureza",
+    "serra": "Serra e friozinho",
+    "romance": "Romance",
+    "descanso": "Descanso",
+    "aventura": "Aventura",
+    "cultura": "História e cultura",
+    "gastronomia": "Boa mesa",
+}
+CLIMATE_RANGE = {"calor": (23, 40), "ameno": (17, 23), "frio": (0, 17)}
+FIT_NOTES = ["Pouco indicado", "Funciona bem", "Excelente"]
+
+
+class UnknownOrigin(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Match:
+    destination: DestinationOut
+    score: int
+    cost: int
+    criteria: list[CriterionOut]
+
+    @property
+    def headline(self) -> str:
+        """The strongest reasons for the position, in one line."""
+        good = [c for c in self.criteria if c.weight > 0 and c.score >= 75]
+        good.sort(key=lambda c: -c.weight)  # stable, like the web's sort
+        return " · ".join(c.note for c in good[:2]) if good else self.destination.tagline
+
+
+def js_round(value: float) -> int:
+    """Math.round: halves go up. Python's round() sends them to the even number."""
+    return math.floor(value + 0.5)
+
+
+def clamp(value: float) -> int:
+    return max(0, min(100, js_round(value)))
+
+
+def brl(value: float) -> str:
+    return f"R$ {js_round(value):,}".replace(",", ".")
+
+
+def thousands(value: int) -> str:
+    return f"{value:,}".replace(",", ".")
+
+
+def distance_km(d: DestinationOut, origin: OriginOut) -> int:
+    rad = math.pi / 180
+    a = (
+        math.sin((d.lat - origin.lat) * rad / 2) ** 2
+        + math.cos(origin.lat * rad)
+        * math.cos(d.lat * rad)
+        * math.sin((d.lng - origin.lng) * rad / 2) ** 2
+    )
+    return js_round(12742 * math.asin(math.sqrt(a)))
+
+
+def trip_cost(d: DestinationOut, origin: OriginOut, days: int) -> int:
+    km = distance_km(d, origin)
+    transport = js_round(km * 0.55) if km < 600 else js_round(450 + km * 0.45)
+    return transport + d.daily * days
+
+
+def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
+    cost = trip_cost(d, origin, p.days)
+    km = distance_km(d, origin)
+    temp = d.temps[p.month]
+    rain = d.rain[p.month]
+    month = MONTHS[p.month]
+    out: list[CriterionOut] = []
+
+    def add(key: str, label: str, weight: float, score: float, note: str) -> None:
+        out.append(
+            CriterionOut.model_validate(
+                {"key": key, "label": label, "weight": weight, "score": clamp(score), "note": note}
+            )
+        )
+
+    over = cost - p.budget
+    add(
+        "orcamento", "Orçamento", 3,
+        100 if over <= 0 else 65 - (over / p.budget) * 200,  # going over at all must hurt
+        f"Cabe com {brl(-over)} de folga"
+        if over <= 0
+        else f"Passa {brl(over)} do que você quer gastar",
+    )  # fmt: skip
+
+    best = p.month in d.best_months
+    near = any(abs(m - p.month) in (1, 11) for m in d.best_months)
+    if best:
+        note = f"{month} é uma das melhores épocas"
+    elif rain > 200:
+        note = f"{month} costuma ser bem chuvoso"
+    elif near:
+        note = f"{month} fica na beirada da melhor época"
+    else:
+        note = f"{month} não é a época mais forte"
+    add(
+        "epoca", "Época", 2, (100 if best else 70 if near else 40) - (20 if rain > 200 else 0), note
+    )
+
+    if p.climate == "qualquer":
+        add("clima", "Clima", 0, 0, f"Média de {temp} °C; você não pediu um clima")
+    else:
+        low, high = CLIMATE_RANGE[p.climate]
+        gap = low - temp if temp < low else temp - high if temp > high else 0
+        add(
+            "clima", "Clima", 2, 100 - gap * 14,
+            f"Média de {temp} °C, como você pediu"
+            if gap == 0
+            else f"Média de {temp} °C, fora do que você pediu",
+        )  # fmt: skip
+
+    short = d.min_days - p.days
+    add(
+        "duracao", "Duração", 1, 100 if short <= 0 else 100 - short * 30,
+        f"{p.days} dias rendem bem aqui" if short <= 0 else f"Peça pelo menos {d.min_days} dias",
+    )  # fmt: skip
+
+    add(
+        "distancia", "Distância", 3 if p.nearby else 0.5, 100 - max(0, km - 300) / 14,
+        f"{thousands(km)} km de {origin.name}",
+    )  # fmt: skip
+
+    total = sum(d.vibes.get(v, 0) for v in p.vibes)
+    hits = [VIBES[v].lower() for v in p.vibes if d.vibes.get(v, 0) >= 2]
+    if not p.vibes:
+        note = "Você não escolheu um tipo de experiência"
+    elif hits:
+        note = f"Forte em {' e '.join(hits)}"
+    else:
+        note = "Não é o ponto forte daqui"
+    add(
+        "experiencia", "Experiência", 4 if p.vibes else 0,
+        (total / (len(p.vibes) * 3)) * 100 if p.vibes else 0, note,
+    )  # fmt: skip
+
+    level = d.fit[p.profile]
+    add(
+        "perfil", "Perfil", 1.5, level / 3 * 100,
+        f"{FIT_NOTES[level - 1]} para {PROFILES[p.profile].lower()}",
+    )  # fmt: skip
+    return out
+
+
+def evaluate(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> Match:
+    listed = criteria(d, origin, p)
+    weight = 0.0
+    weighted = 0.0
+    for c in listed:  # a plain loop: sum() adds floats more exactly than the web does
+        weight += c.weight
+        weighted += c.score * c.weight
+    score = weighted / weight
+    if p.novelty:
+        score += 4 if d.hidden else -6
+    return Match(d, clamp(score), trip_cost(d, origin, p.days), listed)
+
+
+def _plain(text: str) -> str:
+    # ponytail: accent-blind comparison, like pt-BR collation for names; no ICU needed.
+    return "".join(
+        c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)
+    ).casefold()
+
+
+def _shares_strong_vibe(a: DestinationOut, b: DestinationOut) -> bool:
+    return any(a.vibes.get(v, 0) >= 2 for v in b.vibes)
+
+
+def run(
+    destinations: Sequence[DestinationOut], origins: Mapping[str, OriginOut], query: RankingIn
+) -> list[Match]:
+    """Evaluate, order by grade, filter, then order as asked.
+
+    The sort is stable, so ties keep the grade order.
+    """
+    p = query.prefs
+    origin = origins.get(p.origin)
+    if origin is None:
+        raise UnknownOrigin(p.origin)
+    anchor = next((d for d in destinations if d.id == query.similar_to), None)
+    pool = [
+        d
+        for d in destinations
+        if (query.ids is None or d.id in query.ids)
+        and d.id not in query.exclude
+        and (anchor is None or (d.id != anchor.id and _shares_strong_vibe(anchor, d)))
+    ]
+    matches = sorted((evaluate(d, origin, p) for d in pool), key=lambda m: (-m.score, m.cost))
+    matches = [
+        m
+        for m in matches
+        if (query.region is None or m.destination.region == query.region)
+        and (
+            not query.match_vibes
+            or not p.vibes
+            or any(m.destination.vibes.get(v, 0) >= 2 for v in p.vibes)
+        )
+        and (not query.only_fits or m.cost <= p.budget)
+    ]
+    if query.sort == "custo":
+        matches.sort(key=lambda m: m.cost)
+    elif query.sort == "nome":
+        matches.sort(key=lambda m: _plain(m.destination.name))
+    return matches[: query.limit]
+
+
+def score_by_month(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[int]:
+    return [evaluate(d, origin, p.model_copy(update={"month": m})).score for m in range(12)]
