@@ -7,6 +7,7 @@ import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
 import { brl, evaluate } from "@/lib/tuc/engine";
 import { bestSeason, weather } from "@/lib/tuc/facts";
+import { useForecast } from "./use-forecast";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
@@ -81,6 +82,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   const world = worldById(d.id);
   const { prefs, compare, toggleCompare } = useTrip();
   const match = evaluate(d, prefs);
+  const forecast = useForecast(d.id);
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
   const touch = useRef(0);
@@ -94,7 +96,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   const slides: Slide[] = [
     {
       key: "geral", kicker: "Visão geral", title: d.name, lede: world?.arrival.line ?? d.tagline, media: world?.arrival.media ?? pool[0],
-      facts: [["Nota do Viajômetro", `${grade(match.score)} / 10`], ["Melhor época", bestSeason(d)], ["Custo estimado", `~${brl(match.cost)} / pessoa`]],
+      facts: [["Nota do Viajômetro", `${grade(match.score)} / 10`], ["Melhor época", bestSeason(d)], ["Custo estimado", `~${brl(match.cost)} / pessoa`], ...(forecast === null ? [] : [["Previsão hoje", forecast ?? "carregando…"] as [string, string]])],
     },
     {
       key: "historia", kicker: "História", title: "De onde vem", lede: d.story, media: world?.story.media ?? pool[1 % pool.length],

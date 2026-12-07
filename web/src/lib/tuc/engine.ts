@@ -40,6 +40,9 @@ export const DEFAULT_PREFS: Prefs = {
   novelty: false,
 };
 
+/** The month the traveller is in (0 = January), read when called so it is never a stale constant. */
+export const currentMonth = () => new Date().getMonth();
+
 export const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
