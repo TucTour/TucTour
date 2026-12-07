@@ -6,7 +6,7 @@ export type Mode = "aviao" | "onibus" | "carro";
 export const MODES: Record<Mode, string> = { aviao: "Avião", onibus: "Ônibus", carro: "Carro" };
 
 // ponytail: road distance is the straight line times 1.3, priced per km; real routing is issue #127.
-const ROAD = 1.3;
+export const ROAD = 1.3;
 
 /** Round trip, per person. The car splits fuel and tolls among the people in it. */
 export function transportEstimate(d: Destination, origin: OriginId, mode: Mode, people: number): number {

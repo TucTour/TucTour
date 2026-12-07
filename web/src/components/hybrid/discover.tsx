@@ -1,0 +1,205 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { MONTHS, type Destination } from "@/data/tuc/destinations";
+import { worldById, type Media } from "@/data/immersive/worlds";
+import { brl, evaluate } from "@/lib/tuc/engine";
+import { bestSeason, weather } from "@/lib/tuc/facts";
+import { useTrip } from "./state";
+import { focusRing, grade } from "./ui";
+import { ArrowRight, ChevronLeft, ChevronRight, Heart, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
+
+interface Slide {
+  key: string;
+  kicker: string;
+  title: string;
+  lede: string;
+  media: Media;
+  facts?: [string, string][];
+  extra?: ReactNode;
+  body?: ReactNode;
+}
+
+const glass = "rounded-xl bg-mata-fundo/65 p-4 text-white ring-1 ring-white/15 backdrop-blur-md";
+const pill = `inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/60 bg-mata-fundo/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-mata ${focusRing}`;
+
+function MonthChart({ d }: { d: Destination }) {
+  const { prefs, update } = useTrip();
+  const match = evaluate(d, prefs);
+  return (
+    <div className={`${glass} max-w-xl`}>
+      <div className="grid grid-cols-12 items-end gap-1" role="group" aria-label="Nota mês a mês">
+        {MONTHS.map((m, i) => {
+          const score = evaluate(d, { ...prefs, month: i }).score;
+          return (
+            <button key={m} type="button" onClick={() => update({ month: i })} aria-pressed={i === prefs.month} className={`cursor-pointer text-center ${focusRing}`}>
+              <span className="sr-only">{m}: nota {grade(score)}</span>
+              <span aria-hidden className="flex h-24 items-end">
+                <span className={`block w-full rounded-t-md ${i === prefs.month ? "bg-brasa" : d.bestMonths.includes(i) ? "bg-sol" : "bg-white/35"}`} style={{ height: `${score}%` }} />
+              </span>
+              <span aria-hidden className="mt-1 block text-[11px] uppercase">{m.slice(0, 1)}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-3 text-sm" aria-live="polite">
+        <span className="capitalize">{MONTHS[prefs.month]}</span>: nota {grade(match.score)}, {weather(d, prefs.month)}. As barras douradas são os melhores meses.
+      </p>
+    </div>
+  );
+}
+
+function SlideMedia({ media, on }: { media: Media; on: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const toggle = () => {
+    const el = video.current;
+    if (!el) return;
+    if (el.paused) void el.play();
+    else el.pause();
+    setPaused(!paused);
+  };
+  return (
+    <div aria-hidden={!on} inert={!on} className={`absolute inset-0 -z-10 transition-opacity duration-1000 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-0"}`}>
+      <Image src={media.src} alt={on ? media.alt : ""} fill sizes="100vw" priority={on} className={`object-cover transition-transform ease-out motion-reduce:scale-100 motion-reduce:transition-none ${on ? "scale-[1.07] duration-[9000ms]" : "scale-100 duration-0"}`} />
+      {on && media.video && (
+        <>
+          <video ref={video} className="absolute inset-0 size-full object-cover motion-reduce:hidden" src={media.video} poster={media.src} autoPlay muted loop playsInline />
+          <button type="button" onClick={toggle} className={`absolute top-16 right-4 cursor-pointer rounded-full bg-mata-fundo/70 px-3 py-1 text-sm text-white motion-reduce:hidden ${focusRing}`}>
+            {paused ? <Play className="inline size-3.5" fill="currentColor" aria-hidden /> : <Pause className="inline size-3.5" fill="currentColor" aria-hidden />} {paused ? "Retomar vídeo" : "Pausar vídeo"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Step 1: the destination as a full-screen presentation, one chapter per slide. */
+export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
+  const world = worldById(d.id);
+  const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
+  const match = evaluate(d, prefs);
+  const [index, setIndex] = useState(0);
+  const [more, setMore] = useState(false);
+  const touch = useRef(0);
+
+  const pool = [...(world ? [world.arrival.media, world.story.media, ...world.scenes.map((s) => s.media)] : []), ...d.gallery.map((src) => ({ src, alt: d.name }))].filter((m, i, all) => all.findIndex((o) => o.src === m.src) === i);
+  const sceneMedia = (interest: "cultura" | "comida") => world?.scenes.find((s) => s.interests.includes(interest))?.media;
+  const list = (items: { name: string; text: string }[]) => (
+    <ul className="space-y-2 text-sm">{items.map((i) => <li key={i.name}><strong>{i.name}:</strong> {i.text}</li>)}</ul>
+  );
+
+  const slides: Slide[] = [
+    {
+      key: "geral", kicker: "Visão geral", title: d.name, lede: world?.arrival.line ?? d.tagline, media: world?.arrival.media ?? pool[0],
+      facts: [["Nota do Viajômetro", `${grade(match.score)} / 10`], ["Melhor época", bestSeason(d)], ["Custo estimado", `~${brl(match.cost)} / pessoa`]],
+    },
+    {
+      key: "historia", kicker: "História", title: "De onde vem", lede: d.story, media: world?.story.media ?? pool[1 % pool.length],
+      extra: world ? <dl className="space-y-2 text-sm">{world.story.beats.map(([when, what]) => <div key={when}><dt className="font-titulo text-lg font-semibold">{when}</dt><dd>{what}</dd></div>)}</dl> : undefined,
+    },
+    { key: "cultura", kicker: "Cultura e arquitetura", title: "O que se vê e se ouve", lede: d.culture, media: sceneMedia("cultura") ?? pool[2 % pool.length] },
+    ...(d.food.length ? [{ key: "mesa", kicker: "Gastronomia", title: "À mesa", lede: d.food[0].text, media: sceneMedia("comida") ?? pool[3 % pool.length], extra: list(d.food) }] : []),
+    {
+      key: "viver", kicker: "Experiências", title: "O que dá para viver", lede: (world ? world.scenes.map((s) => s.title) : d.attractions.map((a) => a.name)).slice(0, 3).join(" · "), media: pool[4 % pool.length],
+      extra: world ? (
+        <ul className="space-y-2 text-sm">{world.scenes.map((s) => <li key={s.id}><Link href={`/viajometro/destino/${d.id}/${s.id}`} className={`font-semibold underline ${focusRing}`}>{s.title}</Link>: {s.line}</li>)}</ul>
+      ) : list(d.attractions),
+    },
+    { key: "quando", kicker: "Clima e melhor época", title: `Quando ir a ${d.name}`, lede: `Os melhores meses: ${bestSeason(d)}.`, media: pool[5 % pool.length], body: <MonthChart d={d} /> },
+  ];
+
+  const go = (i: number) => {
+    setIndex((i + slides.length) % slides.length);
+    setMore(false);
+  };
+  const last = index === slides.length - 1;
+  const slide = slides[index];
+  const Title = index === 0 ? "h1" : "h2";
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "ArrowRight") setIndex((i) => Math.min(i + 1, slides.length - 1));
+      if (e.key === "ArrowLeft") setIndex((i) => Math.max(i - 1, 0));
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [slides.length]);
+
+  return (
+    <section
+      aria-roledescription="apresentação"
+      aria-label={`Conhecer ${d.name}`}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - touch.current;
+        if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
+      }}
+      className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white"
+    >
+      {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
+
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5">
+        <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
+        <div className="flex gap-2">
+          <button type="button" aria-pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)} className={pill}>
+            {compare.includes(d.id) ? <SquareCheck className="size-4" aria-hidden /> : <Square className="size-4" aria-hidden />} Comparar
+          </button>
+          <button type="button" aria-pressed={saved.includes(d.id)} onClick={() => toggleSaved(d.id)} className={pill}>
+            <Heart className="size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden /> Quero ir
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 pb-6 lg:grid-cols-[1fr_22rem] lg:items-end">
+        <div key={slide.key} className="sobe-rapido" aria-live="polite">
+          <p className="text-xs font-bold tracking-[0.22em] text-sol uppercase">{slide.kicker} · {index + 1} de {slides.length}</p>
+          <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
+          <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
+          {slide.body && <div className="mt-5">{slide.body}</div>}
+          {slide.facts && (
+            <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+              {slide.facts.map(([k, v]) => <div key={k}><dt className="text-sm text-white/75">{k}</dt><dd className="font-titulo text-xl font-semibold">{v}</dd></div>)}
+            </dl>
+          )}
+          {slide.extra && (
+            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={`${pill} mt-5`}>
+              {more ? <X className="size-4" aria-hidden /> : <Info className="size-4" aria-hidden />} {more ? "Fechar" : "Mais sobre isso"}
+            </button>
+          )}
+        </div>
+        <div className="space-y-3">
+          {more && slide.extra && <div className={`${glass} sobe-rapido max-h-72 overflow-y-auto`}>{slide.extra}</div>}
+          {index === 0 && (
+            <p className={`${glass} flex items-center gap-3 text-sm`}>
+              <Image src="/viajometro/tuc-pose-look.png" alt="" width={40} height={36} className="shrink-0" />
+              <span><strong>Tuc:</strong> {world?.arrival.tuc ?? d.intro[prefs.profile]}</span>
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pb-6">
+        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Capítulo anterior" className={`${pill} px-3 disabled:cursor-default disabled:opacity-40`}><ChevronLeft className="size-4" aria-hidden /></button>
+        <button type="button" onClick={() => go(index + 1)} disabled={last} aria-label="Próximo capítulo" className={`${pill} px-3 disabled:cursor-default disabled:opacity-40`}><ChevronRight className="size-4" aria-hidden /></button>
+        <ol className="flex min-w-24 flex-1 gap-2">
+          {slides.map((s, i) => (
+            <li key={s.key} className="flex-1">
+              <button type="button" onClick={() => go(i)} aria-label={`Ir para ${s.kicker}`} aria-current={i === index ? "step" : undefined} className={`block h-6 w-full cursor-pointer ${focusRing}`}>
+                <span className={`block h-[3px] w-full rounded-full transition-colors ${i === index ? "bg-sol" : i < index ? "bg-white/80" : "bg-white/30"}`} />
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" onClick={onNext} className={`group inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-colors ${last ? "bg-urucum hover:bg-[#8f3609]" : "border border-white/60 hover:bg-white/15"} ${focusRing}`}>
+          Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+        </button>
+      </div>
+    </section>
+  );
+}
