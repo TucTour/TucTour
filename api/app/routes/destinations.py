@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Response
 
-from app.core import destinations
 from app.schemas.destination import DestinationOut, OriginOut
+from app.services import destinations
 
 router = APIRouter()
 origins_router = APIRouter()

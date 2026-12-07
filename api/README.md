@@ -9,7 +9,7 @@ poetry run pytest && poetry run ruff check . && poetry run mypy && poetry run li
 docker compose up --build                  # api + Postgres
 ```
 
-Layout: `app/main.py` (app), `app/routes/` (HTTP), `app/core/` (config and shared code), `app/recommend/` (pure ranking, weights documented in `ranking.py`), `app/tests/`.
+Layout: `app/main.py` (app), `app/routes/` (HTTP only, no database driver), `app/services/` (business rules and database access), `app/core/` (config, logging, auth, rate limit and other infrastructure), `app/recommend/` (pure ranking, weights documented in `ranking.py`), `app/tests/`.
 Env vars: see `.env.example`.
 
 Validation results (REQ-15), on the database:

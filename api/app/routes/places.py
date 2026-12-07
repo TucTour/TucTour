@@ -1,7 +1,5 @@
-import psycopg
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.core import places, recommendations
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
@@ -12,6 +10,8 @@ from app.schemas.place import (
     RecommendIn,
     RecommendOut,
 )
+from app.services import places, recommendations
+from app.services.db import DatabaseError
 
 router = APIRouter()
 log = get_logger("places")
@@ -30,7 +30,7 @@ def search_places(query: PlaceSearchIn) -> PlaceSearchOut:
         return places.search(query)
     except places.UnknownMunicipality:
         raise HTTPException(404, "Ainda não conhecemos lugares nesse município.") from None
-    except psycopg.Error:
+    except DatabaseError:
         log.exception("place search failed")
         raise HTTPException(503, "Busca indisponível agora.") from None
 
@@ -42,7 +42,7 @@ def recommend_places(query: RecommendIn) -> RecommendOut:
         return recommendations.recommend(query)
     except places.UnknownMunicipality:
         raise HTTPException(404, "Ainda não conhecemos lugares nesse município.") from None
-    except psycopg.Error:
+    except DatabaseError:
         log.exception("recommendation failed")
         raise HTTPException(503, "Busca indisponível agora.") from None
 
@@ -55,6 +55,6 @@ def recommend_places(query: RecommendIn) -> RecommendOut:
 def list_municipalities() -> list[MunicipalityCountOut]:
     try:
         return places.municipalities()
-    except psycopg.Error:
+    except DatabaseError:
         log.exception("municipality list failed")
         raise HTTPException(503, "Busca indisponível agora.") from None

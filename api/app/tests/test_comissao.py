@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from app.core.comissao import Canal, Divisao, TaxaNaoDefinida, calcular_dia
+from app.services.comissao import Canal, Divisao, TaxaNaoDefinida, calcular_dia
 
 pytestmark = pytest.mark.unit
 

@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.core import destinations
 from app.main import app
 from app.schemas.destination import CatalogFile
+from app.services import destinations
 
 pytestmark = pytest.mark.unit
 client = TestClient(app)
