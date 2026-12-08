@@ -8,6 +8,7 @@ import type { Sort } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, Select } from "./ui";
 import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 export type { Sort };
 export type View = "grade" | "mapa";
@@ -73,10 +74,11 @@ function VibePicker() {
 function Pop({ id, open, setOpen, label, value, width, children }: { id: string; open: string | null; setOpen: (id: string | null) => void; label: string; value?: string; width: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const isOpen = open === id;
+  const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!isOpen) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(null); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); trigger.current?.focus(); } };
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
     return () => {
@@ -86,7 +88,7 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
   }, [isOpen, setOpen]);
   return (
     <div ref={box} className="relative">
-      <button type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition-colors ${isOpen ? "border-mata bg-mata/5" : "border-mata/15 hover:border-mata/50"} ${focusRing}`}>
+      <button ref={trigger} type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`${buttonClass("chip")} ${isOpen ? "!border-anil" : ""}`}>
         <span className="text-mata/65">{label}</span>
         {value && <strong className="capitalize">{value}</strong>}
         <ChevronDown aria-hidden className={`size-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -98,33 +100,37 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
 <section className="border-t border-mata/10 py-5 first:border-0 first:pt-0">
-    <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-urucum uppercase">{title}</h3>
+    <h3 className="mb-3 text-sm font-bold text-anil">{title}</h3>
     <div className="space-y-4 text-sm">{children}</div>
   </section>
 );
 
 function Panel({ count, onClose }: { count: number; onClose: () => void }) {
-  const { prefs, update, region, setRegion, onlyFits, setOnlyFits } = useTrip();
+  const { prefs, update, region, setRegion } = useTrip();
   const clear = useClearFilters();
   const close = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const el = dialog.current;
+    el?.showModal();
     close.current?.focus();
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", esc);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", esc);
       document.body.style.overflow = prev;
+      el?.close();
+      opener?.focus();
     };
-  }, [onClose]);
+  }, []);
   return (
-    <div className="fixed inset-0 z-50">
+    // role is spelled out because Tuc looks for it before taking off.
+    <dialog ref={dialog} role="dialog" aria-label="Todos os filtros" onCancel={(e) => { e.preventDefault(); onClose(); }} className="fixed inset-0 m-0 size-full max-h-none max-w-none bg-transparent p-0 text-mata backdrop:bg-transparent">
       <div aria-hidden onClick={onClose} className="absolute inset-0 bg-mata-fundo/60 backdrop-blur-[2px]" />
-      <div role="dialog" aria-modal="true" aria-label="Todos os filtros" className="sobe-rapido absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-2xl">
+      <div className="sobe-rapido absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-mata/10 px-6 py-4">
           <p className="font-titulo text-2xl font-semibold">Todos os filtros</p>
-          <button ref={close} type="button" onClick={onClose} aria-label="Fechar filtros" className={`grid size-10 cursor-pointer place-items-center rounded-full border border-mata/20 hover:bg-mata/5 ${focusRing}`}><X className="size-5" aria-hidden /></button>
+          <button ref={close} type="button" onClick={onClose} aria-label="Fechar filtros" className={buttonClass("icon")}><X className="size-5" aria-hidden /></button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5">
           <Group title="Quando viajar">
@@ -158,10 +164,6 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
               <input type="checkbox" checked={prefs.nearby} onChange={(e) => update({ nearby: e.target.checked })} className="size-4 accent-urucum" />
               Priorizar o que fica perto
             </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} className="size-4 accent-urucum" />
-              Só o que cabe no orçamento
-            </label>
           </Group>
         </div>
         <div className="flex items-center gap-3 border-t border-mata/10 p-4">
@@ -169,7 +171,7 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
           <Button variant="hot" className="flex-1" onClick={onClose}>Ver {count} {count === 1 ? "destino" : "destinos"}</Button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -199,7 +201,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           <Pop id="companhia" open={open} setOpen={setOpen} label="Quem vai" value={PROFILES[prefs.profile]} width="w-80"><ProfilePicker /></Pop>
           <Pop id="experiencia" open={open} setOpen={setOpen} label="Experiência" width="w-96"><VibePicker /></Pop>
         </div>
-        <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(null); setPanel(true); }} className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-mata px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-folha lg:flex-none ${focusRing}`}>
+        <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(null); setPanel(true); }} className={`flex-1 lg:flex-none ${buttonClass("primary")}`}>
           <SlidersHorizontal className="size-4" aria-hidden /> Todos os filtros
           {chips.length > 0 && <span className="rounded-full bg-sol px-2 py-0.5 text-xs text-mata">{chips.length}</span>}
         </button>
@@ -214,7 +216,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-mata text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-anil text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
             ))}
           </div>
         </div>

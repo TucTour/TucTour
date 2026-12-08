@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { byId } from "@/lib/tuc/catalog";
 import { MAX_COMPARE, useTrip } from "./state";
-import { Button, focusRing } from "./ui";
+import { Button } from "./ui";
 import { X } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 /** Follows the traveller from the first mark to the comparison, on every screen that lists destinations. */
 export function CompareBar() {
@@ -22,7 +23,7 @@ export function CompareBar() {
         <p className="text-sm text-mata/75" aria-live="polite">
           {compare.length === 1 ? "Marque mais um para comparar." : compare.length === MAX_COMPARE ? "Limite atingido: marcar outro troca o mais antigo." : ""}
         </p>
-        <Link href="/viajometro/comparar" className={`rounded-xl bg-mata-viva px-5 py-3 font-semibold text-white ${focusRing}`}>
+        <Link href="/viajometro/comparar" className={buttonClass("primary")}>
           Comparar ({compare.length} de {MAX_COMPARE})
         </Link>
       </div>

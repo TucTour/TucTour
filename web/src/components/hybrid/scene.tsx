@@ -8,8 +8,9 @@ import { Stage } from "./media";
 import { useTrip } from "./state";
 import { focusRing, TucSays } from "./ui";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { buttonClass } from "./button-style";
 
-const onStage = `inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/60 bg-mata-fundo/60 px-4 py-2 transition hover:bg-white hover:text-mata text-sm font-semibold text-white ${focusRing}`;
+const onStage = buttonClass("overlay");
 
 /** H4: one experience per screen, its facts written on it. */
 export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
@@ -32,7 +33,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
         <Link href={base} onClick={() => setStep(id, 1)} className={focusRing}>Montar a viagem</Link>
       </nav>
       <div className="mx-auto w-full max-w-6xl px-4">
-        <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">
+        <p className="text-sm font-semibold text-sol">
           Experiência {index + 1} de {world.scenes.length} · {byId(id)!.name}
         </p>
         <h1 className="font-titulo mt-2 max-w-4xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{scene.title}</h1>
@@ -55,9 +56,9 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
         <div className="mt-5 flex flex-wrap gap-3">
           {previous && <Link href={`${base}/${previous.id}`} className={onStage}><ChevronLeft className="inline size-4" aria-hidden /> Anterior</Link>}
           {next ? (
-            <Link href={`${base}/${next.id}`} className={`inline-flex items-center gap-2 rounded-lg bg-urucum px-6 py-3 font-semibold transition hover:bg-mata ${focusRing}`}>Próxima experiência <ChevronRight className="inline size-4" aria-hidden /></Link>
+            <Link href={`${base}/${next.id}`} className={buttonClass("hot")}>Próxima experiência <ChevronRight className="inline size-4" aria-hidden /></Link>
           ) : (
-            <Link href={base} onClick={() => setStep(id, 1)} className={`inline-flex items-center gap-2 rounded-lg bg-urucum px-6 py-3 font-semibold transition hover:bg-mata ${focusRing}`}>Montar a viagem</Link>
+            <Link href={base} onClick={() => setStep(id, 1)} className={buttonClass("hot")}>Montar a viagem</Link>
           )}
           <button type="button" onClick={() => setHeard(true)} className={onStage}>Ouvir o Tuc</button>
         </div>

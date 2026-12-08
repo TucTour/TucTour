@@ -9,6 +9,7 @@ import { useTrip } from "./state";
 import { useRanking, useRankings } from "./use-ranking";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 const STEPS = [
   { title: "Quando você quer viajar?", hint: "O mês muda o clima, o preço e a nota de cada lugar." },
@@ -24,9 +25,7 @@ function Option({ pressed, onClick, children, className = "" }: { pressed: boole
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`cursor-pointer rounded-full border px-4 py-2.5 text-left font-semibold transition-all duration-200 active:scale-95 ${
-        pressed ? "border-sol bg-sol text-mata-viva" : "border-white/35 text-white hover:border-white hover:bg-white/10"
-      } ${focusRing} ${className}`}
+      className={`${buttonClass("chip-dark")} ${className}`}
     >
       {pressed && <Check className="mr-1.5 inline size-4" aria-hidden />}
       {children}
@@ -36,7 +35,7 @@ function Option({ pressed, onClick, children, className = "" }: { pressed: boole
 
 const Group = ({ legend, children }: { legend: string; children: ReactNode }) => (
   <fieldset className="min-w-0">
-    <legend className="mb-3 text-xs font-bold tracking-[0.18em] text-sol uppercase">{legend}</legend>
+    <legend className="mb-3 text-sm font-bold text-sol">{legend}</legend>
     {children}
   </fieldset>
 );
@@ -59,7 +58,7 @@ function VibeTiles({ month, vibes, toggle }: { month: number; vibes: Vibe[]; tog
                   className={`group relative cursor-pointer overflow-hidden rounded-xl text-left transition-all duration-200 active:scale-95 ${on ? "ring-4 ring-sol" : "ring-1 ring-white/25"} ${focusRing}`}
                 >
                   {photo ? <Photo src={photo} alt="" className="aspect-[3/4] transition-transform duration-700 group-hover:scale-105" sizes="10rem" /> : <span aria-hidden className="block aspect-[3/4] bg-white/15" />}
-                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-fundo/90 via-transparent to-transparent" />
                   <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-base font-semibold">{on && <Check className="mr-1.5 inline size-4" aria-hidden />}{VIBES[v]}</span>
                 </button>
         );
@@ -98,11 +97,8 @@ export function Discovery() {
   const toggleVibe = (v: Vibe) => set({ vibes: draft.vibes.includes(v) ? draft.vibes.filter((x) => x !== v) : [...draft.vibes, v] });
 
   return (
-    <section aria-labelledby="descoberta-titulo" className="relative isolate -mb-24 flex min-h-[calc(100svh-var(--shell-h,4rem)+6rem)] flex-col overflow-hidden bg-mata-viva pb-24 text-white">
-      <div aria-hidden className="cobogo absolute inset-0 -z-20 text-white/6" />
-      <div aria-hidden className="flutua absolute -top-20 -right-16 -z-10 size-48 rounded-full bg-sol lg:-top-40 lg:right-[6%] lg:size-96" />
-      <div aria-hidden className="absolute -bottom-40 -left-32 -z-10 size-96 rounded-full bg-oceano lg:size-[32rem]" />
-      <div aria-hidden className="absolute -right-20 -bottom-20 -z-10 size-44 rounded-full bg-brasa/80 lg:-right-24 lg:-bottom-24 lg:size-96" />
+    <section aria-labelledby="descoberta-titulo" className="relative isolate -mb-24 flex min-h-[calc(100svh-var(--shell-h,4rem)+6rem)] flex-col overflow-hidden bg-anil pb-24 text-white azulejo-claro">
+      <div aria-hidden className="azulejo-faixa" />
       <div className="mx-auto grid w-full flex-1 max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-16">
         <div>
           <ol className="flex gap-2" aria-label="Progresso">
@@ -113,7 +109,7 @@ export function Discovery() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-xs font-bold tracking-[0.22em] text-sol uppercase">Pergunta {step + 1} de {STEPS.length}</p>
+          <p className="mt-6 text-sm font-semibold text-sol">Pergunta {step + 1} de {STEPS.length}</p>
           <h1 id="descoberta-titulo" key={step} className="sobe font-titulo mt-3 text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl">
             {STEPS[step].title}
           </h1>
@@ -232,11 +228,11 @@ export function Discovery() {
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {step > 0 && (
-              <button type="button" onClick={() => setStep(step - 1)} className={`cursor-pointer rounded-xl border border-white/40 px-5 py-3 font-semibold transition-colors hover:bg-white/10 ${focusRing}`}>
+              <button type="button" onClick={() => setStep(step - 1)} className={buttonClass("ghost-dark")}>
                 <ChevronLeft className="inline size-4" aria-hidden /> Voltar
               </button>
             )}
-            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-urucum px-7 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
+            <button type="submit" className={`group ${buttonClass("hot")}`}>
               {last ? `Ver ${count} ${count === 1 ? "destino" : "destinos"}` : "Continuar"}{" "}
               <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </button>

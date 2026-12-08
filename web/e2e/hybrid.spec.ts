@@ -1,4 +1,13 @@
+import type { Locator, Page } from "@playwright/test";
 import { catalog, expect, test } from "./fixtures";
+
+/** The destination list is paginated: turn the pages until the wanted card is on screen. */
+async function turnTo(page: Page, wanted: Locator) {
+  await expect(page.getByRole("navigation", { name: "Paginação" })).toBeVisible();
+  const next = page.getByRole("button", { name: "Próxima página" });
+  while (!(await wanted.isVisible()) && (await next.isEnabled())) await next.click();
+  return wanted;
+}
 
 // REQ-2: discover, decide and visit without ever opening the Tuc panel.
 test("home to destinations to city to comparison without the conversation", async ({ page }) => {
@@ -108,7 +117,7 @@ test("trip: explore, route by day, pick transport, see it all in the summary", a
   // swap the destination: client-side navigation keeps the trip in memory
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Destinos" }).click();
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
-  await page.getByRole("link", { name: /Ver cidade\s*Gramado/ }).click();
+  await (await turnTo(page, page.getByRole("link", { name: /Ver cidade\s*Gramado/ }))).click();
   await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await page.getByRole("button", { name: "Trocar para Gramado" }).click();
   await expect(page.getByText("Gramado é o destino da sua viagem")).toBeVisible();
@@ -183,18 +192,16 @@ test("destinations on a phone: filters open as a panel and apply", async ({ page
 });
 
 // The Tuc is a character that lives on the page: one at a time, scenery by context, the Tuca on couple trips.
-test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lands", async ({ page }) => {
+test("Tuc: one bird, Tuca on couple trips, flies and lands", async ({ page }) => {
   const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
   await page.goto("/viajometro/destino/bonito");
   await expect(birds("tuc")).toHaveCount(1);
   await expect(birds("tuca")).toHaveCount(0);
-  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "agua");
   await expect(page.getByRole("button", { name: "Perguntar ao Tuc" })).toHaveCount(0);
 
   await page.goto("/viajometro/destino/gramado");
   await expect(birds("tuc")).toHaveCount(1);
   await expect(birds("tuca")).toHaveCount(1);
-  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "serra");
 
   // perched -> flying -> perched again, and the page stays clickable
   await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "flying", { timeout: 15_000 });
@@ -205,6 +212,12 @@ test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lan
   await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
   await expect(page.getByRole("dialog", { name: "Conversa com o Tuc" })).toBeVisible();
   await expect(birds("tuc")).toHaveCount(0);
+});
+
+test("Tuc has no fixed scenery: he stands on the page, not on the corner of the screen", async ({ page }) => {
+  await page.goto("/viajometro/destino/bonito");
+  await expect(page.getByRole("button", { name: "Conversar com o Tuc" })).toBeVisible();
+  await expect(page.locator("[data-tuc-scene]")).toHaveCount(0);
 });
 
 test("Tuc stays still with reduced motion", async ({ page }) => {
@@ -366,10 +379,11 @@ test("home: the month drives the ranking, and the journey goes on without the qu
 test("saved and compared destinations are still there on the next visit", async ({ page }) => {
   await page.goto("/viajometro/destinos");
   await page.getByText("Pular e ver todos").click();
-  await page.getByRole("button", { name: "Quero ir: Bonito" }).click();
+  await (await turnTo(page, page.getByRole("button", { name: "Quero ir: Bonito" }))).click();
   await page.getByRole("button", { name: "Comparar Bonito" }).click();
   await page.reload();
   await page.getByText("Pular e ver todos").click();
+  await turnTo(page, page.getByRole("button", { name: "Quero ir: Bonito" }));
   await expect(page.getByRole("button", { name: "Quero ir: Bonito" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Comparando Bonito" })).toBeVisible();
 });
@@ -404,5 +418,47 @@ test("each destination page has photo credit, reason, cost range, maps and prove
     await expect(main.getByRole("link", { name: `Abrir ${d.name} no Google Maps` })).toBeVisible();
     await main.getByRole("button", { name: "Mais sobre isso" }).click();
     await expect(main.getByText(d.reviewedBy ? `Revisado por ${d.reviewedBy}` : "ainda não passou por revisão")).toBeVisible();
+  }
+});
+
+test("destinations are paginated and a filter change goes back to the first page", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const pager = page.getByRole("navigation", { name: "Paginação" });
+  await expect(page.getByRole("link", { name: /^Ver cidade/ })).toHaveCount(12);
+  await pager.getByRole("button", { name: "Página 2" }).click();
+  await expect(pager.getByRole("button", { name: "Página 2" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByText(/^Por que nº 13$/)).toBeVisible();
+  await page.getByLabel(/Ordenar/).selectOption("nome");
+  await expect(pager.getByRole("button", { name: "Página 1" })).toHaveAttribute("aria-current", "page");
+});
+
+test("filters keep the keyboard: the panel holds the focus and Escape gives it back", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const open = page.getByRole("button", { name: "Todos os filtros" });
+  await open.click();
+  const panel = page.getByRole("dialog", { name: "Todos os filtros" });
+  await expect(panel.getByLabel("Só o que cabe no orçamento")).toHaveCount(1);
+  await page.keyboard.press("Shift+Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("main button, main a") && !document.activeElement.closest("dialog"))).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(open).toBeFocused();
+
+  const quick = page.getByRole("button", { name: /^Quando/ });
+  await quick.click();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  await expect(quick).toBeFocused();
+});
+
+test("the city journey does not scroll sideways on a 360px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/viajometro/destino/bonito");
+  const steps = page.getByRole("navigation", { name: "Etapas da viagem" }).getByRole("button");
+  for (const i of [0, 1, 2, 3]) {
+    await steps.nth(i).click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   }
 });
