@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { MONTHS } from "@/data/tuc/destinations";
-import { brl } from "@/lib/tuc/engine";
+import { originOf } from "@/lib/tuc/catalog";
+import { brl, distanceKm } from "@/lib/tuc/engine";
+import { weather } from "@/lib/tuc/facts";
 import type { Match } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
@@ -11,11 +13,15 @@ import { Check, Heart } from "lucide-react";
 export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "wide" }) {
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
+  const spare = prefs.budget - match.cost;
+  const city = `/viajometro/destino/${d.id}`;
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
-        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
+        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[16/10] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+        {/* The photo opens the city too; keyboard and screen readers use the "Ver cidade" link below. */}
+        <Link href={city} tabIndex={-1} aria-hidden className="absolute inset-0" />
         <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button
           type="button"
@@ -26,23 +32,39 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
         >
           <Heart className="size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden />
         </button>
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
           <h3 className="font-titulo text-2xl leading-tight font-semibold">
             {d.name}, {d.uf}
           </h3>
-          <span className="font-titulo text-3xl font-semibold text-sol tabular-nums" aria-label={`Nota ${grade(match.score)}`}>
-            {grade(match.score)}
-          </span>
+          <p className="shrink-0 text-right">
+            <span className="block text-[11px] font-bold tracking-wider text-white/80 uppercase">Nota</span>
+            <span className="font-titulo block text-3xl leading-none font-semibold text-sol tabular-nums">{grade(match.score)}</span>
+          </p>
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-sm">
-          ~{brl(match.cost)} <span>· {prefs.days} dias</span>
+        <p>
+          <span className="font-titulo text-2xl font-semibold tabular-nums">~{brl(match.cost)}</span>
+          <span className="block text-sm text-mata/70">por pessoa · {prefs.days} dias</span>
         </p>
-        <p className="text-sm text-mata/75">Tuc: {match.headline}</p>
+        <p className={`text-sm font-semibold ${spare >= 0 ? "text-folha" : "text-urucum"}`}>
+          {spare >= 0 ? `Cabe: sobram ${brl(spare)}` : `Passa ${brl(-spare)} do orçamento`}
+        </p>
+        <dl className="space-y-1 text-sm">
+          <div className="flex justify-between gap-3">
+            <dt className="text-mata/70 capitalize">{MONTHS[prefs.month]}</dt>
+            <dd className="text-right">{weather(d, prefs.month)}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-mata/70">De {originOf(prefs.origin).name}</dt>
+            <dd className="shrink-0 text-right">{distanceKm(d, prefs.origin).toLocaleString("pt-BR")} km</dd>
+          </div>
+        </dl>
+        {d.bestMonths.includes(prefs.month) && <p className="w-fit rounded-full bg-sol/25 px-2.5 py-0.5 text-xs font-bold">Época ideal</p>}
         <details className="text-sm">
-          <summary className="cursor-pointer font-semibold">Por que nº {position}</summary>
-          <ul className="mt-1 space-y-1">
+          <summary className={`cursor-pointer font-semibold ${focusRing}`}>Por que nº {position}</summary>
+          <p className="mt-1">{match.headline}.</p>
+          <ul className="mt-1 space-y-1 text-mata/80">
             {match.criteria
               .filter((c) => c.weight > 0)
               .map((c) => (
@@ -57,7 +79,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
             {compare.includes(d.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}
             <span className="sr-only"> {d.name}</span>
           </Button>
-          <Link href={`/viajometro/destino/${d.id}`} className={`text-sm font-semibold underline ${focusRing}`}>
+          <Link href={city} className={`text-sm font-semibold underline ${focusRing}`}>
             Ver cidade<span className="sr-only"> {d.name} em {MONTHS[prefs.month]}</span>
           </Link>
         </div>
