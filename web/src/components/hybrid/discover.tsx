@@ -15,6 +15,7 @@ import { useRanking } from "./use-ranking";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 interface Slide {
   key: string;
@@ -28,7 +29,7 @@ interface Slide {
 }
 
 const glass = "rounded-xl bg-mata-fundo/65 p-4 text-white ring-1 ring-white/15 backdrop-blur-md";
-const pill = `inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/60 bg-mata-fundo/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-mata ${focusRing}`;
+const pill = buttonClass("overlay");
 
 /** `scores`: the grade of each month for this traveller, from the ranking; flat bars until it arrives. */
 function MonthChart({ d, scores }: { d: Destination; scores?: number[] }) {
@@ -87,7 +88,7 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
       {on && media.video && (
         <>
           <video ref={video} className="absolute inset-0 size-full object-cover motion-reduce:hidden" src={media.video} poster={media.src} autoPlay muted loop playsInline />
-          <button type="button" onClick={toggle} className={`absolute top-16 right-4 cursor-pointer rounded-full bg-mata-fundo/70 px-3 py-1 text-sm text-white motion-reduce:hidden ${focusRing}`}>
+          <button type="button" onClick={toggle} className={`absolute top-16 right-4 motion-reduce:hidden ${buttonClass("overlay")}`}>
             {paused ? <Play className="inline size-3.5" fill="currentColor" aria-hidden /> : <Pause className="inline size-3.5" fill="currentColor" aria-hidden />} {paused ? "Retomar vídeo" : "Pausar vídeo"}
           </button>
         </>
@@ -215,8 +216,8 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pb-6">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Capítulo anterior" className={`${pill} px-3 disabled:cursor-default disabled:opacity-40`}><ChevronLeft className="size-4" aria-hidden /></button>
-        <button type="button" onClick={() => go(index + 1)} disabled={last} aria-label="Próximo capítulo" className={`${pill} px-3 disabled:cursor-default disabled:opacity-40`}><ChevronRight className="size-4" aria-hidden /></button>
+        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Capítulo anterior" className={pill}><ChevronLeft className="size-4" aria-hidden /></button>
+        <button type="button" onClick={() => go(index + 1)} disabled={last} aria-label="Próximo capítulo" className={pill}><ChevronRight className="size-4" aria-hidden /></button>
         <ol className="flex min-w-24 flex-1 gap-2">
           {slides.map((s, i) => (
             <li key={s.key} className="flex-1">
@@ -226,7 +227,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
             </li>
           ))}
         </ol>
-        <button type="button" onClick={onNext} className={`group inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-colors ${last ? "bg-urucum hover:bg-urucum-escuro" : "border border-white/60 hover:bg-white/15"} ${focusRing}`}>
+        <button type="button" onClick={onNext} className={`group ${buttonClass(last ? "hot" : "ghost-dark")}`}>
           Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </button>
         {credit && (

@@ -7,6 +7,7 @@ import { worldById } from "@/data/immersive/worlds";
 import { useTrip } from "./state";
 import { focusRing, Select } from "./ui";
 import { X } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 /** The marked places spread over the days. `editable` adds the day selector and the remove button. */
 export function Itinerary({ d, editable }: { d: Destination; editable?: boolean }) {
@@ -44,7 +45,7 @@ export function Itinerary({ d, editable }: { d: Destination; editable?: boolean 
                               {plan.map((_, n) => <option key={n} value={n + 1}>Dia {n + 1}</option>)}
                             </Select>
                           </label>
-                          <button type="button" onClick={() => togglePick(d.id, name)} aria-label={`Remover ${name}`} className={`grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border border-mata/20 hover:bg-mata/5 ${focusRing}`}><X className="size-4" aria-hidden /></button>
+                          <button type="button" onClick={() => togglePick(d.id, name)} aria-label={`Remover ${name}`} className={buttonClass("icon")}><X className="size-4" aria-hidden /></button>
                         </>
                       ) : p?.scene ? (
                         <Link href={`/viajometro/destino/${d.id}/${p.scene}`} className={`shrink-0 text-xs font-semibold underline ${focusRing}`}>Ver cena<span className="sr-only"> {name}</span></Link>

@@ -18,6 +18,7 @@ import { Button, focusRing, grade, Photo } from "./ui";
 import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { CountUp } from "./effects";
+import { buttonClass } from "./button-style";
 
 /** The first page is the big card plus 11, which closes the grid in whole rows. */
 const PAGE_SIZE = 12;
@@ -123,10 +124,10 @@ function Catalogue() {
                   <div><dt className="text-white/75">Duração</dt><dd className="font-titulo text-xl font-semibold">{prefs.days} dias <span className="font-sans text-sm font-normal text-white/75">(mín. {first.destination.minDays})</span></dd></div>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group ${buttonClass("hot")}`}>
                     Ver cidade <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
-                  <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={`cursor-pointer rounded-xl border border-white/60 px-5 py-3 font-semibold transition-colors hover:bg-white/15 ${focusRing}`}>
+                  <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={buttonClass("ghost-dark")}>
                     {compare.includes(first.destination.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}<span className="sr-only"> {first.destination.name}</span>
                   </button>
                 </div>

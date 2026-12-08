@@ -10,6 +10,7 @@ import type { Block } from "@/lib/immersive/conversation";
 import { useTrip } from "./state";
 import { Button, focusRing } from "./ui";
 import { X } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 /** H6: the conversation as an optional layer over any screen. */
 export function TucPanel() {
@@ -82,7 +83,7 @@ export function TucPanel() {
                 <Link
                   href={`/viajometro/destino/${c.open.id}${c.open.scene ? `/${c.open.scene}` : ""}`}
                   onClick={() => setTucOpen(false)}
-                  className={`block rounded-full border border-mata/25 bg-white px-4 py-2 text-sm ${focusRing}`}
+                  className={buttonClass("chip")}
                 >
                   {c.label}
                 </Link>

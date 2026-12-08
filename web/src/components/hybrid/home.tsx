@@ -142,7 +142,7 @@ export function Home() {
                 ))}
               </Select>
             </Field>
-            <Button type="submit" variant="hot" className="group !rounded-xl !px-4 !py-2">
+            <Button type="submit" variant="hot" className="group">
               Ver destinos <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </form>

@@ -9,6 +9,7 @@ import { useTrip } from "./state";
 import { useRanking, useRankings } from "./use-ranking";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 const STEPS = [
   { title: "Quando você quer viajar?", hint: "O mês muda o clima, o preço e a nota de cada lugar." },
@@ -24,9 +25,7 @@ function Option({ pressed, onClick, children, className = "" }: { pressed: boole
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`cursor-pointer rounded-full border px-4 py-2.5 text-left font-semibold transition-all duration-200 active:scale-95 ${
-        pressed ? "border-sol bg-sol text-mata" : "border-white/35 bg-anil text-white hover:border-white hover:bg-white/10"
-      } ${focusRing} ${className}`}
+      className={`${buttonClass("chip-dark")} ${className}`}
     >
       {pressed && <Check className="mr-1.5 inline size-4" aria-hidden />}
       {children}
@@ -229,11 +228,11 @@ export function Discovery() {
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {step > 0 && (
-              <button type="button" onClick={() => setStep(step - 1)} className={`cursor-pointer rounded-xl border border-white/40 px-5 py-3 font-semibold transition-colors hover:bg-white/10 ${focusRing}`}>
+              <button type="button" onClick={() => setStep(step - 1)} className={buttonClass("ghost-dark")}>
                 <ChevronLeft className="inline size-4" aria-hidden /> Voltar
               </button>
             )}
-            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-urucum px-7 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
+            <button type="submit" className={`group ${buttonClass("hot")}`}>
               {last ? `Ver ${count} ${count === 1 ? "destino" : "destinos"}` : "Continuar"}{" "}
               <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </button>

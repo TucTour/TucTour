@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { focusRing } from "./ui";
 import { Check, Maximize, Minimize } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 const STEPS = ["Conhecer", "Explorar", "Como chegar", "Resumo"] as const;
 
@@ -32,7 +33,7 @@ export function JourneyNav({ step, go, full, onFullscreen }: { step: number; go:
         ))}
         {onFullscreen && (
           <li className="ml-auto sm:pl-2">
-            <button type="button" onClick={onFullscreen} aria-pressed={full} className={`inline-flex cursor-pointer items-center gap-2 rounded-full border border-mata/20 px-3 py-1.5 text-sm font-semibold hover:bg-mata/5 ${focusRing}`}>
+            <button type="button" onClick={onFullscreen} aria-pressed={full} className={buttonClass("chip")}>
               {full ? <Minimize className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
               <span className="sr-only sm:not-sr-only">{full ? "Sair da tela cheia" : "Tela cheia"}</span>
             </button>

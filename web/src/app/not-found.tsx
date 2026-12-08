@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageCover, coverTitle } from "@/components/hybrid/cover";
+import { buttonClass } from "@/components/hybrid/button-style";
 
 export default function PaginaNaoEncontrada() {
   return (
@@ -9,7 +10,7 @@ export default function PaginaNaoEncontrada() {
         <p className="mt-3">O endereço pode ter mudado ou estar digitado errado.</p>
       </PageCover>
       <p className="py-12">
-        <Link href="/viajometro" className="inline-block rounded-lg bg-urucum px-6 py-3 font-semibold text-white hover:bg-urucum-escuro">Ir para o Viajômetro</Link>
+        <Link href="/viajometro" className={buttonClass("hot")}>Ir para o Viajômetro</Link>
       </p>
     </main>
   );

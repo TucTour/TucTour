@@ -13,6 +13,7 @@ import { useTrip } from "./state";
 import { focusRing, Field, Select } from "./ui";
 import { useBudget } from "./use-budget";
 import { ArrowRight, Bus, Car, Check, MapPin, Plane, Users } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
 const ICONS: Record<Mode, ReactNode> = { aviao: <Plane className="size-6" aria-hidden />, onibus: <Bus className="size-6" aria-hidden />, carro: <Car className="size-6" aria-hidden /> };
@@ -69,7 +70,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
                   <li><span className="font-semibold text-urucum">−</span> {NOTES[m][1]}</li>
                 </ul>
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                  <button type="button" aria-pressed={on} onClick={() => setMode(m)} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${on ? "bg-anil text-white" : "border border-mata/25 hover:bg-louca"} ${focusRing}`}>
+                  <button type="button" aria-pressed={on} onClick={() => setMode(m)} className={buttonClass("chip")}>
                     {on && <Check className="size-4" aria-hidden />} {on ? "Escolhido" : `Ir de ${MODES[m].toLowerCase()}`}
                   </button>
                   <a href={routeUrl(d, prefs.origin, m)} target="_blank" rel="noopener noreferrer" className={`text-sm font-semibold underline ${focusRing}`}>
@@ -91,7 +92,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
           <h2 className="font-titulo text-2xl font-semibold">Quanto isso muda o orçamento</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Perfil de gasto">
             {(Object.keys(LEVELS) as Comfort[]).map((level) => (
-              <button key={level} type="button" aria-pressed={comfort === level} onClick={() => setComfort(level)} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${comfort === level ? "border-sol bg-sol text-mata" : "border-white/40 hover:bg-white/10"} ${focusRing}`}>{LEVELS[level]}</button>
+              <button key={level} type="button" aria-pressed={comfort === level} onClick={() => setComfort(level)} className={buttonClass("chip-dark")}>{LEVELS[level]}</button>
             ))}
           </div>
           <dl className="mt-4 space-y-1 text-sm">
@@ -111,7 +112,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
           </p>
           </>
           )}
-          <button type="button" onClick={onNext} className={`group mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
+          <button type="button" onClick={onNext} className={`group mt-4 ${buttonClass("hot")}`}>
             Ver o resumo da viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
         </div>

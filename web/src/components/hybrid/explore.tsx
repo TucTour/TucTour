@@ -11,6 +11,7 @@ import { Itinerary } from "./itinerary";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
 import { ArrowRight, Check, Clock, MapPin, Plus } from "lucide-react";
+import { buttonClass } from "./button-style";
 
 const TONES: Record<Category, string> = {
   "Pontos turísticos": "bg-mata text-white",
@@ -48,7 +49,7 @@ function PlaceCard({ place, d, on, toggle }: { place: Place; d: Destination; on:
           </details>
         )}
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-          <button type="button" aria-pressed={on} onClick={toggle} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? "bg-anil text-white" : "border border-mata/25 hover:bg-louca"} ${focusRing}`}>
+          <button type="button" aria-pressed={on} onClick={toggle} className={buttonClass("chip")}>
             {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />} {on ? "No roteiro" : "Adicionar ao roteiro"}<span className="sr-only">: {place.name}</span>
           </button>
           <a href={placeMapUrl(place.name, d)} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}>
@@ -84,7 +85,7 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
         <div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Categorias">
             {(["todas", ...categories] as const).map((c) => (
-              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${category === c ? "border-anil bg-anil text-white" : "border-mata/20 bg-white hover:border-anil"} ${focusRing}`}>
+              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={buttonClass("chip")}>
                 {c === "todas" ? "Tudo" : c}
               </button>
             ))}
@@ -123,14 +124,14 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
             <Itinerary d={d} editable />
             <p className="mt-4 text-xs text-mata/60">Não temos horários nem distâncias entre os lugares: organize pelo que faz sentido para você.</p>
           </div>
-          <button type="button" onClick={onNext} className={`group hidden w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro lg:inline-flex ${focusRing}`}>
+          <button type="button" onClick={onNext} className={`group w-full max-lg:hidden ${buttonClass("hot")}`}>
             Continuar: como chegar <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
         </aside>
       </div>
 
       <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 pr-20 shadow-lg lg:hidden">
-        <button type="button" onClick={onNext} className={`w-full cursor-pointer rounded-xl bg-urucum px-5 py-3 font-semibold text-white ${focusRing}`}>
+        <button type="button" onClick={onNext} className={`w-full ${buttonClass("hot")}`}>
           Continuar: como chegar ({marked.length})
         </button>
       </div>
