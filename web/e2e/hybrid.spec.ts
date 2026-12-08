@@ -481,3 +481,14 @@ test("the destination photo travels between the list and the city", async ({ pag
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Destinos" }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toContain("::view-transition-group(foto-gramado)");
 });
+
+test("a city opens at the top even when the list was scrolled", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const link = await turnTo(page, page.getByRole("link", { name: /Ver cidade\s*Gramado/ }));
+  await link.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 300));
+  await link.click();
+  await expect(page.getByRole("region", { name: "Conhecer Gramado" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});

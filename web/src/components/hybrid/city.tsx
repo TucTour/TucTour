@@ -1,7 +1,7 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { byId } from "@/lib/tuc/catalog";
 import { track } from "@/lib/tuc/track";
 import { Arrive } from "./arrive";
@@ -32,6 +32,11 @@ export function City({ id }: { id: string }) {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void root.current?.requestFullscreen();
   };
+
+  // Arriving from a scrolled list kept that position. A layout effect, so the travelling photo lands on screen.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [id]);
 
   useEffect(() => {
     track("destino_aberto", { destino: id });
