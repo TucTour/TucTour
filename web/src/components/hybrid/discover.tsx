@@ -58,10 +58,12 @@ function MonthChart({ d, scores }: { d: Destination; scores?: number[] }) {
 
 /** Who wrote it down and who checked it; says so plainly when nobody has yet. */
 function Provenance({ d }: { d: Destination }) {
-  if (!d.reviewedBy) return <p className="text-sm">Este conteúdo ainda não passou por revisão e não tem fontes anotadas.</p>;
+  const status = d.reviewedBy
+    ? `Revisado por ${d.reviewedBy} em ${d.reviewedAt?.split("-").reverse().join("/")}.`
+    : "Este conteúdo ainda não passou por revisão.";
   return (
     <div className="text-sm">
-      <p>Revisado por {d.reviewedBy} em {d.reviewedAt?.split("-").reverse().join("/")}. Fontes:</p>
+      <p>{status} {d.sources?.length ? "Fontes:" : "Não tem fontes anotadas."}</p>
       <ul className="mt-1 list-disc pl-5">
         {d.sources?.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>{s.label}</a></li>)}
       </ul>

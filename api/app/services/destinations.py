@@ -9,6 +9,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from app.core.config import settings
 from app.schemas.conversation import World
 from app.schemas.destination import CatalogFile, DestinationOut, OriginOut
 from app.services.geo import distance_km
@@ -29,8 +30,8 @@ def worlds() -> list[World]:
 
 
 def destinations() -> list[DestinationOut]:
-    """Published destinations only: every route reads the catalogue through here."""
-    return [d for d in catalog().destinations if d.published]
+    """Published destinations (all while SHOW_DRAFTS is on): every route reads through here."""
+    return [d for d in catalog().destinations if d.published or settings.show_drafts]
 
 
 def origins() -> list[OriginOut]:

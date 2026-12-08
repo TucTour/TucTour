@@ -3,6 +3,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from app.core.config import settings
 from app.schemas.destination import DestinationOut
 from app.services import destinations
 
@@ -49,3 +50,11 @@ def test_drafts_stay_out_of_the_catalogue(monkeypatch: pytest.MonkeyPatch) -> No
 
 def test_an_oceanic_island_is_inside_the_country() -> None:
     assert draft(lat=-3.85, lng=-32.42).lng == -32.42  # Fernando de Noronha
+
+
+def test_drafts_are_served_only_while_the_switch_is_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    everything = destinations.catalog().destinations
+    monkeypatch.setattr(settings, "show_drafts", False)
+    assert all(d.published for d in destinations.destinations())
+    monkeypatch.setattr(settings, "show_drafts", True)
+    assert destinations.destinations() == everything

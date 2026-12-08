@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     supabase_jwt_secret: str = ""  # only for projects still signing with the legacy HS256 secret
     sentry_dsn: str = ""  # empty: errors only in the logs
     environment: str = "dev"
+    show_drafts: bool = False  # serve destinations nobody reviewed yet, only while reviewing
     weather_ttl_s: PositiveInt = 1800
     open_meteo_api_key: str = ""  # commercial plan; empty uses the non-commercial free one
     afiliado_ml_tool: str = ""  # Mercado Livre affiliate: links carry it only with both
