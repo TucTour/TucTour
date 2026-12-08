@@ -418,7 +418,7 @@
             "type": "number"
           },
           "lng": {
-            "maximum": -34.0,
+            "maximum": -28.0,
             "minimum": -74.0,
             "title": "Lng",
             "type": "number"
