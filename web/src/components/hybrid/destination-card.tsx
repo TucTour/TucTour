@@ -9,6 +9,7 @@ import type { Match } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
+import { SharedPhoto } from "../motion/shared-photo";
 
 export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "wide" }) {
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
@@ -18,7 +19,9 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
-        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
+        <SharedPhoto id={d.id}>
+          <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
+        </SharedPhoto>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
         {/* The photo opens the city too; keyboard and screen readers use the "Ver cidade" link below. */}
         <Link href={city} tabIndex={-1} aria-hidden className="absolute inset-0" />

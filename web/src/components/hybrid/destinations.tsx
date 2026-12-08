@@ -19,6 +19,7 @@ import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { CountUp } from "./effects";
 import { buttonClass } from "./button-style";
+import { SharedPhoto } from "../motion/shared-photo";
 
 /** The first page is the big card plus 11, which closes the grid in whole rows. */
 const PAGE_SIZE = 12;
@@ -106,7 +107,9 @@ function Catalogue() {
           {page === 1 && (
           <>
           <article className="relative isolate flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl text-white sm:min-h-[36rem]">
-            <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
+            <SharedPhoto id={first.destination.id}>
+              <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
+            </SharedPhoto>
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
               <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>

@@ -174,3 +174,27 @@
     }
   }
 }
+
+/* A destination photo travelling between screens (components/motion/shared-photo.tsx). */
+::view-transition-group(.foto) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-image-pair(.foto) {
+  isolation: isolate;
+}
+
+::view-transition-old(.foto),
+::view-transition-new(.foto) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

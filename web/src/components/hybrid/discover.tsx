@@ -16,6 +16,7 @@ import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
 import { buttonClass } from "./button-style";
+import { SharedPhoto } from "../motion/shared-photo";
 
 interface Slide {
   key: string;
@@ -176,7 +177,11 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       }}
       className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] in-[:fullscreen]:min-h-[calc(100svh-3.4rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white"
     >
-      {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
+      {slides.map((s, i) => {
+        const media = <SlideMedia key={s.key} media={s.media} on={i === index} />;
+        // The opening photo is the one that arrives from the list.
+        return i === 0 ? <SharedPhoto key={s.key} id={d.id}>{media}</SharedPhoto> : media;
+      })}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
 
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5">

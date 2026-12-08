@@ -462,3 +462,22 @@ test("the city journey does not scroll sideways on a 360px phone", async ({ page
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   }
 });
+
+test("the destination photo travels between the list and the city", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  await (await turnTo(page, page.getByRole("link", { name: /Ver cidade\s*Gramado/ }))).click();
+  await expect(page).toHaveURL(/destino\/gramado/);
+  await expect(page.getByRole("region", { name: "Conhecer Gramado" })).toBeVisible();
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { moved: string[] }).moved = []) as string[];
+    const watch = () => {
+      for (const a of document.getAnimations()) seen.push((a.effect as KeyframeEffect | null)?.pseudoElement ?? "");
+      requestAnimationFrame(watch);
+    };
+    watch();
+  });
+  // Checked on the way back: it needs no API at build time, unlike the way in, whose page must be ready on arrival.
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Destinos" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toContain("::view-transition-group(foto-gramado)");
+});
