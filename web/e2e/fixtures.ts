@@ -39,6 +39,7 @@ export const test = base.extend<{ catalog: void }>({
           });
           return route.fulfill({ json: { options } });
         });
+        await page.route("**/api/products?*", (route) => route.fulfill({ json: { affiliate: false, products: [{ term: "capa de chuva", why: "chuva no mês", url: "https://lista.mercadolivre.com.br/capa-de-chuva" }] } }));
         // Scoring lives in the API (its tests cover it); here only the narrowing, with a flat grade.
         await page.route("**/api/rankings", (route) => {
           const q = route.request().postDataJSON();

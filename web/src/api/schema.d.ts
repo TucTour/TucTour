@@ -265,6 +265,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Products */
+        get: operations["list_products_products_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rankings": {
         parameters: {
             query?: never;
@@ -755,6 +772,22 @@ export interface components {
             profile: "casal" | "familia" | "amigos" | "solo";
             /** Vibes */
             vibes?: ("praia" | "natureza" | "serra" | "romance" | "descanso" | "aventura" | "cultura" | "gastronomia")[];
+        };
+        /** ProductOut */
+        ProductOut: {
+            /** Term */
+            term: string;
+            /** Url */
+            url: string;
+            /** Why */
+            why: string;
+        };
+        /** ProductsOut */
+        ProductsOut: {
+            /** Affiliate */
+            affiliate: boolean;
+            /** Products */
+            products: components["schemas"]["ProductOut"][];
         };
         /** RankingIn */
         RankingIn: {
@@ -1391,6 +1424,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlaceSearchOut"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    list_products_products_get: {
+        parameters: {
+            query: {
+                destination: string;
+                month: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductsOut"];
                 };
             };
             /** @description Unprocessable Entity */
