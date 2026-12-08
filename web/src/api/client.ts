@@ -94,3 +94,9 @@ export const postRanking = (query: components["schemas"]["RankingIn"]) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(query),
   });
+
+export type BudgetQuery = { destination: string; origin: string; days: number; people: number; comfort: "economico" | "medio" | "conforto"; budget: number };
+export type TransportOption = components["schemas"]["TransportOptionOut"];
+
+export const getBudget = (query: BudgetQuery) =>
+  apiFetch<components["schemas"]["BudgetOut"]>(`/budgets?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}`);

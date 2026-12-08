@@ -26,6 +26,19 @@ export const test = base.extend<{ catalog: void }>({
         });
         await page.route("**/api/holidays/next*", (route) => route.fulfill({ json: { name: "Ano-Novo", date: "2027-01-01" } }));
         await page.route("**/api/forecasts/*", (route) => route.fulfill({ status: 404, json: { message: "Destino desconhecido" } }));
+        // Prices live in the API too; here they only follow the choices, with round numbers.
+        await page.route("**/api/budgets?*", (route) => {
+          const q = new URL(route.request().url()).searchParams;
+          const people = Number(q.get("people"));
+          const stay = Number(q.get("days")) * 100 * people * (q.get("comfort") === "conforto" ? 2 : 1);
+          const options = (["aviao", "onibus", "carro"] as const).map((mode, i) => {
+            const total = stay + (i + 1) * 100 * people;
+            const perPerson = total / people;
+            const lines = [{ label: "Transporte (ida e volta)", value: total - stay, kind: "estimativa" }, { label: "Atividades e passeios", value: null, kind: "indisponivel" }];
+            return { mode, distanceKm: 1000, each: (i + 1) * 100, lines, total, perPerson, difference: Number(q.get("budget")) - perPerson, fits: perPerson <= Number(q.get("budget")), partial: true };
+          });
+          return route.fulfill({ json: { options } });
+        });
         // Scoring lives in the API (its tests cover it); here only the narrowing, with a flat grade.
         await page.route("**/api/rankings", (route) => {
           const q = route.request().postDataJSON();

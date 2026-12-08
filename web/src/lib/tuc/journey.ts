@@ -2,9 +2,6 @@
 // Nothing here invents a value: what the data does not have comes back as `null`.
 import type { World } from "@/data/immersive/worlds";
 import type { Destination } from "@/data/tuc/destinations";
-import { costOf, type Comfort } from "./facts";
-import type { Prefs } from "./engine";
-import { transportEstimate, type Mode } from "./trip";
 
 export type Category = "Pontos turísticos" | "História e cultura" | "Natureza" | "Gastronomia" | "Passeios e experiências";
 
@@ -58,27 +55,6 @@ export function buildItinerary(picks: string[], days: number, assigned: Record<s
     plan[plan.reduce((best, day, i) => (day.length < plan[best].length ? i : best), 0)].push(p);
   }
   return plan;
-}
-
-interface BudgetLine {
-  label: string;
-  /** Total for the group, or `null` when there is no data (never zero). */
-  value: number | null;
-  kind: "estimativa" | "indisponivel";
-}
-
-/** Transport and stay are estimates from the distance and the daily cost; activities have no numeric price. */
-export function tripBudget(d: Destination, prefs: Pick<Prefs, "origin" | "days" | "budget">, mode: Mode, people: number, comfort: Comfort) {
-  const transport = transportEstimate(d, prefs.origin, mode, people) * people;
-  const stay = costOf(d, prefs, comfort, people).stay;
-  const lines: BudgetLine[] = [
-    { label: "Transporte (ida e volta)", value: transport, kind: "estimativa" },
-    { label: `Hospedagem, alimentação e deslocamento local (${prefs.days} dias)`, value: stay, kind: "estimativa" },
-    { label: "Atividades e passeios", value: null, kind: "indisponivel" },
-  ];
-  const total = transport + stay;
-  const perPerson = Math.round(total / Math.max(1, people));
-  return { lines, total, perPerson, difference: prefs.budget - perPerson, fits: perPerson <= prefs.budget, partial: lines.some((l) => l.value === null) };
 }
 
 export const placeMapUrl = (name: string, d: Destination) =>

@@ -1,21 +1,9 @@
 // What the traveller picks for a trip: how to get there and what to bring. All values are estimates.
 import { type Destination, type OriginId } from "@/data/tuc/destinations";
 import { originOf } from "@/lib/tuc/catalog";
-import { distanceKm, tripCost } from "./engine";
 
 export type Mode = "aviao" | "onibus" | "carro";
 export const MODES: Record<Mode, string> = { aviao: "Avião", onibus: "Ônibus", carro: "Carro" };
-
-// ponytail: road distance is the straight line times 1.3, priced per km; real routing is issue #127.
-export const ROAD = 1.3;
-
-/** Round trip, per person. The car splits fuel and tolls among the people in it. */
-export function transportEstimate(d: Destination, origin: OriginId, mode: Mode, people: number): number {
-  const km = distanceKm(d, origin);
-  if (mode === "aviao") return tripCost(d, { origin, days: 1 }).transport;
-  if (mode === "onibus") return Math.round(km * ROAD * 2 * 0.25);
-  return Math.round((km * ROAD * 2 * 0.6) / Math.max(1, people));
-}
 
 const q = encodeURIComponent;
 

@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/budgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Budget */
+        get: operations["get_budget_budgets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/destinations": {
         parameters: {
             query?: never;
@@ -269,6 +286,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BudgetLineOut */
+        BudgetLineOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "estimativa" | "indisponivel";
+            /** Label */
+            label: string;
+            /** Value */
+            value: number | null;
+        };
+        /** BudgetOut */
+        BudgetOut: {
+            /** Options */
+            options: components["schemas"]["TransportOptionOut"][];
+        };
         /** CriterionOut */
         CriterionOut: {
             /**
@@ -864,6 +898,30 @@ export interface components {
             score: number | null;
             source: components["schemas"]["PlaceSourceOut"];
         };
+        /** TransportOptionOut */
+        TransportOptionOut: {
+            /** Difference */
+            difference: number;
+            /** Distancekm */
+            distanceKm: number;
+            /** Each */
+            each: number;
+            /** Fits */
+            fits: boolean;
+            /** Lines */
+            lines: components["schemas"]["BudgetLineOut"][];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "aviao" | "onibus" | "carro";
+            /** Partial */
+            partial: boolean;
+            /** Perperson */
+            perPerson: number;
+            /** Total */
+            total: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -873,6 +931,42 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_budget_budgets_get: {
+        parameters: {
+            query: {
+                destination: string;
+                origin: string;
+                days: number;
+                people: number;
+                comfort: "economico" | "medio" | "conforto";
+                budget: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetOut"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     list_destinations_destinations_get: {
         parameters: {
             query?: never;
