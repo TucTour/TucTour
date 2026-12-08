@@ -30,6 +30,12 @@ export const DEFAULT_PREFS: Prefs = {
   novelty: false,
 };
 
+export const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
+/** Shortcuts offered for the budget, inside the slider's range. */
+export const BUDGETS = [1800, 2500, 4000, 6000, 9000];
+export const BUDGET_RANGE = { min: 1000, max: 9000, step: 100 };
+export const DAYS_RANGE = { min: 2, max: 10 };
+
 /** The month the traveller is in (0 = January), read when called so it is never a stale constant. */
 export const currentMonth = () => new Date().getMonth();
 

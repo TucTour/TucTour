@@ -3,15 +3,12 @@
 import { useState, type ReactNode } from "react";
 import { MONTHS, PROFILES, VIBES, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, allRegions, originOf } from "@/lib/tuc/catalog";
-import { brl, DEFAULT_PREFS, type Climate, type Prefs } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE, BUDGETS, CLIMATES, DAYS_RANGE, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { useTrip } from "./state";
 import { useRanking, useRankings } from "./use-ranking";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
-
-const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
-const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
 const STEPS = [
   { title: "Quando você quer viajar?", hint: "O mês muda o clima, o preço e a nota de cada lugar." },
@@ -150,7 +147,7 @@ export function Discovery() {
                 <Group legend="Quantos dias">
                   <label className="block">
                     <span className="font-titulo text-5xl font-semibold tabular-nums">{draft.days}</span> <span className="text-white/80">dias</span>
-                    <input type="range" min={2} max={10} value={draft.days} onChange={(e) => set({ days: Number(e.target.value) })} aria-label="Duração em dias" className="mt-3 w-full accent-sol" />
+                    <input type="range" {...DAYS_RANGE} value={draft.days} onChange={(e) => set({ days: Number(e.target.value) })} aria-label="Duração em dias" className="mt-3 w-full accent-sol" />
                   </label>
                 </Group>
               </>
@@ -161,7 +158,7 @@ export function Discovery() {
                 <Group legend="Orçamento por pessoa">
                   <label className="block">
                     <span className="font-titulo text-5xl font-semibold tabular-nums">{brl(draft.budget)}</span>
-                    <input type="range" min={1000} max={9000} step={100} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento por pessoa" className="mt-3 w-full accent-sol" />
+                    <input type="range" {...BUDGET_RANGE} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento por pessoa" className="mt-3 w-full accent-sol" />
                   </label>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {BUDGETS.map((b) => (
@@ -239,7 +236,7 @@ export function Discovery() {
                 <ChevronLeft className="inline size-4" aria-hidden /> Voltar
               </button>
             )}
-            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-urucum px-7 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
+            <button type="submit" className={`group min-h-12 cursor-pointer rounded-xl bg-urucum px-7 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
               {last ? `Ver ${count} ${count === 1 ? "destino" : "destinos"}` : "Continuar"}{" "}
               <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
             </button>

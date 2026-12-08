@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MONTHS, type Destination, type Vibe } from "@/data/tuc/destinations";
 import { byId, originOf } from "@/lib/tuc/catalog";
-import { brl } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { MODES, routeUrl } from "@/lib/tuc/trip";
@@ -106,7 +106,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
             <p className="mt-3 text-xs text-mata/65">Transporte e hospedagem são estimativas pela distância e pelo custo médio do destino. Não somamos o que não temos: atividades ficam de fora até haver valores.</p>
             <label className="mt-4 block text-sm">
               Ajustar orçamento por pessoa: <strong>{brl(prefs.budget)}</strong>
-              <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
+              <input type="range" {...BUDGET_RANGE} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
             </label>
           </div>
 

@@ -224,7 +224,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
             </li>
           ))}
         </ol>
-        <button type="button" onClick={onNext} className={`group inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-colors ${last ? "bg-urucum hover:bg-[#8f3609]" : "border border-white/60 hover:bg-white/15"} ${focusRing}`}>
+        <button type="button" onClick={onNext} className={`group inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-colors ${last ? "bg-urucum hover:bg-urucum-escuro" : "border border-white/60 hover:bg-white/15"} ${focusRing}`}>
           Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </button>
         {credit && (
