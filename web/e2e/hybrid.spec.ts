@@ -392,6 +392,7 @@ test("Tuc answers what is typed, and says so when he cannot", async ({ page }) =
 
 // REQ-4: every published destination has the short page.
 test("each destination page has photo credit, reason, cost range, maps and provenance", async ({ page }) => {
+  test.setTimeout(catalog.destinations.length * 5_000); // one page load per destination
   for (const d of catalog.destinations) {
     await page.goto(`/viajometro/destino/${d.id}`);
     const main = page.getByRole("main");
@@ -402,6 +403,6 @@ test("each destination page has photo credit, reason, cost range, maps and prove
     await expect(main.getByText(/R\$.* a R\$.* \/ pessoa/)).toBeVisible();
     await expect(main.getByRole("link", { name: `Abrir ${d.name} no Google Maps` })).toBeVisible();
     await main.getByRole("button", { name: "Mais sobre isso" }).click();
-    await expect(main.getByText("ainda não passou por revisão")).toBeVisible();
+    await expect(main.getByText(d.reviewedBy ? `Revisado por ${d.reviewedBy}` : "ainda não passou por revisão")).toBeVisible();
   }
 });

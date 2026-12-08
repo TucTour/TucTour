@@ -75,3 +75,14 @@ def test_rate_limit_and_nothing_typed_reaches_the_log(
         assert reply(text="meu segredo de praia").status_code == 200
         assert reply(text="meu segredo de praia").status_code == 429
     assert "segredo" not in " ".join(str(r.__dict__) for r in caplog.records)
+
+
+def test_chapada_diamantina_is_not_taken_for_veadeiros() -> None:
+    context = {**CONTEXT, "current": None, "seen": []}
+
+    def ask(text: str) -> Any:
+        res = client.post("/conversations/replies", json={"context": context, "text": text})
+        return res.json()["context"].get("current")
+
+    assert ask("quero conhecer a chapada") == "veadeiros"
+    assert ask("quero conhecer a chapada diamantina") != "veadeiros"

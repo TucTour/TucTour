@@ -1047,7 +1047,7 @@
       }
     },
     {
-      "id": "rio-de-janeiro",
+      "id": "rio-de-janeiro", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Rio de Janeiro",
       "uf": "RJ",
       "region": "Sudeste",
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "id": "ubatuba",
+      "id": "ubatuba", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Ubatuba",
       "uf": "SP",
       "region": "Sudeste",
@@ -1287,7 +1287,7 @@
       ]
     },
     {
-      "id": "cabo-frio",
+      "id": "cabo-frio", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Cabo Frio",
       "uf": "RJ",
       "region": "Sudeste",
@@ -1399,7 +1399,7 @@
       ]
     },
     {
-      "id": "joao-pessoa",
+      "id": "joao-pessoa", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "João Pessoa",
       "uf": "PB",
       "region": "Nordeste",
@@ -1512,7 +1512,7 @@
       ]
     },
     {
-      "id": "recife",
+      "id": "recife", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Recife",
       "uf": "PE",
       "region": "Nordeste",
@@ -1620,7 +1620,7 @@
       ]
     },
     {
-      "id": "maceio",
+      "id": "maceio", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Maceió",
       "uf": "AL",
       "region": "Nordeste",
@@ -1732,7 +1732,7 @@
       ]
     },
     {
-      "id": "salvador",
+      "id": "salvador", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Salvador",
       "uf": "BA",
       "region": "Nordeste",
@@ -1846,7 +1846,7 @@
       ]
     },
     {
-      "id": "fortaleza",
+      "id": "fortaleza", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Fortaleza",
       "uf": "CE",
       "region": "Nordeste",
@@ -1966,7 +1966,7 @@
       ]
     },
     {
-      "id": "natal",
+      "id": "natal", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Natal",
       "uf": "RN",
       "region": "Nordeste",
@@ -2083,7 +2083,7 @@
       ]
     },
     {
-      "id": "porto-de-galinhas",
+      "id": "porto-de-galinhas", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Porto de Galinhas",
       "uf": "PE",
       "region": "Nordeste",
@@ -2199,7 +2199,7 @@
       ]
     },
     {
-      "id": "maragogi",
+      "id": "maragogi", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Maragogi",
       "uf": "AL",
       "region": "Nordeste",
@@ -2306,7 +2306,7 @@
       ]
     },
     {
-      "id": "porto-seguro",
+      "id": "porto-seguro", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Porto Seguro",
       "uf": "BA",
       "region": "Nordeste",
@@ -2414,7 +2414,7 @@
       ]
     },
     {
-      "id": "trancoso",
+      "id": "trancoso", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Trancoso",
       "uf": "BA",
       "region": "Nordeste",
@@ -2532,7 +2532,7 @@
       ]
     },
     {
-      "id": "morro-de-sao-paulo",
+      "id": "morro-de-sao-paulo", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Morro de São Paulo",
       "uf": "BA",
       "region": "Nordeste",
@@ -2654,7 +2654,7 @@
       ]
     },
     {
-      "id": "jericoacoara",
+      "id": "jericoacoara", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Jericoacoara",
       "uf": "CE",
       "region": "Nordeste",
@@ -2767,7 +2767,7 @@
       ]
     },
     {
-      "id": "pipa",
+      "id": "pipa", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Praia da Pipa",
       "uf": "RN",
       "region": "Nordeste",
@@ -2888,7 +2888,7 @@
       ]
     },
     {
-      "id": "fernando-de-noronha",
+      "id": "fernando-de-noronha", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Fernando de Noronha",
       "uf": "PE",
       "region": "Nordeste",
@@ -3007,7 +3007,7 @@
       ]
     },
     {
-      "id": "praia-do-forte",
+      "id": "praia-do-forte", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Praia do Forte",
       "uf": "BA",
       "region": "Nordeste",
@@ -3123,7 +3123,7 @@
       ]
     },
     {
-      "id": "itacare",
+      "id": "itacare", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Itacaré",
       "uf": "BA",
       "region": "Nordeste",
@@ -3241,7 +3241,7 @@
       ]
     },
     {
-      "id": "aracaju",
+      "id": "aracaju", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Aracaju",
       "uf": "SE",
       "region": "Nordeste",
@@ -3361,7 +3361,7 @@
       ]
     },
     {
-      "id": "arraial-do-cabo",
+      "id": "arraial-do-cabo", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Arraial do Cabo",
       "uf": "RJ",
       "region": "Sudeste",
@@ -3477,7 +3477,7 @@
       ]
     },
     {
-      "id": "buzios",
+      "id": "buzios", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Armação dos Búzios",
       "uf": "RJ",
       "region": "Sudeste",
@@ -3596,7 +3596,7 @@
       ]
     },
     {
-      "id": "balneario-camboriu",
+      "id": "balneario-camboriu", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Balneário Camboriú",
       "uf": "SC",
       "region": "Sul",
@@ -3711,7 +3711,7 @@
       ]
     },
     {
-      "id": "bombinhas",
+      "id": "bombinhas", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Bombinhas",
       "uf": "SC",
       "region": "Sul",
@@ -3831,7 +3831,7 @@
       ]
     },
     {
-      "id": "penha",
+      "id": "penha", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Penha",
       "uf": "SC",
       "region": "Sul",
@@ -3942,7 +3942,7 @@
       ]
     },
     {
-      "id": "ilhabela",
+      "id": "ilhabela", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Ilhabela",
       "uf": "SP",
       "region": "Sudeste",
@@ -4058,7 +4058,7 @@
       ]
     },
     {
-      "id": "guaruja",
+      "id": "guaruja", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Guarujá",
       "uf": "SP",
       "region": "Sudeste",
@@ -4174,7 +4174,7 @@
       ]
     },
     {
-      "id": "maresias",
+      "id": "maresias", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Maresias",
       "uf": "SP",
       "region": "Sudeste",
@@ -4295,7 +4295,7 @@
       ]
     },
     {
-      "id": "paraty",
+      "id": "paraty", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Paraty",
       "uf": "RJ",
       "region": "Sudeste",
@@ -4416,7 +4416,7 @@
       ]
     },
     {
-      "id": "ilha-grande",
+      "id": "ilha-grande", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Ilha Grande",
       "uf": "RJ",
       "region": "Sudeste",
@@ -4530,7 +4530,7 @@
       ]
     },
     {
-      "id": "guarapari",
+      "id": "guarapari", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Guarapari",
       "uf": "ES",
       "region": "Sudeste",
@@ -4645,7 +4645,7 @@
       ]
     },
     {
-      "id": "praia-do-rosa",
+      "id": "praia-do-rosa", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Praia do Rosa",
       "uf": "SC",
       "region": "Sul",
@@ -4762,7 +4762,7 @@
       ]
     },
     {
-      "id": "canela",
+      "id": "canela", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Canela",
       "uf": "RS",
       "region": "Sul",
@@ -4882,7 +4882,7 @@
       ]
     },
     {
-      "id": "ouro-preto",
+      "id": "ouro-preto", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Ouro Preto",
       "uf": "MG",
       "region": "Sudeste",
@@ -4994,7 +4994,7 @@
       ]
     },
     {
-      "id": "belo-horizonte",
+      "id": "belo-horizonte", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Belo Horizonte",
       "uf": "MG",
       "region": "Sudeste",
@@ -5106,7 +5106,7 @@
       ]
     },
     {
-      "id": "campos-do-jordao",
+      "id": "campos-do-jordao", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Campos do Jordão",
       "uf": "SP",
       "region": "Sudeste",
@@ -5224,7 +5224,7 @@
       ]
     },
     {
-      "id": "caldas-novas",
+      "id": "caldas-novas", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Caldas Novas",
       "uf": "GO",
       "region": "Centro-Oeste",
@@ -5339,7 +5339,7 @@
       ]
     },
     {
-      "id": "olimpia",
+      "id": "olimpia", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Olímpia",
       "uf": "SP",
       "region": "Sudeste",
@@ -5448,7 +5448,7 @@
       ]
     },
     {
-      "id": "monte-verde",
+      "id": "monte-verde", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Monte Verde",
       "uf": "MG",
       "region": "Sudeste",
@@ -5560,7 +5560,7 @@
       ]
     },
     {
-      "id": "petropolis",
+      "id": "petropolis", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Petrópolis",
       "uf": "RJ",
       "region": "Sudeste",
@@ -5676,7 +5676,7 @@
       ]
     },
     {
-      "id": "capitolio",
+      "id": "capitolio", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Capitólio",
       "uf": "MG",
       "region": "Sudeste",
@@ -5785,7 +5785,7 @@
       ]
     },
     {
-      "id": "lencois-maranhenses",
+      "id": "lencois-maranhenses", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Lençóis Maranhenses",
       "uf": "MA",
       "region": "Nordeste",
@@ -5893,7 +5893,7 @@
       ]
     },
     {
-      "id": "chapada-diamantina",
+      "id": "chapada-diamantina", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
       "name": "Chapada Diamantina",
       "uf": "BA",
       "region": "Nordeste",

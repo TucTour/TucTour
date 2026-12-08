@@ -269,6 +269,8 @@ class Talk:
             if i == "bonito":
                 return has(BONITO, text)
             first = re.escape(strip(self.name(i)).split(" ")[0])
+            if first == "chapada":  # "Chapada Diamantina" is another place
+                first = r"chapada(?!\s+diamantina)"
             return has(rf"\b({first}|{re.escape(i)})\b", text)
 
         return [i for i in self.worlds if mentions(i)]
