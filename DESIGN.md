@@ -68,11 +68,13 @@ Ação é quadrado macio (`rounded-xl`); escolha e controle sobre foto são píl
 
 - Responde a uma ação ou acontece uma vez. Só `transform` e `opacity`.
 - Foto de destino viaja entre lista e cidade (`components/motion/shared-photo.tsx`).
-- `prefers-reduced-motion` desliga o movimento; nenhuma informação existe só nele.
+- **Sempre ligado.** Não depende de `prefers-reduced-motion` e não há botão para desligar (decisão do
+  Lorenzo, 2026-12-08). Não usar `motion-reduce:` nem `@media (prefers-reduced-motion)`.
+- Nenhuma informação existe só no movimento; nada pisca.
 
 ## Tuc
 
-Acompanha e comenta o contexto sem dominar a tela. Pode ser deixado parado. Sem piada em preço, clima,
+Acompanha e comenta o contexto sem dominar a tela. Sem piada em preço, clima,
 segurança ou erro.
 
 ## Regras

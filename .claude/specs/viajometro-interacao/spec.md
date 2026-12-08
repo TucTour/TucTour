@@ -44,14 +44,12 @@ sincronizadas.
 
 ```
 lib/motion/tokens.ts     durações e 3 molas: encaixe (azulejo), deslize (painéis), voo (Tuc)
-lib/motion/tier.ts       useMotionTier(): "full" | "lite" | "still"
 components/motion/       MotionRoot, SharedPhoto, RankList, TileFlip, TileReveal, SwipeDeck
 components/hybrid/       telas só compõem as peças acima; nenhuma animação própria
 ```
 
-`useMotionTier`: `still` com reduced motion ou "movimento desligado" pelo usuário; `lite` com `saveData` ou
-`deviceMemory <= 4` (só Chromium informa): sem vídeo, sem parallax, sem ondas, apenas fades. O botão que hoje
-desliga o voo do Tuc passa a valer para o site todo.
+O movimento está sempre ligado (decisão do Lorenzo, 2026-12-08): nada o reduz por preferência do sistema e não
+há botão para desligar. Em aparelho fraco, o cuidado é de desempenho no desenho de cada peça, não um modo desligado.
 
 Regras: animar só `transform` e `opacity`; nada que atrase o conteúdo principal; toda animação responde a uma
 ação ou acontece uma vez; nenhuma informação existe só no movimento.
@@ -79,13 +77,13 @@ Específico do TucTour (nenhuma biblioteca entrega): parede de meses, azulejo qu
 ## Fases (um PR cada)
 
 0. Medir a base (LCP, INP, JS por rota, celular lento) e fixar orçamento. Reescrever o `DESIGN.md`.
-1. `tokens`, `tier`, `MotionRoot`, `SharedPhoto` entre lista e cidade.
+1. `tokens`, `MotionRoot`, `SharedPhoto` entre lista e cidade.
 2. `RankList` e filtros.
 3. Parede de meses e `TileReveal`.
 4. `SwipeDeck` e transições da jornada.
 5. Reações do Tuc.
 
-Pronto por fase: gate verde; e2e com reduced motion; 360 px sem rolagem lateral; orçamento da fase 0 respeitado.
+Pronto por fase: gate verde; 360 px sem rolagem lateral; orçamento da fase 0 respeitado.
 
 Proposta de orçamento (confirmar após medir): no máximo +45 kb de JS comprimido; LCP < 2,5 s; INP < 200 ms.
 
@@ -106,7 +104,7 @@ Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
 
 - [x] Fase 0: base medida e `DESIGN.md` reescrito.
 - [x] Fase 1: `SharedPhoto` entre lista e cidade. A foto só viaja se a cidade já foi buscada (`prefetch` nos
-  links). `tokens`, `tier` e `MotionRoot` passam para a fase 2, quando o `motion` entrar com o que animar.
+  links). `tokens` e `MotionRoot` passam para a fase 2, quando o `motion` entrar com o que animar.
 
 ## Decisões (2026-12-08, Lorenzo)
 
