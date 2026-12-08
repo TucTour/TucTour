@@ -107,12 +107,6 @@ export function TucAnimatedRig({
 
   // Loop contínuo a 60fps com interpolação exponencial suave entre estados
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) return;
-
     let rafId = 0;
     let lastTime = performance.now();
     let behaviorStart = lastTime;

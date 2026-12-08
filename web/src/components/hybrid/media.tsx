@@ -23,8 +23,8 @@ export function Stage({ media }: { media: Media }) {
       <Image src={media.src} alt={media.alt} fill sizes="100vw" preload className="aproxima-devagar -z-30 object-cover" />
       {media.video && (
         <>
-          <video ref={video} className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden" src={media.video} poster={media.src} autoPlay muted loop playsInline />
-          <button type="button" onClick={toggle} className={`absolute top-3 right-3 motion-reduce:hidden ${buttonClass("overlay")}`}>
+          <video ref={video} className="absolute inset-0 -z-20 size-full object-cover" src={media.video} poster={media.src} autoPlay muted loop playsInline />
+          <button type="button" onClick={toggle} className={`absolute top-3 right-3 ${buttonClass("overlay")}`}>
             {paused ? <Play className="size-3.5" fill="currentColor" aria-hidden /> : <Pause className="size-3.5" fill="currentColor" aria-hidden />}{paused ? "Retomar" : "Pausar"}
           </button>
         </>

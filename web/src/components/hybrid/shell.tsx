@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { byId } from "@/lib/tuc/catalog";
 import { TucCompanion } from "./tuc-companion";
-import { useTucMotion } from "./tuc-motion";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { focusRing } from "./ui";
@@ -37,16 +36,6 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
         </Link>
       ))}
     </nav>
-  );
-}
-
-/** Tuc flies on his own; this stops it for people who find moving things distracting. */
-function MotionToggle() {
-  const [on, toggle] = useTucMotion();
-  return (
-    <button type="button" onClick={toggle} aria-pressed={!on} className={`w-fit cursor-pointer text-left hover:text-sol ${focusRing}`}>
-      {on ? "Deixar o Tuc parado" : "Deixar o Tuc voar"}
-    </button>
   );
 }
 
@@ -108,7 +97,6 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
             <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
             <Link href="/creditos" className={`w-fit hover:text-sol ${focusRing}`}>Créditos</Link>
-            <MotionToggle />
           </nav>
         </div>
       </footer>

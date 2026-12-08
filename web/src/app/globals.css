@@ -58,13 +58,7 @@
   animation: aproximar 24s ease-out forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .aproxima-devagar {
-    animation: none;
-  }
-}
-
-/* Entrada em cascata dos textos da capa: só quando o sistema permite movimento. */
+/* Entrada em cascata dos textos da capa. Os efeitos são parte do produto: não dependem do sistema. */
 @keyframes subir {
   from {
     opacity: 0;
@@ -82,22 +76,9 @@
   animation-delay: var(--d, 0ms);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sobe {
-    opacity: 1;
-    animation: none;
-  }
-}
-
 /* Entrada curta para listas que mudam com os filtros. */
 .sobe-rapido {
   animation: subir 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sobe-rapido {
-    animation: none;
-  }
 }
 
 /* Coração que sobe quando o Tuc e a Tuca pousam juntos. */
@@ -109,12 +90,6 @@
 
 .tuc-coracao {
   animation: coracao 2.2s ease-out forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tuc-coracao {
-    animation: none;
-  }
 }
 
 /* The open list of a select, where the browser lets us draw it. Touch screens keep their native picker. */
@@ -189,12 +164,4 @@
 ::view-transition-new(.foto) {
   height: 100%;
   object-fit: cover;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }

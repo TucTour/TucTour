@@ -84,12 +84,12 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
     setPaused(!paused);
   };
   return (
-    <div aria-hidden={!on} inert={!on} className={`absolute inset-0 -z-10 transition-opacity duration-1000 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-0"}`}>
-      <Image src={media.src} alt={on ? media.alt : ""} fill sizes="100vw" priority={on} className={`object-cover transition-transform ease-out motion-reduce:scale-100 motion-reduce:transition-none ${on ? "scale-[1.07] duration-[9000ms]" : "scale-100 duration-0"}`} />
+    <div aria-hidden={!on} inert={!on} className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${on ? "opacity-100" : "opacity-0"}`}>
+      <Image src={media.src} alt={on ? media.alt : ""} fill sizes="100vw" priority={on} className={`object-cover transition-transform ease-out ${on ? "scale-[1.07] duration-[9000ms]" : "scale-100 duration-0"}`} />
       {on && media.video && (
         <>
-          <video ref={video} className="absolute inset-0 size-full object-cover motion-reduce:hidden" src={media.video} poster={media.src} autoPlay muted loop playsInline />
-          <button type="button" onClick={toggle} className={`absolute top-16 right-4 motion-reduce:hidden ${buttonClass("overlay")}`}>
+          <video ref={video} className="absolute inset-0 size-full object-cover" src={media.video} poster={media.src} autoPlay muted loop playsInline />
+          <button type="button" onClick={toggle} className={`absolute top-16 right-4 ${buttonClass("overlay")}`}>
             {paused ? <Play className="inline size-3.5" fill="currentColor" aria-hidden /> : <Pause className="inline size-3.5" fill="currentColor" aria-hidden />} {paused ? "Retomar vídeo" : "Pausar vídeo"}
           </button>
         </>

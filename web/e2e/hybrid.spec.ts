@@ -220,11 +220,12 @@ test("Tuc has no fixed scenery: he stands on the page, not on the corner of the 
   await expect(page.locator("[data-tuc-scene]")).toHaveCount(0);
 });
 
-test("Tuc stays still with reduced motion", async ({ page }) => {
+// Product decision: the effects are part of the experience and nothing turns them off.
+test("effects stay on even when the system asks for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/viajometro/destino/bonito");
-  await page.waitForTimeout(6000);
-  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
+  await page.goto("/viajometro");
+  await expect(page.locator("h1.sobe")).toHaveCSS("animation-name", "subir");
+  await expect(page.getByRole("button", { name: /Deixar o Tuc/ })).toHaveCount(0);
 });
 
 test("Tuc: panel opens on the city he is in, focus comes back, scene pages keep their own story", async ({ page }) => {
@@ -248,16 +249,6 @@ test("Tuc: panel opens on the city he is in, focus comes back, scene pages keep 
   await page.goto("/viajometro/destino/bonito/flutuacao");
   await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveCount(1);
   await expect(bubble).toHaveText("");
-});
-
-test("Tuc: the visitor can stop him from flying and the choice is kept", async ({ page }) => {
-  await page.goto("/viajometro");
-  await page.getByRole("button", { name: "Deixar o Tuc parado" }).click();
-  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(6000);
-  await expect(page.locator('[data-tuc-variant="tuc"]')).toHaveAttribute("data-tuc-mode", "perched");
-  await page.reload();
-  await expect(page.getByRole("button", { name: "Deixar o Tuc voar" })).toBeVisible();
 });
 
 test("Tuc on the destination list brings the Tuca for a couple and the Tuca and two chicks for a family", async ({ page }) => {
@@ -464,6 +455,7 @@ test("the city journey does not scroll sideways on a 360px phone", async ({ page
 });
 
 test("the destination photo travels between the list and the city", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/viajometro/destinos");
   await page.getByText("Pular e ver todos").click();
   await (await turnTo(page, page.getByRole("link", { name: /Ver cidade\s*Gramado/ }))).click();
