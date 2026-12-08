@@ -2254,7 +2254,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/maragogi.jpg"],
       "story": "A região era habitada pelos caetés quando os europeus chegaram. O turismo começou por volta da década de 1980, com casas de veraneio, e cresceu com os primeiros hotéis.",
       "culture": "Vila de pescadores, jangadas e o artesanato do litoral alagoano.",
       "attractions": [
@@ -2361,7 +2361,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/porto-seguro.jpg"],
       "story": "A região era habitada pelos tupiniquins quando os portugueses desembarcaram, em 1500. É considerada o primeiro ponto de chegada deles no território que viria a ser o Brasil.",
       "culture": "Centro histórico, festas de praia e forte presença indígena pataxó na região.",
       "attractions": [
@@ -2469,7 +2469,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/trancoso.jpg"],
       "story": "O povoado nasceu de uma aldeia jesuíta, São João Batista dos Índios, fundada em 1586. Ficou por séculos pouco conhecido até ser descoberto por viajantes.",
       "culture": "O Quadrado é uma praça gramada sem carros, cercada de casas coloridas. Arraial d'Ajuda, ali perto, completa o passeio.",
       "attractions": [
@@ -2588,7 +2588,7 @@
         9,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/morro-de-sao-paulo.jpg"],
       "story": "A ilha de Tinharé era habitada pelos tupinambás. No período colonial, foi alvo de ataques de franceses e holandeses, e guarda construções daquela época.",
       "culture": "Distrito de Cairu, na ilha de Tinharé, onde se anda a pé e as malas vão de carrinho.",
       "attractions": [
@@ -2710,7 +2710,7 @@
         9,
         10
       ],
-      "gallery": [],
+      "gallery": ["/tuc/jericoacoara.jpg"],
       "story": "A área é parte das terras do povo Tremembé e já aparecia em mapas do século XVII. O turismo internacional descobriu a vila em meados da década de 1970.",
       "culture": "Ruas de areia, forró e esportes de vento: windsurfe, kitesurfe e sandboard.",
       "attractions": [
@@ -2824,7 +2824,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/pipa.jpg"],
       "story": "Antiga vila de pescadores no município de Tibau do Sul, a cerca de 85 km de Natal, virou o principal balneário do litoral sul do estado.",
       "culture": "Vila de ruas estreitas, com restaurantes, ateliês e surfe.",
       "attractions": [
@@ -2944,7 +2944,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/fernando-de-noronha.jpg"],
       "story": "O arquipélago, formado por 21 ilhas e rochedos vulcânicos, já era conhecido em Lisboa em 1504. Hoje boa parte é área protegida.",
       "culture": "Visitar exige taxa de preservação e respeito às regras ambientais.",
       "attractions": [
@@ -3063,7 +3063,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/praia-do-forte.jpg"],
       "story": "O nome vem do Castelo Garcia d'Ávila, construção iniciada em 1551 e hoje em ruínas. A partir de 1970 a área foi planejada como destino turístico em torno da vila.",
       "culture": "Distrito de Mata de São João, a cerca de 80 km de Salvador, com rua de pedestres e projetos de conservação.",
       "attractions": [
@@ -3178,7 +3178,7 @@
         8,
         9
       ],
-      "gallery": [],
+      "gallery": ["/tuc/itacare.jpg"],
       "story": "A região era ocupada pelos tupiniquins. No século XVI, um jesuíta ergueu uma capela a São Miguel, em torno da qual a povoação cresceu.",
       "culture": "Surfe, capoeira e a vida da orla no fim de tarde.",
       "attractions": [
@@ -3416,7 +3416,7 @@
         8,
         9
       ],
-      "gallery": [],
+      "gallery": ["/tuc/arraial-do-cabo.jpg"],
       "story": "Antiga vila de pescadores, visitada por navegadores desde o começo do século XVI, tornou-se município em 1985, ao se separar de Cabo Frio.",
       "culture": "Pesca artesanal protegida por uma reserva extrativista marinha.",
       "attractions": [
@@ -3533,7 +3533,7 @@
         8,
         9
       ],
-      "gallery": [],
+      "gallery": ["/tuc/buzios.jpg"],
       "story": "A região era ocupada por tupinambás. A pacata aldeia de pescadores foi descoberta por turistas nas décadas de 1940 e 1950 e se emancipou de Cabo Frio em 1995.",
       "culture": "Balneário cosmopolita, com orla de restaurantes e esculturas.",
       "attractions": [
@@ -3651,7 +3651,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/balneario-camboriu.jpg"],
       "story": "O antigo distrito da Praia de Camboriú foi criado em 1954 e depois virou município. Cresceu com o turismo de verão.",
       "culture": "Cidade vertical e agitada, que na alta temporada multiplica sua população.",
       "attractions": [
@@ -3767,7 +3767,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/bombinhas.jpg"],
       "story": "Colonizada por açorianos, a região fazia parte de Porto Belo. Bombinhas virou município em 1992.",
       "culture": "Herança açoriana, pesca e mergulho no menor município de Santa Catarina.",
       "attractions": [
@@ -4228,7 +4228,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/maresias.jpg"],
       "story": "São Sebastião é a cidade mais antiga do litoral norte paulista. Antes dos portugueses, a região era ocupada por tupinambás e tupiniquins.",
       "culture": "Praia de surfistas, com vida noturna no verão e centro histórico na sede do município.",
       "attractions": [
@@ -4351,7 +4351,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/paraty.jpg"],
       "story": "A região era habitada por indígenas guaianás e depois tamoios. A vila prosperou como porto no caminho do ouro de Minas Gerais.",
       "culture": "Centro histórico sem carros, festa literária e alambiques.",
       "attractions": [
@@ -4702,7 +4702,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/praia-do-rosa.jpg"],
       "story": "Famílias da região de Ibiraquera viviam da pesca e da roça no lugar que depois virou a Praia do Rosa, em Imbituba.",
       "culture": "Surfe, pousadas na encosta e temporada de observação de baleias-francas no inverno e na primavera.",
       "attractions": [
@@ -4818,7 +4818,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/canela.jpg"],
       "story": "A serra era habitada por caingangues antes da imigração europeia. Canela ganhou impulso turístico em 1944, com a abertura de um cassino.",
       "culture": "Região das Hortênsias, a poucos quilômetros de Gramado.",
       "attractions": [
@@ -5160,7 +5160,7 @@
         6,
         7
       ],
-      "gallery": [],
+      "gallery": ["/tuc/campos-do-jordao.jpg"],
       "story": "Habitada por povos indígenas e percorrida por exploradores desde o século XVI, a região leva o nome do antigo proprietário das terras, Jordão. É o município mais alto do país.",
       "culture": "Arquitetura de inspiração europeia e o Festival de Inverno de música.",
       "attractions": [
@@ -5279,7 +5279,7 @@
         6,
         7
       ],
-      "gallery": [],
+      "gallery": ["/tuc/caldas-novas.jpg"],
       "story": "Em 1722, o bandeirante Bartolomeu Bueno da Silva, o filho, encontrou fontes termais na serra de Caldas enquanto procurava ouro.",
       "culture": "Conhecida como grande estância hidrotermal, com parques aquáticos e hotéis com piscinas.",
       "attractions": [
@@ -5393,7 +5393,7 @@
         6,
         7
       ],
-      "gallery": [],
+      "gallery": ["/tuc/olimpia.jpg"],
       "story": "Na década de 1980 surgiu o parque Thermas dos Laranjais, que começou como clube e transformou a cidade em destino turístico.",
       "culture": "Cidade do interior conhecida também pelo Festival do Folclore.",
       "attractions": [
@@ -5504,7 +5504,7 @@
         6,
         7
       ],
-      "gallery": [],
+      "gallery": ["/tuc/monte-verde.jpg"],
       "story": "Distrito de Camanducaia, no extremo sul de Minas, virou refúgio de inverno e é chamado de Suíça Mineira.",
       "culture": "Chalés, lareiras, chocolate e uma avenida central para caminhar.",
       "attractions": [
@@ -5616,7 +5616,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/petropolis.jpg"],
       "story": "A região começou a ser ocupada com o Caminho Novo das minas, no século XVIII. Depois virou a cidade de veraneio da família imperial.",
       "culture": "Herança alemã, celebrada na Bauernfest, e palácios do Império.",
       "attractions": [
@@ -5732,7 +5732,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/capitolio.jpg"],
       "story": "A povoação nasceu por volta de 1800, com fazendas formadas depois do ciclo do ouro. O lago da represa de Furnas mudou a paisagem e trouxe o turismo.",
       "culture": "Interior mineiro, com cachoeiras e passeios de barco.",
       "attractions": [
@@ -5840,7 +5840,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/lencois-maranhenses.jpg"],
       "story": "A região foi habitada por povos indígenas e, no século XVIII, abrigou uma fazenda dos jesuítas. Barreirinhas é hoje a principal porta de entrada do parque.",
       "culture": "Comunidades ribeirinhas do rio Preguiças e artesanato de buriti.",
       "attractions": [

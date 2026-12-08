@@ -13,6 +13,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Pesca artesanal protegida por uma reserva extrativista marinha.
 - Attractions: Passeio de barco: Prainhas, Gruta Azul e Ilha do Farol, conforme as regras do dia.; Pontal do Atalaia: Escadaria e mirante sobre as Prainhas.; Praia do Forno: Trilha curta até uma enseada.; Mergulho: Um dos pontos procurados do litoral fluminense.
 - Food: Peixe frito: Da pesca local.; Frutos do mar: Nos quiosques e restaurantes.
+- Photos: ![arraial-do-cabo](../../web/public/tuc/arraial-do-cabo.jpg)
 - Sources: [Wikipédia: Arraial do Cabo](https://pt.wikipedia.org/wiki/Arraial_do_Cabo), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Armação dos Búzios (RJ) `buzios`
@@ -23,6 +24,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Balneário cosmopolita, com orla de restaurantes e esculturas.
 - Attractions: Rua das Pedras: Bares, lojas e movimento à noite.; Orla Bardot: Caminhada com esculturas à beira-mar.; João Fernandes: Água calma e estrutura.; Passeio de escuna: Várias praias em um dia.
 - Food: Frutos do mar: Restaurantes variados.; Crepe e sorvete: Para caminhar à noite.
+- Photos: ![buzios](../../web/public/tuc/buzios.jpg)
 - Sources: [Wikipédia: Armação dos Búzios](https://pt.wikipedia.org/wiki/Arma%C3%A7%C3%A3o_dos_B%C3%BAzios), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Balneário Camboriú (SC) `balneario-camboriu`
@@ -33,6 +35,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Cidade vertical e agitada, que na alta temporada multiplica sua população.
 - Attractions: Parque Unipraias: Teleférico entre a praia central e Laranjeiras.; Praia Central: Orla extensa e calçadão.; Praia de Laranjeiras: Enseada de mar calmo.; Interpraias: Estrada com praias mais reservadas.
 - Food: Frutos do mar: Sequência de camarão.; Tainha: Na temporada de inverno.
+- Photos: ![balneario-camboriu](../../web/public/tuc/balneario-camboriu.jpg)
 - Sources: [Wikipédia: Balneário Camboriú](https://pt.wikipedia.org/wiki/Balne%C3%A1rio_Cambori%C3%BA), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Bombinhas (SC) `bombinhas`
@@ -43,6 +46,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Herança açoriana, pesca e mergulho no menor município de Santa Catarina.
 - Attractions: Praia de Bombinhas: Água calma, boa para banho.; Mariscal: Praia longa, com ondas.; Morro do Macaco: Trilha com vista das enseadas.; Mergulho na Reserva do Arvoredo: Saídas de barco com operadoras.
 - Food: Marisco: Criado na região.; Peixe fresco: Nos restaurantes de praia.
+- Photos: ![bombinhas](../../web/public/tuc/bombinhas.jpg)
 - Sources: [Wikipédia: Bombinhas](https://pt.wikipedia.org/wiki/Bombinhas), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Penha (SC) `penha`
@@ -83,6 +87,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Praia de surfistas, com vida noturna no verão e centro histórico na sede do município.
 - Attractions: Praia de Maresias: Ondas fortes e areia larga.; Praia de Paúba: Enseada pequena ao lado.; Centro Histórico de São Sebastião: Casario e museu de arte sacra.; Boiçucanga e cachoeiras: Banho de rio perto do mar.
 - Food: Peixe fresco: Dos restaurantes pé na areia.; Açaí: Depois do surfe.
+- Photos: ![maresias](../../web/public/tuc/maresias.jpg)
 - Sources: [Wikipédia: São Sebastião (São Paulo)](https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_(S%C3%A3o_Paulo)), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Paraty (RJ) `paraty`
@@ -93,6 +98,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Centro histórico sem carros, festa literária e alambiques.
 - Attractions: Centro Histórico: Ruas de pedra que enchem na maré alta.; Passeio de escuna: Ilhas e praias da baía.; Trindade: Praias e piscina natural a poucos quilômetros.; Caminho do Ouro: Trecho de estrada colonial na mata.
 - Food: Cachaça: Visite um alambique.; Peixe caiçara: Com banana ou camarão.
+- Photos: ![paraty](../../web/public/tuc/paraty.jpg)
 - Sources: [Wikipédia: Paraty](https://pt.wikipedia.org/wiki/Paraty), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Ilha Grande (RJ) `ilha-grande`

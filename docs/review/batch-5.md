@@ -13,6 +13,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Interior mineiro, com cachoeiras e passeios de barco.
 - Attractions: Cânions de Furnas: De lancha, seguindo as regras de segurança do passeio.; Mirante dos Cânions: Vista do alto.; Cachoeiras: Várias, em propriedades com entrada paga.
 - Food: Peixe de água doce: Nos restaurantes do lago.; Queijo canastra: Produzido na região da Canastra.
+- Photos: ![capitolio](../../web/public/tuc/capitolio.jpg)
 - Sources: [Wikipédia: Capitólio (Minas Gerais)](https://pt.wikipedia.org/wiki/Capit%C3%B3lio_(Minas_Gerais)), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Lençóis Maranhenses (MA) `lencois-maranhenses`
@@ -23,6 +24,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Comunidades ribeirinhas do rio Preguiças e artesanato de buriti.
 - Attractions: Lagoa Azul e Lagoa Bonita: Circuitos de jardineira e caminhada nas dunas.; Rio Preguiças: Barco até Vassouras, Mandacaru e Caburé.; Atins: Vila de vento e kite.
 - Food: Camarão: Nos povoados do rio.; Doce de buriti: Fruta da região.
+- Photos: ![lencois-maranhenses](../../web/public/tuc/lencois-maranhenses.jpg)
 - Sources: [Wikipédia: Barreirinhas](https://pt.wikipedia.org/wiki/Barreirinhas), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Chapada Diamantina (BA) `chapada-diamantina`
