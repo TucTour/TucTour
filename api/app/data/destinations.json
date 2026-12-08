@@ -3359,6 +3359,1175 @@
           "url": "https://power.larc.nasa.gov/"
         }
       ]
+    },
+    {
+      "id": "arraial-do-cabo",
+      "name": "Arraial do Cabo",
+      "uf": "RJ",
+      "region": "Sudeste",
+      "lat": -22.97,
+      "lng": -42.03,
+      "tagline": "Água clara e fria na Região dos Lagos",
+      "daily": 350,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "natureza": 2,
+        "aventura": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        25,
+        26,
+        26,
+        25,
+        23,
+        23,
+        22,
+        22,
+        22,
+        23,
+        23,
+        25
+      ],
+      "rain": [
+        180,
+        117,
+        154,
+        88,
+        75,
+        39,
+        40,
+        39,
+        60,
+        98,
+        208,
+        221
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "gallery": [],
+      "story": "Antiga vila de pescadores, visitada por navegadores desde o começo do século XVI, tornou-se município em 1985, ao se separar de Cabo Frio.",
+      "culture": "Pesca artesanal protegida por uma reserva extrativista marinha.",
+      "attractions": [
+        {
+          "name": "Passeio de barco",
+          "text": "Prainhas, Gruta Azul e Ilha do Farol, conforme as regras do dia."
+        },
+        {
+          "name": "Pontal do Atalaia",
+          "text": "Escadaria e mirante sobre as Prainhas.",
+          "for": [
+            "casal",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Praia do Forno",
+          "text": "Trilha curta até uma enseada.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Mergulho",
+          "text": "Um dos pontos procurados do litoral fluminense.",
+          "for": [
+            "solo",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Peixe frito",
+          "text": "Da pesca local."
+        },
+        {
+          "name": "Frutos do mar",
+          "text": "Nos quiosques e restaurantes."
+        }
+      ],
+      "intro": {
+        "casal": "Barco cedo e pôr do sol no Pontal.",
+        "familia": "O mar é gelado; prefira enseadas calmas.",
+        "amigos": "Barco e mergulho enchem o fim de semana.",
+        "solo": "Passeios em grupo saem do cais."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Arraial do Cabo",
+          "url": "https://pt.wikipedia.org/wiki/Arraial_do_Cabo"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "buzios",
+      "name": "Armação dos Búzios",
+      "uf": "RJ",
+      "region": "Sudeste",
+      "lat": -22.75,
+      "lng": -41.88,
+      "tagline": "Muitas praias e noite na Rua das Pedras",
+      "daily": 480,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "romance": 3,
+        "gastronomia": 3,
+        "descanso": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        25,
+        26,
+        26,
+        25,
+        23,
+        22,
+        21,
+        22,
+        22,
+        23,
+        24,
+        25
+      ],
+      "rain": [
+        173,
+        99,
+        130,
+        70,
+        67,
+        37,
+        39,
+        35,
+        54,
+        97,
+        176,
+        198
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "gallery": [],
+      "story": "A região era ocupada por tupinambás. A pacata aldeia de pescadores foi descoberta por turistas nas décadas de 1940 e 1950 e se emancipou de Cabo Frio em 1995.",
+      "culture": "Balneário cosmopolita, com orla de restaurantes e esculturas.",
+      "attractions": [
+        {
+          "name": "Rua das Pedras",
+          "text": "Bares, lojas e movimento à noite.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Orla Bardot",
+          "text": "Caminhada com esculturas à beira-mar.",
+          "for": [
+            "casal"
+          ]
+        },
+        {
+          "name": "João Fernandes",
+          "text": "Água calma e estrutura.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Passeio de escuna",
+          "text": "Várias praias em um dia.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Frutos do mar",
+          "text": "Restaurantes variados."
+        },
+        {
+          "name": "Crepe e sorvete",
+          "text": "Para caminhar à noite."
+        }
+      ],
+      "intro": {
+        "casal": "Orla ao entardecer e jantar na vila.",
+        "familia": "Escolha praias de mar calmo.",
+        "amigos": "Praia de dia, Rua das Pedras à noite.",
+        "solo": "Dá para conhecer várias praias com transporte local."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Armação dos Búzios",
+          "url": "https://pt.wikipedia.org/wiki/Arma%C3%A7%C3%A3o_dos_B%C3%BAzios"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "balneario-camboriu",
+      "name": "Balneário Camboriú",
+      "uf": "SC",
+      "region": "Sul",
+      "lat": -26.99,
+      "lng": -48.63,
+      "tagline": "Orla de prédios altos e teleférico na mata",
+      "daily": 420,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "gastronomia": 2,
+        "aventura": 1
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        25,
+        26,
+        25,
+        23,
+        19,
+        17,
+        17,
+        17,
+        19,
+        21,
+        22,
+        24
+      ],
+      "rain": [
+        196,
+        154,
+        142,
+        102,
+        113,
+        98,
+        95,
+        93,
+        142,
+        147,
+        135,
+        155
+      ],
+      "bestMonths": [
+        1,
+        2,
+        3,
+        10,
+        11
+      ],
+      "gallery": [],
+      "story": "O antigo distrito da Praia de Camboriú foi criado em 1954 e depois virou município. Cresceu com o turismo de verão.",
+      "culture": "Cidade vertical e agitada, que na alta temporada multiplica sua população.",
+      "attractions": [
+        {
+          "name": "Parque Unipraias",
+          "text": "Teleférico entre a praia central e Laranjeiras.",
+          "for": [
+            "familia",
+            "casal"
+          ]
+        },
+        {
+          "name": "Praia Central",
+          "text": "Orla extensa e calçadão."
+        },
+        {
+          "name": "Praia de Laranjeiras",
+          "text": "Enseada de mar calmo.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Interpraias",
+          "text": "Estrada com praias mais reservadas.",
+          "for": [
+            "casal",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Frutos do mar",
+          "text": "Sequência de camarão."
+        },
+        {
+          "name": "Tainha",
+          "text": "Na temporada de inverno."
+        }
+      ],
+      "intro": {
+        "casal": "Teleférico no fim da tarde e jantar na barra.",
+        "familia": "Teleférico e mar calmo agradam crianças.",
+        "amigos": "Praia de dia e noite movimentada.",
+        "solo": "Fácil de andar pela orla."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Balneário Camboriú",
+          "url": "https://pt.wikipedia.org/wiki/Balne%C3%A1rio_Cambori%C3%BA"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "bombinhas",
+      "name": "Bombinhas",
+      "uf": "SC",
+      "region": "Sul",
+      "lat": -27.14,
+      "lng": -48.52,
+      "tagline": "Pequena península de águas claras",
+      "daily": 400,
+      "minDays": 4,
+      "vibes": {
+        "praia": 3,
+        "natureza": 2,
+        "descanso": 2,
+        "aventura": 1
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        25,
+        26,
+        25,
+        23,
+        19,
+        17,
+        17,
+        17,
+        19,
+        21,
+        22,
+        24
+      ],
+      "rain": [
+        196,
+        154,
+        142,
+        102,
+        113,
+        98,
+        95,
+        93,
+        142,
+        147,
+        135,
+        155
+      ],
+      "bestMonths": [
+        0,
+        1,
+        2,
+        10,
+        11
+      ],
+      "gallery": [],
+      "story": "Colonizada por açorianos, a região fazia parte de Porto Belo. Bombinhas virou município em 1992.",
+      "culture": "Herança açoriana, pesca e mergulho no menor município de Santa Catarina.",
+      "attractions": [
+        {
+          "name": "Praia de Bombinhas",
+          "text": "Água calma, boa para banho.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Mariscal",
+          "text": "Praia longa, com ondas.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Morro do Macaco",
+          "text": "Trilha com vista das enseadas.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Mergulho na Reserva do Arvoredo",
+          "text": "Saídas de barco com operadoras.",
+          "for": [
+            "solo",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Marisco",
+          "text": "Criado na região."
+        },
+        {
+          "name": "Peixe fresco",
+          "text": "Nos restaurantes de praia."
+        }
+      ],
+      "intro": {
+        "casal": "Praias pequenas e mirante.",
+        "familia": "Mar calmo na praia principal.",
+        "amigos": "Trilha e mergulho.",
+        "solo": "Melhor com carro."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Bombinhas",
+          "url": "https://pt.wikipedia.org/wiki/Bombinhas"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "penha",
+      "name": "Penha",
+      "uf": "SC",
+      "region": "Sul",
+      "lat": -26.77,
+      "lng": -48.65,
+      "tagline": "Parque de diversões e enseadas de pescadores",
+      "daily": 380,
+      "minDays": 2,
+      "vibes": {
+        "praia": 2,
+        "aventura": 2,
+        "gastronomia": 1
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 3,
+        "solo": 1
+      },
+      "temps": [
+        25,
+        26,
+        25,
+        23,
+        19,
+        17,
+        17,
+        17,
+        19,
+        21,
+        22,
+        24
+      ],
+      "rain": [
+        196,
+        154,
+        142,
+        102,
+        113,
+        98,
+        95,
+        93,
+        142,
+        147,
+        135,
+        155
+      ],
+      "bestMonths": [
+        0,
+        1,
+        2,
+        10,
+        11
+      ],
+      "gallery": [],
+      "story": "Colonizada a partir do século XVIII por pescadores, em boa parte açorianos, teve na Armação do Itapocoroy uma das grandes armações baleeiras do sul.",
+      "culture": "Tradição açoriana, festa do marisco e o movimento do parque.",
+      "attractions": [
+        {
+          "name": "Beto Carrero World",
+          "text": "Parque temático que ocupa um ou dois dias.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Praia da Armação",
+          "text": "Barcos e vila de pescadores.",
+          "for": [
+            "casal",
+            "solo"
+          ]
+        },
+        {
+          "name": "Praia Grande",
+          "text": "Faixa longa de areia.",
+          "for": [
+            "familia"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Marisco",
+          "text": "Prato típico da região."
+        },
+        {
+          "name": "Camarão e lula",
+          "text": "Nos restaurantes da orla."
+        }
+      ],
+      "intro": {
+        "casal": "Um dia de parque e um de praia calma.",
+        "familia": "O parque é o motivo da viagem para a maioria das crianças.",
+        "amigos": "Montanhas-russas e praia.",
+        "solo": "Rende mais acompanhado."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Penha (Santa Catarina)",
+          "url": "https://pt.wikipedia.org/wiki/Penha_(Santa_Catarina)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "ilhabela",
+      "name": "Ilhabela",
+      "uf": "SP",
+      "region": "Sudeste",
+      "lat": -23.82,
+      "lng": -45.37,
+      "tagline": "Ilha de cachoeiras, trilhas e vela",
+      "daily": 450,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "natureza": 3,
+        "aventura": 2,
+        "romance": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        25,
+        26,
+        25,
+        24,
+        22,
+        21,
+        20,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "rain": [
+        202,
+        170,
+        144,
+        97,
+        66,
+        53,
+        62,
+        42,
+        66,
+        99,
+        133,
+        166
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "As ilhas do arquipélago já eram habitadas há pelo menos 2000 anos. Hoje o município é um dos poucos do país formados por ilhas no mar.",
+      "culture": "Capital da vela, com vila histórica e comunidades caiçaras.",
+      "attractions": [
+        {
+          "name": "Castelhanos",
+          "text": "Praia do outro lado da ilha, de jipe ou barco.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Cachoeiras",
+          "text": "Trilhas curtas e banho na mata; leve repelente."
+        },
+        {
+          "name": "Vila",
+          "text": "Centro histórico e píer.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Praia do Curral",
+          "text": "Estrutura e pôr do sol.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Peixe com banana",
+          "text": "Cozinha caiçara."
+        },
+        {
+          "name": "Frutos do mar",
+          "text": "Restaurantes à beira do canal."
+        }
+      ],
+      "intro": {
+        "casal": "Pôr do sol no canal.",
+        "familia": "Prefira praias do canal, mais calmas.",
+        "amigos": "Jipe até Castelhanos.",
+        "solo": "Trilhas com guia são boa companhia."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Ilhabela",
+          "url": "https://pt.wikipedia.org/wiki/Ilhabela"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "guaruja",
+      "name": "Guarujá",
+      "uf": "SP",
+      "region": "Sudeste",
+      "lat": -23.99,
+      "lng": -46.26,
+      "tagline": "Praias da Ilha de Santo Amaro, perto de São Paulo",
+      "daily": 360,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "descanso": 2,
+        "cultura": 1
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 3,
+        "solo": 1
+      },
+      "temps": [
+        26,
+        26,
+        25,
+        24,
+        21,
+        20,
+        20,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "rain": [
+        212,
+        175,
+        152,
+        98,
+        71,
+        58,
+        68,
+        42,
+        76,
+        106,
+        138,
+        174
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "A Ilha de Santo Amaro foi habitada por povos dos sambaquis. A cidade se firmou como balneário e ganhou o apelido de Pérola do Atlântico.",
+      "culture": "Destino tradicional de veraneio dos paulistas, com travessia de balsa a partir de Santos.",
+      "attractions": [
+        {
+          "name": "Praia da Enseada",
+          "text": "Orla longa e com estrutura.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Pitangueiras",
+          "text": "Central, perto do comércio.",
+          "for": [
+            "amigos"
+          ]
+        },
+        {
+          "name": "Acqua Mundo",
+          "text": "Aquário na Enseada.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Fortaleza da Barra",
+          "text": "Forte colonial na entrada do canal.",
+          "for": [
+            "casal",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Porção de frutos do mar",
+          "text": "Nos quiosques."
+        },
+        {
+          "name": "Peixe grelhado",
+          "text": "Nos restaurantes da orla."
+        }
+      ],
+      "intro": {
+        "casal": "Praia e passeio ao forte.",
+        "familia": "Aquário salva o dia nublado.",
+        "amigos": "Praia central e noite na orla.",
+        "solo": "Perto da capital, bom para um fim de semana."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Guarujá",
+          "url": "https://pt.wikipedia.org/wiki/Guaruj%C3%A1"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "maresias",
+      "name": "Maresias",
+      "uf": "SP",
+      "region": "Sudeste",
+      "lat": -23.79,
+      "lng": -45.56,
+      "tagline": "Surfe e Serra do Mar em São Sebastião",
+      "daily": 430,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "aventura": 2,
+        "natureza": 2
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        25,
+        26,
+        25,
+        24,
+        22,
+        21,
+        20,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "rain": [
+        202,
+        170,
+        144,
+        97,
+        66,
+        53,
+        62,
+        42,
+        66,
+        99,
+        133,
+        166
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "São Sebastião é a cidade mais antiga do litoral norte paulista. Antes dos portugueses, a região era ocupada por tupinambás e tupiniquins.",
+      "culture": "Praia de surfistas, com vida noturna no verão e centro histórico na sede do município.",
+      "attractions": [
+        {
+          "name": "Praia de Maresias",
+          "text": "Ondas fortes e areia larga.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Praia de Paúba",
+          "text": "Enseada pequena ao lado.",
+          "for": [
+            "casal"
+          ]
+        },
+        {
+          "name": "Centro Histórico de São Sebastião",
+          "text": "Casario e museu de arte sacra.",
+          "for": [
+            "solo",
+            "familia"
+          ]
+        },
+        {
+          "name": "Boiçucanga e cachoeiras",
+          "text": "Banho de rio perto do mar.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Peixe fresco",
+          "text": "Dos restaurantes pé na areia."
+        },
+        {
+          "name": "Açaí",
+          "text": "Depois do surfe.",
+          "for": [
+            "amigos"
+          ]
+        }
+      ],
+      "intro": {
+        "casal": "Paúba de dia e jantar em Maresias.",
+        "familia": "O mar de Maresias é forte; prefira praias abrigadas.",
+        "amigos": "Surfe e noite.",
+        "solo": "Cidade de surfe, fácil de chegar de ônibus."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: São Sebastião (São Paulo)",
+          "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_(S%C3%A3o_Paulo)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "paraty",
+      "name": "Paraty",
+      "uf": "RJ",
+      "region": "Sudeste",
+      "lat": -23.22,
+      "lng": -44.71,
+      "tagline": "Pedras antigas, mar calmo e montanha",
+      "daily": 420,
+      "minDays": 3,
+      "vibes": {
+        "cultura": 3,
+        "praia": 2,
+        "natureza": 3,
+        "romance": 3,
+        "gastronomia": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 2,
+        "solo": 3
+      },
+      "temps": [
+        22,
+        22,
+        21,
+        20,
+        17,
+        17,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "rain": [
+        228,
+        181,
+        167,
+        92,
+        61,
+        43,
+        48,
+        38,
+        63,
+        120,
+        176,
+        203
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "A região era habitada por indígenas guaianás e depois tamoios. A vila prosperou como porto no caminho do ouro de Minas Gerais.",
+      "culture": "Centro histórico sem carros, festa literária e alambiques.",
+      "attractions": [
+        {
+          "name": "Centro Histórico",
+          "text": "Ruas de pedra que enchem na maré alta."
+        },
+        {
+          "name": "Passeio de escuna",
+          "text": "Ilhas e praias da baía.",
+          "for": [
+            "familia",
+            "casal"
+          ]
+        },
+        {
+          "name": "Trindade",
+          "text": "Praias e piscina natural a poucos quilômetros.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Caminho do Ouro",
+          "text": "Trecho de estrada colonial na mata.",
+          "for": [
+            "solo",
+            "familia"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Cachaça",
+          "text": "Visite um alambique.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Peixe caiçara",
+          "text": "Com banana ou camarão."
+        }
+      ],
+      "intro": {
+        "casal": "Um dos centros históricos mais românticos do país.",
+        "familia": "Escuna é tranquila; o calçamento é irregular para carrinho.",
+        "amigos": "Trindade e alambiques.",
+        "solo": "Cidade ótima para caminhar só."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Paraty",
+          "url": "https://pt.wikipedia.org/wiki/Paraty"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "ilha-grande",
+      "name": "Ilha Grande",
+      "uf": "RJ",
+      "region": "Sudeste",
+      "lat": -23.14,
+      "lng": -44.25,
+      "tagline": "Mata fechada e enseadas sem carros, em Angra",
+      "daily": 380,
+      "minDays": 4,
+      "vibes": {
+        "praia": 3,
+        "natureza": 3,
+        "aventura": 3
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 3
+      },
+      "temps": [
+        24,
+        24,
+        23,
+        22,
+        20,
+        19,
+        19,
+        19,
+        21,
+        22,
+        22,
+        23
+      ],
+      "rain": [
+        227,
+        184,
+        177,
+        101,
+        64,
+        44,
+        47,
+        39,
+        66,
+        120,
+        192,
+        214
+      ],
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "Habitada pelos tamoios, foi avistada por navegadores portugueses em 6 de janeiro de 1502, dia de Reis. Hoje integra o município de Angra dos Reis.",
+      "culture": "Comunidade caiçara; a Vila do Abraão é a porta de entrada.",
+      "attractions": [
+        {
+          "name": "Lopes Mendes",
+          "text": "Praia longa, por trilha ou barco.",
+          "for": [
+            "amigos",
+            "casal"
+          ]
+        },
+        {
+          "name": "Lagoa Azul",
+          "text": "Mergulho livre em passeio de lancha.",
+          "for": [
+            "familia",
+            "casal"
+          ]
+        },
+        {
+          "name": "Vila do Abraão",
+          "text": "Pousadas, restaurantes e saídas de barco."
+        },
+        {
+          "name": "Dois Rios",
+          "text": "Ruínas do antigo presídio e museu.",
+          "for": [
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Peixe com banana",
+          "text": "Prato caiçara."
+        },
+        {
+          "name": "Frutos do mar",
+          "text": "Na vila."
+        }
+      ],
+      "intro": {
+        "casal": "Enseadas calmas e noites na vila.",
+        "familia": "Passeios de barco evitam as trilhas longas.",
+        "amigos": "Trilha e barco.",
+        "solo": "Muito procurada por mochileiros."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Ilha Grande (Angra dos Reis)",
+          "url": "https://pt.wikipedia.org/wiki/Ilha_Grande_(Angra_dos_Reis)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     }
   ]
 }
