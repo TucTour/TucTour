@@ -452,3 +452,13 @@ test("filters keep the keyboard: the panel holds the focus and Escape gives it b
   await page.keyboard.press("Escape");
   await expect(quick).toBeFocused();
 });
+
+test("the city journey does not scroll sideways on a 360px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/viajometro/destino/bonito");
+  const steps = page.getByRole("navigation", { name: "Etapas da viagem" }).getByRole("button");
+  for (const i of [0, 1, 2, 3]) {
+    await steps.nth(i).click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
+});
