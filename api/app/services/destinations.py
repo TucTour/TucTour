@@ -29,7 +29,8 @@ def worlds() -> list[World]:
 
 
 def destinations() -> list[DestinationOut]:
-    return catalog().destinations
+    """Published destinations only: every route reads the catalogue through here."""
+    return [d for d in catalog().destinations if d.published]
 
 
 def origins() -> list[OriginOut]:

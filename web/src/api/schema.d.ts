@@ -477,6 +477,15 @@ export interface components {
              * @enum {string}
              */
             region: "Sul" | "Sudeste" | "Centro-Oeste" | "Nordeste";
+            /** Reviewedat */
+            reviewedAt?: string | null;
+            /** Reviewedby */
+            reviewedBy?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources?: components["schemas"]["SourceOut"][];
             /** Story */
             story: string;
             /** Tagline */
@@ -1075,6 +1084,16 @@ export interface components {
             kind?: "reveal";
             /** Reasons */
             reasons: string[];
+        };
+        /**
+         * SourceOut
+         * @description Where a destination's text or numbers came from.
+         */
+        SourceOut: {
+            /** Label */
+            label: string;
+            /** Url */
+            url: string;
         };
         /** TransportOptionOut */
         TransportOptionOut: {

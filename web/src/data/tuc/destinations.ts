@@ -44,6 +44,11 @@ export interface Pick {
 
 export interface Destination {
   id: string;
+  /** Where the content came from; empty until someone has recorded it. */
+  sources?: { label: string; url: string }[];
+  /** Named person who reviewed the content, with the date (YYYY-MM-DD). */
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   name: string;
   uf: string;
   region: "Sul" | "Sudeste" | "Centro-Oeste" | "Nordeste";

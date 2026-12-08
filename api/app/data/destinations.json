@@ -46,6 +46,7 @@
   "destinations": [
     {
       "id": "gramado",
+      "reviewPending": true,
       "name": "Gramado",
       "uf": "RS",
       "region": "Sul",
@@ -185,6 +186,7 @@
     },
     {
       "id": "florianopolis",
+      "reviewPending": true,
       "name": "Florianópolis",
       "uf": "SC",
       "region": "Sul",
@@ -325,6 +327,7 @@
     },
     {
       "id": "foz",
+      "reviewPending": true,
       "name": "Foz do Iguaçu",
       "uf": "PR",
       "region": "Sul",
@@ -465,6 +468,7 @@
     },
     {
       "id": "urubici",
+      "reviewPending": true,
       "name": "Urubici",
       "uf": "SC",
       "region": "Sul",
@@ -579,6 +583,7 @@
     },
     {
       "id": "milagres",
+      "reviewPending": true,
       "name": "São Miguel dos Milagres",
       "uf": "AL",
       "region": "Nordeste",
@@ -693,6 +698,7 @@
     },
     {
       "id": "veadeiros",
+      "reviewPending": true,
       "name": "Chapada dos Veadeiros",
       "uf": "GO",
       "region": "Centro-Oeste",
@@ -809,6 +815,7 @@
     },
     {
       "id": "bonito",
+      "reviewPending": true,
       "name": "Bonito",
       "uf": "MS",
       "region": "Centro-Oeste",
@@ -923,6 +930,7 @@
     },
     {
       "id": "tiradentes",
+      "reviewPending": true,
       "name": "Tiradentes",
       "uf": "MG",
       "region": "Sudeste",

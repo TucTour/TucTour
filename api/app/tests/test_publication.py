@@ -1,0 +1,47 @@
+from typing import Any
+
+import pytest
+from pydantic import ValidationError
+
+from app.schemas.destination import DestinationOut
+from app.services import destinations
+
+# Live before reviews existed. Never add to this list: a new destination needs a real review.
+PENDING = {
+    "gramado", "florianopolis", "foz", "urubici", "milagres", "veadeiros", "bonito", "tiradentes",
+}  # fmt: skip
+REVIEW: dict[str, Any] = {
+    "reviewedBy": "Pessoa Revisora",
+    "reviewedAt": "2026-12-08",
+    "sources": [{"label": "IBGE", "url": "https://cidades.ibge.gov.br/"}],
+}
+
+
+def draft(**extra: Any) -> DestinationOut:
+    data = destinations.catalog().destinations[0].model_dump(by_alias=True)
+    data.update({"reviewedBy": None, "reviewedAt": None, "sources": []})
+    return DestinationOut.model_validate({**data, **extra})
+
+
+def test_only_the_old_destinations_may_skip_the_review() -> None:
+    pending = {d.id for d in destinations.catalog().destinations if d.review_pending}
+    assert pending <= PENDING
+
+
+def test_a_draft_is_not_published() -> None:
+    assert not draft().published
+    assert draft(**REVIEW).published
+
+
+@pytest.mark.parametrize("missing", ["reviewedAt", "sources"])
+def test_a_review_needs_date_and_sources(missing: str) -> None:
+    with pytest.raises(ValidationError):
+        draft(**{k: v for k, v in REVIEW.items() if k != missing})
+
+
+def test_drafts_stay_out_of_the_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
+    file = destinations.catalog()
+    hidden = file.model_copy(update={"destinations": [draft(), *file.destinations[1:]]})
+    monkeypatch.setattr(destinations, "catalog", lambda: hidden)
+    assert destinations.destination(file.destinations[0].id) is None
+    assert len(destinations.destinations()) == len(file.destinations) - 1
