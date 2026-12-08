@@ -74,10 +74,11 @@ function VibePicker() {
 function Pop({ id, open, setOpen, label, value, width, children }: { id: string; open: string | null; setOpen: (id: string | null) => void; label: string; value?: string; width: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const isOpen = open === id;
+  const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!isOpen) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(null); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); trigger.current?.focus(); } };
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
     return () => {
@@ -87,7 +88,7 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
   }, [isOpen, setOpen]);
   return (
     <div ref={box} className="relative">
-      <button type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`${buttonClass("chip")} ${isOpen ? "!border-anil" : ""}`}>
+      <button ref={trigger} type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`${buttonClass("chip")} ${isOpen ? "!border-anil" : ""}`}>
         <span className="text-mata/65">{label}</span>
         {value && <strong className="capitalize">{value}</strong>}
         <ChevronDown aria-hidden className={`size-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -105,24 +106,28 @@ const Group = ({ title, children }: { title: string; children: ReactNode }) => (
 );
 
 function Panel({ count, onClose }: { count: number; onClose: () => void }) {
-  const { prefs, update, region, setRegion, onlyFits, setOnlyFits } = useTrip();
+  const { prefs, update, region, setRegion } = useTrip();
   const clear = useClearFilters();
   const close = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const el = dialog.current;
+    el?.showModal();
     close.current?.focus();
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", esc);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", esc);
       document.body.style.overflow = prev;
+      el?.close();
+      opener?.focus();
     };
-  }, [onClose]);
+  }, []);
   return (
-    <div className="fixed inset-0 z-50">
+    // role is spelled out because Tuc looks for it before taking off.
+    <dialog ref={dialog} role="dialog" aria-label="Todos os filtros" onCancel={(e) => { e.preventDefault(); onClose(); }} className="fixed inset-0 m-0 size-full max-h-none max-w-none bg-transparent p-0 text-mata backdrop:bg-transparent">
       <div aria-hidden onClick={onClose} className="absolute inset-0 bg-mata-fundo/60 backdrop-blur-[2px]" />
-      <div role="dialog" aria-modal="true" aria-label="Todos os filtros" className="sobe-rapido absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-2xl">
+      <div className="sobe-rapido absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-mata/10 px-6 py-4">
           <p className="font-titulo text-2xl font-semibold">Todos os filtros</p>
           <button ref={close} type="button" onClick={onClose} aria-label="Fechar filtros" className={buttonClass("icon")}><X className="size-5" aria-hidden /></button>
@@ -159,10 +164,6 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
               <input type="checkbox" checked={prefs.nearby} onChange={(e) => update({ nearby: e.target.checked })} className="size-4 accent-urucum" />
               Priorizar o que fica perto
             </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} className="size-4 accent-urucum" />
-              Só o que cabe no orçamento
-            </label>
           </Group>
         </div>
         <div className="flex items-center gap-3 border-t border-mata/10 p-4">
@@ -170,7 +171,7 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
           <Button variant="hot" className="flex-1" onClick={onClose}>Ver {count} {count === 1 ? "destino" : "destinos"}</Button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 

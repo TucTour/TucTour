@@ -432,3 +432,23 @@ test("destinations are paginated and a filter change goes back to the first page
   await page.getByLabel(/Ordenar/).selectOption("nome");
   await expect(pager.getByRole("button", { name: "Página 1" })).toHaveAttribute("aria-current", "page");
 });
+
+test("filters keep the keyboard: the panel holds the focus and Escape gives it back", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const open = page.getByRole("button", { name: "Todos os filtros" });
+  await open.click();
+  const panel = page.getByRole("dialog", { name: "Todos os filtros" });
+  await expect(panel.getByLabel("Só o que cabe no orçamento")).toHaveCount(1);
+  await page.keyboard.press("Shift+Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("main button, main a") && !document.activeElement.closest("dialog"))).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(open).toBeFocused();
+
+  const quick = page.getByRole("button", { name: /^Quando/ });
+  await quick.click();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  await expect(quick).toBeFocused();
+});
