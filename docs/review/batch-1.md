@@ -1,8 +1,7 @@
 # Destination review, batch 1 (#91)
 
 These are drafts: the API does not serve them. For each one, check the text against the sources, fix
-`api/app/data/destinations.json`, then add `reviewedBy` (Lorenzo or Matheus) and `reviewedAt`. Photos are in `web/public/tuc/`;
-Ubatuba still needs one.
+`api/app/data/destinations.json`, then add `reviewedBy` (Lorenzo or Matheus) and `reviewedAt`. Photos are in `web/public/tuc/`.
 Daily cost, minimum days, best months, styles and profile scores are estimates written with AI help,
 not data from the sources. Attractions and food need the most care: most are not cited line by line.
 
@@ -25,6 +24,7 @@ not data from the sources. Attractions and food need the most care: most are not
 - Culture: Cultura caiçara, pesca e surfe. A maior parte do município é coberta pelo Parque Estadual da Serra do Mar.
 - Attractions: Ilha Anchieta: Parque com praias e as ruínas de um antigo presídio, saindo do Saco da Ribeira.; Itamambuca: Praia de surfe cercada de mata.; Praia do Félix: Mar e morro verde numa enseada bonita.; Ilha das Couves: Água clara para um passeio de barco.
 - Food: Peixe com banana: O azul-marinho, ensopado caiçara.; Frutos do mar: Comida de beira de praia, do barco para a mesa.
+- Photos: ![ubatuba](../../web/public/tuc/ubatuba.jpg)
 - Sources: [Wikipédia: Ubatuba](https://pt.wikipedia.org/wiki/Ubatuba), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Cabo Frio (RJ) `cabo-frio`
