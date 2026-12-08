@@ -88,23 +88,26 @@ const field = `mt-1 block w-full rounded-lg border border-mata/20 bg-white px-3 
 
 /**
  * The one select of the site: the browser's arrow is replaced by ours, an optional icon names the field,
- * and hover, focus and disabled look the same on every screen. `compact` is the inline version (sort, day).
+ * and hover, focus and disabled look the same on every screen. `compact` is the inline version (sort, day);
+ * `bare` has no box of its own, for a field whose container already draws one (the home filter bar).
  */
-export function Select({ icon: Icon, compact, wrapperClassName = "", className = "", children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { icon?: LucideIcon; compact?: boolean; wrapperClassName?: string }) {
+export function Select({ icon: Icon, compact, bare, wrapperClassName = "", className = "", children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { icon?: LucideIcon; compact?: boolean; bare?: boolean; wrapperClassName?: string }) {
   return (
     <span className={`relative ${compact ? "inline-block" : "block"} ${wrapperClassName}`}>
       {Icon && <Icon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-urucum" />}
       <select
         {...props}
         className={
-          compact
+          bare
+            ? `block w-full cursor-pointer appearance-none truncate bg-transparent py-0.5 pr-4 text-[15px] font-semibold text-mata ${focusRing} ${className}`
+            : compact
             ? `block cursor-pointer appearance-none rounded-full border border-mata/20 bg-white py-2 pr-9 pl-4 text-sm font-semibold text-mata transition-colors hover:border-mata/50 focus:border-urucum disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${className}`
             : `${field} cursor-pointer appearance-none pr-10 font-medium hover:bg-mata/3 disabled:cursor-not-allowed disabled:opacity-50 ${Icon ? "pl-10" : ""} ${className}`
         }
       >
         {children}
       </select>
-      <ChevronDown aria-hidden className={`pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-mata/60 ${compact ? "" : "mt-0.5"}`} />
+      <ChevronDown aria-hidden className={`pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-mata/60 ${bare ? "right-0" : compact ? "right-3" : "right-3 mt-0.5"}`} />
     </span>
   );
 }
