@@ -66,9 +66,9 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-white text-mata">
       <header ref={header} className="sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:gap-y-2 sm:py-3">
           <Link href="/viajometro" aria-label="TucTour, início" className={`flex items-center ${focusRing}`}>
-            <Image src="/viajometro/logo-tuctour-horizontal.png" alt="" width={404} height={180} priority className="-my-2 h-14 w-auto" />
+            <Image src="/viajometro/logo-tuctour-horizontal.png" alt="" width={404} height={180} priority className="-my-2 h-11 w-auto sm:h-14" />
           </Link>
           {/* The current path is only known at request time on dynamic routes. */}
           <Suspense fallback={null}>
@@ -90,6 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main>{children}</main>
 
       <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
+        <div aria-hidden className="azulejo-faixa" />
         <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
           <div>

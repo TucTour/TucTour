@@ -19,6 +19,8 @@
   --color-sol: #e6b84b; /* seleção e destaque sobre verde */
   --color-oceano: #183c50; /* contraponto frio */
   --color-grafite: #202925;
+  --color-anil: #17458f; /* azul de azulejo: capa e seleção */
+  --color-louca: #eef4fb; /* esmalte claro de fundo */
   --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
   --font-titulo: var(--font-titulos), Georgia, "Times New Roman", serif;
 }
@@ -35,6 +37,20 @@ body {
 .cobogo {
   background-image: radial-gradient(circle at 50% 50%, transparent 38%, currentColor 39%, currentColor 43%, transparent 44%);
   background-size: 44px 44px;
+}
+
+/* Azulejaria: faixa modular como divisor e traçado leve como fundo. */
+.azulejo-faixa {
+  height: 24px;
+  background: url("/viajometro/azulejo-faixa.svg") repeat-x center / 192px 24px;
+}
+
+.azulejo-anil {
+  background-image: url("/viajometro/azulejo-linha-anil.svg");
+}
+
+.azulejo-claro {
+  background-image: url("/viajometro/azulejo-linha-clara.svg");
 }
 
 @keyframes aproximar {
