@@ -189,7 +189,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
 
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 pb-6 lg:grid-cols-[1fr_22rem] lg:items-end">
         <div key={slide.key} className="sobe-rapido" aria-live="polite">
-          <p className="text-xs font-bold tracking-[0.22em] text-sol uppercase">{slide.kicker} · {index + 1} de {slides.length}</p>
+          <p className="text-sm font-semibold text-sol">{slide.kicker} · {index + 1} de {slides.length}</p>
           <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
           {slide.facts && (

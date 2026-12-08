@@ -33,12 +33,12 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
   const cover = d.gallery[0];
 
   return (
-    <section aria-labelledby="resumo-titulo">
+    <section aria-labelledby="resumo-titulo" className="bg-louca">
       <div className="relative isolate overflow-hidden bg-mata-fundo text-white">
         <Image src={cover} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-45" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/60 to-mata-fundo/40" />
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <p className="text-xs font-bold tracking-[0.2em] text-sol uppercase">Etapa 4 · Resumo da viagem</p>
+          <p className="text-sm font-semibold text-sol">Etapa 4, resumo da viagem</p>
           <h1 id="resumo-titulo" className="font-titulo mt-2 text-5xl leading-[1.02] font-semibold sm:text-7xl">{d.name}, {d.uf}</h1>
           <p className="mt-3 text-lg"><span className="capitalize">{MONTHS[prefs.month]}</span> · {prefs.days} dias · {people} {people === 1 ? "pessoa" : "pessoas"} · saindo de {originOf(prefs.origin).name}</p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -49,16 +49,17 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
           </dl>
         </div>
       </div>
+      <div aria-hidden className="azulejo-faixa" />
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 lg:grid-cols-[1fr_24rem]">
         <div className="space-y-12">
           <div>
-            <div className="flex items-baseline justify-between gap-3"><h2 className="font-titulo text-3xl font-semibold">Seu roteiro</h2>{edit(1, "Editar roteiro")}</div>
+            <div className="flex items-baseline justify-between gap-3"><h2 className="font-titulo text-3xl font-semibold text-anil">Seu roteiro</h2>{edit(1, "Editar roteiro")}</div>
             <div className="mt-4"><Itinerary d={d} /></div>
           </div>
 
           <div>
-            <div className="flex items-baseline justify-between gap-3"><h2 className="font-titulo text-3xl font-semibold">Como chegar</h2>{edit(2, "Mudar transporte")}</div>
+            <div className="flex items-baseline justify-between gap-3"><h2 className="font-titulo text-3xl font-semibold text-anil">Como chegar</h2>{edit(2, "Mudar transporte")}</div>
             <p className="mt-3">{MODES[mode]} saindo de {originOf(prefs.origin).name}, para {people} {people === 1 ? "pessoa" : "pessoas"}: {budget ? `~${brl(budget.each)} por pessoa, ida e volta (estimativa)` : "valor estimado a caminho"}. Tempo de viagem: sem dado.</p>
             <a href={routeUrl(d, prefs.origin, mode)} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-block text-sm font-semibold underline ${focusRing}`}>
               Pesquisar {MODES[mode].toLowerCase()} até {d.name}<span className="sr-only"> (abre em nova aba)</span>
@@ -68,7 +69,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
           {/* Secondary content: on a failure it is left out rather than shown broken. */}
           {bring && (
           <div>
-            <h2 className="font-titulo text-3xl font-semibold">Para levar</h2>
+            <h2 className="font-titulo text-3xl font-semibold text-anil">Para levar</h2>
             <p className="mt-1 max-w-3xl text-sm text-mata/75">
               Sugestões pelo clima de {MONTHS[prefs.month]} ({weather(d, prefs.month)}) e pelo estilo do destino. Cada uma abre a busca no Mercado Livre
               {bring.affiliate ? "; podemos receber uma comissão, sem custo extra para você" : ""}. Não mudam a nota nem a ordem.
@@ -89,8 +90,8 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-[calc(var(--shell-h,4rem)+4rem)] lg:self-start" aria-label="Orçamento e decisão">
-          <div className="rounded-2xl border border-mata/10 p-6">
-            <h2 className="font-titulo text-2xl font-semibold">Orçamento</h2>
+          <div className="rounded-2xl bg-white p-5">
+            <h2 className="font-titulo text-2xl font-semibold text-anil">Orçamento</h2>
             {!budget && <div className="mt-3 text-sm"><BudgetStatus error={error} retry={retry} /></div>}
             {budget && (
             <dl className="mt-3 space-y-2 text-sm">
@@ -137,7 +138,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
       </div>
 
       {similar.length > 0 && <div className="mx-auto max-w-6xl px-4 pb-16">
-        <h2 className="font-titulo text-2xl font-semibold">Também combinam</h2>
+        <h2 className="font-titulo text-2xl font-semibold text-anil">Também combinam</h2>
         <ul className="mt-4 grid gap-5 sm:grid-cols-3">
           {similar.map((m) => (
             <li key={m.destination.id}>

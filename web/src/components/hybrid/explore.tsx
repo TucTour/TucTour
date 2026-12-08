@@ -1,5 +1,6 @@
 "use client";
 
+import { PageCover, coverTitle, kicker } from "./cover";
 import Image from "next/image";
 import { useState } from "react";
 import type { Destination } from "@/data/tuc/destinations";
@@ -47,7 +48,7 @@ function PlaceCard({ place, d, on, toggle }: { place: Place; d: Destination; on:
           </details>
         )}
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-          <button type="button" aria-pressed={on} onClick={toggle} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? "bg-urucum text-white" : "border border-mata/25 hover:bg-mata/5"} ${focusRing}`}>
+          <button type="button" aria-pressed={on} onClick={toggle} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? "bg-anil text-white" : "border border-mata/25 hover:bg-louca"} ${focusRing}`}>
             {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />} {on ? "No roteiro" : "Adicionar ao roteiro"}<span className="sr-only">: {place.name}</span>
           </button>
           <a href={placeMapUrl(place.name, d)} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}>
@@ -71,16 +72,19 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
   const pinned = places.filter((p) => p.pin);
 
   return (
-    <section aria-labelledby="explorar-titulo" className="mx-auto max-w-6xl px-4 py-10 pb-28 sm:py-14">
-      <p className="text-xs font-bold tracking-[0.2em] text-urucum uppercase">Etapa 2 · Explorar</p>
-      <h1 id="explorar-titulo" className="font-titulo mt-2 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-6xl">O que você quer conhecer em {d.name}?</h1>
-      <p className="mt-3 max-w-2xl text-lg text-mata/80">Marque os lugares que combinam com você. Eles se distribuem pelos seus {prefs.days} dias e você muda tudo quando quiser.</p>
+    <section aria-labelledby="explorar-titulo" className="bg-louca">
+      <PageCover>
+        <p className={kicker}>Etapa 2, explorar</p>
+        <h1 id="explorar-titulo" className={coverTitle}>O que você quer conhecer em {d.name}?</h1>
+        <p className="mt-2 max-w-2xl text-white/90">Marque os lugares que combinam com você. Eles se distribuem pelos seus {prefs.days} dias e você muda tudo quando quiser.</p>
+      </PageCover>
 
+      <div className="mx-auto max-w-6xl px-4 pb-28">
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
         <div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Categorias">
             {(["todas", ...categories] as const).map((c) => (
-              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${category === c ? "border-mata bg-mata text-white" : "border-mata/20 hover:bg-mata/5"} ${focusRing}`}>
+              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${category === c ? "border-anil bg-anil text-white" : "border-mata/20 bg-white hover:border-anil"} ${focusRing}`}>
                 {c === "todas" ? "Tudo" : c}
               </button>
             ))}
@@ -95,7 +99,7 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
         <aside aria-label="Seu roteiro" className="space-y-6 lg:sticky lg:top-[calc(var(--shell-h,4rem)+4rem)] lg:self-start">
           {pinned.length > 0 ? (
             <div>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-mata/10 bg-mata/[0.04]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-mata/10 bg-white">
                 <span className="absolute top-3 left-3 text-xs font-semibold text-mata/60">{world?.town}</span>
                 {pinned.map((p) => {
                   const on = marked.includes(p.name);
@@ -109,12 +113,12 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
               <p className="mt-1.5 text-xs text-mata/60">Mapa ilustrativo: as posições são aproximadas. Toque num ponto para marcar.</p>
             </div>
           ) : (
-            <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 rounded-xl border border-mata/15 p-4 text-sm font-semibold hover:bg-mata/5 ${focusRing}`}>
+            <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 rounded-xl border border-mata/15 bg-white p-4 text-sm font-semibold hover:border-anil ${focusRing}`}>
               <MapPin className="size-4 text-urucum" aria-hidden /> Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span>
             </a>
           )}
           <div className="rounded-2xl border border-mata/10 p-5">
-            <h2 className="font-titulo text-2xl font-semibold">Seu roteiro</h2>
+            <h2 className="font-titulo text-2xl font-semibold text-anil">Seu roteiro</h2>
             <p className="mb-4 text-sm text-mata/70">{marked.length} {marked.length === 1 ? "lugar marcado" : "lugares marcados"} · {prefs.days} dias</p>
             <Itinerary d={d} editable />
             <p className="mt-4 text-xs text-mata/60">Não temos horários nem distâncias entre os lugares: organize pelo que faz sentido para você.</p>
@@ -129,6 +133,7 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
         <button type="button" onClick={onNext} className={`w-full cursor-pointer rounded-xl bg-urucum px-5 py-3 font-semibold text-white ${focusRing}`}>
           Continuar: como chegar ({marked.length})
         </button>
+      </div>
       </div>
     </section>
   );

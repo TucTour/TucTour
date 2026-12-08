@@ -32,7 +32,7 @@ export function SceneScreen({ id, sceneId }: { id: string; sceneId: string }) {
         <Link href={base} onClick={() => setStep(id, 1)} className={focusRing}>Montar a viagem</Link>
       </nav>
       <div className="mx-auto w-full max-w-6xl px-4">
-        <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">
+        <p className="text-sm font-semibold text-sol">
           Experiência {index + 1} de {world.scenes.length} · {byId(id)!.name}
         </p>
         <h1 className="font-titulo mt-2 max-w-4xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{scene.title}</h1>
