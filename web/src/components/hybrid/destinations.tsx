@@ -127,7 +127,7 @@ function Catalogue() {
                   <div><dt className="text-white/75">Duração</dt><dd className="font-titulo text-xl font-semibold">{prefs.days} dias <span className="font-sans text-sm font-normal text-white/75">(mín. {first.destination.minDays})</span></dd></div>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group ${buttonClass("hot")}`}>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} prefetch className={`group ${buttonClass("hot")}`}>
                     Ver cidade <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={buttonClass("ghost-dark")}>
