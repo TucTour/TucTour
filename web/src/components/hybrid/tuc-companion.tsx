@@ -11,7 +11,7 @@ import { TucAnimatedRig, type TucCharacterVariant, type TucIdleBehavior, type Tu
 import { chapterFor, destinationOf, type Chapter, type Company } from "./tuc-story";
 
 const FEET = 9; // the toes sink a little into what he stands on (at full size)
-const TOP_SAFE = 100; // below the sticky header
+const TOP_SAFE = 150; // below the sticky header and the journey stepper, whole bird included
 const IDLE: TucIdleBehavior[] = ["look_at_user", "scratch_beak", "chirp", "wing_warmup", "proud_tail", "calm"];
 /** Things on the page Tuc can land on. It is all he has: where none has free air above it, he stays out of sight. */
 const PERCHES = "main h1, main h2, main h3, main p, main article, main button, main select, main form, main table, main a, main img, footer p, footer a";
@@ -291,7 +291,10 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       if (bubbleEl.current) {
         bubbleEl.current.style.visibility = tuc.phase !== "perched" || lead ? "visible" : "hidden";
         const x = Math.min(Math.max(tuc.pos.x, 150), innerWidth - 150);
-        bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${Math.max(tuc.pos.y - size - 6, 70).toFixed(1)}px) translate(-50%, -100%)`;
+        // Above his head, or under his feet when above would cover the header.
+        const top = tuc.pos.y - size - 6;
+        const under = top - bubbleEl.current.offsetHeight < TOP_SAFE - 30;
+        bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${(under ? tuc.pos.y + 8 : top).toFixed(1)}px) translate(-50%, ${under ? "0%" : "-100%"})`;
       }
       raf = requestAnimationFrame(tick);
     };
