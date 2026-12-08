@@ -325,3 +325,19 @@ test("saved and compared destinations are still there on the next visit", async 
   await expect(page.getByRole("button", { name: "Quero ir: Bonito" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Comparando Bonito" })).toBeVisible();
 });
+
+test("Tuc answers what is typed, and says so when he cannot", async ({ page }) => {
+  await page.goto("/viajometro");
+  await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
+  const panel = page.getByRole("dialog", { name: "Conversa com o Tuc" });
+  const field = page.getByLabel("Escreva para o Tuc");
+  await field.fill("praia em julho");
+  await field.press("Enter");
+  await expect(panel.getByText(/praia em julho/).first()).toBeVisible();
+  await expect(panel.getByText("Tuc está pensando…")).toHaveCount(0);
+
+  await page.route("**/api/conversations/replies", (route) => route.fulfill({ status: 503, json: { message: "off" } }));
+  await field.fill("e agora?");
+  await field.press("Enter");
+  await expect(panel).toContainText("Não consegui responder agora");
+});

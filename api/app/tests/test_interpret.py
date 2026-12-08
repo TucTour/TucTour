@@ -16,6 +16,11 @@ from app.schemas.preferences import PlaceCategory
 
 pytestmark = pytest.mark.unit
 PHRASE = {"text": "quero praia em julho com 4 mil"}
+BY_THE_WORDS = {"budget": 4000, "month": 6, "vibes": ["praia"], "categories": ["beach"]}
+
+
+def said(body: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in body["preferences"].items() if v is not None}
 
 
 @pytest.fixture
@@ -75,7 +80,7 @@ def test_unusable_answer_falls_back(
 ) -> None:
     model_says(monkeypatch, content)
     res = client.post("/interpretations", json=PHRASE)
-    assert (res.status_code, res.json()) == (200, {"preferences": None})
+    assert (res.status_code, said(res.json())) == (200, BY_THE_WORDS)
 
 
 @pytest.mark.parametrize("failure", [TimeoutError(), OSError("429 quota"), IncompleteRead(b"")])
@@ -86,13 +91,13 @@ def test_slow_or_out_of_quota_model_falls_back(
         raise failure
 
     monkeypatch.setattr("urllib.request.urlopen", boom)
-    assert client.post("/interpretations", json=PHRASE).json() == {"preferences": None}
+    assert said(client.post("/interpretations", json=PHRASE).json()) == BY_THE_WORDS
 
 
 def test_without_a_key_nothing_is_sent(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "llm_api_key", "")
     sent = model_says(monkeypatch, '{"month": 6}')
-    assert client.post("/interpretations", json=PHRASE).json() == {"preferences": None}
+    assert said(client.post("/interpretations", json=PHRASE).json()) == BY_THE_WORDS
     assert sent == []
 
 
@@ -103,3 +108,15 @@ def test_input_limits_and_rate_limit(client: TestClient, monkeypatch: pytest.Mon
     model_says(monkeypatch, '{"month": 6}')
     codes = [client.post("/interpretations", json=PHRASE).status_code for _ in range(2)]
     assert codes == [200, 429]
+
+
+@pytest.mark.parametrize(
+    ("text", "read"),
+    [("r$ 50 na praia", {"vibes": ["praia"], "categories": ["beach"]}), ("oi", None)],
+)
+def test_the_words_leave_out_what_is_out_of_range(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, text: str, read: dict[str, Any] | None
+) -> None:
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    body = client.post("/interpretations", json={"text": text}).json()
+    assert (said(body) if body["preferences"] else None) == read

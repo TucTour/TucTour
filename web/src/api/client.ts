@@ -64,7 +64,7 @@ export const postRecommend = (query: Partial<components["schemas"]["RecommendIn"
 export const getPlaceMunicipalities = () =>
   apiFetch<components["schemas"]["MunicipalityCountOut"][]>("/places/municipalities");
 
-/** Short timeout: the traveller is waiting and the predefined answers are always there. */
+/** Short timeout: the traveller is waiting. */
 export const postInterpret = (text: string) =>
   apiFetch<components["schemas"]["InterpretOut"]>(
     "/interpretations",
@@ -103,3 +103,10 @@ export const getBudget = (query: BudgetQuery) =>
 
 export const getProducts = (destination: string, month: number) =>
   apiFetch<components["schemas"]["ProductsOut"]>(`/products?destination=${encodeURIComponent(destination)}&month=${month}`);
+
+export const postReply = (body: components["schemas"]["ReplyIn"]) =>
+  apiFetch<components["schemas"]["ReplyOut"]>("/conversations/replies", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });

@@ -4,7 +4,6 @@ import { MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getPlaceMunicipalities, postInterpret, postRecommend, type Recommendation } from "@/api/client";
 import { categoryName, mapUrl, outingPreferences, reasonMark, type OutingPreferences } from "@/lib/tuc/experiences";
-import { intentFromPreferences, interpret } from "@/lib/tuc/engine";
 import { Button, focusRing, Select, TucSays } from "./ui";
 
 const SUGGESTIONS = ["Quero conhecer uma cachoeira", "Quero uma praia", "Quero conhecer a história de uma cidade"];
@@ -46,14 +45,11 @@ export function Experiences() {
     }
   };
 
-  // The model reads the sentence; without it the word rules do.
+  // The API reads the sentence, with the model or with its word rules.
   const understand = async (sentence: string) => {
-    const preferences = await postInterpret(sentence).then(
-      (r) => r.preferences,
-      () => null,
-    );
-    const intent = preferences ? intentFromPreferences(preferences) : interpret(sentence);
-    const next = outingPreferences(intent);
+    const read = await postInterpret(sentence).catch(() => null);
+    if (!read) return setNotice("Não consegui ler a frase agora. Tente de novo em instantes.");
+    const next = outingPreferences(read.preferences);
     setWanted(next);
     const said = next.radius_km ?? radius;
     setRadius(said);

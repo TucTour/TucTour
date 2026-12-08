@@ -41,4 +41,4 @@ class InterpretIn(BaseModel):
 
 
 class InterpretOut(BaseModel):
-    preferences: Preferences | None  # null: the client uses its predefined answers
+    preferences: Preferences | None  # null: nothing could be read from the sentence

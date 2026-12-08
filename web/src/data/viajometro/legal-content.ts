@@ -41,7 +41,8 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
         "Cookies de análise (Google Analytics 4 e Microsoft Clarity): carregados somente depois que você clica em Aceitar no aviso de cookies.",
         "Localização para procurar passeios (opcional): só quando você toca em usar sua localização e autoriza no navegador. A posição é enviada para fazer aquela busca e não é guardada nem registrada. Você também pode escolher uma cidade.",
         "Frase que você escreve para descrever o passeio (opcional): pode ser lida por um serviço de inteligência artificial externo para entender o pedido. Não escreva dados pessoais.",
-        "Preferências no seu navegador: sua escolha sobre cookies fica no armazenamento local do seu aparelho. Filtros, lista Quero ir e conversa com o Tuc valem até você recarregar a página.",
+        "Mensagens para o Tuc: são enviadas ao nosso servidor para montar a resposta. Não são guardadas nem lidas por inteligência artificial externa. Não escreva dados pessoais.",
+        "Preferências no seu navegador: sua escolha sobre cookies fica no armazenamento local do seu aparelho. Lista Quero ir, comparação e roteiro também ficam só no seu aparelho; filtros e conversa com o Tuc valem até você recarregar a página.",
       ],
     },
     {

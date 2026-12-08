@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { askAbout, initialTalk, say, type Talk } from "@/lib/immersive/conversation";
+import { contextOf, initialTalk, replied, said, unanswered, type Talk } from "@/lib/immersive/conversation";
 import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
-import { getNearestOrigin } from "@/api/client";
+import { getNearestOrigin, postReply } from "@/api/client";
 import { track } from "@/lib/tuc/track";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
@@ -47,6 +47,8 @@ interface Trip {
   people: number;
   setPeople: (people: number) => void;
   talk: Talk;
+  /** Tuc is answering: one message at a time, so each reply sees the one before. */
+  thinking: boolean;
   tucOpen: boolean;
   setTucOpen: (open: boolean) => void;
   ask: (text: string) => void;
@@ -81,6 +83,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>("aviao");
   const [people, setPeople] = useState(2);
   const [talk, setTalk] = useState<Talk>(initialTalk);
+  const [thinking, setThinking] = useState(false);
+  const busy = useRef(false);
   const [tucOpen, setTucOpen] = useState(false);
 
   const update = useCallback((patch: Partial<Prefs>) => {
@@ -125,16 +129,30 @@ export function TripProvider({ children }: { children: ReactNode }) {
     });
   const resetDays = (destinationId: string) => setAssigned((all) => ({ ...all, [destinationId]: {} }));
   const setStep = (destinationId: string, step: number) => setSteps((all) => ({ ...all, [destinationId]: step }));
+  const send = (next: Talk, request: { text: string } | { about: { destination: string; scene: string | null } }) => {
+    busy.current = true;
+    setThinking(true);
+    setTalk(next);
+    postReply({ context: contextOf(next), ...request })
+      .then((reply) => setTalk((t) => replied(t, reply)))
+      .catch(() => setTalk(unanswered))
+      .finally(() => {
+        busy.current = false;
+        setThinking(false);
+      });
+  };
   // The panel knows the filters on screen: the conversation starts from them.
-  const ask = (text: string) => setTalk((t) => say({ ...t, prefs: { ...t.prefs, ...prefs } }, text));
+  const ask = (text: string) => {
+    if (!busy.current) send(said({ ...talk, prefs: { ...talk.prefs, ...prefs } }, text), { text });
+  };
   const askScene = (id: string, scene: Scene | null) => {
-    // Only five cities have a conversation world; for the others the panel opens on the general talk.
-    if (worldById(id)) setTalk((t) => askAbout(t, id, scene));
+    // Only some cities have a conversation world; for the others the panel opens on the general talk.
+    if (worldById(id) && !busy.current) send(talk, { about: { destination: id, scene: scene?.id ?? null } });
     setTucOpen(true);
   };
 
   return (
-    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, thinking, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );

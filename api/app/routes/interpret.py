@@ -5,6 +5,7 @@ from app.core.config import settings
 from app.core.llm import ModelUnavailable, complete_json
 from app.core.logging import get_logger
 from app.core.ratelimit import RateLimiter, client_ip
+from app.recommend.interpret import interpret
 from app.schemas.preferences import InterpretIn, InterpretOut, Preferences
 
 router = APIRouter()
@@ -40,6 +41,20 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(429, "Muitas tentativas. Tente de novo em instantes.")
 
 
+def by_the_words(text: str) -> InterpretOut:
+    """What the word rules read, for when there is no model. A value out of range is left out."""
+    patch, filters = interpret(text)
+    said = {**patch, **filters}
+    try:
+        preferences = Preferences.model_validate(said)
+    except ValidationError as error:
+        invalid = {item["loc"][0] for item in error.errors()}
+        preferences = Preferences.model_validate(
+            {k: v for k, v in said.items() if k not in invalid}
+        )
+    return InterpretOut(preferences=preferences if preferences.model_fields_set else None)
+
+
 @router.post("", response_model=InterpretOut, dependencies=[Depends(rate_limit)])
 def post_interpret(body: InterpretIn) -> InterpretOut:
     # The traveller's text is never logged or stored.
@@ -48,7 +63,7 @@ def post_interpret(body: InterpretIn) -> InterpretOut:
         preferences = Preferences.model_validate({k: v for k, v in answer.items() if v is not None})
     except (ModelUnavailable, ValidationError) as error:
         log.warning("model not used", extra={"ctx": {"reason": type(error).__name__}})
-        return InterpretOut(preferences=None)
+        return by_the_words(body.text)
     if not preferences.model_dump(exclude_none=True):
-        return InterpretOut(preferences=None)
+        return by_the_words(body.text)
     return InterpretOut(preferences=preferences)

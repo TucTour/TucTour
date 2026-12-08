@@ -1,0 +1,312 @@
+[
+  {
+    "id": "bonito",
+    "arrivalLine": "Aqui a água é tão clara que o peixe parece voar.",
+    "scenes": [
+      {
+        "id": "flutuacao",
+        "title": "Flutuar com as piraputangas",
+        "tuc": "Olha esse cardume! Aqui você flutua e vê os peixes bem de pertinho. Eles já estão acostumados com a plateia.",
+        "price": "R$ 200 a 400",
+        "duration": "meio dia",
+        "interests": [
+          "agua",
+          "bichos"
+        ]
+      },
+      {
+        "id": "gruta",
+        "title": "Descer à Gruta do Lago Azul",
+        "tuc": "Sou tucano, não morcego, mas essa gruta eu visito feliz. Leve calçado que não escorrega.",
+        "price": "R$ 90 a 160",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "agua",
+          "cultura"
+        ]
+      },
+      {
+        "id": "cachoeira",
+        "title": "Banho na Boca da Onça",
+        "tuc": "Essa é para quem gosta de merecer o mergulho. A água acorda até defunto.",
+        "price": "R$ 250 a 450",
+        "duration": "dia inteiro",
+        "interests": [
+          "cachoeira",
+          "trilha"
+        ]
+      },
+      {
+        "id": "araras",
+        "title": "Ver as araras no buraco",
+        "tuc": "Minhas primas barulhentas! Vá cedo ou no fim da tarde, que é quando elas aparecem mais.",
+        "price": "R$ 60 a 120",
+        "duration": "cerca de 1 h",
+        "interests": [
+          "bichos",
+          "trilha"
+        ]
+      },
+      {
+        "id": "mesa",
+        "title": "Sopa que se come de garfo",
+        "tuc": "Chamam de sopa só para confundir turista. Peça junto com um peixe de rio.",
+        "price": "R$ 40 a 110 por refeição",
+        "duration": null,
+        "interests": [
+          "comida",
+          "cultura"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gramado",
+    "arrivalLine": "Neblina, madeira e cheiro de chocolate.",
+    "scenes": [
+      {
+        "id": "lago",
+        "title": "Pedalinho no Lago Negro",
+        "tuc": "Pedalar em cisne de plástico é brega? É. Todo mundo ama? Também.",
+        "price": "R$ 40 a 80",
+        "duration": "cerca de 1 h",
+        "interests": [
+          "agua",
+          "frio"
+        ]
+      },
+      {
+        "id": "catedral",
+        "title": "A Catedral de Pedra, em Canela",
+        "tuc": "Fica ainda mais bonita iluminada. Chegue no fim da tarde e espere acender.",
+        "price": "entrada livre",
+        "duration": "cerca de 1 h",
+        "interests": [
+          "cultura"
+        ]
+      },
+      {
+        "id": "caracol",
+        "title": "Cascata do Caracol",
+        "tuc": "Do mirante dá para ver o vale inteiro. Se a neblina cobrir, espere dez minutos: ela costuma passear.",
+        "price": "R$ 30 a 90",
+        "duration": "meio dia",
+        "interests": [
+          "cachoeira",
+          "trilha"
+        ]
+      },
+      {
+        "id": "natal",
+        "title": "Noites de Natal Luz",
+        "tuc": "É lindo e é lotado, as duas coisas. Se vier nessa época, reserve com bastante antecedência.",
+        "price": "ruas livres; espetáculos pagos à parte",
+        "duration": "uma noite",
+        "interests": [
+          "cultura",
+          "frio"
+        ]
+      },
+      {
+        "id": "mesa",
+        "title": "Fondue perto da lareira",
+        "tuc": "Meu conselho de amigo: almoce leve. A sequência é longa.",
+        "price": "R$ 130 a 250 por pessoa",
+        "duration": null,
+        "interests": [
+          "comida",
+          "frio"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foz",
+    "arrivalLine": "Você ouve as Cataratas antes de ver.",
+    "scenes": [
+      {
+        "id": "passarela",
+        "title": "Caminhar até a Garganta do Diabo",
+        "tuc": "Com sol, aparece arco-íris. Vá cedo para ter a passarela mais livre.",
+        "price": "R$ 90 a 130",
+        "duration": "meio dia",
+        "interests": [
+          "cachoeira",
+          "trilha",
+          "agua"
+        ]
+      },
+      {
+        "id": "barco",
+        "title": "De barco até debaixo das quedas",
+        "tuc": "Leve uma muda de roupa. Eu aviso porque já vi muita gente voltar pingando no ônibus.",
+        "price": "R$ 350 a 450",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "agua",
+          "cachoeira"
+        ]
+      },
+      {
+        "id": "aves",
+        "title": "Parque das Aves",
+        "tuc": "EI, É O MEU PRIMO! Tucano-toco, igualzinho a mim, só que menos conversador.",
+        "price": "R$ 80 a 110",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "bichos"
+        ]
+      },
+      {
+        "id": "itaipu",
+        "title": "A gigante Itaipu",
+        "tuc": "Quando o vertedouro abre é um espetáculo, mas isso depende do rio. Não vou prometer.",
+        "price": "R$ 50 a 150",
+        "duration": "meio dia",
+        "interests": [
+          "cultura"
+        ]
+      },
+      {
+        "id": "marco",
+        "title": "Três países num fim de tarde",
+        "tuc": "Fique até escurecer, que tem show de luz e água.",
+        "price": "R$ 40 a 70",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "cultura"
+        ]
+      },
+      {
+        "id": "mesa",
+        "title": "Esfiha da fronteira",
+        "tuc": "Peça variado e finja que é só um lanche.",
+        "price": "R$ 30 a 90 por refeição",
+        "duration": null,
+        "interests": [
+          "comida",
+          "cultura"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "florianopolis",
+    "arrivalLine": "Uma ilha onde cada lado tem um mar diferente.",
+    "scenes": [
+      {
+        "id": "lagoinha",
+        "title": "Trilha até a Lagoinha do Leste",
+        "tuc": "A subida cansa e a vista paga tudo. Leve água, lá não tem muita estrutura.",
+        "price": "trilha livre",
+        "duration": "dia inteiro",
+        "interests": [
+          "praia",
+          "trilha"
+        ]
+      },
+      {
+        "id": "ilha",
+        "title": "Atravessar para a Ilha do Campeche",
+        "tuc": "O número de visitantes é limitado. No verão, não deixe para a última hora.",
+        "price": "R$ 150 a 250",
+        "duration": "dia inteiro",
+        "interests": [
+          "praia",
+          "agua"
+        ]
+      },
+      {
+        "id": "dunas",
+        "title": "Descer as dunas de prancha",
+        "tuc": "Você vai cair. Todo mundo cai. A areia é macia.",
+        "price": "R$ 30 a 60 a prancha",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "praia"
+        ]
+      },
+      {
+        "id": "santoantonio",
+        "title": "Santo Antônio de Lisboa",
+        "tuc": "Repare nas janelas. As namoradeiras já viram mais pôr do sol que nós dois juntos.",
+        "price": "passeio livre",
+        "duration": "uma tarde",
+        "interests": [
+          "cultura"
+        ]
+      },
+      {
+        "id": "mesa",
+        "title": "Ostras direto do cultivo",
+        "tuc": "Nunca provou? Comece pela gratinada. É a porta de entrada.",
+        "price": "R$ 60 a 160 por refeição",
+        "duration": null,
+        "interests": [
+          "comida",
+          "praia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "veadeiros",
+    "arrivalLine": "Cerrado, pedra antiga e água gelada.",
+    "scenes": [
+      {
+        "id": "santabarbara",
+        "title": "O azul de Santa Bárbara",
+        "tuc": "Essa cor é de verdade. O guia local é obrigatório e as histórias dele são metade do passeio.",
+        "price": "R$ 80 a 180",
+        "duration": "dia inteiro",
+        "interests": [
+          "cachoeira",
+          "agua",
+          "cultura"
+        ]
+      },
+      {
+        "id": "valedalua",
+        "title": "Andar no Vale da Lua",
+        "tuc": "Parece outro planeta. Cuidado na época de chuva: o rio sobe de repente.",
+        "price": "R$ 30 a 60",
+        "duration": "cerca de 2 h",
+        "interests": [
+          "trilha",
+          "agua"
+        ]
+      },
+      {
+        "id": "saltos",
+        "title": "Os Saltos do Rio Preto",
+        "tuc": "É uma caminhada de respeito. Boné, água e calçado de trilha.",
+        "price": "R$ 40 a 80",
+        "duration": "meio dia ou mais",
+        "interests": [
+          "cachoeira",
+          "trilha"
+        ]
+      },
+      {
+        "id": "noite",
+        "title": "Noite de céu aberto",
+        "tuc": "Aqui eu falo baixo. Deite, espere os olhos acostumarem e conte estrelas.",
+        "price": "R$ 0 a 150",
+        "duration": "uma noite",
+        "interests": [
+          "cultura"
+        ]
+      },
+      {
+        "id": "mesa",
+        "title": "Sabores do cerrado",
+        "tuc": "Baru torrado é vício. Pequi a gente raspa com o dente, NUNCA morde.",
+        "price": "R$ 40 a 100 por refeição",
+        "duration": null,
+        "interests": [
+          "comida"
+        ]
+      }
+    ]
+  }
+]

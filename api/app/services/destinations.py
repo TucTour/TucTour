@@ -7,15 +7,25 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import TypeAdapter
+
+from app.schemas.conversation import World
 from app.schemas.destination import CatalogFile, DestinationOut, OriginOut
 from app.services.geo import distance_km
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "destinations.json"
+# Written from web/src/data/immersive/worlds.ts; a web test fails when they drift apart.
+WORLDS_PATH = PATH.with_name("worlds.json")
 
 
 @lru_cache(maxsize=1)
 def catalog() -> CatalogFile:
     return CatalogFile.model_validate(json.loads(PATH.read_text("utf-8")))
+
+
+@lru_cache(maxsize=1)
+def worlds() -> list[World]:
+    return TypeAdapter(list[World]).validate_json(WORLDS_PATH.read_bytes())
 
 
 def destinations() -> list[DestinationOut]:

@@ -40,6 +40,12 @@ export const test = base.extend<{ catalog: void }>({
           return route.fulfill({ json: { options } });
         });
         await page.route("**/api/products?*", (route) => route.fulfill({ json: { affiliate: false, products: [{ term: "capa de chuva", why: "chuva no mês", url: "https://lista.mercadolivre.com.br/capa-de-chuva" }] } }));
+        // The conversation lives in the API too; here it only echoes, so the panel can be exercised.
+        await page.route("**/api/conversations/replies", (route) => {
+          const q = route.request().postDataJSON();
+          const messages = [{ text: q.text ? `Ouvi: ${q.text}` : `Estamos em ${catalog.destinations.find((d: { id: string }) => d.id === q.about.destination)?.name}` }];
+          return route.fulfill({ json: { context: q.context, messages, chips: [{ label: "Me surpreenda" }], mood: "ask" } });
+        });
         // Scoring lives in the API (its tests cover it); here only the narrowing, with a flat grade.
         await page.route("**/api/rankings", (route) => {
           const q = route.request().postDataJSON();

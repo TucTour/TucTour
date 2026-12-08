@@ -9,6 +9,7 @@ from app.core.errors import http_error, init_error_tracking, validation_error
 from app.core.requests import RequestContextMiddleware
 from app.routes import (
     budgets,
+    conversations,
     destinations,
     events,
     guides,
@@ -33,6 +34,9 @@ app.add_middleware(BodyLimitMiddleware, path_prefix="/events", max_bytes=events.
 app.add_middleware(
     BodyLimitMiddleware, path_prefix="/interpretations", max_bytes=interpret.MAX_BODY_BYTES
 )
+app.add_middleware(
+    BodyLimitMiddleware, path_prefix="/conversations", max_bytes=conversations.MAX_BODY_BYTES
+)
 app.add_middleware(BodyLimitMiddleware, path_prefix="/places", max_bytes=places.MAX_BODY_BYTES)
 app.add_middleware(RequestContextMiddleware)  # added last, so it wraps all of the above
 app.include_router(health.router, tags=["health"], prefix="/health")
@@ -48,3 +52,4 @@ app.include_router(holidays.router, tags=["holidays"], prefix="/holidays")
 app.include_router(rankings.router, tags=["rankings"], prefix="/rankings")
 app.include_router(budgets.router, tags=["budgets"], prefix="/budgets")
 app.include_router(products.router, tags=["products"], prefix="/products")
+app.include_router(conversations.router, tags=["conversations"], prefix="/conversations")
