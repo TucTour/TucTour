@@ -45,12 +45,21 @@ body {
   background: url("/viajometro/azulejo-faixa.svg") repeat-x center / 192px 24px;
 }
 
-.azulejo-anil {
-  background-image: url("/viajometro/azulejo-linha-anil.svg");
-}
-
+/* One pattern per fold, so the eye never meets the same background twice in a row. */
 .azulejo-claro {
   background-image: url("/viajometro/azulejo-linha-clara.svg");
+}
+
+.fundo-calcadao {
+  background-image: url("/viajometro/fundo-calcadao.svg");
+}
+
+.fundo-marajoara {
+  background-image: url("/viajometro/fundo-marajoara.svg");
+}
+
+.fundo-bulcao {
+  background-image: url("/viajometro/fundo-bulcao.svg");
 }
 
 @keyframes aproximar {
