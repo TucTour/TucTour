@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.core.errors import http_error, init_error_tracking, validation_error
 from app.core.requests import RequestContextMiddleware
 from app.routes import (
+    budgets,
     destinations,
     events,
     guides,
@@ -44,3 +45,4 @@ app.include_router(destinations.router, tags=["destinations"], prefix="/destinat
 app.include_router(destinations.origins_router, tags=["origins"], prefix="/origins")
 app.include_router(holidays.router, tags=["holidays"], prefix="/holidays")
 app.include_router(rankings.router, tags=["rankings"], prefix="/rankings")
+app.include_router(budgets.router, tags=["budgets"], prefix="/budgets")

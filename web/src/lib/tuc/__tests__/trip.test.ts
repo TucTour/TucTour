@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { byId, allDestinations } from "@/lib/tuc/catalog";
-import { mercadoLivreUrl, productsFor, routeUrl, transportEstimate } from "../trip";
+import { mercadoLivreUrl, productsFor, routeUrl } from "../trip";
 
 const bonito = byId("bonito")!;
 
@@ -20,13 +20,6 @@ describe("routeUrl", () => {
     expect(decodeURIComponent(routeUrl(bonito, "sao", "aviao"))).toContain("Voos de São Paulo para Bonito");
     expect(decodeURIComponent(routeUrl(bonito, "rio", "onibus"))).toContain("de Rio de Janeiro para Bonito");
     expect(routeUrl(bonito, "sao", "carro")).toContain(`destination=${bonito.lat},${bonito.lng}`);
-  });
-});
-
-describe("transportEstimate", () => {
-  it("splits the car among the people and keeps the others per person", () => {
-    expect(transportEstimate(bonito, "sao", "carro", 4)).toBeLessThan(transportEstimate(bonito, "sao", "carro", 1));
-    expect(transportEstimate(bonito, "sao", "onibus", 1)).toBe(transportEstimate(bonito, "sao", "onibus", 4));
   });
 });
 

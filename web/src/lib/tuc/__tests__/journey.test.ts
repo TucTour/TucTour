@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { byId } from "@/lib/tuc/catalog";
 import { worldById } from "@/data/immersive/worlds";
-import { DEFAULT_PREFS } from "../engine";
-import { buildItinerary, placesFor, tripBudget } from "../journey";
+import { buildItinerary, placesFor } from "../journey";
 
 describe("buildItinerary", () => {
   it("balances the places over the days in the order they were marked", () => {
@@ -34,28 +33,5 @@ describe("placesFor", () => {
     const places = placesFor(byId("bonito")!, worldById("bonito"));
     const float = places.find((p) => p.name === "Flutuar com as piraputangas")!;
     expect(float.photo && float.pin && float.scene).toBeTruthy();
-  });
-});
-
-describe("tripBudget", () => {
-  const d = byId("tiradentes")!;
-  const prefs = { ...DEFAULT_PREFS, budget: 3000 };
-
-  it("never turns a missing value into zero", () => {
-    const b = tripBudget(d, prefs, "carro", 2, "medio");
-    expect(b.lines.find((l) => l.label === "Atividades e passeios")).toMatchObject({ value: null, kind: "indisponivel" });
-    expect(b.partial).toBe(true);
-    expect(b.total).toBe(b.lines[0].value! + b.lines[1].value!);
-  });
-
-  it("compares the cost per person with the budget per person", () => {
-    const b = tripBudget(d, prefs, "carro", 2, "medio");
-    expect(b.perPerson).toBe(Math.round(b.total / 2));
-    expect(b.difference).toBe(3000 - b.perPerson);
-    expect(b.fits).toBe(b.difference >= 0);
-  });
-
-  it("changes the total when the transport changes", () => {
-    expect(tripBudget(d, prefs, "aviao", 2, "medio").total).not.toBe(tripBudget(d, prefs, "onibus", 2, "medio").total);
   });
 });

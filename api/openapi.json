@@ -1,6 +1,56 @@
 {
   "components": {
     "schemas": {
+      "BudgetLineOut": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "estimativa",
+              "indisponivel"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "kind"
+        ],
+        "title": "BudgetLineOut",
+        "type": "object"
+      },
+      "BudgetOut": {
+        "properties": {
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/TransportOptionOut"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "title": "BudgetOut",
+        "type": "object"
+      },
       "CriterionOut": {
         "properties": {
           "key": {
@@ -1817,6 +1867,67 @@
         ],
         "title": "RecommendedOut",
         "type": "object"
+      },
+      "TransportOptionOut": {
+        "properties": {
+          "difference": {
+            "title": "Difference",
+            "type": "integer"
+          },
+          "distanceKm": {
+            "title": "Distancekm",
+            "type": "integer"
+          },
+          "each": {
+            "title": "Each",
+            "type": "integer"
+          },
+          "fits": {
+            "title": "Fits",
+            "type": "boolean"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetLineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "aviao",
+              "onibus",
+              "carro"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "perPerson": {
+            "title": "Perperson",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mode",
+          "distanceKm",
+          "each",
+          "lines",
+          "total",
+          "perPerson",
+          "difference",
+          "fits",
+          "partial"
+        ],
+        "title": "TransportOptionOut",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -1832,6 +1943,104 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/budgets": {
+      "get": {
+        "operationId": "get_budget_budgets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "title": "Destination",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "origin",
+            "required": true,
+            "schema": {
+              "title": "Origin",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": true,
+            "schema": {
+              "maximum": 60,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "people",
+            "required": true,
+            "schema": {
+              "maximum": 20,
+              "minimum": 1,
+              "title": "People",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "comfort",
+            "required": true,
+            "schema": {
+              "enum": [
+                "economico",
+                "medio",
+                "conforto"
+              ],
+              "title": "Comfort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "budget",
+            "required": true,
+            "schema": {
+              "maximum": 1000000,
+              "minimum": 1,
+              "title": "Budget",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get Budget",
+        "tags": [
+          "budgets"
+        ]
+      }
+    },
     "/destinations": {
       "get": {
         "operationId": "list_destinations_destinations_get",

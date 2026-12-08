@@ -3,13 +3,14 @@
 import type { ReactNode } from "react";
 import { type Destination, type OriginId } from "@/data/tuc/destinations";
 import { allOrigins, originOf } from "@/lib/tuc/catalog";
-import { brl, distanceKm } from "@/lib/tuc/engine";
-import { COMFORT, type Comfort } from "@/lib/tuc/facts";
-import { tripBudget } from "@/lib/tuc/journey";
-import { mapsUrl, MODES, ROAD, routeUrl, transportEstimate, type Mode } from "@/lib/tuc/trip";
+import { brl } from "@/lib/tuc/engine";
+import type { Comfort } from "@/lib/tuc/facts";
+import { mapsUrl, MODES, routeUrl, type Mode } from "@/lib/tuc/trip";
+import { BudgetStatus } from "./budget-status";
 import { CountUp } from "./effects";
 import { useTrip } from "./state";
 import { focusRing, Select } from "./ui";
+import { useBudget } from "./use-budget";
 import { ArrowRight, Bus, Car, Check, MapPin, Plane, Users } from "lucide-react";
 
 const LEVELS: Record<Comfort, string> = { economico: "Econômico", medio: "Médio", conforto: "Conforto" };
@@ -23,8 +24,8 @@ const NOTES: Record<Mode, [string, string]> = {
 /** Step 3: compare how to get there and watch the budget follow the choice. */
 export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
   const { prefs, update, mode, setMode, people, setPeople, comfort, setComfort } = useTrip();
-  const straight = distanceKm(d, prefs.origin);
-  const budget = tripBudget(d, prefs, mode, people, comfort);
+  const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
+  const budget = options?.[mode];
 
   return (
     <section aria-labelledby="chegar-titulo" className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
@@ -49,18 +50,17 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
 
       <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="Formas de chegar">
         {(Object.keys(MODES) as Mode[]).map((m) => {
-          const each = transportEstimate(d, prefs.origin, m, people);
+          const option = options?.[m];
           const on = mode === m;
-          const km = m === "aviao" ? straight : Math.round(straight * ROAD);
           return (
             <li key={m} className="flex">
               <article className={`flex w-full flex-col rounded-2xl border p-6 transition-shadow ${on ? "border-urucum shadow-lg ring-1 ring-urucum" : "border-mata/10"}`}>
                 <div className="flex items-center justify-between text-mata">{ICONS[m]}<span className="rounded-full bg-mata/8 px-2.5 py-0.5 text-xs font-semibold">Estimativa</span></div>
                 <h2 className="font-titulo mt-3 text-3xl font-semibold">{MODES[m]}</h2>
-                <p className="font-titulo mt-2 text-4xl font-semibold tabular-nums">~{brl(each)}<span className="font-sans text-sm font-normal text-mata/70"> por pessoa, ida e volta</span></p>
+                <p className="font-titulo mt-2 text-4xl font-semibold tabular-nums">{option ? `~${brl(option.each)}` : "…"}<span className="font-sans text-sm font-normal text-mata/70"> por pessoa, ida e volta</span></p>
                 <dl className="mt-3 space-y-1 text-sm">
-                  <div className="flex justify-between gap-2"><dt className="text-mata/70">Para {people}</dt><dd className="font-semibold">~{brl(each * people)}</dd></div>
-                  <div className="flex justify-between gap-2"><dt className="text-mata/70">{m === "aviao" ? "Distância em linha reta" : "Distância por estrada (estimada)"}</dt><dd className="font-semibold">{km.toLocaleString("pt-BR")} km</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-mata/70">Para {people}</dt><dd className="font-semibold">{option ? `~${brl(option.each * people)}` : "…"}</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-mata/70">{m === "aviao" ? "Distância em linha reta" : "Distância por estrada (estimada)"}</dt><dd className="font-semibold">{option ? `${option.distanceKm.toLocaleString("pt-BR")} km` : "…"}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-mata/70">Tempo de viagem</dt><dd className="text-mata/60">sem dado</dd></div>
                 </dl>
                 <ul className="mt-3 space-y-1 text-sm text-mata/80">
@@ -89,22 +89,27 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
         <div>
           <h2 className="font-titulo text-2xl font-semibold">Quanto isso muda o orçamento</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Perfil de gasto">
-            {(Object.keys(COMFORT) as Comfort[]).map((level) => (
+            {(Object.keys(LEVELS) as Comfort[]).map((level) => (
               <button key={level} type="button" aria-pressed={comfort === level} onClick={() => setComfort(level)} className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${comfort === level ? "border-sol bg-sol text-mata" : "border-white/40 hover:bg-white/10"} ${focusRing}`}>{LEVELS[level]}</button>
             ))}
           </div>
           <dl className="mt-4 space-y-1 text-sm">
-            {budget.lines.map((l) => (
+            {budget?.lines.map((l) => (
               <div key={l.label} className="flex justify-between gap-4"><dt>{l.label}</dt><dd>{l.value === null ? "sem valor disponível" : `~${brl(l.value)}`}</dd></div>
             ))}
           </dl>
         </div>
         <div className="lg:text-right">
+          {!budget && <BudgetStatus error={error} retry={retry} />}
+          {budget && (
+          <>
           <p className="text-sm text-white/75">Total estimado para {people} {people === 1 ? "pessoa" : "pessoas"}{budget.partial ? ", sem atividades" : ""}</p>
           <p className="font-titulo text-5xl font-semibold"><CountUp value={budget.total} format={(n) => `~${brl(Math.round(n))}`} /></p>
           <p className="mt-1 text-sm" aria-live="polite">
             {budget.fits ? `Cabe: sobram ~${brl(budget.difference)} por pessoa` : `Passa ~${brl(-budget.difference)} por pessoa`} do orçamento de {brl(prefs.budget)}.
           </p>
+          </>
+          )}
           <button type="button" onClick={onNext} className={`group mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-[#a8420f] ${focusRing}`}>
             Ver o resumo da viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
