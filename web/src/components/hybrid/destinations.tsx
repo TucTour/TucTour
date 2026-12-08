@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MONTHS, PROFILES } from "@/data/tuc/destinations";
-import { byId, originOf } from "@/lib/tuc/catalog";
+import { originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
-import { MAX_COMPARE, useTrip } from "./state";
+import { useTrip } from "./state";
+import { CompareBar } from "./compare-bar";
 import { Discovery } from "./discovery";
 import { RankingStatus } from "./ranking-status";
 import { useRanking } from "./use-ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
-import { ArrowRight, Check, ChevronRight, Heart, X } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Heart } from "lucide-react";
 import { CountUp } from "./effects";
 
 /** H2: first the discovery questions, then ranking and catalogue with the answers already applied. */
@@ -133,20 +134,7 @@ function Catalogue() {
         </div>
       )}
 
-      {compare.length > 0 && (
-        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-mata/10 bg-white p-3 shadow-lg">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-            <ul className="flex flex-wrap items-center gap-2" aria-label="Destinos marcados para comparar">
-              {compare.map((id) => (
-                <li key={id}><Button variant="chip" onClick={() => toggleCompare(id)}>{byId(id)!.name} <X className="size-3.5" aria-hidden /></Button></li>
-              ))}
-            </ul>
-            <Link href="/viajometro/comparar" className={`rounded-xl bg-mata-viva px-5 py-3 font-semibold text-white ${focusRing}`}>
-              Comparar ({compare.length} de {MAX_COMPARE})
-            </Link>
-          </div>
-        </div>
-      )}
+      <CompareBar />
     </section>
   );
 }
