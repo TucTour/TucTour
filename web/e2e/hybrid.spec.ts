@@ -1,4 +1,13 @@
+import type { Locator, Page } from "@playwright/test";
 import { catalog, expect, test } from "./fixtures";
+
+/** The destination list is paginated: turn the pages until the wanted card is on screen. */
+async function turnTo(page: Page, wanted: Locator) {
+  await expect(page.getByRole("navigation", { name: "Paginação" })).toBeVisible();
+  const next = page.getByRole("button", { name: "Próxima página" });
+  while (!(await wanted.isVisible()) && (await next.isEnabled())) await next.click();
+  return wanted;
+}
 
 // REQ-2: discover, decide and visit without ever opening the Tuc panel.
 test("home to destinations to city to comparison without the conversation", async ({ page }) => {
@@ -108,7 +117,7 @@ test("trip: explore, route by day, pick transport, see it all in the summary", a
   // swap the destination: client-side navigation keeps the trip in memory
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Destinos" }).click();
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
-  await page.getByRole("link", { name: /Ver cidade\s*Gramado/ }).click();
+  await (await turnTo(page, page.getByRole("link", { name: /Ver cidade\s*Gramado/ }))).click();
   await steps(page).getByRole("button", { name: /Resumo/ }).click();
   await page.getByRole("button", { name: "Trocar para Gramado" }).click();
   await expect(page.getByText("Gramado é o destino da sua viagem")).toBeVisible();
@@ -370,10 +379,11 @@ test("home: the month drives the ranking, and the journey goes on without the qu
 test("saved and compared destinations are still there on the next visit", async ({ page }) => {
   await page.goto("/viajometro/destinos");
   await page.getByText("Pular e ver todos").click();
-  await page.getByRole("button", { name: "Quero ir: Bonito" }).click();
+  await (await turnTo(page, page.getByRole("button", { name: "Quero ir: Bonito" }))).click();
   await page.getByRole("button", { name: "Comparar Bonito" }).click();
   await page.reload();
   await page.getByText("Pular e ver todos").click();
+  await turnTo(page, page.getByRole("button", { name: "Quero ir: Bonito" }));
   await expect(page.getByRole("button", { name: "Quero ir: Bonito" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Comparando Bonito" })).toBeVisible();
 });
@@ -409,4 +419,16 @@ test("each destination page has photo credit, reason, cost range, maps and prove
     await main.getByRole("button", { name: "Mais sobre isso" }).click();
     await expect(main.getByText(d.reviewedBy ? `Revisado por ${d.reviewedBy}` : "ainda não passou por revisão")).toBeVisible();
   }
+});
+
+test("destinations are paginated and a filter change goes back to the first page", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const pager = page.getByRole("navigation", { name: "Paginação" });
+  await expect(page.getByRole("link", { name: /^Ver cidade/ })).toHaveCount(12);
+  await pager.getByRole("button", { name: "Página 2" }).click();
+  await expect(pager.getByRole("button", { name: "Página 2" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByText(/^Por que nº 13$/)).toBeVisible();
+  await page.getByLabel(/Ordenar/).selectOption("nome");
+  await expect(pager.getByRole("button", { name: "Página 1" })).toHaveAttribute("aria-current", "page");
 });

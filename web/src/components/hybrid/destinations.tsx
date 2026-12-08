@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MONTHS, PROFILES } from "@/data/tuc/destinations";
 import { originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
@@ -15,8 +15,11 @@ import { RankingStatus } from "./ranking-status";
 import { useRanking } from "./use-ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
-import { ArrowRight, Check, ChevronRight, Heart } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { CountUp } from "./effects";
+
+/** The first page is the big card plus 11, which closes the grid in whole rows. */
+const PAGE_SIZE = 12;
 
 /** H2: first the discovery questions, then ranking and catalogue with the answers already applied. */
 export function Destinations() {
@@ -31,7 +34,7 @@ function Catalogue() {
   const clear = useClearFilters();
   const { matches: list, error, retry } = useRanking({ prefs, region, onlyFits, matchVibes: true, sort });
   const matches = list ?? [];
-  const [first, ...rest] = matches;
+  const first = matches[0];
 
   const topId = first?.destination.id;
   useEffect(() => {
@@ -40,8 +43,20 @@ function Catalogue() {
 
   // The grid re-enters (a short fade) whenever the filters change what is listed.
   const signature = matches.map((m) => m.destination.id).join();
-  const pair = rest.slice(0, 2);
-  const others = rest.slice(2);
+  // ponytail: the page lives in memory like sort and view; move it to the URL if "back" must return to it.
+  const [at, setAt] = useState({ signature: "", page: 1 });
+  const page = at.signature === signature ? at.page : 1; // a new list starts over
+  const pages = Math.ceil(matches.length / PAGE_SIZE);
+  const offset = (page - 1) * PAGE_SIZE;
+  const shown = matches.slice(offset, offset + PAGE_SIZE);
+  const cards = page === 1 ? shown.slice(1) : shown;
+  const pair = page === 1 ? cards.slice(0, 2) : [];
+  const others = cards.slice(pair.length);
+  const listTop = useRef<HTMLDivElement>(null);
+  const goTo = (next: number) => {
+    setAt({ signature, page: next });
+    listTop.current?.scrollIntoView();
+  };
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-6 pb-28">
@@ -84,7 +99,9 @@ function Catalogue() {
           </div>
         </>
       ) : (
-        <div key={signature} className="sobe-rapido mt-5">
+        <div key={`${signature}:${page}`} ref={listTop} className="sobe-rapido mt-5 scroll-mt-28">
+          {page === 1 && (
+          <>
           <article className="relative isolate flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl text-white sm:min-h-[36rem]">
             <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
@@ -120,16 +137,33 @@ function Catalogue() {
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
             <span><strong>Tuc:</strong> {first.headline}.</span>
           </p>
+          </>
+          )}
 
-          {rest.length > 0 && (
-            <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-6" start={2}>
+          {cards.length > 0 && (
+            <ol className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-6 ${page === 1 ? "mt-8" : ""}`} start={page === 1 ? 2 : offset + 1}>
               {pair.map((m, i) => (
                 <li key={m.destination.id} className="flex lg:col-span-3"><DestinationCard match={m} position={i + 2} layout="wide" /></li>
               ))}
               {others.map((m, i) => (
-                <li key={m.destination.id} className="flex lg:col-span-2"><DestinationCard match={m} position={i + 4} /></li>
+                <li key={m.destination.id} className="flex lg:col-span-2"><DestinationCard match={m} position={offset + (page === 1 ? 4 : 1) + i} /></li>
               ))}
             </ol>
+          )}
+          {pages > 1 && (
+            <nav aria-label="Paginação" className="mt-8 flex flex-wrap items-center justify-center gap-1.5">
+              <Button variant="chip" className="!px-3" disabled={page === 1} onClick={() => goTo(page - 1)}>
+                <ChevronLeft className="size-4" aria-hidden /><span className="sr-only">Página anterior</span>
+              </Button>
+              {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                <button key={n} type="button" onClick={() => goTo(n)} aria-label={`Página ${n}`} aria-current={n === page ? "page" : undefined} className={`size-10 cursor-pointer rounded-full text-sm font-semibold tabular-nums transition-colors hover:bg-louca aria-[current=page]:bg-anil aria-[current=page]:text-white ${focusRing}`}>
+                  {n}
+                </button>
+              ))}
+              <Button variant="chip" className="!px-3" disabled={page === pages} onClick={() => goTo(page + 1)}>
+                <ChevronRight className="size-4" aria-hidden /><span className="sr-only">Próxima página</span>
+              </Button>
+            </nav>
           )}
         </div>
       )}

@@ -55,6 +55,7 @@ export const test = base.extend<{ catalog: void }>({
             .reverse() // a fixed order, so no screen depends on the real grades
             .filter((d: { id: string; region: string }) => (!q.ids || q.ids.includes(d.id)) && !q.exclude.includes(d.id) && (!q.region || d.region === q.region) && d.id !== q.similar_to)
             .slice(0, q.limit ?? undefined)
+            .sort((a: { id: string }, b: { id: string }) => (q.sort === "nome" ? a.id.localeCompare(b.id) : 0))
             .map((d: { id: string; tagline: string }) => ({ destinationId: d.id, score: 80, cost: 1000, headline: d.tagline, criteria: [], scoreByMonth: q.with_months ? Array(12).fill(80) : null }));
           return route.fulfill({ json: { matches } });
         });
