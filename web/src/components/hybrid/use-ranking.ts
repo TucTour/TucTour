@@ -13,6 +13,8 @@ const DEBOUNCE_MS = 120;
 interface Rankings {
   /** One list per ask, in order. Null until the first answer; while a new one is on its way, the previous. */
   lists: Match[][] | null;
+  /** A new answer is on its way; `lists` may still hold the previous one. */
+  loading: boolean;
   error: boolean;
   retry: () => void;
 }
@@ -53,6 +55,7 @@ export function useRankings(asks: Ask[]): Rankings {
   const error = !ready && failed === joined;
   return {
     lists: ready ?? shown?.lists ?? null,
+    loading: !ready && !error,
     error,
     retry: () => {
       setFailed(null);
