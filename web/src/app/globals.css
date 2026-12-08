@@ -1,13 +1,6 @@
 @import "tailwindcss";
 
-:root {
-  --marinho: #0d2b25;
-  --fundo: #ffffff;
-}
-
 @theme inline {
-  --color-marinho: var(--marinho);
-  --color-fundo: var(--fundo);
   /* Paleta neo-tropical: cada cor com um papel. */
   --color-mata: #0d2b25; /* texto e superfícies escuras */
   --color-mata-fundo: #0a211c; /* véu sobre fotos */
@@ -23,12 +16,6 @@
   --color-louca: #eef4fb; /* esmalte claro de fundo */
   --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
   --font-titulo: var(--font-titulos), Georgia, "Times New Roman", serif;
-}
-
-body {
-  background: var(--fundo);
-  color: var(--marinho);
-  font-family: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
 }
 
 /* Neo-tropicalismo brasileiro: mata atlântica, areia de calçadão, urucum e ouro. */
@@ -77,7 +64,7 @@ body {
   }
 }
 
-/* Entrada em cascata dos textos da capa e flutuar do sol: só quando o sistema permite movimento. */
+/* Entrada em cascata dos textos da capa: só quando o sistema permite movimento. */
 @keyframes subir {
   from {
     opacity: 0;
@@ -89,33 +76,15 @@ body {
   }
 }
 
-@keyframes flutuar {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
 .sobe {
   opacity: 0;
   animation: subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: var(--d, 0ms);
 }
 
-.flutua {
-  animation: flutuar 9s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sobe {
     opacity: 1;
-    animation: none;
-  }
-
-  .flutua {
     animation: none;
   }
 }

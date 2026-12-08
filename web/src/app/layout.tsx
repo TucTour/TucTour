@@ -37,7 +37,7 @@ export default function LayoutRaiz({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${fontePrincipal.variable} ${fonteDosTitulos.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-fundo text-marinho">
+      <body className="flex min-h-full flex-col bg-white text-mata">
         {children}
         <Analytics />
       </body>
