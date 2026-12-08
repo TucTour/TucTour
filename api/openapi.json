@@ -451,6 +451,38 @@
             "title": "Region",
             "type": "string"
           },
+          "reviewedAt": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewedat"
+          },
+          "reviewedBy": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewedby"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
           "story": {
             "title": "Story",
             "type": "string"
@@ -2287,6 +2319,27 @@
           "reasons"
         ],
         "title": "Reveal",
+        "type": "object"
+      },
+      "SourceOut": {
+        "description": "Where a destination's text or numbers came from.",
+        "properties": {
+          "label": {
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "url": {
+            "pattern": "^https://",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "title": "SourceOut",
         "type": "object"
       },
       "TransportOptionOut": {

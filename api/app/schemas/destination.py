@@ -1,6 +1,7 @@
-from typing import Literal
+from datetime import date
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
 Profile = Literal["casal", "familia", "amigos", "solo"]
@@ -32,6 +33,13 @@ class PickOut(Wire):
     for_profiles: list[Profile] | None = Field(default=None, alias="for")
 
 
+class SourceOut(Wire):
+    """Where a destination's text or numbers came from."""
+
+    label: str = Field(min_length=1)
+    url: str = Field(pattern=r"^https://")
+
+
 class DestinationOut(Wire):
     id: str
     name: str
@@ -56,6 +64,22 @@ class DestinationOut(Wire):
     attractions: list[PickOut]
     food: list[PickOut]
     intro: dict[Profile, str]
+    sources: list[SourceOut] = []
+    reviewed_by: str | None = Field(default=None, min_length=1)
+    reviewed_at: date | None = None
+    # The destinations that were already live before reviews existed; see test_publication.py.
+    review_pending: bool = Field(default=False, exclude=True)
+
+    @model_validator(mode="after")
+    def _review_is_whole(self) -> Self:
+        if self.reviewed_by and not (self.reviewed_at and self.sources):
+            raise ValueError("a review needs a date and at least one source")
+        return self
+
+    @property
+    def published(self) -> bool:
+        """A draft, not reviewed by anyone, is never shown to travellers."""
+        return self.review_pending or self.reviewed_by is not None
 
     @field_validator("fit", "intro")
     @classmethod

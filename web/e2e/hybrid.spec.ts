@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "./fixtures";
 
 // REQ-2: discover, decide and visit without ever opening the Tuc panel.
@@ -342,4 +343,21 @@ test("Tuc answers what is typed, and says so when he cannot", async ({ page }) =
   await field.fill("e agora?");
   await field.press("Enter");
   await expect(panel).toContainText("Não consegui responder agora");
+});
+
+// REQ-4: every published destination has the short page.
+test("each destination page has photo credit, reason, cost range, maps and provenance", async ({ page }) => {
+  const { destinations } = JSON.parse(readFileSync("../api/app/data/destinations.json", "utf-8"));
+  for (const d of destinations) {
+    await page.goto(`/viajometro/destino/${d.id}`);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1, name: d.name })).toBeVisible();
+    await expect(main.getByText("Foto:")).toBeVisible();
+    await expect(main.getByText("Por que combina:")).toBeVisible();
+    await expect(main.getByText("Custo estimado")).toBeVisible();
+    await expect(main.getByText(/R\$.* a R\$.* \/ pessoa/)).toBeVisible();
+    await expect(main.getByRole("link", { name: `Abrir ${d.name} no Google Maps` })).toBeVisible();
+    await main.getByRole("button", { name: "Mais sobre isso" }).click();
+    await expect(main.getByText("ainda não passou por revisão")).toBeVisible();
+  }
 });

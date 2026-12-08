@@ -6,7 +6,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
 import { brl } from "@/lib/tuc/engine";
+import { creditFor } from "@/lib/tuc/credits";
 import { bestSeason, weather } from "@/lib/tuc/facts";
+import { mapsUrl } from "@/lib/tuc/trip";
+import { useBudget } from "./use-budget";
 import { useForecast } from "./use-forecast";
 import { useRanking } from "./use-ranking";
 import { useTrip } from "./state";
@@ -53,6 +56,19 @@ function MonthChart({ d, scores }: { d: Destination; scores?: number[] }) {
   );
 }
 
+/** Who wrote it down and who checked it; says so plainly when nobody has yet. */
+function Provenance({ d }: { d: Destination }) {
+  if (!d.reviewedBy) return <p className="text-sm">Este conteúdo ainda não passou por revisão e não tem fontes anotadas.</p>;
+  return (
+    <div className="text-sm">
+      <p>Revisado por {d.reviewedBy} em {d.reviewedAt?.split("-").reverse().join("/")}. Fontes:</p>
+      <ul className="mt-1 list-disc pl-5">
+        {d.sources?.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>{s.label}</a></li>)}
+      </ul>
+    </div>
+  );
+}
+
 function SlideMedia({ media, on }: { media: Media; on: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -81,7 +97,8 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
 /** Step 1: the destination as a full-screen presentation, one chapter per slide. */
 export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
   const world = worldById(d.id);
-  const { prefs, compare, toggleCompare } = useTrip();
+  const { prefs, compare, toggleCompare, people, comfort } = useTrip();
+  const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
   const match = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const forecast = useForecast(d.id);
   const [index, setIndex] = useState(0);
@@ -94,10 +111,21 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
     <ul className="space-y-2 text-sm">{items.map((i) => <li key={i.name}><strong>{i.name}:</strong> {i.text}</li>)}</ul>
   );
 
+  // The range goes from the cheapest to the dearest way of getting there.
+  const costs = Object.values(options ?? {}).map((o) => o.perPerson);
+  const range = costs.length ? `${brl(Math.min(...costs))} a ${brl(Math.max(...costs))} / pessoa` : "…";
+
   const slides: Slide[] = [
     {
       key: "geral", kicker: "Visão geral", title: d.name, lede: world?.arrival.line ?? d.tagline, media: world?.arrival.media ?? pool[0],
-      facts: [["Nota do Viajômetro", match ? `${grade(match.score)} / 10` : "…"], ["Melhor época", bestSeason(d)], ["Custo estimado", match ? `~${brl(match.cost)} / pessoa` : "…"], ...(forecast === null ? [] : [["Previsão hoje", forecast ?? "carregando…"] as [string, string]])],
+      facts: [["Nota do Viajômetro", match ? `${grade(match.score)} / 10` : "…"], ["Melhor época", bestSeason(d)], ["Custo estimado", range], ...(forecast === null ? [] : [["Previsão hoje", forecast ?? "carregando…"] as [string, string]])],
+      body: (
+        <div className="max-w-xl space-y-2 text-sm">
+          {match && <p><strong>Por que combina:</strong> {match.headline}.</p>}
+          <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`inline-block font-semibold underline ${focusRing}`}>Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      ),
+      extra: <Provenance d={d} />,
     },
     {
       key: "historia", kicker: "História", title: "De onde vem", lede: d.story, media: world?.story.media ?? pool[1 % pool.length],
@@ -120,6 +148,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   };
   const last = index === slides.length - 1;
   const slide = slides[index];
+  const credit = creditFor(slide.media.src);
   const Title = index === 0 ? "h1" : "h2";
 
   useEffect(() => {
@@ -161,12 +190,12 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
           <p className="text-xs font-bold tracking-[0.22em] text-sol uppercase">{slide.kicker} · {index + 1} de {slides.length}</p>
           <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
           <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
-          {slide.body && <div className="mt-5">{slide.body}</div>}
           {slide.facts && (
             <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               {slide.facts.map(([k, v]) => <div key={k}><dt className="text-sm text-white/75">{k}</dt><dd className="font-titulo text-xl font-semibold">{v}</dd></div>)}
             </dl>
           )}
+          {slide.body && <div className="mt-5">{slide.body}</div>}
           {slide.extra && (
             <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={`${pill} mt-5`}>
               {more ? <X className="size-4" aria-hidden /> : <Info className="size-4" aria-hidden />} {more ? "Fechar" : "Mais sobre isso"}
@@ -198,6 +227,11 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
         <button type="button" onClick={onNext} className={`group inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-colors ${last ? "bg-urucum hover:bg-[#8f3609]" : "border border-white/60 hover:bg-white/15"} ${focusRing}`}>
           Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </button>
+        {credit && (
+          <p className="w-full text-xs text-white/70">
+            Foto: <a href={credit.source} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>{credit.artist}</a> · {credit.license}
+          </p>
+        )}
       </div>
     </section>
   );
