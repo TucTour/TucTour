@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getNextHoliday } from "@/api/client";
+import { localDate } from "@/lib/tuc/local-date";
 
 type Holiday = { name: string; label: string };
 
@@ -13,7 +14,7 @@ const never = () => () => {};
  */
 export function useNextHoliday(): Holiday | null | undefined {
   // The date only exists in the browser: the prerendered page has no "next holiday".
-  const date = useSyncExternalStore(never, () => new Date().toISOString().slice(0, 10), () => null);
+  const date = useSyncExternalStore(never, () => localDate(new Date()), () => null);
   const [result, setResult] = useState<{ date: string; holiday: Holiday | null } | null>(null);
 
   useEffect(() => {
