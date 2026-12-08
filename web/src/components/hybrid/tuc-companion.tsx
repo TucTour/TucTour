@@ -86,6 +86,12 @@ function blocked(x: number, y: number): boolean {
   return false;
 }
 
+/** True when a box of this size, at this place, would sit on text, controls or a content image. */
+function covers(left: number, top: number, width: number, height: number): boolean {
+  for (const fx of [0.02, 0.25, 0.5, 0.75, 0.98]) for (const fy of [0.05, 0.5, 0.95]) if (blocked(left + width * fx, top + height * fy)) return true;
+  return false;
+}
+
 /**
  * Where the group's feet go for a target, or null when it is not a place to land: out of view, hidden,
  * covered by something else, not wide enough for everyone, or with text or controls where the birds would stand.
@@ -289,12 +295,18 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       }
       if (bubbleUntil && now > bubbleUntil) { bubbleUntil = 0; setBubble(null); }
       if (bubbleEl.current) {
-        bubbleEl.current.style.visibility = tuc.phase !== "perched" || lead ? "visible" : "hidden";
+        const { offsetWidth: w, offsetHeight: h } = bubbleEl.current;
         const x = Math.min(Math.max(tuc.pos.x, 150), innerWidth - 150);
-        // Above his head, or under his feet when above would cover the header.
-        const top = tuc.pos.y - size - 6;
-        const under = top - bubbleEl.current.offsetHeight < TOP_SAFE - 30;
-        bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${(under ? tuc.pos.y + 8 : top).toFixed(1)}px) translate(-50%, ${under ? "0%" : "-100%"})`;
+        // Above his head, else under his feet. On a phone it only shows where it covers nothing
+        // (faded rather than hidden, so screen readers still hear it).
+        const above = tuc.pos.y - size - 6 - h;
+        const below = tuc.pos.y + 8;
+        const free = (y: number) => innerWidth >= 640 || !covers(x - w / 2, y, w, h);
+        const fitsAbove = above >= TOP_SAFE - 30 && free(above);
+        const fitsBelow = !fitsAbove && below + h <= innerHeight && free(below);
+        bubbleEl.current.style.visibility = tuc.phase !== "perched" || lead ? "visible" : "hidden";
+        bubbleEl.current.style.opacity = fitsAbove || fitsBelow ? "1" : "0";
+        bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${(fitsAbove ? above : below).toFixed(1)}px) translateX(-50%)`;
       }
       raf = requestAnimationFrame(tick);
     };
