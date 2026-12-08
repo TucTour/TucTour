@@ -112,4 +112,5 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Forró, festejos juninos e artesanato nos mercados do centro.
 - Attractions: Orla de Atalaia: Seis quilômetros de lazer à beira-mar.; Mercados centrais: Artesanato, comida e produtos locais.; Cânion do Xingó: Passeio de um dia pelo rio São Francisco.; São Cristóvão: A antiga capital, com praça tombada.
 - Food: Caranguejo: Programa na Passarela do Caranguejo.; Beiju e tapioca: Nas feiras e mercados.
+- Photos: ![aracaju](../../web/public/tuc/aracaju.jpg)
 - Sources: [Wikipédia: Aracaju](https://pt.wikipedia.org/wiki/Aracaju), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)

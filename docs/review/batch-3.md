@@ -57,6 +57,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Tradição açoriana, festa do marisco e o movimento do parque.
 - Attractions: Beto Carrero World: Parque temático que ocupa um ou dois dias.; Praia da Armação: Barcos e vila de pescadores.; Praia Grande: Faixa longa de areia.
 - Food: Marisco: Prato típico da região.; Camarão e lula: Nos restaurantes da orla.
+- Photos: ![penha](../../web/public/tuc/penha.jpg)
 - Sources: [Wikipédia: Penha (Santa Catarina)](https://pt.wikipedia.org/wiki/Penha_(Santa_Catarina)), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Ilhabela (SP) `ilhabela`
@@ -67,6 +68,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Capital da vela, com vila histórica e comunidades caiçaras.
 - Attractions: Castelhanos: Praia do outro lado da ilha, de jipe ou barco.; Cachoeiras: Trilhas curtas e banho na mata; leve repelente.; Vila: Centro histórico e píer.; Praia do Curral: Estrutura e pôr do sol.
 - Food: Peixe com banana: Cozinha caiçara.; Frutos do mar: Restaurantes à beira do canal.
+- Photos: ![ilhabela](../../web/public/tuc/ilhabela.jpg)
 - Sources: [Wikipédia: Ilhabela](https://pt.wikipedia.org/wiki/Ilhabela), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Guarujá (SP) `guaruja`
@@ -77,6 +79,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Destino tradicional de veraneio dos paulistas, com travessia de balsa a partir de Santos.
 - Attractions: Praia da Enseada: Orla longa e com estrutura.; Pitangueiras: Central, perto do comércio.; Acqua Mundo: Aquário na Enseada.; Fortaleza da Barra: Forte colonial na entrada do canal.
 - Food: Porção de frutos do mar: Nos quiosques.; Peixe grelhado: Nos restaurantes da orla.
+- Photos: ![guaruja](../../web/public/tuc/guaruja.jpg)
 - Sources: [Wikipédia: Guarujá](https://pt.wikipedia.org/wiki/Guaruj%C3%A1), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Maresias (SP) `maresias`
@@ -109,4 +112,5 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Comunidade caiçara; a Vila do Abraão é a porta de entrada.
 - Attractions: Lopes Mendes: Praia longa, por trilha ou barco.; Lagoa Azul: Mergulho livre em passeio de lancha.; Vila do Abraão: Pousadas, restaurantes e saídas de barco.; Dois Rios: Ruínas do antigo presídio e museu.
 - Food: Peixe com banana: Prato caiçara.; Frutos do mar: Na vila.
+- Photos: ![ilha-grande](../../web/public/tuc/ilha-grande.jpg)
 - Sources: [Wikipédia: Ilha Grande (Angra dos Reis)](https://pt.wikipedia.org/wiki/Ilha_Grande_(Angra_dos_Reis)), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)

@@ -35,4 +35,5 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Cidade de pedra e casarões coloridos, base para trilhas.
 - Attractions: Vale do Pati: Travessia de vários dias com guia.; Morro do Pai Inácio: Mirante clássico no fim da tarde.; Poço Azul e Poço Encantado: Água transparente dentro de grutas.; Cachoeira da Fumaça: Queda alta, vista de cima após trilha.
 - Food: Godó de banana: Prato do garimpo, com carne de sol.; Café da Chapada: Produzido na região.
+- Photos: ![chapada-diamantina](../../web/public/tuc/chapada-diamantina.jpg)
 - Sources: [Wikipédia: Lençóis](https://pt.wikipedia.org/wiki/Len%C3%A7%C3%B3is), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)

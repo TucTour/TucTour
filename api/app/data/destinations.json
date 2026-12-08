@@ -3297,7 +3297,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/aracaju.jpg"],
       "story": "Fundada em 1855 para substituir São Cristóvão como capital, foi uma das primeiras capitais planejadas do país, com ruas em tabuleiro.",
       "culture": "Forró, festejos juninos e artesanato nos mercados do centro.",
       "attractions": [
@@ -3886,7 +3886,7 @@
         10,
         11
       ],
-      "gallery": [],
+      "gallery": ["/tuc/penha.jpg"],
       "story": "Colonizada a partir do século XVIII por pescadores, em boa parte açorianos, teve na Armação do Itapocoroy uma das grandes armações baleeiras do sul.",
       "culture": "Tradição açoriana, festa do marisco e o movimento do parque.",
       "attractions": [
@@ -3997,7 +3997,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/ilhabela.jpg"],
       "story": "As ilhas do arquipélago já eram habitadas há pelo menos 2000 anos. Hoje o município é um dos poucos do país formados por ilhas no mar.",
       "culture": "Capital da vela, com vila histórica e comunidades caiçaras.",
       "attractions": [
@@ -4112,7 +4112,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/guaruja.jpg"],
       "story": "A Ilha de Santo Amaro foi habitada por povos dos sambaquis. A cidade se firmou como balneário e ganhou o apelido de Pérola do Atlântico.",
       "culture": "Destino tradicional de veraneio dos paulistas, com travessia de balsa a partir de Santos.",
       "attractions": [
@@ -4470,7 +4470,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/ilha-grande.jpg"],
       "story": "Habitada pelos tamoios, foi avistada por navegadores portugueses em 6 de janeiro de 1502, dia de Reis. Hoje integra o município de Angra dos Reis.",
       "culture": "Comunidade caiçara; a Vila do Abraão é a porta de entrada.",
       "attractions": [
@@ -4584,7 +4584,7 @@
         4,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/guarapari.jpg"],
       "story": "A região era habitada pelos temiminós. Em 1585, o padre José de Anchieta fundou ali uma missão, origem da cidade.",
       "culture": "A culinária capixaba é um dos grandes atrativos, com panelas de barro.",
       "attractions": [
@@ -4938,7 +4938,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/ouro-preto.jpg"],
       "story": "Os bandeirantes paulistas chegaram à região em busca de ouro. A vila enriqueceu com a mineração e foi capital de Minas Gerais até 1897.",
       "culture": "Barroco mineiro, obras de Aleijadinho e Mestre Ataíde, repúblicas de estudantes.",
       "attractions": [
@@ -5048,7 +5048,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/belo-horizonte.jpg"],
       "story": "Planejada para ser a capital de Minas Gerais, foi inaugurada em 1897 no lugar de Ouro Preto.",
       "culture": "Botecos, música e a arquitetura modernista da Pampulha, reconhecida pela UNESCO.",
       "attractions": [
@@ -5949,7 +5949,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/chapada-diamantina.jpg"],
       "story": "Lençóis cresceu com o garimpo e foi grande produtora de diamantes. Seu conjunto de casarões é tombado pelo Iphan desde 1973.",
       "culture": "Cidade de pedra e casarões coloridos, base para trilhas.",
       "attractions": [

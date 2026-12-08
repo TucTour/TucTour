@@ -13,6 +13,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: A culinária capixaba é um dos grandes atrativos, com panelas de barro.
 - Attractions: Praia da Areia Preta: Famosa pela areia monazítica.; Três Praias: Enseadas pequenas com trilha curta.; Meaípe: Vila conhecida pela comida.; Parque Paulo César Vinha: Restinga e Lagoa de Caraís.
 - Food: Moqueca capixaba: Sem dendê, com urucum.; Torta capixaba: Tradicional na Semana Santa.
+- Photos: ![guarapari](../../web/public/tuc/guarapari.jpg)
 - Sources: [Wikipédia: Guarapari](https://pt.wikipedia.org/wiki/Guarapari), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Praia do Rosa (SC) `praia-do-rosa`
@@ -45,6 +46,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Barroco mineiro, obras de Aleijadinho e Mestre Ataíde, repúblicas de estudantes.
 - Attractions: Praça Tiradentes: O centro, com o Museu da Inconfidência.; Igreja de São Francisco de Assis: Obra ligada a Aleijadinho e Ataíde.; Mina de ouro: Visita guiada a uma antiga mina.; Mariana: A cidade vizinha, de trem ou carro.
 - Food: Comida mineira: Tutu, torresmo e fogão a lenha.; Doces e queijos: Nas lojas do centro.
+- Photos: ![ouro-preto](../../web/public/tuc/ouro-preto.jpg)
 - Sources: [Wikipédia: Ouro Preto](https://pt.wikipedia.org/wiki/Ouro_Preto), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Belo Horizonte (MG) `belo-horizonte`
@@ -55,6 +57,7 @@ Attractions, food and parts of the culture text are not cited line by line: chec
 - Culture: Botecos, música e a arquitetura modernista da Pampulha, reconhecida pela UNESCO.
 - Attractions: Pampulha: A lagoa e as obras de Niemeyer.; Mercado Central: Queijos, doces e balcões.; Praça da Liberdade: Circuito de museus.; Inhotim: Museu a céu aberto em Brumadinho, um dia inteiro.
 - Food: Pão de queijo: Em toda esquina.; Feijão-tropeiro: Clássico de boteco e estádio.
+- Photos: ![belo-horizonte](../../web/public/tuc/belo-horizonte.jpg)
 - Sources: [Wikipédia: Belo Horizonte](https://pt.wikipedia.org/wiki/Belo_Horizonte), [NASA POWER: temperatura e chuva médias por mês](https://power.larc.nasa.gov/)
 
 ## Campos do Jordão (SP) `campos-do-jordao`
