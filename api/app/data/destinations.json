@@ -1104,7 +1104,7 @@
         7,
         8
       ],
-      "gallery": [],
+      "gallery": ["/tuc/rio-de-janeiro.jpg", "/tuc/rio-de-janeiro-2.jpg"],
       "story": "Fundada em 1565, a cidade foi capital do Brasil de 1763 até 1960. Cresceu entre a Baía de Guanabara e os morros, e guarda dessa época palácios, igrejas e o centro histórico.",
       "culture": "Samba, bossa nova, carnaval e vida de calçadão. Parte da paisagem da cidade é Patrimônio da Humanidade pela UNESCO.",
       "attractions": [
@@ -1343,7 +1343,7 @@
         8,
         9
       ],
-      "gallery": [],
+      "gallery": ["/tuc/cabo-frio.jpg", "/tuc/cabo-frio-2.jpg"],
       "story": "Fundada em 1615, viveu da pesca e do sal. A partir da década de 1940 as praias passaram a atrair visitantes e o turismo mudou a cidade.",
       "culture": "Cidade de canal, barcos e veraneio, o principal destino da chamada Costa do Sol.",
       "attractions": [
@@ -1455,7 +1455,7 @@
         11,
         0
       ],
-      "gallery": [],
+      "gallery": ["/tuc/joao-pessoa.jpg"],
       "story": "Fundada em 1585 como Cidade Real de Nossa Senhora das Neves, teve vários nomes. O atual, de 1930, homenageia o político João Pessoa.",
       "culture": "Centro histórico com igrejas antigas, artesanato nas feirinhas e orla sem prédios altos junto ao mar.",
       "attractions": [
@@ -1567,7 +1567,7 @@
         11,
         0
       ],
-      "gallery": [],
+      "gallery": ["/tuc/recife.jpg", "/tuc/recife-2.jpg"],
       "story": "O porto aparece em registros desde 1537. No século XVII, os holandeses fizeram da cidade a sede do seu domínio, e Maurício de Nassau deixou marcas no traçado.",
       "culture": "Frevo, maracatu e um carnaval de rua dividido com Olinda. É um dos grandes polos de gastronomia do país.",
       "attractions": [
@@ -1675,7 +1675,7 @@
         0,
         1
       ],
-      "gallery": [],
+      "gallery": ["/tuc/maceio.jpg", "/tuc/maceio-2.jpg"],
       "story": "O povoado cresceu em torno de um engenho de açúcar e do porto de Jaraguá. Em 1839 tornou-se a capital de Alagoas.",
       "culture": "Folguedos como o guerreiro e o pastoril, bordado filé e a música de filhos da terra como Djavan e Hermeto Pascoal.",
       "attractions": [
@@ -1787,7 +1787,7 @@
         0,
         1
       ],
-      "gallery": [],
+      "gallery": ["/tuc/salvador.jpg", "/tuc/salvador-2.jpg"],
       "story": "Fundada em 1549 por Tomé de Sousa, foi a capital do Brasil até 1763. A cidade se dividiu entre a parte alta e a baixa, ligadas até hoje pelo Elevador Lacerda.",
       "culture": "É o centro da cultura afro-brasileira: música, culinária, candomblé e festas de rua.",
       "attractions": [
@@ -1902,7 +1902,7 @@
         9,
         10
       ],
-      "gallery": [],
+      "gallery": ["/tuc/fortaleza.jpg"],
       "story": "O nome vem do forte Schoonenborch, erguido pelos holandeses em 1649 junto ao riacho Pajeú. Em volta dele a cidade nasceu.",
       "culture": "Forró, humor cearense, jangadeiros e artesanato de renda.",
       "attractions": [
@@ -2022,7 +2022,7 @@
         11,
         0
       ],
-      "gallery": [],
+      "gallery": ["/tuc/natal.jpg", "/tuc/natal-2.jpg"],
       "story": "Fundada no Natal de 1599, às margens do rio Potengi, esteve sob domínio holandês entre 1633 e 1654. Cresceu de fato no século XX.",
       "culture": "Artesanato, forró e o forte que marca o começo da cidade.",
       "attractions": [
@@ -2139,7 +2139,7 @@
         11,
         0
       ],
-      "gallery": [],
+      "gallery": ["/tuc/porto-de-galinhas.jpg", "/tuc/porto-de-galinhas-2.jpg"],
       "story": "Distrito de Ipojuca. Conta a tradição que o nome vem do tráfico clandestino de escravizados, anunciado pela senha de que havia galinhas no porto.",
       "culture": "A galinha virou símbolo da vila, em esculturas e no artesanato.",
       "attractions": [
