@@ -87,7 +87,8 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main>{children}</main>
+      {/* Holds the screen while a page is still empty, so the footer does not jump when it fills. */}
+      <main className="min-h-svh">{children}</main>
 
       <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
         <div aria-hidden className="azulejo-faixa" />
