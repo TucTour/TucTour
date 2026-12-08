@@ -108,9 +108,11 @@ function Catalogue() {
           <>
           <article className="relative isolate flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl text-white sm:min-h-[36rem]">
             <SharedPhoto id={first.destination.id}>
-              <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
+              <div className="absolute inset-0 -z-10">
+                <Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
+              </div>
             </SharedPhoto>
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
               <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>
               <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-mata shadow-md transition-transform active:scale-90 ${focusRing}`}>

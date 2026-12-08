@@ -23,7 +23,8 @@ async function Cidade({ params }: Pick<PageProps<"/viajometro/destino/[id]">, "p
 
 export default function CidadePage({ params }: PageProps<"/viajometro/destino/[id]">) {
   return (
-    <Suspense fallback={null}>
+    // The empty screen keeps the footer from jumping while the city is on its way.
+    <Suspense fallback={<div className="min-h-svh" />}>
       <Cidade params={params} />
     </Suspense>
   );

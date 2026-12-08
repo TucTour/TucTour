@@ -177,69 +177,72 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       }}
       className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] in-[:fullscreen]:min-h-[calc(100svh-3.4rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white"
     >
-      {slides.map((s, i) => {
-        const media = <SlideMedia key={s.key} media={s.media} on={i === index} />;
-        // The opening photo is the one that arrives from the list.
-        return i === 0 ? <SharedPhoto key={s.key} id={d.id}>{media}</SharedPhoto> : media;
-      })}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
-
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5">
-        <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
-        <div className="flex gap-2">
-          <button type="button" aria-pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)} className={pill}>
-            {compare.includes(d.id) ? <SquareCheck className="size-4" aria-hidden /> : <Square className="size-4" aria-hidden />} Comparar
-          </button>
+      {/* Photo and veil travel from the list as one piece. */}
+      <SharedPhoto id={d.id}>
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
         </div>
-      </div>
+      </SharedPhoto>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 pb-6 lg:grid-cols-[1fr_22rem] lg:items-end">
-        <div key={slide.key} className="sobe-rapido" aria-live="polite">
-          <p className="text-sm font-semibold text-sol">{slide.kicker} · {index + 1} de {slides.length}</p>
-          <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
-          <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
-          {slide.facts && (
-            <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
-              {slide.facts.map(([k, v]) => <div key={k}><dt className="text-sm text-white/75">{k}</dt><dd className="font-titulo text-xl font-semibold">{v}</dd></div>)}
-            </dl>
-          )}
-          {slide.body && <div className="mt-5">{slide.body}</div>}
-          {slide.extra && (
-            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={`${pill} mt-5`}>
-              {more ? <X className="size-4" aria-hidden /> : <Info className="size-4" aria-hidden />} {more ? "Fechar" : "Mais sobre isso"}
+      <div className="flex flex-1 flex-col justify-between [view-transition-name:cidade-texto]">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5">
+          <Link href="/viajometro/destinos" className={`inline-flex items-center gap-1 text-sm font-semibold underline ${focusRing}`}><ChevronLeft className="size-4" aria-hidden /> Destinos</Link>
+          <div className="flex gap-2">
+            <button type="button" aria-pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)} className={pill}>
+              {compare.includes(d.id) ? <SquareCheck className="size-4" aria-hidden /> : <Square className="size-4" aria-hidden />} Comparar
             </button>
-          )}
+          </div>
         </div>
-        <div className="space-y-3">
-          {more && slide.extra && <div className={`${glass} sobe-rapido max-h-72 overflow-y-auto`}>{slide.extra}</div>}
-          {index === 0 && (
-            <p className={`${glass} flex items-center gap-3 text-sm`}>
-              <span><strong>Tuc:</strong> {world?.arrival.tuc ?? d.intro[prefs.profile]}</span>
+
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 pb-6 lg:grid-cols-[1fr_22rem] lg:items-end">
+          <div key={slide.key} className="sobe-rapido" aria-live="polite">
+            <p className="text-sm font-semibold text-sol">{slide.kicker} · {index + 1} de {slides.length}</p>
+            <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
+            <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
+            {slide.facts && (
+              <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                {slide.facts.map(([k, v]) => <div key={k}><dt className="text-sm text-white/75">{k}</dt><dd className="font-titulo text-xl font-semibold">{v}</dd></div>)}
+              </dl>
+            )}
+            {slide.body && <div className="mt-5">{slide.body}</div>}
+            {slide.extra && (
+              <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={`${pill} mt-5`}>
+                {more ? <X className="size-4" aria-hidden /> : <Info className="size-4" aria-hidden />} {more ? "Fechar" : "Mais sobre isso"}
+              </button>
+            )}
+          </div>
+          <div className="space-y-3">
+            {more && slide.extra && <div className={`${glass} sobe-rapido max-h-72 overflow-y-auto`}>{slide.extra}</div>}
+            {index === 0 && (
+              <p className={`${glass} flex items-center gap-3 text-sm`}>
+                <span><strong>Tuc:</strong> {world?.arrival.tuc ?? d.intro[prefs.profile]}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pb-6">
+          <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Capítulo anterior" className={pill}><ChevronLeft className="size-4" aria-hidden /></button>
+          <button type="button" onClick={() => go(index + 1)} disabled={last} aria-label="Próximo capítulo" className={pill}><ChevronRight className="size-4" aria-hidden /></button>
+          <ol className="flex min-w-24 flex-1 gap-2">
+            {slides.map((s, i) => (
+              <li key={s.key} className="flex-1">
+                <button type="button" onClick={() => go(i)} aria-label={`Ir para ${s.kicker}`} aria-current={i === index ? "step" : undefined} className={`block h-6 w-full cursor-pointer ${focusRing}`}>
+                  <span className={`block h-[3px] w-full rounded-full transition-colors ${i === index ? "bg-sol" : i < index ? "bg-white/80" : "bg-white/30"}`} />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button type="button" onClick={onNext} className={`group ${buttonClass(last ? "hot" : "ghost-dark")}`}>
+            Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+          </button>
+          {credit && (
+            <p className="w-full text-xs text-white/70">
+              Foto: <a href={credit.source} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>{credit.artist}</a> · {credit.license}
             </p>
           )}
         </div>
-      </div>
-
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pb-6">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Capítulo anterior" className={pill}><ChevronLeft className="size-4" aria-hidden /></button>
-        <button type="button" onClick={() => go(index + 1)} disabled={last} aria-label="Próximo capítulo" className={pill}><ChevronRight className="size-4" aria-hidden /></button>
-        <ol className="flex min-w-24 flex-1 gap-2">
-          {slides.map((s, i) => (
-            <li key={s.key} className="flex-1">
-              <button type="button" onClick={() => go(i)} aria-label={`Ir para ${s.kicker}`} aria-current={i === index ? "step" : undefined} className={`block h-6 w-full cursor-pointer ${focusRing}`}>
-                <span className={`block h-[3px] w-full rounded-full transition-colors ${i === index ? "bg-sol" : i < index ? "bg-white/80" : "bg-white/30"}`} />
-              </button>
-            </li>
-          ))}
-        </ol>
-        <button type="button" onClick={onNext} className={`group ${buttonClass(last ? "hot" : "ghost-dark")}`}>
-          Vamos montar sua viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
-        </button>
-        {credit && (
-          <p className="w-full text-xs text-white/70">
-            Foto: <a href={credit.source} target="_blank" rel="noopener noreferrer" className={`underline ${focusRing}`}>{credit.artist}</a> · {credit.license}
-          </p>
-        )}
       </div>
     </section>
   );

@@ -54,7 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
   return (
     <div className="min-h-screen bg-white text-mata">
-      <header ref={header} className="sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
+      <header ref={header} className="[view-transition-name:cabecalho] sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:gap-y-2 sm:py-3">
           <Link href="/viajometro" aria-label="TucTour, início" className={`flex items-center ${focusRing}`}>
             <Image src="/viajometro/logo-tuctour-horizontal.png" alt="" width={404} height={180} priority className="-my-2 h-11 w-auto sm:h-14" />
@@ -76,8 +76,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      {/* Holds the screen while a page is still empty, so the footer does not jump when it fills. */}
-      <main className="min-h-svh">{children}</main>
+      <main>{children}</main>
 
       <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
         <div aria-hidden className="azulejo-faixa" />

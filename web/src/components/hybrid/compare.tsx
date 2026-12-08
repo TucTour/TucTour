@@ -36,7 +36,8 @@ export function Compare() {
   ];
 
   return (
-    <section className="-mb-24 bg-louca">
+    // Until the ranking answers, the screen is held so the footer does not jump.
+    <section className={`-mb-24 bg-louca ${lists || error ? "" : "min-h-svh"}`}>
       <PageCover>
         <p className="text-sm text-white/85"><Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Comparar</p>
         <h1 className={coverTitle}>
