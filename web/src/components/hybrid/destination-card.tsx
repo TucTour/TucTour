@@ -18,7 +18,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
-        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[16/10] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
+        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
         {/* The photo opens the city too; keyboard and screen readers use the "Ver cidade" link below. */}
         <Link href={city} tabIndex={-1} aria-hidden className="absolute inset-0" />
@@ -42,15 +42,15 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
           </p>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p>
-          <span className="font-titulo text-2xl font-semibold tabular-nums">~{brl(match.cost)}</span>
-          <span className="block text-sm text-mata/70">por pessoa · {prefs.days} dias</span>
+      <div className="flex flex-1 flex-col gap-1.5 p-3">
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-titulo text-xl font-semibold tabular-nums">~{brl(match.cost)}</span>
+          <span className="text-xs text-mata/70">por pessoa · {prefs.days} dias</span>
         </p>
         <p className={`text-sm font-semibold ${spare >= 0 ? "text-folha" : "text-urucum"}`}>
           {spare >= 0 ? `Cabe: sobram ${brl(spare)}` : `Passa ${brl(-spare)} do orçamento`}
         </p>
-        <dl className="space-y-1 text-sm">
+        <dl className="space-y-0.5 text-sm">
           <div className="flex justify-between gap-3">
             <dt className="text-mata/70 capitalize">{MONTHS[prefs.month]}</dt>
             <dd className="text-right">{weather(d, prefs.month)}</dd>
@@ -60,7 +60,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
             <dd className="shrink-0 text-right">{distanceKm(d, prefs.origin).toLocaleString("pt-BR")} km</dd>
           </div>
         </dl>
-        {d.bestMonths.includes(prefs.month) && <p className="w-fit rounded-full bg-sol/25 px-2.5 py-0.5 text-xs font-bold">Época ideal</p>}
+        {d.bestMonths.includes(prefs.month) && <p className="w-fit rounded-full bg-sol/40 px-2.5 py-0.5 text-xs font-bold">Época ideal</p>}
         <details className="text-sm">
           <summary className={`cursor-pointer font-semibold ${focusRing}`}>Por que nº {position}</summary>
           <p className="mt-1">{match.headline}.</p>
@@ -74,7 +74,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
               ))}
           </ul>
         </details>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
           <Button variant="chip" pressed={compare.includes(d.id)} onClick={() => toggleCompare(d.id)}>
             {compare.includes(d.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}
             <span className="sr-only"> {d.name}</span>
