@@ -12,7 +12,6 @@ import { chapterFor, destinationOf, Scene, sceneFor, type Chapter, type Company 
 
 const W = 440;
 const H = 150;
-const NARROW = 250;
 const FEET = 9; // the toes sink a little into what he stands on (at full size)
 const TOP_SAFE = 130; // below the sticky header and the journey stepper
 const IDLE: TucIdleBehavior[] = ["look_at_user", "scratch_beak", "chirp", "wing_warmup", "proud_tail", "calm"];
@@ -94,7 +93,8 @@ function blocked(x: number, y: number): boolean {
  * covered by something else, not wide enough for everyone, or with text or controls where the birds would stand.
  */
 function surfaceOf(t: Target, span: number, lift: number, size: number): Surface | null {
-  if (t.home) return { x: innerWidth - W + (span ? 250 : 330), y: innerHeight - lift - H + 83, left: 0, right: innerWidth };
+  // The scenery is drawn for a bird of 84px and shrinks with him.
+  if (t.home) return { x: innerWidth - (W - (span ? 250 : 330)) * (size / 84), y: innerHeight - lift - (H - 83) * (size / 84), left: 0, right: innerWidth };
   const el = t.el;
   if (!el.isConnected || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return null;
   let r = el.getBoundingClientRect();
@@ -144,8 +144,9 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
   const [motion] = useTucMotion();
   const wide = useMedia("(min-width: 640px)", true);
   const still = useMedia(reducedQuery, true) || !motion;
-  const size = wide ? 84 : 72;
-  const crew = CREW[company];
+  const size = wide ? 60 : 40; // a companion on the page, not its subject
+  const k = size / 84;
+  const crew = useMemo(() => CREW[company].map((m) => ({ ...m, off: m.off * k })), [company, k]);
   const span = crew.length ? crew[crew.length - 1].off : 0;
   const count = 1 + crew.length;
   const [modes, setModes] = useState<TucRigMode[]>(() => Array(count).fill("perched"));
@@ -174,8 +175,8 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
   useEffect(() => {
     if (chapter && !told.has(chapter.key)) {
       told.add(chapter.key);
-      // On a phone the greeting would sit on top of the home form, the first thing to be used there.
-      if (chapter.key.startsWith("home:") && matchMedia("(max-width: 639px)").matches) return;
+      // On a narrow screen the greeting would sit on top of the home filters and months, the first things used there.
+      if (chapter.key.startsWith("home:") && matchMedia("(max-width: 1023px)").matches) return;
       queued.current = { line: chapter.line, at: performance.now() + 900 };
     }
   }, [chapter]);
@@ -326,16 +327,16 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
 
   return (
     <div data-tuc-skip className="pointer-events-none fixed inset-0 z-30 print:hidden">
-      <div className="absolute right-0 transition-[bottom] duration-300" style={{ width: wide ? W : NARROW, height: H, bottom: lift }}>
-        <Scene kind={scene} width={wide ? W : NARROW} height={H} />
+      <div className="absolute right-0 transition-[bottom] duration-300" style={{ width: W * k, height: H * k, bottom: lift }}>
+        <Scene kind={scene} width={W * k} height={H * k} />
       </div>
       {crew.map((m, k) => bird(k + 1, m.variant, Math.round(size * m.scale))).reverse()}
       {bird(0, "tuc", size)}
       {hearts.map((h) => (
         <Heart key={h.id} aria-hidden fill="currentColor" className="tuc-coracao absolute size-4 text-urucum" style={{ left: h.x, top: h.y }} onAnimationEnd={() => setHearts((cur) => cur.filter((x) => x.id !== h.id))} />
       ))}
-      <div ref={bubbleEl} role="status" className="absolute top-0 left-0 w-max max-w-[min(16rem,calc(100vw-2rem))]">
-        {bubble && <p className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mata shadow-lg ring-1 ring-mata/10">{bubble}</p>}
+      <div ref={bubbleEl} role="status" className="absolute top-0 left-0 w-max max-w-[min(13rem,calc(100vw-2rem))]">
+        {bubble && <p className="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-mata shadow-lg ring-1 ring-mata/10">{bubble}</p>}
       </div>
     </div>
   );
