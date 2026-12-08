@@ -30,7 +30,7 @@ export function Button({
     ghost: "rounded-lg border border-mata/25 px-5 py-3 text-mata hover:border-mata hover:bg-mata/5",
     "ghost-dark": "rounded-lg border border-white/40 px-5 py-3 text-white hover:border-white hover:bg-white/10",
     chip: pressed
-      ? "rounded-full border border-mata bg-mata px-4 py-2 text-sm text-white"
+      ? "rounded-full border border-anil bg-anil px-4 py-2 text-sm text-white"
       : "rounded-full border border-mata/20 bg-white px-4 py-2 text-sm text-mata hover:border-mata hover:bg-mata/5",
   }[variant];
   return (
@@ -66,11 +66,24 @@ export function Photo({
   );
 }
 
+/** One compact filter: the box is the label, and a `bare` select inside it has no box of its own. */
+export function Field({ name, icon: Icon, children }: { name: string; icon: LucideIcon; children: ReactNode }) {
+  return (
+    <label className="block min-w-0 rounded-xl bg-louca px-3 py-1.5 text-left text-mata transition-colors hover:bg-anil/12 max-[359px]:px-2 max-[359px]:[&_select]:text-[13px]">
+      <span className="flex items-center gap-1.5 text-xs font-semibold text-anil">
+        <Icon aria-hidden className="size-3.5 shrink-0 text-urucum" />
+        {name}
+      </span>
+      {children}
+    </label>
+  );
+}
+
 /** TUC speaking: mascot plus one short line. Deliberately not a chat bubble thread. */
 export function TucSays({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   return (
     <div className={`border-l-4 pl-4 ${tone === "dark" ? "border-sol" : "border-urucum"}`}>
-      <p className={`text-xs font-bold tracking-widest uppercase ${tone === "dark" ? "text-sol" : "text-urucum"}`}>Tuc</p>
+      <p className={`text-sm font-bold ${tone === "dark" ? "text-sol" : "text-urucum"}`}>Tuc</p>
       <p
         className={`font-titulo max-w-2xl text-lg leading-snug sm:text-xl ${tone === "dark" ? "text-white" : "text-mata"}`}
         aria-live="polite"

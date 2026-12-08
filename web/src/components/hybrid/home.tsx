@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, byId, originOf } from "@/lib/tuc/catalog";
 import { brl, BUDGETS, CLIMATES, DEFAULT_PREFS } from "@/lib/tuc/engine";
@@ -14,8 +14,8 @@ import { RankingStatus } from "./ranking-status";
 import { useTrip } from "./state";
 import { useNextHoliday } from "./use-holiday";
 import { useRankings } from "./use-ranking";
-import { Button, focusRing, Photo, Select } from "./ui";
-import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Button, Field, focusRing, Photo, Select } from "./ui";
+import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 
 /** The three photographs of the cover; each one opens its city. */
 const COVER = [
@@ -23,19 +23,6 @@ const COVER = [
   { id: "porto-de-galinhas", photo: "/tuc/porto-de-galinhas-2.jpg", frame: "rounded-tr-3xl", sizes: "(min-width: 1024px) 16rem, 55vw" },
   { id: "rio-de-janeiro", photo: "/tuc/rio-de-janeiro.jpg", frame: "rounded-br-[3rem]", sizes: "(min-width: 1024px) 16rem, 55vw" },
 ];
-
-/** One filter of the cover bar: the box is the label, the select inside it has none of its own. */
-function Field({ name, icon: Icon, children }: { name: string; icon: LucideIcon; children: ReactNode }) {
-  return (
-    <label className="block min-w-0 rounded-xl bg-louca px-3 py-1.5 transition-colors max-[359px]:px-2 max-[359px]:[&_select]:text-[13px] hover:bg-anil/12">
-      <span className="flex items-center gap-1.5 text-xs font-semibold text-anil">
-        <Icon aria-hidden className="size-3.5 shrink-0 text-urucum" />
-        {name}
-      </span>
-      {children}
-    </label>
-  );
-}
 
 /** H1: a complete page. Nothing here depends on talking to Tuc. */
 export function Home() {
