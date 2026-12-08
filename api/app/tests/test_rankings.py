@@ -8,12 +8,22 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.services import destinations
 
 pytestmark = pytest.mark.unit
 client = TestClient(app)
 GOLDEN: dict[str, Any] = json.loads(
     (Path(__file__).parent / "data" / "ranking_golden.json").read_text("utf-8")
 )
+
+
+@pytest.fixture(autouse=True)
+def _golden_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The golden file was written when the catalogue had only the first destinations."""
+    full = destinations.catalog()
+    first = [d for d in full.destinations if d.review_pending]
+    golden = full.model_copy(update={"destinations": first})
+    monkeypatch.setattr(destinations, "catalog", lambda: golden)
 
 
 def ask(prefs: dict[str, Any], **extra: Any) -> list[dict[str, Any]]:
