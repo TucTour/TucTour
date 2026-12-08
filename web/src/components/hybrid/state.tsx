@@ -5,6 +5,7 @@ import { contextOf, initialTalk, replied, said, unanswered, type Talk } from "@/
 import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { getNearestOrigin, postReply } from "@/api/client";
 import { track } from "@/lib/tuc/track";
+import { byId } from "@/lib/tuc/catalog";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
 import { isDays, isMaybeString, isPicks, isStringList } from "@/lib/tuc/stored";
@@ -16,6 +17,8 @@ export const MAX_COMPARE = 3;
 interface Trip {
   prefs: Prefs;
   update: (patch: Partial<Prefs>) => void;
+  /** Back to the default preferences, keeping the departure city and going back to the current month. */
+  resetPrefs: (origin: Prefs["origin"]) => void;
   /** Filters of the catalogue that are not part of the ranking itself. */
   region: string;
   setRegion: (region: string) => void;
@@ -58,6 +61,7 @@ interface Trip {
 const Context = createContext<Trip | null>(null);
 
 const NONE: string[] = [];
+const known = (ids: string[]) => ids.filter((id) => byId(id));
 const NO_PICKS: Record<string, string[]> = {};
 const NO_DAYS: Record<string, Record<string, number>> = {};
 
@@ -73,9 +77,13 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [onlyFits, setOnlyFits] = useState(false);
   const [discovered, setDiscovered] = useState(false);
   // Lists and itinerary survive closing the tab; the filters and the conversation do not.
-  const [compare, setCompare] = useStored("compare", NONE, isStringList);
-  const [saved, setSaved] = useStored("saved", NONE, isStringList);
-  const [chosen, setChosen] = useStored<string | null>("chosen", null, isMaybeString);
+  // A destination stored by an earlier visit may have left the catalogue since: screens never see it.
+  const [storedCompare, setCompare] = useStored("compare", NONE, isStringList);
+  const [storedSaved, setSaved] = useStored("saved", NONE, isStringList);
+  const [storedChosen, setChosen] = useStored<string | null>("chosen", null, isMaybeString);
+  const compare = known(storedCompare);
+  const saved = known(storedSaved);
+  const chosen = storedChosen && byId(storedChosen) ? storedChosen : null;
   const [picks, setPicks] = useStored("picks", NO_PICKS, isPicks);
   const [assigned, setAssigned] = useStored("days", NO_DAYS, isDays);
   const [steps, setSteps] = useState<Record<string, number>>({});
@@ -93,6 +101,12 @@ export function TripProvider({ children }: { children: ReactNode }) {
     setPrefs((p) => ({ ...p, ...patch }));
   }, []);
 
+  const resetPrefs = useCallback((origin: Prefs["origin"]) => {
+    pickedOrigin.current = true;
+    setPickedMonth(null);
+    setPrefs({ ...DEFAULT_PREFS, origin });
+  }, []);
+
   // Where the traveller is leaving from comes from the server's view of the request; a choice made meanwhile wins.
   useEffect(() => {
     let live = true;
@@ -106,7 +120,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     return () => { live = false; };
   }, []);
   const toggleCompare = (id: string) =>
-    setCompare((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id].slice(-MAX_COMPARE)));
+    setCompare((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...known(list), id].slice(-MAX_COMPARE)));
   const toggleSaved = (id: string) => {
     if (!saved.includes(id)) track("quero_ir", { destino: id });
     setSaved((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
@@ -142,17 +156,18 @@ export function TripProvider({ children }: { children: ReactNode }) {
       });
   };
   // The panel knows the filters on screen: the conversation starts from them.
+  const onScreen = () => ({ ...talk, prefs: { ...talk.prefs, ...prefs } });
   const ask = (text: string) => {
-    if (!busy.current) send(said({ ...talk, prefs: { ...talk.prefs, ...prefs } }, text), { text });
+    if (!busy.current) send(said(onScreen(), text), { text });
   };
   const askScene = (id: string, scene: Scene | null) => {
     // Only some cities have a conversation world; for the others the panel opens on the general talk.
-    if (worldById(id) && !busy.current) send(talk, { about: { destination: id, scene: scene?.id ?? null } });
+    if (worldById(id) && !busy.current) send(onScreen(), { about: { destination: id, scene: scene?.id ?? null } });
     setTucOpen(true);
   };
 
   return (
-    <Context value={{ prefs, update, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, thinking, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, resetPrefs, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, thinking, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );

@@ -45,9 +45,9 @@ const Group = ({ legend, children }: { legend: string; children: ReactNode }) =>
 );
 
 /** One tile per style, each with the photo of the city that fits it best. */
-function VibeTiles({ vibes, toggle }: { vibes: Vibe[]; toggle: (v: Vibe) => void }) {
+function VibeTiles({ month, vibes, toggle }: { month: number; vibes: Vibe[]; toggle: (v: Vibe) => void }) {
   const keys = Object.keys(VIBES) as Vibe[];
-  const { lists } = useRankings(keys.map((v) => ({ prefs: { ...DEFAULT_PREFS, vibes: [v] }, limit: 1 })));
+  const { lists } = useRankings(keys.map((v) => ({ prefs: { ...DEFAULT_PREFS, month, vibes: [v] }, limit: 1 })));
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {keys.map((v, i) => {
@@ -73,7 +73,7 @@ function VibeTiles({ vibes, toggle }: { vibes: Vibe[]; toggle: (v: Vibe) => void
 
 /** H2, first stage: four short questions that fill the same filters the catalogue already has. */
 export function Discovery() {
-  const { prefs, update, region: savedRegion, setRegion, onlyFits: savedFits, setOnlyFits, setDiscovered } = useTrip();
+  const { prefs, update, resetPrefs, region: savedRegion, setRegion, onlyFits: savedFits, setOnlyFits, setDiscovered } = useTrip();
   const [step, setStep] = useState(0);
   // Answers live here until the end, so going back never loses anything.
   const [draft, setDraft] = useState<Prefs>(prefs);
@@ -86,7 +86,7 @@ export function Discovery() {
 
   const finish = (skip = false) => {
     if (skip) {
-      update({ ...DEFAULT_PREFS, origin: draft.origin });
+      resetPrefs(draft.origin);
       setRegion("");
       setOnlyFits(false);
     } else {
@@ -200,7 +200,7 @@ export function Discovery() {
             {step === 2 && (
               <>
                 <Group legend="Experiências">
-                  <VibeTiles vibes={draft.vibes} toggle={toggleVibe} />
+                  <VibeTiles month={draft.month} vibes={draft.vibes} toggle={toggleVibe} />
                 </Group>
                 <Group legend="Clima">
                   <div className="flex flex-wrap gap-2">

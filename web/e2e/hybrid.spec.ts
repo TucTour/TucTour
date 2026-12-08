@@ -31,6 +31,34 @@ test("a scene shows its facts and the panel opens with that context", async ({ p
 
 const steps = (page: import("@playwright/test").Page) => page.getByRole("navigation", { name: "Etapas da viagem" });
 
+// Skipping the questions or clearing the filters goes back to the month the traveller is in, not to a fixed one.
+test("skip and clear keep the current month", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-02-10T12:00:00"));
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Destinos para fevereiro");
+
+  await page.getByRole("button", { name: "Todos os filtros" }).click();
+  const filters = page.getByRole("dialog", { name: "Todos os filtros" });
+  await filters.getByRole("button", { name: /^mar/ }).click();
+  await filters.getByRole("button", { name: "Limpar" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Destinos para fevereiro");
+});
+
+// A destination kept by the browser may have left the catalogue since the last visit.
+test("a stored destination that no longer exists is ignored", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("viajometro.compare", '["cidade-removida","bonito"]');
+    localStorage.setItem("viajometro.saved", '["cidade-removida"]');
+    localStorage.setItem("viajometro.chosen", '"cidade-removida"');
+  });
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await expect(page.getByRole("link", { name: "Comparar (1 de 3)" })).toBeVisible();
+  await expect(page.getByLabel("0 destinos na lista Quero ir")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Viagem:/ })).toHaveCount(0);
+});
+
 // The four-step journey: know, explore, arrive, summary, with one shared state.
 test("trip: explore, route by day, pick transport, see it all in the summary", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

@@ -16,9 +16,9 @@ export type View = "grade" | "mapa";
 
 /** Resets every filter but where the trip starts from, exactly as the old sidebar did. */
 export function useClearFilters() {
-  const { prefs, update, setRegion, setOnlyFits } = useTrip();
+  const { prefs, resetPrefs, setRegion, setOnlyFits } = useTrip();
   return () => {
-    update({ ...DEFAULT_PREFS, origin: prefs.origin });
+    resetPrefs(prefs.origin);
     setRegion("");
     setOnlyFits(false);
   };
