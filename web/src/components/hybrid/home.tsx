@@ -163,7 +163,7 @@ export function Home() {
       </section>
       <div aria-hidden className="azulejo-faixa" />
 
-      <section id="calendario" aria-labelledby="alta-titulo" className="fundo-calcadao scroll-mt-28 bg-louca py-10 lg:py-14">
+      <section id="calendario" aria-labelledby="alta-titulo" className="scroll-mt-28 bg-louca py-10 lg:py-14">
         <div className="mx-auto max-w-6xl px-4">
           <h2 id="alta-titulo" className="font-titulo text-3xl font-semibold text-anil sm:text-4xl">Em alta para {MONTHS[prefs.month]}</h2>
           <div className="mt-4 grid grid-cols-6 gap-1 rounded-2xl bg-white p-1.5 lg:grid-cols-12" role="group" aria-label="Mês do ranking">
