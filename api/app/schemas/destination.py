@@ -74,6 +74,8 @@ class DestinationOut(Wire):
     def _review_is_whole(self) -> Self:
         if self.reviewed_by and not (self.reviewed_at and self.sources):
             raise ValueError("a review needs a date and at least one source")
+        if self.reviewed_by and not self.gallery:
+            raise ValueError("a reviewed destination needs a photo")
         return self
 
     @property

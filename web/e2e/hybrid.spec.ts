@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { expect, test } from "./fixtures";
+import { catalog, expect, test } from "./fixtures";
 
 // REQ-2: discover, decide and visit without ever opening the Tuc panel.
 test("home to destinations to city to comparison without the conversation", async ({ page }) => {
@@ -347,8 +346,7 @@ test("Tuc answers what is typed, and says so when he cannot", async ({ page }) =
 
 // REQ-4: every published destination has the short page.
 test("each destination page has photo credit, reason, cost range, maps and provenance", async ({ page }) => {
-  const { destinations } = JSON.parse(readFileSync("../api/app/data/destinations.json", "utf-8"));
-  for (const d of destinations) {
+  for (const d of catalog.destinations) {
     await page.goto(`/viajometro/destino/${d.id}`);
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1, name: d.name })).toBeVisible();

@@ -21,6 +21,7 @@ Categories: `official`, `estimate`, `community`, `unknown` (no reference).
 | Local rules (quotas, ICMBio permits, closures) | `*.seed.ts` (`LOCK-*`) | unknown | No link to the rule. **Safety relevant: confirm before relying** | Viajômetro |
 | Photos of the 8 Tuc destinations | `web/src/data/tuc/credits.json` | community | Author, license and Commons link per file | `/viajometro/descobrir` |
 | City photos | `web/src/data/viajometro/city-photos.ts` | unknown | Unsplash hotlinks, no author recorded (#31) | Viajômetro |
+| Destinations from batch 1 on (drafts until reviewed) | `api/app/data/destinations.json` (`sources`) | text: community (Wikipedia, rewritten); climate: model (NASA POWER climatology at the town's coordinates); cost and scores: estimate | Article and NASA POWER links per destination; review sheet in `docs/review/` | Not served until `reviewedBy` is set |
 | Guides list (Cadastur) | `planejador-inteligente-db.ts` | unknown | Text claims the 2026 open base; no file or date in the repository (#12) | Planner |
 
 ## Rule

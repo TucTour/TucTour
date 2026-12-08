@@ -33,10 +33,10 @@ def test_a_draft_is_not_published() -> None:
     assert draft(**REVIEW).published
 
 
-@pytest.mark.parametrize("missing", ["reviewedAt", "sources"])
+@pytest.mark.parametrize("missing", ["reviewedAt", "sources", "gallery"])
 def test_a_review_needs_date_and_sources(missing: str) -> None:
     with pytest.raises(ValidationError):
-        draft(**{k: v for k, v in REVIEW.items() if k != missing})
+        draft(**{**REVIEW, missing: [] if missing in ("sources", "gallery") else None})
 
 
 def test_drafts_stay_out_of_the_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -44,4 +44,4 @@ def test_drafts_stay_out_of_the_catalogue(monkeypatch: pytest.MonkeyPatch) -> No
     hidden = file.model_copy(update={"destinations": [draft(), *file.destinations[1:]]})
     monkeypatch.setattr(destinations, "catalog", lambda: hidden)
     assert destinations.destination(file.destinations[0].id) is None
-    assert len(destinations.destinations()) == len(file.destinations) - 1
+    assert len(destinations.destinations()) == sum(d.published for d in hidden.destinations)
