@@ -4528,6 +4528,1152 @@
           "url": "https://power.larc.nasa.gov/"
         }
       ]
+    },
+    {
+      "id": "guarapari",
+      "name": "Guarapari",
+      "uf": "ES",
+      "region": "Sudeste",
+      "lat": -20.66,
+      "lng": -40.51,
+      "tagline": "Areia monazítica e moqueca capixaba",
+      "daily": 320,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "gastronomia": 2,
+        "descanso": 2
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        24,
+        24,
+        24,
+        23,
+        21,
+        20,
+        20,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "rain": [
+        140,
+        99,
+        138,
+        99,
+        76,
+        51,
+        47,
+        47,
+        50,
+        99,
+        200,
+        198
+      ],
+      "bestMonths": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "gallery": [],
+      "story": "A região era habitada pelos temiminós. Em 1585, o padre José de Anchieta fundou ali uma missão, origem da cidade.",
+      "culture": "A culinária capixaba é um dos grandes atrativos, com panelas de barro.",
+      "attractions": [
+        {
+          "name": "Praia da Areia Preta",
+          "text": "Famosa pela areia monazítica."
+        },
+        {
+          "name": "Três Praias",
+          "text": "Enseadas pequenas com trilha curta.",
+          "for": [
+            "casal",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Meaípe",
+          "text": "Vila conhecida pela comida.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Parque Paulo César Vinha",
+          "text": "Restinga e Lagoa de Caraís.",
+          "for": [
+            "solo",
+            "familia"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Moqueca capixaba",
+          "text": "Sem dendê, com urucum."
+        },
+        {
+          "name": "Torta capixaba",
+          "text": "Tradicional na Semana Santa."
+        }
+      ],
+      "intro": {
+        "casal": "Meaípe para jantar.",
+        "familia": "Praias centrais com estrutura.",
+        "amigos": "Praia e quiosques no verão.",
+        "solo": "A cerca de 50 km de Vitória."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Guarapari",
+          "url": "https://pt.wikipedia.org/wiki/Guarapari"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "praia-do-rosa",
+      "name": "Praia do Rosa",
+      "uf": "SC",
+      "region": "Sul",
+      "lat": -28.13,
+      "lng": -48.64,
+      "tagline": "Enseada entre morros no sul de Santa Catarina",
+      "hidden": true,
+      "daily": 450,
+      "minDays": 3,
+      "vibes": {
+        "praia": 3,
+        "natureza": 3,
+        "romance": 3,
+        "descanso": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        24,
+        24,
+        23,
+        21,
+        18,
+        16,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22
+      ],
+      "rain": [
+        202,
+        159,
+        147,
+        107,
+        131,
+        87,
+        100,
+        93,
+        144,
+        138,
+        133,
+        152
+      ],
+      "bestMonths": [
+        0,
+        1,
+        2,
+        10,
+        11
+      ],
+      "gallery": [],
+      "story": "Famílias da região de Ibiraquera viviam da pesca e da roça no lugar que depois virou a Praia do Rosa, em Imbituba.",
+      "culture": "Surfe, pousadas na encosta e temporada de observação de baleias-francas no inverno e na primavera.",
+      "attractions": [
+        {
+          "name": "Rosa Norte e Rosa Sul",
+          "text": "Os dois lados da enseada."
+        },
+        {
+          "name": "Lagoa do Meio",
+          "text": "Água calma atrás da praia.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Observação de baleias",
+          "text": "Na temporada, conforme as regras vigentes.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Trilha para Praia Vermelha",
+          "text": "Caminhada com vista.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Tainha",
+          "text": "Na época da pesca."
+        },
+        {
+          "name": "Frutos do mar",
+          "text": "Nos restaurantes da vila."
+        }
+      ],
+      "intro": {
+        "casal": "Pousada com vista e pouca pressa.",
+        "familia": "A lagoa é a parte fácil com criança; há ladeiras.",
+        "amigos": "Surfe e bares.",
+        "solo": "Melhor com carro."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Praia do Rosa",
+          "url": "https://pt.wikipedia.org/wiki/Praia_do_Rosa"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "canela",
+      "name": "Canela",
+      "uf": "RS",
+      "region": "Sul",
+      "lat": -29.37,
+      "lng": -50.82,
+      "tagline": "Cascata, catedral de pedra e frio na Serra Gaúcha",
+      "daily": 460,
+      "minDays": 3,
+      "vibes": {
+        "serra": 3,
+        "natureza": 3,
+        "romance": 2,
+        "aventura": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 2
+      },
+      "temps": [
+        22,
+        22,
+        21,
+        18,
+        15,
+        13,
+        12,
+        14,
+        15,
+        17,
+        19,
+        21
+      ],
+      "rain": [
+        141,
+        128,
+        127,
+        103,
+        124,
+        115,
+        144,
+        125,
+        160,
+        157,
+        125,
+        123
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        10,
+        11
+      ],
+      "gallery": [],
+      "story": "A serra era habitada por caingangues antes da imigração europeia. Canela ganhou impulso turístico em 1944, com a abertura de um cassino.",
+      "culture": "Região das Hortênsias, a poucos quilômetros de Gramado.",
+      "attractions": [
+        {
+          "name": "Parque do Caracol",
+          "text": "A cascata mais conhecida da serra."
+        },
+        {
+          "name": "Catedral de Pedra",
+          "text": "No centro, iluminada à noite.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Parque da Ferradura",
+          "text": "Mirantes sobre o rio.",
+          "for": [
+            "solo",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Alpen Park",
+          "text": "Trenó e brinquedos na montanha.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Fondue",
+          "text": "Para as noites frias.",
+          "for": [
+            "casal"
+          ]
+        },
+        {
+          "name": "Café colonial",
+          "text": "Mesa farta à tarde."
+        }
+      ],
+      "intro": {
+        "casal": "Catedral iluminada e fondue.",
+        "familia": "Parques com estrutura para criança.",
+        "amigos": "Aventura de dia e vinho à noite.",
+        "solo": "Combine com Gramado de ônibus."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Canela (Rio Grande do Sul)",
+          "url": "https://pt.wikipedia.org/wiki/Canela_(Rio_Grande_do_Sul)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "ouro-preto",
+      "name": "Ouro Preto",
+      "uf": "MG",
+      "region": "Sudeste",
+      "lat": -20.39,
+      "lng": -43.51,
+      "tagline": "Ladeiras, igrejas barrocas e o ciclo do ouro",
+      "daily": 300,
+      "minDays": 3,
+      "vibes": {
+        "cultura": 3,
+        "gastronomia": 2,
+        "serra": 2,
+        "romance": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 2,
+        "solo": 3
+      },
+      "temps": [
+        21,
+        21,
+        21,
+        20,
+        18,
+        17,
+        17,
+        18,
+        21,
+        22,
+        21,
+        21
+      ],
+      "rain": [
+        223,
+        138,
+        154,
+        53,
+        30,
+        14,
+        8,
+        18,
+        46,
+        90,
+        195,
+        264
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "Os bandeirantes paulistas chegaram à região em busca de ouro. A vila enriqueceu com a mineração e foi capital de Minas Gerais até 1897.",
+      "culture": "Barroco mineiro, obras de Aleijadinho e Mestre Ataíde, repúblicas de estudantes.",
+      "attractions": [
+        {
+          "name": "Praça Tiradentes",
+          "text": "O centro, com o Museu da Inconfidência."
+        },
+        {
+          "name": "Igreja de São Francisco de Assis",
+          "text": "Obra ligada a Aleijadinho e Ataíde."
+        },
+        {
+          "name": "Mina de ouro",
+          "text": "Visita guiada a uma antiga mina.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Mariana",
+          "text": "A cidade vizinha, de trem ou carro.",
+          "for": [
+            "casal"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Comida mineira",
+          "text": "Tutu, torresmo e fogão a lenha."
+        },
+        {
+          "name": "Doces e queijos",
+          "text": "Nas lojas do centro."
+        }
+      ],
+      "intro": {
+        "casal": "Ladeiras ao entardecer e jantar mineiro.",
+        "familia": "As ladeiras cansam; planeje pausas.",
+        "amigos": "Bares estudantis e história.",
+        "solo": "Museus e igrejas no seu ritmo."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Ouro Preto",
+          "url": "https://pt.wikipedia.org/wiki/Ouro_Preto"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "belo-horizonte",
+      "name": "Belo Horizonte",
+      "uf": "MG",
+      "region": "Sudeste",
+      "lat": -19.93,
+      "lng": -43.94,
+      "tagline": "Capital dos botecos",
+      "daily": 320,
+      "minDays": 3,
+      "vibes": {
+        "cultura": 2,
+        "gastronomia": 3
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 3
+      },
+      "temps": [
+        22,
+        21,
+        21,
+        20,
+        18,
+        18,
+        18,
+        19,
+        21,
+        22,
+        21,
+        21
+      ],
+      "rain": [
+        223,
+        132,
+        153,
+        53,
+        27,
+        11,
+        7,
+        18,
+        42,
+        88,
+        190,
+        266
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "Planejada para ser a capital de Minas Gerais, foi inaugurada em 1897 no lugar de Ouro Preto.",
+      "culture": "Botecos, música e a arquitetura modernista da Pampulha, reconhecida pela UNESCO.",
+      "attractions": [
+        {
+          "name": "Pampulha",
+          "text": "A lagoa e as obras de Niemeyer."
+        },
+        {
+          "name": "Mercado Central",
+          "text": "Queijos, doces e balcões."
+        },
+        {
+          "name": "Praça da Liberdade",
+          "text": "Circuito de museus.",
+          "for": [
+            "solo",
+            "familia"
+          ]
+        },
+        {
+          "name": "Inhotim",
+          "text": "Museu a céu aberto em Brumadinho, um dia inteiro.",
+          "for": [
+            "casal",
+            "amigos",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Pão de queijo",
+          "text": "Em toda esquina."
+        },
+        {
+          "name": "Feijão-tropeiro",
+          "text": "Clássico de boteco e estádio."
+        }
+      ],
+      "intro": {
+        "casal": "Pampulha de tarde e boteco à noite.",
+        "familia": "Museus e parques ocupam bem as crianças.",
+        "amigos": "Roteiro de botecos.",
+        "solo": "Cidade acolhedora para ir só."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Belo Horizonte",
+          "url": "https://pt.wikipedia.org/wiki/Belo_Horizonte"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "campos-do-jordao",
+      "name": "Campos do Jordão",
+      "uf": "SP",
+      "region": "Sudeste",
+      "lat": -22.74,
+      "lng": -45.59,
+      "tagline": "Frio de montanha na Serra da Mantiqueira",
+      "daily": 520,
+      "minDays": 3,
+      "vibes": {
+        "serra": 3,
+        "romance": 3,
+        "gastronomia": 3
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        21,
+        21,
+        21,
+        19,
+        16,
+        15,
+        15,
+        16,
+        18,
+        20,
+        20,
+        21
+      ],
+      "rain": [
+        236,
+        184,
+        155,
+        76,
+        56,
+        34,
+        33,
+        32,
+        61,
+        113,
+        173,
+        208
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "gallery": [],
+      "story": "Habitada por povos indígenas e percorrida por exploradores desde o século XVI, a região leva o nome do antigo proprietário das terras, Jordão. É o município mais alto do país.",
+      "culture": "Arquitetura de inspiração europeia e o Festival de Inverno de música.",
+      "attractions": [
+        {
+          "name": "Vila Capivari",
+          "text": "O centro movimentado."
+        },
+        {
+          "name": "Horto Florestal",
+          "text": "Trilhas entre araucárias.",
+          "for": [
+            "familia",
+            "solo"
+          ]
+        },
+        {
+          "name": "Morro do Elefante",
+          "text": "Mirante com teleférico.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Museu Felícia Leirner",
+          "text": "Esculturas ao ar livre.",
+          "for": [
+            "casal",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Fondue",
+          "text": "A pedida do inverno.",
+          "for": [
+            "casal"
+          ]
+        },
+        {
+          "name": "Pinhão e truta",
+          "text": "Sabores da serra."
+        }
+      ],
+      "intro": {
+        "casal": "Lareira, fondue e mirante.",
+        "familia": "Parques e trenzinhos agradam.",
+        "amigos": "Cervejarias e frio.",
+        "solo": "Na alta temporada os preços sobem muito."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Campos do Jordão",
+          "url": "https://pt.wikipedia.org/wiki/Campos_do_Jord%C3%A3o"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "caldas-novas",
+      "name": "Caldas Novas",
+      "uf": "GO",
+      "region": "Centro-Oeste",
+      "lat": -17.74,
+      "lng": -48.63,
+      "tagline": "Águas que brotam quentes do chão",
+      "daily": 320,
+      "minDays": 3,
+      "vibes": {
+        "descanso": 3,
+        "natureza": 1,
+        "aventura": 1
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        24,
+        24,
+        24,
+        23,
+        21,
+        21,
+        21,
+        23,
+        26,
+        27,
+        25,
+        24
+      ],
+      "rain": [
+        217,
+        172,
+        174,
+        81,
+        25,
+        9,
+        5,
+        7,
+        40,
+        99,
+        174,
+        210
+      ],
+      "bestMonths": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gallery": [],
+      "story": "Em 1722, o bandeirante Bartolomeu Bueno da Silva, o filho, encontrou fontes termais na serra de Caldas enquanto procurava ouro.",
+      "culture": "Conhecida como grande estância hidrotermal, com parques aquáticos e hotéis com piscinas.",
+      "attractions": [
+        {
+          "name": "Parques de águas termais",
+          "text": "Piscinas quentes o ano todo.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Serra de Caldas",
+          "text": "Parque estadual com trilha e cachoeiras.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Lago Corumbá",
+          "text": "Passeio de barco.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Rio Quente",
+          "text": "Cidade vizinha com rio termal."
+        }
+      ],
+      "food": [
+        {
+          "name": "Empadão goiano",
+          "text": "Recheado e farto."
+        },
+        {
+          "name": "Pamonha",
+          "text": "Doce ou salgada."
+        }
+      ],
+      "intro": {
+        "casal": "Piscina quente à noite.",
+        "familia": "Destino clássico para família.",
+        "amigos": "Parque aquático em grupo.",
+        "solo": "Mais indicado para ir acompanhado."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Caldas Novas",
+          "url": "https://pt.wikipedia.org/wiki/Caldas_Novas"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "olimpia",
+      "name": "Olímpia",
+      "uf": "SP",
+      "region": "Sudeste",
+      "lat": -20.74,
+      "lng": -48.91,
+      "tagline": "Parques aquáticos de água quente no norte paulista",
+      "daily": 340,
+      "minDays": 2,
+      "vibes": {
+        "descanso": 2,
+        "aventura": 2
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        25,
+        25,
+        25,
+        24,
+        21,
+        21,
+        21,
+        23,
+        26,
+        27,
+        26,
+        25
+      ],
+      "rain": [
+        241,
+        177,
+        153,
+        68,
+        50,
+        20,
+        14,
+        14,
+        46,
+        89,
+        152,
+        207
+      ],
+      "bestMonths": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gallery": [],
+      "story": "Na década de 1980 surgiu o parque Thermas dos Laranjais, que começou como clube e transformou a cidade em destino turístico.",
+      "culture": "Cidade do interior conhecida também pelo Festival do Folclore.",
+      "attractions": [
+        {
+          "name": "Thermas dos Laranjais",
+          "text": "Um dos parques aquáticos mais visitados.",
+          "for": [
+            "familia",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Hot Beach",
+          "text": "Outro parque, com praia artificial.",
+          "for": [
+            "familia"
+          ]
+        },
+        {
+          "name": "Vale dos Dinossauros",
+          "text": "Parque temático para crianças.",
+          "for": [
+            "familia"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Comida do interior",
+          "text": "Fartura nos restaurantes."
+        },
+        {
+          "name": "Doces de laranja",
+          "text": "Lembrança da região."
+        }
+      ],
+      "intro": {
+        "casal": "Águas quentes e descanso.",
+        "familia": "Feita para criança que gosta de água.",
+        "amigos": "Toboáguas em turma.",
+        "solo": "Rende mais em grupo."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Olímpia (São Paulo)",
+          "url": "https://pt.wikipedia.org/wiki/Ol%C3%ADmpia_(S%C3%A3o_Paulo)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "monte-verde",
+      "name": "Monte Verde",
+      "uf": "MG",
+      "region": "Sudeste",
+      "lat": -22.86,
+      "lng": -46.04,
+      "tagline": "Chalés e trilhas na Mantiqueira mineira",
+      "hidden": true,
+      "daily": 450,
+      "minDays": 3,
+      "vibes": {
+        "serra": 3,
+        "romance": 3,
+        "natureza": 2,
+        "descanso": 3
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 2,
+        "solo": 1
+      },
+      "temps": [
+        21,
+        21,
+        21,
+        19,
+        16,
+        15,
+        15,
+        17,
+        19,
+        21,
+        20,
+        21
+      ],
+      "rain": [
+        243,
+        178,
+        150,
+        76,
+        61,
+        35,
+        36,
+        30,
+        59,
+        112,
+        172,
+        211
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "gallery": [],
+      "story": "Distrito de Camanducaia, no extremo sul de Minas, virou refúgio de inverno e é chamado de Suíça Mineira.",
+      "culture": "Chalés, lareiras, chocolate e uma avenida central para caminhar.",
+      "attractions": [
+        {
+          "name": "Pedra Redonda",
+          "text": "Trilha curta com vista.",
+          "for": [
+            "casal",
+            "amigos"
+          ]
+        },
+        {
+          "name": "Pico do Selado",
+          "text": "Caminhada mais longa na serra.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Avenida Monte Verde",
+          "text": "Lojas e restaurantes."
+        }
+      ],
+      "food": [
+        {
+          "name": "Truta",
+          "text": "Criada na região."
+        },
+        {
+          "name": "Fondue e chocolate",
+          "text": "Para as noites frias.",
+          "for": [
+            "casal"
+          ]
+        }
+      ],
+      "intro": {
+        "casal": "Lareira e trilha leve: feito para dois.",
+        "familia": "Trilhas curtas com criança maior.",
+        "amigos": "Trilha e cerveja artesanal.",
+        "solo": "Mais confortável de carro."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Camanducaia",
+          "url": "https://pt.wikipedia.org/wiki/Camanducaia"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "petropolis",
+      "name": "Petrópolis",
+      "uf": "RJ",
+      "region": "Sudeste",
+      "lat": -22.5,
+      "lng": -43.18,
+      "tagline": "A cidade imperial na serra fluminense",
+      "daily": 340,
+      "minDays": 2,
+      "vibes": {
+        "cultura": 3,
+        "serra": 3,
+        "gastronomia": 2,
+        "romance": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 3,
+        "amigos": 2,
+        "solo": 2
+      },
+      "temps": [
+        24,
+        24,
+        24,
+        22,
+        20,
+        19,
+        19,
+        20,
+        21,
+        23,
+        23,
+        24
+      ],
+      "rain": [
+        216,
+        139,
+        157,
+        84,
+        60,
+        39,
+        37,
+        37,
+        61,
+        100,
+        199,
+        228
+      ],
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "A região começou a ser ocupada com o Caminho Novo das minas, no século XVIII. Depois virou a cidade de veraneio da família imperial.",
+      "culture": "Herança alemã, celebrada na Bauernfest, e palácios do Império.",
+      "attractions": [
+        {
+          "name": "Museu Imperial",
+          "text": "O antigo palácio de verão."
+        },
+        {
+          "name": "Catedral de São Pedro de Alcântara",
+          "text": "Onde estão os túmulos da família imperial."
+        },
+        {
+          "name": "Palácio de Cristal",
+          "text": "Estrutura de ferro e vidro em um jardim.",
+          "for": [
+            "casal",
+            "familia"
+          ]
+        },
+        {
+          "name": "Casa de Santos Dumont",
+          "text": "A casa criativa do inventor.",
+          "for": [
+            "familia",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Cervejas artesanais",
+          "text": "A cidade tem tradição cervejeira.",
+          "for": [
+            "amigos"
+          ]
+        },
+        {
+          "name": "Doces alemães",
+          "text": "Em casas de chá."
+        }
+      ],
+      "intro": {
+        "casal": "Palácios de dia e jantar na serra.",
+        "familia": "Museus com histórias que prendem as crianças.",
+        "amigos": "Cervejarias e história.",
+        "solo": "Bate e volta fácil do Rio."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Petrópolis",
+          "url": "https://pt.wikipedia.org/wiki/Petr%C3%B3polis"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     }
   ]
 }
