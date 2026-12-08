@@ -45,3 +45,7 @@ def test_drafts_stay_out_of_the_catalogue(monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.setattr(destinations, "catalog", lambda: hidden)
     assert destinations.destination(file.destinations[0].id) is None
     assert len(destinations.destinations()) == sum(d.published for d in hidden.destinations)
+
+
+def test_an_oceanic_island_is_inside_the_country() -> None:
+    assert draft(lat=-3.85, lng=-32.42).lng == -32.42  # Fernando de Noronha

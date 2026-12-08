@@ -46,7 +46,7 @@ class DestinationOut(Wire):
     uf: str = Field(min_length=2, max_length=2)
     region: Region
     lat: float = Field(ge=-34, le=6)
-    lng: float = Field(ge=-74, le=-34)
+    lng: float = Field(ge=-74, le=-28)  # up to the oceanic islands
     tagline: str
     hidden: bool = (
         False  # less obvious destination, surfaced when the traveller wants something new
