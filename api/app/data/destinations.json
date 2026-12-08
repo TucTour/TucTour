@@ -5674,6 +5674,339 @@
           "url": "https://power.larc.nasa.gov/"
         }
       ]
+    },
+    {
+      "id": "capitolio",
+      "name": "Capitólio",
+      "uf": "MG",
+      "region": "Sudeste",
+      "lat": -20.61,
+      "lng": -46.05,
+      "tagline": "Cânions e água verde no Lago de Furnas",
+      "hidden": true,
+      "daily": 380,
+      "minDays": 3,
+      "vibes": {
+        "natureza": 3,
+        "aventura": 3,
+        "descanso": 1
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 2
+      },
+      "temps": [
+        23,
+        23,
+        22,
+        21,
+        19,
+        18,
+        18,
+        20,
+        23,
+        24,
+        23,
+        23
+      ],
+      "rain": [
+        227,
+        163,
+        155,
+        61,
+        39,
+        16,
+        10,
+        12,
+        41,
+        99,
+        176,
+        220
+      ],
+      "bestMonths": [
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "A povoação nasceu por volta de 1800, com fazendas formadas depois do ciclo do ouro. O lago da represa de Furnas mudou a paisagem e trouxe o turismo.",
+      "culture": "Interior mineiro, com cachoeiras e passeios de barco.",
+      "attractions": [
+        {
+          "name": "Cânions de Furnas",
+          "text": "De lancha, seguindo as regras de segurança do passeio."
+        },
+        {
+          "name": "Mirante dos Cânions",
+          "text": "Vista do alto.",
+          "for": [
+            "casal",
+            "solo"
+          ]
+        },
+        {
+          "name": "Cachoeiras",
+          "text": "Várias, em propriedades com entrada paga.",
+          "for": [
+            "amigos",
+            "familia"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Peixe de água doce",
+          "text": "Nos restaurantes do lago."
+        },
+        {
+          "name": "Queijo canastra",
+          "text": "Produzido na região da Canastra."
+        }
+      ],
+      "intro": {
+        "casal": "Lancha e mirante.",
+        "familia": "Confira idade mínima e acesso de cada passeio.",
+        "amigos": "Lancha em grupo.",
+        "solo": "Precisa de carro."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Capitólio (Minas Gerais)",
+          "url": "https://pt.wikipedia.org/wiki/Capit%C3%B3lio_(Minas_Gerais)"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "lencois-maranhenses",
+      "name": "Lençóis Maranhenses",
+      "uf": "MA",
+      "region": "Nordeste",
+      "lat": -2.75,
+      "lng": -42.83,
+      "tagline": "Dunas brancas e lagoas de chuva, a partir de Barreirinhas",
+      "daily": 400,
+      "minDays": 4,
+      "vibes": {
+        "natureza": 3,
+        "aventura": 3,
+        "praia": 1,
+        "romance": 2
+      },
+      "fit": {
+        "casal": 3,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 3
+      },
+      "temps": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        28,
+        28,
+        28,
+        28
+      ],
+      "rain": [
+        162,
+        226,
+        279,
+        294,
+        187,
+        94,
+        57,
+        14,
+        19,
+        13,
+        12,
+        44
+      ],
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "A região foi habitada por povos indígenas e, no século XVIII, abrigou uma fazenda dos jesuítas. Barreirinhas é hoje a principal porta de entrada do parque.",
+      "culture": "Comunidades ribeirinhas do rio Preguiças e artesanato de buriti.",
+      "attractions": [
+        {
+          "name": "Lagoa Azul e Lagoa Bonita",
+          "text": "Circuitos de jardineira e caminhada nas dunas."
+        },
+        {
+          "name": "Rio Preguiças",
+          "text": "Barco até Vassouras, Mandacaru e Caburé.",
+          "for": [
+            "familia",
+            "casal"
+          ]
+        },
+        {
+          "name": "Atins",
+          "text": "Vila de vento e kite.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Camarão",
+          "text": "Nos povoados do rio."
+        },
+        {
+          "name": "Doce de buriti",
+          "text": "Fruta da região."
+        }
+      ],
+      "intro": {
+        "casal": "Pôr do sol entre as lagoas.",
+        "familia": "Há caminhada na areia quente; vá cedo ou no fim da tarde.",
+        "amigos": "Dunas e kite em Atins.",
+        "solo": "Passeios em grupo saem todo dia."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Barreirinhas",
+          "url": "https://pt.wikipedia.org/wiki/Barreirinhas"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "chapada-diamantina",
+      "name": "Chapada Diamantina",
+      "uf": "BA",
+      "region": "Nordeste",
+      "lat": -12.56,
+      "lng": -41.39,
+      "tagline": "Cachoeiras, grutas e a Lençóis dos diamantes",
+      "daily": 340,
+      "minDays": 5,
+      "vibes": {
+        "natureza": 3,
+        "aventura": 3,
+        "cultura": 2
+      },
+      "fit": {
+        "casal": 2,
+        "familia": 2,
+        "amigos": 3,
+        "solo": 3
+      },
+      "temps": [
+        25,
+        25,
+        25,
+        24,
+        23,
+        21,
+        21,
+        21,
+        23,
+        25,
+        25,
+        25
+      ],
+      "rain": [
+        112,
+        84,
+        107,
+        93,
+        47,
+        44,
+        36,
+        33,
+        24,
+        66,
+        99,
+        84
+      ],
+      "bestMonths": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "gallery": [],
+      "story": "Lençóis cresceu com o garimpo e foi grande produtora de diamantes. Seu conjunto de casarões é tombado pelo Iphan desde 1973.",
+      "culture": "Cidade de pedra e casarões coloridos, base para trilhas.",
+      "attractions": [
+        {
+          "name": "Vale do Pati",
+          "text": "Travessia de vários dias com guia.",
+          "for": [
+            "amigos",
+            "solo"
+          ]
+        },
+        {
+          "name": "Morro do Pai Inácio",
+          "text": "Mirante clássico no fim da tarde."
+        },
+        {
+          "name": "Poço Azul e Poço Encantado",
+          "text": "Água transparente dentro de grutas.",
+          "for": [
+            "familia",
+            "casal"
+          ]
+        },
+        {
+          "name": "Cachoeira da Fumaça",
+          "text": "Queda alta, vista de cima após trilha.",
+          "for": [
+            "amigos"
+          ]
+        }
+      ],
+      "food": [
+        {
+          "name": "Godó de banana",
+          "text": "Prato do garimpo, com carne de sol."
+        },
+        {
+          "name": "Café da Chapada",
+          "text": "Produzido na região."
+        }
+      ],
+      "intro": {
+        "casal": "Mirante e poços azuis.",
+        "familia": "Escolha passeios de carro com pouca caminhada.",
+        "amigos": "Travessia com guia.",
+        "solo": "Lençóis reúne viajantes sozinhos."
+      },
+      "sources": [
+        {
+          "label": "Wikipédia: Lençóis",
+          "url": "https://pt.wikipedia.org/wiki/Len%C3%A7%C3%B3is"
+        },
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     }
   ]
 }
