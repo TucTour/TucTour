@@ -10,10 +10,9 @@ const MAX_CACHED = 200;
 /** Waits for a slider to stop before asking. */
 const DEBOUNCE_MS = 120;
 
-export interface Rankings {
+interface Rankings {
   /** One list per ask, in order. Null until the first answer; while a new one is on its way, the previous. */
   lists: Match[][] | null;
-  loading: boolean;
   error: boolean;
   retry: () => void;
 }
@@ -54,7 +53,6 @@ export function useRankings(asks: Ask[]): Rankings {
   const error = !ready && failed === joined;
   return {
     lists: ready ?? shown?.lists ?? null,
-    loading: !ready && !error,
     error,
     retry: () => {
       setFailed(null);

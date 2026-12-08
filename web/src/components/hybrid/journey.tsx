@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { focusRing } from "./ui";
 import { Check, Maximize, Minimize } from "lucide-react";
 
-export const STEPS = ["Conhecer", "Explorar", "Como chegar", "Resumo"] as const;
+const STEPS = ["Conhecer", "Explorar", "Como chegar", "Resumo"] as const;
 
 /** The four steps pinned under the site header: quiet, always there, and every step is one click away. */
 export function JourneyNav({ step, go, full, onFullscreen }: { step: number; go: (step: number) => void; full: boolean; onFullscreen?: () => void }) {
