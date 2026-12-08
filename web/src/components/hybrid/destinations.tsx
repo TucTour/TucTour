@@ -10,6 +10,7 @@ import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
 import { CompareBar } from "./compare-bar";
+import { PageCover, coverTitle } from "./cover";
 import { Discovery } from "./discovery";
 import { RankingStatus } from "./ranking-status";
 import { useRanking } from "./use-ranking";
@@ -59,25 +60,26 @@ function Catalogue() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-6 pb-28">
-      <p className="text-sm">
-        <Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Destinos
-      </p>
-      <div className="mt-2 mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-        <h1 className="font-titulo text-4xl font-semibold sm:text-5xl">Destinos para {MONTHS[prefs.month]}</h1>
-        <p className="text-sm" aria-live="polite">
-          <strong key={matches.length} className="sobe-rapido inline-block tabular-nums">{matches.length}</strong> {matches.length === 1 ? "destino" : "destinos"} · {prefs.days} dias · até {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · saindo de {originOf(prefs.origin).name}
+    <section className="-mb-24 bg-louca">
+      <PageCover>
+        <p className="text-sm text-white/85">
+          <Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Destinos
+        </p>
+        <h1 className={coverTitle}>Destinos para {MONTHS[prefs.month]}</h1>
+        <p className="mt-2 text-sm text-white/90" aria-live="polite">
+          <strong key={matches.length} className="sobe-rapido inline-block text-sol tabular-nums">{matches.length}</strong> {matches.length === 1 ? "destino" : "destinos"} · {prefs.days} dias · até {brl(prefs.budget)} · {PROFILES[prefs.profile].toLowerCase()} · saindo de {originOf(prefs.origin).name}
           <span aria-hidden> · </span>
           <button type="button" onClick={() => setDiscovered(false)} className={`cursor-pointer underline ${focusRing}`}>Refazer as perguntas</button>
         </p>
-      </div>
+      </PageCover>
 
+      <div className="mx-auto max-w-6xl px-4 pt-6 pb-28">
       <FilterBar count={matches.length} sort={sort} setSort={setSort} view={view} setView={setView} />
 
       {!list ? (
         <RankingStatus error={error} retry={retry} />
       ) : !first ? (
-        <div className="mt-8 rounded-xl border border-mata/10 p-10 text-center">
+        <div className="mt-8 rounded-xl bg-white p-10 text-center">
           <p className="font-titulo text-2xl font-semibold">Nenhum destino com esses filtros.</p>
           <p className="mt-2 text-sm">Tente um orçamento maior, outra época ou menos experiências ao mesmo tempo.</p>
           <Button variant="ghost" className="mt-5" onClick={clear}>Limpar filtros</Button>
@@ -85,7 +87,7 @@ function Catalogue() {
       ) : view === "mapa" ? (
         <>
           {/* ponytail: dots placed by latitude and longitude over Brazil's box; a map library if it must zoom. */}
-          <div className="relative mt-6 aspect-square w-full max-w-xl rounded-xl bg-mata-viva/5" role="group" aria-label="Mapa dos destinos">
+          <div className="relative mt-6 aspect-square w-full max-w-xl rounded-xl bg-white" role="group" aria-label="Mapa dos destinos">
             {matches.map((m) => (
               <Link
                 key={m.destination.id}
@@ -106,14 +108,14 @@ function Catalogue() {
             <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
-              <p className="rounded-full bg-sol px-3.5 py-1.5 text-xs font-bold tracking-[0.18em] text-mata uppercase">Nº 1 em {MONTHS[prefs.month]}</p>
+              <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>
               <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-mata shadow-md transition-transform active:scale-90 ${focusRing}`}>
                 <Heart className="size-5" fill={saved.includes(first.destination.id) ? "currentColor" : "none"} aria-hidden />
               </button>
             </div>
             <div className="grid items-end gap-6 p-5 pb-12 sm:p-8 sm:pb-14 lg:grid-cols-[1fr_auto]">
               <div>
-                <p className="text-sm font-semibold tracking-[0.14em] text-white/85 uppercase">{first.destination.region} · {first.destination.uf}</p>
+                <p className="text-sm font-semibold text-white/85">{first.destination.region} · {first.destination.uf}</p>
                 <h2 className="font-titulo mt-2 text-5xl leading-[0.95] font-semibold sm:text-7xl lg:text-8xl">{first.destination.name}</h2>
                 <dl className="mt-6 grid grid-cols-3 gap-x-4 gap-y-3 text-sm sm:flex sm:flex-wrap sm:gap-x-8">
                   <div><dt className="text-white/75">Custo estimado</dt><dd className="font-titulo text-xl font-semibold"><CountUp value={first.cost} format={(n) => `~${brl(Math.round(n))}`} /></dd></div>
@@ -168,6 +170,7 @@ function Catalogue() {
         </div>
       )}
 
+      </div>
       <CompareBar />
     </section>
   );

@@ -6,10 +6,11 @@ import { allDestinations } from "@/lib/tuc/catalog";
 import { brl, distanceKm } from "@/lib/tuc/engine";
 import { bestSeason, weather } from "@/lib/tuc/facts";
 import type { Match } from "@/lib/tuc/ranking";
+import { PageCover, coverTitle } from "./cover";
 import { RankingStatus } from "./ranking-status";
 import { MAX_COMPARE, useTrip } from "./state";
 import { useRankings } from "./use-ranking";
-import { Button, focusRing, grade, Photo, Select, TucSays } from "./ui";
+import { Button, Field, focusRing, grade, Photo, Select, TucSays } from "./ui";
 import { CalendarDays, ChevronRight, Heart, Plus, Star } from "lucide-react";
 
 /** H7: up to three side by side, with the best of each row marked. */
@@ -35,36 +36,36 @@ export function Compare() {
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-sm"><Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Comparar</p>
-      <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-urucum uppercase">Comparar</p>
-      <h1 className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-6xl">
-        Destinos <em className="font-normal text-urucum">lado a lado.</em>
-      </h1>
-      <div className="mt-6 flex flex-wrap items-end gap-4">
-        <label className="text-sm font-semibold">
-          Mês de referência
-          <Select icon={CalendarDays} value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className="capitalize">
-            {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
-          </Select>
-        </label>
-        {compare.length < MAX_COMPARE && (
-          <label className="text-sm font-semibold">
-            Adicionar destino
-            <Select icon={Plus} value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)}>
-              <option value="">Escolha</option>
-              {allDestinations().filter((d) => !compare.includes(d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+    <section className="-mb-24 bg-louca">
+      <PageCover>
+        <p className="text-sm text-white/85"><Link href="/viajometro" className="underline">Início</Link> <ChevronRight className="inline size-3.5" aria-hidden /> Comparar</p>
+        <h1 className={coverTitle}>
+          Destinos <em className="font-normal text-sol">lado a lado.</em>
+        </h1>
+        <div className="mt-4 grid max-w-xl grid-cols-2 gap-1.5 rounded-2xl bg-white p-2 shadow-xl">
+          <Field name="Mês de referência" icon={CalendarDays}>
+            <Select bare value={prefs.month} onChange={(e) => update({ month: Number(e.target.value) })} className="capitalize">
+              {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
             </Select>
-          </label>
-        )}
-      </div>
+          </Field>
+          {compare.length < MAX_COMPARE && (
+            <Field name="Adicionar destino" icon={Plus}>
+              <Select bare value="" onChange={(e) => e.target.value && toggleCompare(e.target.value)}>
+                <option value="">Escolha</option>
+                {allDestinations().filter((d) => !compare.includes(d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+              </Select>
+            </Field>
+          )}
+        </div>
+      </PageCover>
 
+      <div className="mx-auto max-w-6xl px-4 pt-2 pb-16">
       {!lists ? (
         <RankingStatus error={error} retry={retry} />
       ) : matches.length < 2 ? (
-        <div className="mt-10">
+        <div className="mt-6">
           <TucSays>Escolha pelo menos dois destinos e eu coloco lado a lado.</TucSays>
-          <h2 className="font-titulo mt-10 text-2xl font-semibold">Para começar, em {MONTHS[prefs.month]}</h2>
+          <h2 className="font-titulo mt-8 text-2xl font-semibold text-anil">Para começar, em {MONTHS[prefs.month]}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {suggestions.map((m) => (
               <li key={m.destination.id}>
@@ -84,7 +85,7 @@ export function Compare() {
         </div>
       ) : (
         <>
-          <div className="relative mt-6 overflow-x-auto">
+          <div className="relative mt-6 overflow-x-auto rounded-2xl bg-white p-2">
             <table className="w-full min-w-[32rem] table-fixed border-collapse text-left text-sm">
               <thead>
                 <tr>
@@ -105,7 +106,7 @@ export function Compare() {
                   const best = rank && Math.max(...matches.map(rank));
                   return (
                     <tr key={label} className="border-t border-mata/10">
-                      <th scope="row" className="py-4 pr-2 text-xs font-semibold tracking-wide text-mata/70 uppercase">{label}</th>
+                      <th scope="row" className="py-4 pr-2 text-xs font-semibold text-anil">{label}</th>
                       {matches.map((m) => (
                         <td key={m.destination.id} className={`p-3 align-top ${rank && rank(m) === best ? "bg-sol/15" : ""}`}>
                           {value(m)}
@@ -139,6 +140,7 @@ export function Compare() {
           </div>
         </>
       )}
+      </div>
     </section>
   );
 }

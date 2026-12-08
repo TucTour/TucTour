@@ -98,7 +98,7 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
 <section className="border-t border-mata/10 py-5 first:border-0 first:pt-0">
-    <h3 className="mb-3 text-xs font-bold tracking-[0.18em] text-urucum uppercase">{title}</h3>
+    <h3 className="mb-3 text-sm font-bold text-anil">{title}</h3>
     <div className="space-y-4 text-sm">{children}</div>
   </section>
 );
@@ -214,7 +214,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-mata text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-anil text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
             ))}
           </div>
         </div>

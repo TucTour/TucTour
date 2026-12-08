@@ -4,7 +4,8 @@ import { MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getPlaceMunicipalities, postInterpret, postRecommend, type Recommendation } from "@/api/client";
 import { categoryName, mapUrl, outingPreferences, reasonMark, type OutingPreferences } from "@/lib/tuc/experiences";
-import { Button, focusRing, Select, TucSays } from "./ui";
+import { PageCover, coverTitle, kicker } from "./cover";
+import { Button, Field, focusRing, Select, TucSays } from "./ui";
 
 const SUGGESTIONS = ["Quero conhecer uma cachoeira", "Quero uma praia", "Quero conhecer a história de uma cidade"];
 const DEFAULT_RADIUS_KM = 50;
@@ -69,13 +70,10 @@ export function Experiences() {
   };
 
   return (
-    <>
-    <section className="relative isolate overflow-hidden bg-mata-viva text-white">
-      <div aria-hidden className="flutua absolute -top-16 -right-16 -z-10 size-52 rounded-full bg-sol/90 lg:right-20 lg:size-64" />
-      <div aria-hidden className="absolute -bottom-24 left-[-6rem] -z-10 size-72 rounded-full bg-oceano" />
-      <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
-      <p className="text-xs font-semibold tracking-[0.2em] text-sol uppercase">Passeios</p>
-      <h1 className="font-titulo sobe mt-3 max-w-2xl text-5xl leading-[1.02] font-semibold sm:text-6xl">
+    <div className="-mb-24 bg-louca">
+    <PageCover>
+      <p className={kicker}>Passeios</p>
+      <h1 className={`sobe ${coverTitle}`}>
         O que fazer <em className="font-normal text-sol">perto de você</em>
       </h1>
       <div className="mt-6 max-w-2xl">
@@ -129,11 +127,10 @@ export function Experiences() {
           <MapPin className="size-4" aria-hidden />Usar minha localização
         </Button>
         {towns && towns.length > 0 && (
-          <label className="flex items-center gap-2 text-sm text-white">
-            ou uma cidade
+          <div className="rounded-2xl bg-white p-1 sm:w-72">
+          <Field name="ou uma cidade" icon={MapPin}>
             <Select
-              wrapperClassName="min-w-0 flex-1"
-              icon={MapPin}
+              bare
               value={origin && "municipality" in origin ? origin.municipality : ""}
               onChange={(e) => {
                 setNotice("");
@@ -147,15 +144,14 @@ export function Experiences() {
                 </option>
               ))}
             </Select>
-          </label>
+          </Field>
+          </div>
         )}
       </div>
+    </PageCover>
 
-      </div>
-    </section>
-
-    {(notice || towns?.length === 0 || state.step !== "idle") && <section className="mx-auto max-w-6xl px-4 py-8">
-      <div aria-live="polite">
+    {(notice || towns?.length === 0 || state.step !== "idle") && <section className="mx-auto max-w-6xl px-4 pt-8">
+      <div aria-live="polite" className="rounded-2xl bg-white p-5">
         {notice && <p className="font-semibold">{notice}</p>}
         {towns?.length === 0 && <p>Ainda não há lugares publicados. Volte em breve.</p>}
         {state.step === "loading" && <p>Procurando…</p>}
@@ -178,7 +174,8 @@ export function Experiences() {
         )}
       </div>
     </section>}
-    </>
+    <div className="h-24" />
+    </div>
   );
 }
 
