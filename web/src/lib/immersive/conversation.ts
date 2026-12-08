@@ -21,7 +21,6 @@ export interface Talk {
   seen: string[];
   messages: Message[];
   chips: Chip[];
-  mood: Reply["mood"];
 }
 
 const START: Chip[] = [
@@ -39,27 +38,24 @@ export const initialTalk = (): Talk => ({
   seen: [],
   messages: [{ from: "tuc", text: "Oi! Que tal descobrirmos um lugar incrível para você conhecer?" }],
   chips: START,
-  mood: "greet",
 });
 
 /** What the API needs to remember; the history stays here. */
 export const contextOf = ({ prefs, interests, current, seen }: Talk) => ({ prefs, interests, current, seen });
 
 /** The traveller's line appears at once, while the answer is on its way. */
-export const said = (talk: Talk, text: string): Talk => ({ ...talk, mood: "think", messages: [...talk.messages, { from: "you", text }] });
+export const said = (talk: Talk, text: string): Talk => ({ ...talk, messages: [...talk.messages, { from: "you", text }] });
 
-export const replied = (talk: Talk, { context, messages, chips, mood }: Reply): Talk => ({
+export const replied = (talk: Talk, { context, messages, chips }: Reply): Talk => ({
   prefs: context.prefs as Prefs,
   interests: context.interests,
   current: context.current ?? null,
   seen: context.seen ?? [],
   messages: [...talk.messages, ...messages.map((m): Message => ({ from: "tuc", ...m }))],
   chips,
-  mood,
 });
 
 export const unanswered = (talk: Talk): Talk => ({
   ...talk,
-  mood: "ask",
   messages: [...talk.messages, { from: "tuc", text: "Não consegui responder agora. Tente de novo em instantes." }],
 });

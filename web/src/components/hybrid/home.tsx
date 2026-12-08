@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins } from "@/lib/tuc/catalog";
+import { BUDGETS } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { RankingStatus } from "./ranking-status";
@@ -14,8 +15,6 @@ import { useNextHoliday } from "./use-holiday";
 import { useRanking, useRankings } from "./use-ranking";
 import { Button, focusRing, Photo, Select } from "./ui";
 import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
-
-const BUDGETS = [1800, 2500, 4000, 6000, 9000];
 
 const label = "text-xs font-bold tracking-wide text-mata-viva/75 uppercase";
 
@@ -99,7 +98,7 @@ export function Home() {
 
         <div className="relative z-10 mx-auto mt-6 -mb-20 max-w-6xl px-4 lg:mt-14 lg:-mb-14">
           <form
-            className="sobe grid grid-cols-2 gap-3 rounded-xl bg-white p-5 text-[#202925] shadow-2xl ring-1 ring-black/5 lg:grid-cols-3 lg:items-end"
+            className="sobe grid grid-cols-2 gap-3 rounded-xl bg-white p-5 text-grafite shadow-2xl ring-1 ring-black/5 lg:grid-cols-3 lg:items-end"
             style={{ "--d": "500ms" } as CSSProperties}
             onSubmit={(e) => {
               e.preventDefault();

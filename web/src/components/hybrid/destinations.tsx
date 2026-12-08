@@ -8,7 +8,7 @@ import { brl } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
-import { useTrip } from "./state";
+import { MAX_COMPARE, useTrip } from "./state";
 import { Discovery } from "./discovery";
 import { RankingStatus } from "./ranking-status";
 import { useRanking } from "./use-ranking";
@@ -103,7 +103,7 @@ function Catalogue() {
                   <div><dt className="text-white/75">Duração</dt><dd className="font-titulo text-xl font-semibold">{prefs.days} dias <span className="font-sans text-sm font-normal text-white/75">(mín. {first.destination.minDays})</span></dd></div>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] ${focusRing}`}>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
                     Ver cidade <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={`cursor-pointer rounded-xl border border-white/60 px-5 py-3 font-semibold transition-colors hover:bg-white/15 ${focusRing}`}>
@@ -142,7 +142,7 @@ function Catalogue() {
               ))}
             </ul>
             <Link href="/viajometro/comparar" className={`rounded-xl bg-mata-viva px-5 py-3 font-semibold text-white ${focusRing}`}>
-              Comparar ({compare.length} de 3)
+              Comparar ({compare.length} de {MAX_COMPARE})
             </Link>
           </div>
         </div>

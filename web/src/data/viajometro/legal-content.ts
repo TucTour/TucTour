@@ -60,7 +60,7 @@ export function buildPrivacySections(cfg: LegalConfig): LegalSection[] {
       heading: "5. Seus direitos pela LGPD",
       paragraphs: [
         "Pelo art. 18 da LGPD você pode confirmar a existência de tratamento, pedir acesso, correção ou exclusão e revogar seu consentimento. Para retirar o aceite dos cookies, limpe os dados do site no navegador.",
-        cfg.contactEmail ? `Escreva para ${cfg.contactEmail}.` : "Use o canal de atendimento do site.",
+        ...(cfg.contactEmail ? [`Escreva para ${cfg.contactEmail}.`] : []),
       ],
     },
     {
@@ -108,7 +108,7 @@ export function buildTermsSections(cfg: LegalConfig): LegalSection[] {
     {
       heading: "6. Contato e legislação aplicável",
       paragraphs: [
-        cfg.contactEmail ? `Dúvidas sobre estes termos: ${cfg.contactEmail}.` : "Em caso de dúvidas, use o canal de atendimento do site.",
+        ...(cfg.contactEmail ? [`Dúvidas sobre estes termos: ${cfg.contactEmail}.`] : []),
         `Estes termos são regidos pelas leis do Brasil. Última atualização: ${cfg.lastUpdated}.`,
       ],
     },

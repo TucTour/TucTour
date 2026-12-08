@@ -29,14 +29,7 @@ if (-not $ehRepo) {
   Write-Host "Repositorio Git criado (branch main)." -ForegroundColor Green
 }
 
-$status = & $git status --porcelain
-if ($status) {
-  & $git add -A
-  & $git commit -m "checkpoint: base das 17 cidades pronta para desenvolvimento paralelo"
-  Write-Host "Commit checkpoint criado." -ForegroundColor Green
-} else {
-  Write-Host "Nada novo para commit (checkpoint opcional ja feito)." -ForegroundColor Cyan
-}
+# Never commits on its own: the worktree starts from main, and pending work stays as it is.
 
 $worktreePai = Split-Path -Parent $raiz
 $worktreeDir = Join-Path $worktreePai "tuctour-antigravity"

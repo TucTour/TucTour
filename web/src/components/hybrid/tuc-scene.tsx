@@ -3,8 +3,6 @@ import { byId } from "@/lib/tuc/catalog";
 
 import { sceneKindOf, type SceneKind } from "@/lib/tuc/scene-kind";
 
-export type { SceneKind };
-
 export const destinationOf = (path: string) => /^\/viajometro\/destino\/([^/]+)/.exec(path)?.[1] ?? null;
 
 /** The scenery follows what the destination is like (see sceneKindOf), so a new city needs no entry here. */

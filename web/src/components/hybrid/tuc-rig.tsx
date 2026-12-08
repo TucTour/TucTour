@@ -12,13 +12,7 @@ export type TucIdleBehavior =
   | "scratch_beak"
   | "wing_warmup"
   | "chirp"
-  | "hover_flight"
-  | "happy_hop"
-  | "playful_bow"
-  | "proud_tail"
-  | "affection"
-  | "family_celebrate"
-  | "chick_playful";
+  | "proud_tail";
 
 const PUPPET_SPRITE_BASES: Record<TucCharacterVariant, string> = {
   tuc: "/viajometro/puppet",
@@ -46,33 +40,11 @@ const PUPPET_PART_FILES = [
 interface TucAnimatedRigProps {
   mode: TucRigMode;
   idleBehavior: TucIdleBehavior;
-  lookOffset: { x: number; y: number };
-  flightProgress?: number;
-  /** Read every frame instead of `flightProgress`, so a flight does not re-render React. */
-  progressRef?: { current: number };
-  isHovered?: boolean;
+  /** Read every frame, so a flight does not re-render React. */
+  progressRef: { current: number };
   sizePx?: number;
   replayKey?: number;
-  expressiveGaze?: boolean;
   variant?: TucCharacterVariant;
-  phaseOffset?: number;
-  nestMode?: boolean;
-  frontTurn?: number;
-}
-
-interface RigRuntimeState {
-  mode: TucRigMode;
-  idleBehavior: TucIdleBehavior;
-  lookOffset: { x: number; y: number };
-  flightProgress: number;
-  progressRef?: { current: number };
-  isHovered: boolean;
-  replayKey: number;
-  expressiveGaze: boolean;
-  variant: TucCharacterVariant;
-  phaseOffset: number;
-  nestMode: boolean;
-  frontTurn: number;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -91,49 +63,16 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 export function TucAnimatedRig({
   mode,
   idleBehavior,
-  lookOffset,
-  flightProgress = 0,
   progressRef,
-  isHovered = false,
   sizePx = 74,
   replayKey = 0,
-  expressiveGaze = false,
   variant = "tuc",
-  phaseOffset = 0,
-  nestMode = false,
-  frontTurn = 0,
 }: TucAnimatedRigProps) {
-  const stateRef = useRef<RigRuntimeState>({
-    mode,
-    idleBehavior,
-    lookOffset,
-    flightProgress,
-    progressRef,
-    isHovered,
-    replayKey,
-    expressiveGaze,
-    variant,
-    phaseOffset,
-    nestMode,
-    frontTurn,
-  });
+  const stateRef = useRef({ mode, idleBehavior, progressRef, replayKey, variant });
 
   // The loop reads the latest props from the ref; it is refreshed after every render.
   useEffect(() => {
-    stateRef.current = {
-      mode,
-      idleBehavior,
-      lookOffset,
-      flightProgress,
-      progressRef,
-      isHovered,
-      replayKey,
-      expressiveGaze,
-      variant,
-      phaseOffset,
-      nestMode,
-      frontTurn,
-    };
+    stateRef.current = { mode, idleBehavior, progressRef, replayKey, variant };
   });
 
   const spriteBase = PUPPET_SPRITE_BASES[variant];
@@ -184,11 +123,10 @@ export function TucAnimatedRig({
 
     const initMode = stateRef.current.mode;
     const initFlying = initMode === "flying";
-    const initLanding = initMode === "landing" && !stateRef.current.nestMode;
+    const initLanding = initMode === "landing";
     const initOpen = initFlying || initLanding;
 
     // Estado contínuo interpolado
-    let curBodyX = 0;
     let curBodyY = 0;
     let curBodyTilt = 0;
     let curBodyScaleY = 1;
@@ -199,7 +137,6 @@ export function TucAnimatedRig({
     let curWingScaleY = 1;
     let curBackWingAngle = initOpen ? -10 : 0;
     let curBackWingScaleY = 1;
-    let curFoldFlutter = 0;
     let curScratchAmt = 0;
     let curLegBackAngle = initFlying ? 40 : 0;
     let curLegFrontFlyAngle = initFlying ? 44 : 0;
@@ -231,26 +168,17 @@ export function TucAnimatedRig({
       const mElapsed = (now - modeStart) / 1000;
       const breathePhase = now / 1000;
 
-      const gazeHeadTilt = st.expressiveGaze
-        ? st.lookOffset.y * 10.5 - st.lookOffset.x * 2.2
-        : st.lookOffset.y * 2.5;
-      const gazeBodyTilt = st.expressiveGaze ? st.lookOffset.x * 3.2 : 0;
-      const gazeTailTilt = st.expressiveGaze ? -st.lookOffset.x * 2.5 : 0;
-
       // Alvos cinemáticos baseados no modo e comportamento atual
-      let targetBodyX = 0;
       let targetBodyY = Math.sin(breathePhase * 1.75) * 3.5;
-      let targetBodyTilt = gazeBodyTilt;
+      let targetBodyTilt = 0;
       let targetBodyScaleY = 1 + Math.sin(breathePhase * 1.75) * 0.008;
-      let targetHeadTilt =
-        gazeHeadTilt + (st.isHovered ? -2.2 : 0) + Math.sin(breathePhase * 1.75 - 0.5) * 0.9;
-      let targetTailTilt = gazeTailTilt + Math.sin(breathePhase * 1.75 - 0.8) * 1.8;
+      let targetHeadTilt = Math.sin(breathePhase * 1.75 - 0.5) * 0.9;
+      let targetTailTilt = Math.sin(breathePhase * 1.75 - 0.8) * 1.8;
       let targetWingSpread = 0;
       let targetWingAngle = 0;
       let targetWingScaleY = 1;
       let targetBackWingAngle = -6;
       let targetBackWingScaleY = 0.95;
-      let targetFoldFlutter = 0;
       let targetScratchAmt = 0;
       let targetLegBackAngle = 0;
       let targetLegFrontFlyAngle = 0;
@@ -267,7 +195,7 @@ export function TucAnimatedRig({
         targetWingAngle = -14 * crouch;
         targetTailTilt = crouch * 10;
       } else if (st.mode === "flying") {
-        const fp = clamp(st.progressRef ? st.progressRef.current : st.flightProgress, 0, 1);
+        const fp = clamp(st.progressRef.current, 0, 1);
         targetBodyY = Math.sin(fp * Math.PI * 4) * 5;
         targetBodyTilt = 8 - smoothstep(0.75, 1, fp) * 8;
         targetWingSpread = 1;
@@ -310,31 +238,24 @@ export function TucAnimatedRig({
         targetBodyY = Math.sin(p * Math.PI) * 12;
         targetBodyScaleY = 1 - Math.sin(p * Math.PI) * 0.06;
         targetTailTilt = impact * 16;
-        if (st.nestMode) {
-          targetWingSpread = 0;
-          targetFoldFlutter = -8 * (1 - smoothstep(0.0, 0.7, p));
-        } else {
-          targetWingSpread = Math.max(0, 1 - smoothstep(0.0, 0.72, p));
-          targetWingAngle = -12 * targetWingSpread;
-        }
+        targetWingSpread = Math.max(0, 1 - smoothstep(0.0, 0.72, p));
+        targetWingAngle = -12 * targetWingSpread;
         targetHeadTilt = impact * -6;
       } else {
-        // MODO POUSADO: comportamentos orgânicos contínuos (4 originais + 4 interativos)
+        // MODO POUSADO: comportamentos orgânicos contínuos
         if (st.idleBehavior === "look_at_user") {
           const sway = Math.sin(bElapsed * 1.7);
           targetBodyY = Math.sin(breathePhase * 1.9) * 3.2;
-          targetHeadTilt = gazeHeadTilt * 1.12 + sway * 2.2;
-          targetBodyTilt = gazeBodyTilt * 1.1;
-          targetTailTilt = gazeTailTilt + Math.sin(bElapsed * 1.4) * 2.6;
+          targetHeadTilt = sway * 2.2;
+          targetBodyTilt = 0;
+          targetTailTilt = Math.sin(bElapsed * 1.4) * 2.6;
         } else if (st.idleBehavior === "scratch_beak") {
           // Sobe suave (0..0.45s), esfrega 4 vezes contínuas (0.45..1.85s), desce suave (1.85..2.35s)
           const up = smoothstep(0.04, 0.48, bElapsed);
           const down = 1 - smoothstep(1.85, 2.35, bElapsed);
           targetScratchAmt = Math.min(up, down);
           const scrub = Math.sin((bElapsed - 0.45) * Math.PI * 5.2);
-          targetHeadTilt =
-            targetScratchAmt * (-14 + scrub * 2.2) +
-            (1 - targetScratchAmt) * gazeHeadTilt;
+          targetHeadTilt = targetScratchAmt * (-14 + scrub * 2.2);
           targetBodyY = targetScratchAmt * 3;
           happyEyeAmt = targetScratchAmt > 0.65 ? 1 : 0;
         } else if (st.idleBehavior === "wing_warmup") {
@@ -350,180 +271,32 @@ export function TucAnimatedRig({
           targetBackWingAngle = -16 + stretch * 15;
           targetBackWingScaleY = 0.88 + Math.cos((bElapsed - 0.35) * Math.PI * 1.9) * 0.12;
           targetBodyY = -8 * openEnv + stretch * -4 * openEnv;
-          targetHeadTilt = -5 * openEnv + gazeHeadTilt * (1 - openEnv * 0.5);
-          targetTailTilt = 6 * openEnv + gazeTailTilt;
+          targetHeadTilt = -5 * openEnv;
+          targetTailTilt = 6 * openEnv;
         } else if (st.idleBehavior === "chirp") {
           const chirpEnv = Math.sin(clamp(bElapsed / 1.4, 0, 1) * Math.PI);
           const bounce = Math.abs(Math.sin(bElapsed * Math.PI * 2.8));
-          targetHeadTilt = -9 * chirpEnv * (0.4 + 0.6 * bounce) + gazeHeadTilt * 0.6;
+          targetHeadTilt = -9 * chirpEnv * (0.4 + 0.6 * bounce);
           targetBodyY = -5 * bounce * chirpEnv;
-          targetTailTilt = 7 * bounce * chirpEnv + gazeTailTilt;
-        } else if (st.idleBehavior === "hover_flight") {
-          // Voo no lugar (~2.9s): impulso (0..0.24s) -> paira batendo asas (0.24..2.35s) -> pouso macio (2.35..2.9s)
-          if (bElapsed < 0.24) {
-            const crouch = smoothstep(0, 0.24, bElapsed);
-            targetBodyY = crouch * 16;
-            targetBodyScaleY = 1 - crouch * 0.08;
-            targetBodyTilt = crouch * -5;
-            targetHeadTilt = crouch * -7;
-            targetWingSpread = smoothstep(0.08, 0.24, bElapsed) * 0.8;
-            targetWingAngle = -12 * crouch;
-            targetTailTilt = crouch * 8;
-          } else if (bElapsed < 2.35) {
-            const liftEnv =
-              smoothstep(0.24, 0.55, bElapsed) *
-              (1 - smoothstep(2.0, 2.35, bElapsed));
-            const flap = (bElapsed - 0.24) * 11.5;
-            targetBodyY = -84 * liftEnv + Math.sin(bElapsed * 9.5) * 10 * liftEnv;
-            targetWingSpread = 1;
-            targetWingAngle = Math.sin(flap) * 30 - 6;
-            targetWingScaleY = 0.68 + 0.34 * Math.cos(flap);
-            targetBackWingAngle = Math.sin(flap + 0.35) * 24 - 12;
-            targetBackWingScaleY = 0.74 + 0.28 * Math.cos(flap + 0.35);
-            targetLegBackAngle = 42 * liftEnv;
-            targetLegFrontFlyAngle = 46 * liftEnv;
-            targetBodyTilt = 7 * liftEnv + gazeBodyTilt * 0.6;
-            targetTailTilt = (-10 + Math.sin(flap) * 5) * liftEnv;
-            targetHeadTilt = -4 * liftEnv + gazeHeadTilt * 0.55;
-          } else if (bElapsed < 2.95) {
-            const lp = clamp((bElapsed - 2.35) / 0.6, 0, 1);
-            const impact = Math.sin(lp * Math.PI * 2.2) * Math.exp(-lp * 3.8);
-            targetBodyY = Math.sin(lp * Math.PI) * 12;
-            targetBodyScaleY = 1 - Math.sin(lp * Math.PI) * 0.06;
-            targetWingSpread = Math.max(0, 1 - smoothstep(0, 0.68, lp));
-            targetWingAngle = -12 * targetWingSpread;
-            targetTailTilt = impact * 14 + gazeTailTilt;
-            targetHeadTilt = impact * -5 + gazeHeadTilt;
-          }
-        } else if (st.idleBehavior === "happy_hop") {
-          // 3 pulinhos rítmicos alegres (~2.1s)
-          if (bElapsed < 1.95) {
-            const hopPhase = (bElapsed % 0.65) / 0.65;
-            if (hopPhase < 0.22) {
-              const sq = Math.sin((hopPhase / 0.22) * Math.PI);
-              targetBodyY = sq * 10;
-              targetBodyScaleY = 1 - 0.08 * sq;
-            } else if (hopPhase < 0.82) {
-              const arc = Math.sin(((hopPhase - 0.22) / 0.6) * Math.PI);
-              targetBodyY = -46 * arc;
-              targetBodyScaleY = 1 + 0.05 * arc;
-              targetWingSpread = 0.62 * arc;
-              targetWingAngle = -18 * arc;
-              targetBackWingAngle = -20 * arc;
-              targetTailTilt = -10 * arc + gazeTailTilt;
-              targetHeadTilt = -8 * arc + gazeHeadTilt * 0.5;
-              happyEyeAmt = arc > 0.35 ? 1 : 0;
-            } else {
-              const landSq = Math.sin(((hopPhase - 0.82) / 0.18) * Math.PI);
-              targetBodyY = landSq * 6;
-              targetBodyScaleY = 1 - 0.04 * landSq;
-            }
-          }
-        } else if (st.idleBehavior === "playful_bow") {
-          // Reverência amigável abrindo levemente as asas (~2.3s)
-          const bowEnv =
-            smoothstep(0.05, 0.55, bElapsed) *
-            (1 - smoothstep(1.65, 2.25, bElapsed));
-          targetBodyTilt = 16 * bowEnv + gazeBodyTilt * 0.4;
-          targetHeadTilt = 12 * bowEnv + gazeHeadTilt * 0.4;
-          targetWingSpread = 0.55 * bowEnv;
-          targetWingAngle = -14 * bowEnv;
-          targetBackWingAngle = -18 * bowEnv;
-          targetTailTilt = -18 * bowEnv;
-          targetBodyY = 8 * bowEnv;
-          happyEyeAmt = bowEnv > 0.55 ? 1 : 0;
+          targetTailTilt = 7 * bounce * chirpEnv;
         } else if (st.idleBehavior === "proud_tail") {
           // Dança tropical rítmica na cauda, corpo e asas (~2.5s)
           const danceEnv =
             smoothstep(0.05, 0.35, bElapsed) *
             (1 - smoothstep(2.05, 2.5, bElapsed));
-          targetBodyTilt = Math.sin(bElapsed * 7.5) * 9 * danceEnv + gazeBodyTilt * 0.4;
+          targetBodyTilt = Math.sin(bElapsed * 7.5) * 9 * danceEnv;
           targetBodyY = -Math.abs(Math.sin(bElapsed * 7.5)) * 14 * danceEnv;
           targetTailTilt = Math.sin(bElapsed * 15) * 16 * danceEnv;
-          targetHeadTilt = Math.cos(bElapsed * 7.5) * 10 * danceEnv + gazeHeadTilt * 0.5;
+          targetHeadTilt = Math.cos(bElapsed * 7.5) * 10 * danceEnv;
           targetWingSpread = 0.42 * danceEnv;
           targetWingAngle = (-10 + Math.sin(bElapsed * 15) * 12) * danceEnv;
           targetBackWingAngle = (-14 + Math.sin(bElapsed * 15) * 10) * danceEnv;
           happyEyeAmt =
             Math.abs(Math.sin(bElapsed * 7.5)) > 0.72 && danceEnv > 0.5 ? 1 : 0;
-        } else if (st.idleBehavior === "affection") {
-          // Carinho sincronizado Tuc + Tuca: desliza suavemente ao encontro do par e encosta o bico
-          const t = now / 1000;
-          const rawSin = Math.sin((t / 4.4) * Math.PI * 2);
-          const cuddle = rawSin > 0 ? Math.pow(rawSin, 1.45) : 0;
-
-          targetBodyX = (st.nestMode ? 16 : 58) * cuddle;
-          targetBodyY =
-            Math.sin(breathePhase * 2.1) * 3 - Math.sin(cuddle * Math.PI) * 6;
-          targetBodyTilt = 9.5 * cuddle + gazeBodyTilt * (1 - cuddle);
-          targetHeadTilt =
-            11.5 * cuddle +
-            Math.sin(t * 5.2) * 2.2 * cuddle +
-            gazeHeadTilt * (1 - cuddle);
-          targetTailTilt =
-            -9 * cuddle +
-            Math.sin(t * 6.4) * 4.5 * cuddle +
-            gazeTailTilt * (1 - cuddle);
-          targetWingSpread = 0.28 * cuddle;
-          targetWingAngle = -11 * cuddle + Math.sin(t * 6.4) * 3 * cuddle;
-          targetFoldFlutter = -4 * cuddle + Math.sin(t * 6.4) * 1.5 * cuddle;
-          happyEyeAmt = cuddle > 0.44 ? 1 : 0;
-        } else if (st.idleBehavior === "family_celebrate") {
-          // Comemoração C1-contínua (sem cortes rígidos) na chegada de um integrante (~1.85s)
-          const t = bElapsed + st.phaseOffset * 0.16;
-          const env =
-            smoothstep(0.0, 0.22, bElapsed) *
-            (1 - smoothstep(1.3, 1.85, bElapsed));
-          const wave = Math.sin(t * Math.PI * 2.5);
-          const lift = Math.max(0, wave);
-          const cushion = Math.max(0, -wave);
-
-          targetBodyY =
-            (-30 * lift + 7 * cushion) * env +
-            Math.sin(breathePhase * 1.9) * 2.5 * (1 - env);
-          targetBodyScaleY = 1 + (0.045 * lift - 0.055 * cushion) * env;
-          targetWingSpread = (0.18 + 0.58 * lift) * env;
-          targetWingAngle = (-8 - 18 * lift) * env;
-          targetBackWingAngle = (-12 - 16 * lift) * env;
-          targetFoldFlutter = (-3 - 7 * lift) * env;
-          targetTailTilt =
-            (-8 * lift + Math.sin(t * 10) * 6) * env + gazeTailTilt * (1 - env);
-          targetHeadTilt = -6 * lift * env + gazeHeadTilt * (1 - env * 0.6);
-          happyEyeAmt = env > 0.3 && lift > 0.2 ? 1 : 0;
-        } else if (st.idleBehavior === "chick_playful") {
-          // Movimento orgânico, leve e independente dos filhotes pousados
-          const ct = breathePhase + st.phaseOffset;
-          const hopGate = Math.pow(Math.max(0, Math.sin(ct * 1.48)), 6);
-          const hopBounce = Math.abs(Math.sin(ct * 5.9)) * hopGate;
-
-          targetBodyY = Math.sin(ct * 2.3) * 3.4 - hopBounce * 18;
-          targetBodyScaleY =
-            1 + Math.sin(ct * 2.3) * 0.012 + hopBounce * 0.04;
-          targetBodyTilt = gazeBodyTilt * 0.9 + Math.sin(ct * 1.35) * 2.4;
-          targetHeadTilt =
-            gazeHeadTilt * 1.05 +
-            Math.sin(ct * 2.1 + 0.6) * 4.2 -
-            hopBounce * 5;
-          targetTailTilt =
-            gazeTailTilt + Math.sin(ct * 3.8) * 5.5 - hopBounce * 8;
-          targetWingSpread = hopBounce * 0.42;
-          targetWingAngle = -14 * hopBounce;
-          targetBackWingAngle = -16 * hopBounce;
-          targetFoldFlutter = -6 * hopBounce + Math.sin(ct * 3.1) * 1.2;
-          happyEyeAmt = hopBounce > 0.52 ? 1 : 0;
         }
       }
 
-      if (st.nestMode && st.mode === "perched") {
-        targetWingSpread = 0;
-        targetWingAngle = 0;
-        targetBackWingAngle = -6;
-        targetWingScaleY = 1;
-        targetBackWingScaleY = 0.95;
-      }
-
       // Interpolação suave em todos os canais
-      curBodyX += (targetBodyX - curBodyX) * smooth;
       curBodyY += (targetBodyY - curBodyY) * smooth;
       curBodyTilt += (targetBodyTilt - curBodyTilt) * smooth;
       curBodyScaleY += (targetBodyScaleY - curBodyScaleY) * smooth;
@@ -534,24 +307,13 @@ export function TucAnimatedRig({
       curWingScaleY += (targetWingScaleY - curWingScaleY) * fastSmooth;
       curBackWingAngle += (targetBackWingAngle - curBackWingAngle) * fastSmooth;
       curBackWingScaleY += (targetBackWingScaleY - curBackWingScaleY) * fastSmooth;
-      curFoldFlutter += (targetFoldFlutter - curFoldFlutter) * smooth;
       curScratchAmt += (targetScratchAmt - curScratchAmt) * smooth;
       curLegBackAngle += (targetLegBackAngle - curLegBackAngle) * smooth;
       curLegFrontFlyAngle += (targetLegFrontFlyAngle - curLegFrontFlyAngle) * smooth;
 
-      // Pupila acompanha suavemente o cliente (cursor no desktop / toque no mobile)
-      const gazeMultX = st.expressiveGaze ? 13.5 : 11;
-      const gazeMultY = st.expressiveGaze ? 10.5 : 9;
-      const rawPxTarget =
-        st.mode === "flying"
-          ? 5
-          : clamp(st.lookOffset.x * gazeMultX, -13.5, 13.5);
-      const pxTarget =
-        st.nestMode && st.mode === "perched" ? rawPxTarget * 0.7 : rawPxTarget;
-      const pyTarget =
-        st.mode === "flying"
-          ? -1.5
-          : clamp(st.lookOffset.y * gazeMultY, -10.5, 10.5);
+      // Pupila olha para a frente no voo
+      const pxTarget = st.mode === "flying" ? 5 : 0;
+      const pyTarget = st.mode === "flying" ? -1.5 : 0;
       curPupilX += (pxTarget - curPupilX) * smooth;
       curPupilY += (pyTarget - curPupilY) * smooth;
 
@@ -570,7 +332,7 @@ export function TucAnimatedRig({
       // Sombra de solo responde à altura real do salto/voo e aproximação horizontal
       if (shadowRef.current) {
         const lift = st.mode === "flying" ? 0.85 : clamp(-curBodyY / 72, 0, 1);
-        shadowRef.current.style.transform = `translateX(calc(-50% + ${(curBodyX * 0.05).toFixed(1)}px)) scale(${(1 - lift * 0.48).toFixed(3)})`;
+        shadowRef.current.style.transform = `translateX(-50%) scale(${(1 - lift * 0.48).toFixed(3)})`;
         shadowRef.current.style.opacity = (0.78 - lift * 0.52).toFixed(3);
       }
 
@@ -578,7 +340,7 @@ export function TucAnimatedRig({
       if (bodyGroupRef.current) {
         bodyGroupRef.current.setAttribute(
           "transform",
-          `translate(${curBodyX.toFixed(2)} ${curBodyY.toFixed(2)}) rotate(${curBodyTilt.toFixed(2)} 610 780) translate(610 920) scale(1 ${curBodyScaleY.toFixed(3)}) translate(-610 -920)`
+          `translate(0 ${curBodyY.toFixed(2)}) rotate(${curBodyTilt.toFixed(2)} 610 780) translate(610 920) scale(1 ${curBodyScaleY.toFixed(3)}) translate(-610 -920)`
         );
       }
 
@@ -611,10 +373,9 @@ export function TucAnimatedRig({
 
       if (headGroupRef.current) {
         const hpY = st.variant === "chick" ? 676 : 640;
-        const headTotalTilt = curHeadTilt - 3 * st.frontTurn;
         headGroupRef.current.setAttribute(
           "transform",
-          `rotate(${headTotalTilt.toFixed(2)} 635 ${hpY})`
+          `rotate(${curHeadTilt.toFixed(2)} 635 ${hpY})`
         );
       }
 
@@ -644,22 +405,13 @@ export function TucAnimatedRig({
         }
       }
 
-      // Cross-fade limpo no mesmo ombro (595, 625): no ninho troca limpa sem asas fantasmas
-      const showOpenInNest = curWingSpread >= 0.55;
-      const foldedOpacity = st.nestMode
-        ? showOpenInNest
-          ? 0
-          : 1
-        : clamp(1 - curWingSpread * 1.65, 0, 1);
-      const openOpacity = st.nestMode
-        ? showOpenInNest
-          ? 1
-          : 0
-        : clamp((curWingSpread - 0.12) * 1.45, 0, 1);
+      // Cross-fade limpo no mesmo ombro (595, 625)
+      const foldedOpacity = clamp(1 - curWingSpread * 1.65, 0, 1);
+      const openOpacity = clamp((curWingSpread - 0.12) * 1.45, 0, 1);
 
       if (wingFoldedGroupRef.current) {
         wingFoldedGroupRef.current.style.opacity = foldedOpacity.toFixed(3);
-        const foldLift = -14 * curWingSpread + curFoldFlutter;
+        const foldLift = -14 * curWingSpread;
         wingFoldedGroupRef.current.setAttribute(
           "transform",
           `rotate(${foldLift.toFixed(2)} 595 625)`
@@ -718,19 +470,12 @@ export function TucAnimatedRig({
         className="relative z-10 h-full w-full overflow-visible select-none"
         aria-hidden="true"
       >
-        <g
-          transform={
-            frontTurn > 0
-              ? `translate(610 960) scale(${(1 - 0.12 * frontTurn).toFixed(3)} 1) translate(-610 -960)`
-              : undefined
-          }
-        >
         {/* ASA DE TRÁS ABERTA */}
         <g
           ref={wingOpenBackGroupRef}
           style={{
             opacity:
-              mode === "flying" || (mode === "landing" && !nestMode) ? 1 : 0,
+              mode === "flying" || mode === "landing" ? 1 : 0,
           }}
         >
           <image
@@ -846,7 +591,7 @@ export function TucAnimatedRig({
             ref={wingFoldedGroupRef}
             style={{
               opacity:
-                mode === "flying" || (mode === "landing" && !nestMode) ? 0 : 1,
+                mode === "flying" || mode === "landing" ? 0 : 1,
             }}
           >
             <image
@@ -863,7 +608,7 @@ export function TucAnimatedRig({
             ref={wingOpenFrontGroupRef}
             style={{
               opacity:
-                mode === "flying" || (mode === "landing" && !nestMode) ? 1 : 0,
+                mode === "flying" || mode === "landing" ? 1 : 0,
             }}
           >
             <image
@@ -874,7 +619,6 @@ export function TucAnimatedRig({
               height="1280"
             />
           </g>
-        </g>
         </g>
       </svg>
     </div>

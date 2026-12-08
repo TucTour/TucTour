@@ -13,9 +13,9 @@ import { ArrowRight, Check, Clock, MapPin, Plus } from "lucide-react";
 
 const TONES: Record<Category, string> = {
   "Pontos turísticos": "bg-mata text-white",
-  "História e cultura": "bg-[#a8420f] text-white",
+  "História e cultura": "bg-urucum text-white",
   Natureza: "bg-folha text-white",
-  Gastronomia: "bg-[#e6b84b] text-mata",
+  Gastronomia: "bg-sol text-mata",
   "Passeios e experiências": "bg-oceano text-white",
 };
 
@@ -119,7 +119,7 @@ export function Explore({ d, onNext }: { d: Destination; onNext: () => void }) {
             <Itinerary d={d} editable />
             <p className="mt-4 text-xs text-mata/60">Não temos horários nem distâncias entre os lugares: organize pelo que faz sentido para você.</p>
           </div>
-          <button type="button" onClick={onNext} className={`group hidden w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-[#8f3609] lg:inline-flex ${focusRing}`}>
+          <button type="button" onClick={onNext} className={`group hidden w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro lg:inline-flex ${focusRing}`}>
             Continuar: como chegar <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
         </aside>

@@ -84,7 +84,7 @@ export function TucSays({ children, tone = "light" }: { children: ReactNode; ton
 /** The Viajômetro score as the screens show it: 0 to 10, one decimal. */
 export const grade = (score: number) => (score / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-export const field = `mt-1 block w-full rounded-lg border border-mata/20 bg-white px-3 py-2 text-mata transition-colors hover:border-mata/50 focus:border-urucum ${focusRing}`;
+const field = `mt-1 block w-full rounded-lg border border-mata/20 bg-white px-3 py-2 text-mata transition-colors hover:border-mata/50 focus:border-urucum ${focusRing}`;
 
 /**
  * The one select of the site: the browser's arrow is replaced by ours, an optional icon names the field,

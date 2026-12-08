@@ -93,7 +93,7 @@ function blocked(x: number, y: number): boolean {
  * Where the group's feet go for a target, or null when it is not a place to land: out of view, hidden,
  * covered by something else, not wide enough for everyone, or with text or controls where the birds would stand.
  */
-function surfaceOf(t: Target, span: number, wide: boolean, lift: number, size: number): Surface | null {
+function surfaceOf(t: Target, span: number, lift: number, size: number): Surface | null {
   if (t.home) return { x: innerWidth - W + (span ? 250 : 330), y: innerHeight - lift - H + 83, left: 0, right: innerWidth };
   const el = t.el;
   if (!el.isConnected || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return null;
@@ -120,7 +120,7 @@ function surfaceOf(t: Target, span: number, wide: boolean, lift: number, size: n
   return { x, y, left, right };
 }
 
-function pickTarget(current: Target, span: number, wide: boolean, lift: number, size: number): Target {
+function pickTarget(current: Target, span: number, lift: number, size: number): Target {
   const els = [...document.querySelectorAll<HTMLElement>(PERCHES)].filter((el) => !el.closest("[data-tuc-skip]") && (current.home || current.el !== el));
   for (let i = els.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [els[i], els[j]] = [els[j], els[i]]; }
   const options: Target[] = [];
@@ -130,7 +130,7 @@ function pickTarget(current: Target, span: number, wide: boolean, lift: number, 
     const text = /^H[12]$/.test(el.tagName);
     for (let k = 0; k < 3; k++) {
       const t: Target = { el, fx: rand(0, 1), text };
-      if (surfaceOf(t, span, wide, lift, size)) { options.push(t); break; }
+      if (surfaceOf(t, span, lift, size)) { options.push(t); break; }
     }
     if (options.length >= 5) break;
   }
@@ -201,17 +201,17 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
 
     const tick = (now: number) => {
       const lift = liftRef.current;
-      const lead = surfaceOf(tuc.target, span, wide, lift, size);
+      const lead = surfaceOf(tuc.target, span, lift, size);
       all.forEach((b, i) => {
         const m = i ? crew[i - 1] : null;
-        const sf = i === 0 ? lead : surfaceOf(b.target, span, wide, lift, size);
+        const sf = i === 0 ? lead : surfaceOf(b.target, span, lift, size);
         const dest: P | null = sf ? { x: sf.x + (m ? m.off : 0), y: sf.y } : null;
         if (b.pending && now >= b.pending.at && b.phase === "perched") {
           b.target = b.pending.target;
           b.pending = null;
           b.phase = "takeoff";
           b.until = now + 260;
-          const next = surfaceOf(b.target, span, wide, lift, size);
+          const next = surfaceOf(b.target, span, lift, size);
           if (next) b.facingRight = next.x + (m ? m.off : 0) >= b.pos.x;
           set(i, "takeoff");
         } else if (b.phase === "perched") {
@@ -271,7 +271,7 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
         }
         // Leave when the time is up, or when what he stands on stopped being a place to stand.
         if ((now > nextDepart || !lead) && !tuc.pending && !document.querySelector('[role="dialog"]')) {
-          const target = pickTarget(tuc.target, span, wide, lift, size);
+          const target = pickTarget(tuc.target, span, lift, size);
           all.forEach((b, i) => { b.pending = { at: now + (i ? crew[i - 1].delay : 0), target }; });
           nextDepart = now + 20000;
         }
@@ -314,7 +314,7 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
       style={{ width: s, height: s, visibility: "hidden" }}
     >
       <div ref={(el) => { birds.current[i].inner = el; }}>
-        <TucAnimatedRig mode={modes[i] ?? "perched"} idleBehavior={idles[i] ?? "calm"} lookOffset={{ x: 0, y: 0 }} progressRef={progress[i]} sizePx={s} replayKey={replay} variant={variant} />
+        <TucAnimatedRig mode={modes[i] ?? "perched"} idleBehavior={idles[i] ?? "calm"} progressRef={progress[i]} sizePx={s} replayKey={replay} variant={variant} />
       </div>
       {i === 0 && (
         <button ref={button} type="button" onClick={open} aria-label="Conversar com o Tuc" title="Conversar com o Tuc" className={`pointer-events-auto absolute top-[22%] left-[26%] h-[62%] w-[48%] cursor-pointer rounded-full ${focusRing}`} />

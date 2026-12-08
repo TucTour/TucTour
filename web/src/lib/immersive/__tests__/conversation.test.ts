@@ -6,7 +6,6 @@ import { initialTalk, replied, said, unanswered } from "@/lib/immersive/conversa
 describe("talk", () => {
   it("shows the traveller's line at once and appends Tuc's reply to the history", () => {
     const waiting = said(initialTalk(), "praia");
-    expect(waiting.mood).toBe("think");
     const context = { prefs: waiting.prefs, interests: ["praia" as const], current: "florianopolis", seen: ["florianopolis"] };
     const talk = replied(waiting, { context, messages: [{ text: "Achei!" }], chips: [], mood: "reveal" });
     expect(talk.messages.map((m) => `${m.from}: ${m.text}`).slice(1)).toEqual(["you: praia", "tuc: Achei!"]);

@@ -3,22 +3,20 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, allRegions } from "@/lib/tuc/catalog";
-import { brl, DEFAULT_PREFS, type Climate } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE, CLIMATES, DAYS_RANGE, DEFAULT_PREFS } from "@/lib/tuc/engine";
 import type { Sort } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, Select } from "./ui";
 import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
-
-const CLIMATES: [Climate, string][] = [["qualquer", "Tanto faz"], ["calor", "Calor"], ["ameno", "Ameno"], ["frio", "Friozinho"]];
 
 export type { Sort };
 export type View = "grade" | "mapa";
 
 /** Resets every filter but where the trip starts from, exactly as the old sidebar did. */
 export function useClearFilters() {
-  const { prefs, update, setRegion, setOnlyFits } = useTrip();
+  const { prefs, resetPrefs, setRegion, setOnlyFits } = useTrip();
   return () => {
-    update({ ...DEFAULT_PREFS, origin: prefs.origin });
+    resetPrefs(prefs.origin);
     setRegion("");
     setOnlyFits(false);
   };
@@ -40,7 +38,7 @@ function BudgetControl() {
     <div className="space-y-3">
       <label className="block text-sm">
         Por pessoa: <strong className="font-titulo text-xl">{brl(prefs.budget)}</strong>
-        <input type="range" min={1000} max={9000} step={100} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
+        <input type="range" {...BUDGET_RANGE} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
       </label>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={onlyFits} onChange={(e) => setOnlyFits(e.target.checked)} className="size-4 accent-urucum" />
@@ -133,7 +131,7 @@ function Panel({ count, onClose }: { count: number; onClose: () => void }) {
             <MonthPicker />
             <label className="block">
               Duração: <strong>{prefs.days} dias</strong>
-              <input type="range" min={2} max={10} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
+              <input type="range" {...DAYS_RANGE} value={prefs.days} onChange={(e) => update({ days: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
             </label>
           </Group>
           <Group title="Orçamento"><BudgetControl /></Group>

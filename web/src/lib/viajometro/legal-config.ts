@@ -15,5 +15,5 @@ export const LEGAL_CONFIG: LegalConfig = {
   entityName: (process.env.NEXT_PUBLIC_LEGAL_ENTITY_NAME ?? "").trim(),
   document: (process.env.NEXT_PUBLIC_LEGAL_DOCUMENT ?? "").trim(),
   contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
-  lastUpdated: "5 de dezembro de 2026",
+  lastUpdated: "8 de dezembro de 2026",
 };

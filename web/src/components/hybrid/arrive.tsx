@@ -110,7 +110,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
           </p>
           </>
           )}
-          <button type="button" onClick={onNext} className={`group mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-[#a8420f] ${focusRing}`}>
+          <button type="button" onClick={onNext} className={`group mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-urucum px-6 py-3 font-semibold text-white transition-colors hover:bg-urucum-escuro ${focusRing}`}>
             Ver o resumo da viagem <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
         </div>
