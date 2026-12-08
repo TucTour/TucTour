@@ -174,6 +174,8 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
   useEffect(() => {
     if (chapter && !told.has(chapter.key)) {
       told.add(chapter.key);
+      // On a phone the greeting would sit on top of the home form, the first thing to be used there.
+      if (chapter.key.startsWith("home:") && matchMedia("(max-width: 639px)").matches) return;
       queued.current = { line: chapter.line, at: performance.now() + 900 };
     }
   }, [chapter]);
