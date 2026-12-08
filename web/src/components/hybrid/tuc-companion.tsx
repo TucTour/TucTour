@@ -8,22 +8,20 @@ import { useTrip } from "./state";
 import { focusRing } from "./ui";
 import { useTucMotion } from "./tuc-motion";
 import { TucAnimatedRig, type TucCharacterVariant, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
-import { chapterFor, destinationOf, Scene, sceneFor, type Chapter, type Company } from "./tuc-scene";
+import { chapterFor, destinationOf, type Chapter, type Company } from "./tuc-story";
 
-const W = 440;
-const H = 150;
 const FEET = 9; // the toes sink a little into what he stands on (at full size)
-const TOP_SAFE = 130; // below the sticky header and the journey stepper
+const TOP_SAFE = 100; // below the sticky header
 const IDLE: TucIdleBehavior[] = ["look_at_user", "scratch_beak", "chirp", "wing_warmup", "proud_tail", "calm"];
-/** Things on the page Tuc can land on: titles, cards, destination links and large images. */
-const PERCHES = "main h1, main h2, main article, main a[href*='/viajometro/destino/'], main img";
+/** Things on the page Tuc can land on. It is all he has: where none has free air above it, he stays out of sight. */
+const PERCHES = "main h1, main h2, main h3, main p, main article, main button, main select, main form, main table, main a, main img, footer p, footer a";
 /** Anything a bird must not cover: text, controls and content images. */
 const CONTENT = "a, button, input, select, textarea, label, summary, video, svg, [role='button']";
 
 interface P { x: number; y: number }
 type Phase = "perched" | "takeoff" | "flying" | "landing";
 interface Surface { x: number; y: number; left: number; right: number }
-type Target = { home: true } | { home?: false; el: HTMLElement; fx: number; text: boolean };
+type Target = { el: HTMLElement; fx: number; text: boolean };
 
 interface Member { variant: TucCharacterVariant; scale: number; off: number; delay: number; weave: number }
 /** Who flies with Tuc: the Tuca on a couple trip, the Tuca and two chicks on a family trip. */
@@ -44,7 +42,7 @@ interface Bird {
   dur: number;
   from: P;
   pos: P;
-  target: Target;
+  target: Target | null; // null: nowhere to stand, so he is not on screen
   pending: { at: number; target: Target } | null;
   facingRight: boolean;
   progress: { current: number };
@@ -70,7 +68,7 @@ const useMedia = (query: string, server: boolean) =>
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const smooth = (t: number) => t * t * (3 - 2 * t);
-const newBird = (progress: { current: number }): Bird => ({ phase: "perched", until: 0, t0: 0, dur: 1400, from: { x: 0, y: 0 }, pos: { x: 0, y: 0 }, target: { home: true }, pending: null, facingRight: false, progress, el: null, inner: null });
+const newBird = (progress: { current: number }): Bird => ({ phase: "perched", until: 0, t0: 0, dur: 1400, from: { x: 0, y: 0 }, pos: { x: 0, y: 0 }, target: null, pending: null, facingRight: false, progress, el: null, inner: null });
 
 const hasOwnText = (el: Element) => [...el.childNodes].some((n) => n.nodeType === 3 && !!n.textContent?.trim());
 
@@ -92,9 +90,8 @@ function blocked(x: number, y: number): boolean {
  * Where the group's feet go for a target, or null when it is not a place to land: out of view, hidden,
  * covered by something else, not wide enough for everyone, or with text or controls where the birds would stand.
  */
-function surfaceOf(t: Target, span: number, lift: number, size: number): Surface | null {
-  // The scenery is drawn for a bird of 84px and shrinks with him.
-  if (t.home) return { x: innerWidth - (W - (span ? 250 : 330)) * (size / 84), y: innerHeight - lift - (H - 83) * (size / 84), left: 0, right: innerWidth };
+function surfaceOf(t: Target | null, span: number, size: number): Surface | null {
+  if (!t) return null;
   const el = t.el;
   if (!el.isConnected || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return null;
   let r = el.getBoundingClientRect();
@@ -120,26 +117,24 @@ function surfaceOf(t: Target, span: number, lift: number, size: number): Surface
   return { x, y, left, right };
 }
 
-function pickTarget(current: Target, span: number, lift: number, size: number): Target {
-  const els = [...document.querySelectorAll<HTMLElement>(PERCHES)].filter((el) => !el.closest("[data-tuc-skip]") && (current.home || current.el !== el));
+function pickTarget(current: Target | null, span: number, size: number): Target | null {
+  const els = [...document.querySelectorAll<HTMLElement>(PERCHES)].filter((el) => !el.closest("[data-tuc-skip]") && current?.el !== el);
   for (let i = els.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [els[i], els[j]] = [els[j], els[i]]; }
   const options: Target[] = [];
-  for (const el of els.slice(0, 14)) {
+  for (const el of els) { // shuffled; stops at the fifth good spot
     const r = el.getBoundingClientRect();
     if (r.top < TOP_SAFE || r.top > innerHeight - 70) continue;
-    const text = /^H[12]$/.test(el.tagName);
+    const text = /^(H[123]|P)$/.test(el.tagName);
     for (let k = 0; k < 3; k++) {
       const t: Target = { el, fx: rand(0, 1), text };
-      if (surfaceOf(t, span, lift, size)) { options.push(t); break; }
+      if (surfaceOf(t, span, size)) { options.push(t); break; }
     }
     if (options.length >= 5) break;
   }
-  // Mostly the page's own things; now and then he goes back to his scenery.
-  if (!options.length || (!current.home && Math.random() < 0.3)) return { home: true };
-  return options[Math.floor(Math.random() * options.length)];
+  return options.length ? options[Math.floor(Math.random() * options.length)] : null;
 }
 
-function Stage({ company, chapter, scene, city }: { company: Company; chapter: Chapter | null; scene: ReturnType<typeof sceneFor>; city: string | null }) {
+function Stage({ company, chapter, city }: { company: Company; chapter: Chapter | null; city: string | null }) {
   const { setTucOpen, askScene } = useTrip();
   const [motion] = useTucMotion();
   const wide = useMedia("(min-width: 640px)", true);
@@ -154,22 +149,12 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
   const [replay, setReplay] = useState(0);
   const [bubble, setBubble] = useState<string | null>(null);
   const [hearts, setHearts] = useState<{ id: number; x: number; y: number }[]>([]);
-  const [lift, setLift] = useState(0);
   const [progress] = useState(() => Array.from({ length: 4 }, () => ({ current: 0 })));
   const birds = useRef<Bird[]>(progress.map(newBird));
   const bubbleEl = useRef<HTMLDivElement>(null);
   const queued = useRef<{ line: string; at: number } | null>(null);
-  const liftRef = useRef(0);
   const button = useRef<HTMLButtonElement>(null);
   const wantFocus = useRef(false);
-
-  // Fixed bars at the bottom of a screen (compare, continue) push the scenery up instead of hiding under it.
-  useEffect(() => {
-    const measure = () => { liftRef.current = document.querySelector<HTMLElement>("[data-bottom-bar]")?.offsetHeight ?? 0; setLift(liftRef.current); };
-    measure();
-    const t = setInterval(measure, 400);
-    return () => clearInterval(t);
-  }, []);
 
   // A new page of the story queues one short line, once per visit.
   useEffect(() => {
@@ -193,9 +178,10 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
     const tuc = all[0];
     const set = (i: number, m: TucRigMode) => setModes((cur) => (cur[i] === m ? cur : cur.map((x, k) => (k === i ? m : x))));
     const now0 = performance.now();
-    for (const b of all) { b.phase = "perched"; b.target = { home: true }; b.pending = null; }
+    for (const b of all) { b.phase = "perched"; b.target = null; b.pending = null; }
     let nextDepart = now0 + 4500;
     let nextIdle = now0 + 2200;
+    let nextSearch = 0;
     let nextHeart = 0;
     let bubbleUntil = 0;
     let heartId = 0;
@@ -203,18 +189,25 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
     const sizeOf = (i: number) => (i === 0 ? size : Math.round(size * crew[i - 1].scale));
 
     const tick = (now: number) => {
-      const lift = liftRef.current;
-      const lead = surfaceOf(tuc.target, span, lift, size);
+      let lead = surfaceOf(tuc.target, span, size);
+      // Not on screen, or standing still on something that scrolled away: appear on a free spot, without a flight.
+      if (!lead && tuc.phase === "perched" && !tuc.pending && (still || !tuc.target) && now >= nextSearch) {
+        nextSearch = now + 300;
+        const target = pickTarget(tuc.target, span, size);
+        for (const b of all) { b.target = target; b.phase = "perched"; b.pending = null; }
+        lead = surfaceOf(target, span, size);
+        if (lead) nextDepart = now + rand(5000, 9000);
+      }
       all.forEach((b, i) => {
         const m = i ? crew[i - 1] : null;
-        const sf = i === 0 ? lead : surfaceOf(b.target, span, lift, size);
+        const sf = i === 0 ? lead : surfaceOf(b.target, span, size);
         const dest: P | null = sf ? { x: sf.x + (m ? m.off : 0), y: sf.y } : null;
         if (b.pending && now >= b.pending.at && b.phase === "perched") {
           b.target = b.pending.target;
           b.pending = null;
           b.phase = "takeoff";
           b.until = now + 260;
-          const next = surfaceOf(b.target, span, lift, size);
+          const next = surfaceOf(b.target, span, size);
           if (next) b.facingRight = next.x + (m ? m.off : 0) >= b.pos.x;
           set(i, "takeoff");
         } else if (b.phase === "perched") {
@@ -256,7 +249,8 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
         if (b.phase === "perched" && crew.length) b.facingRight = !m;
         if (b.el) {
           const s = sizeOf(i);
-          b.el.style.visibility = "visible";
+          // Perched with nothing under his feet he would hang fixed on the screen: hide instead.
+          b.el.style.visibility = b.phase !== "perched" || dest ? "visible" : "hidden";
           b.el.style.transform = `translate(${(b.pos.x - s / 2).toFixed(1)}px, ${(b.pos.y - s + FEET * (s / 84)).toFixed(1)}px)`;
         }
         if (b.inner) b.inner.style.transform = b.facingRight ? "" : "scaleX(-1)";
@@ -273,27 +267,29 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
           nextIdle = now + rand(3000, 5500);
         }
         // Leave when the time is up, or when what he stands on stopped being a place to stand.
-        if ((now > nextDepart || !lead) && !tuc.pending && !document.querySelector('[role="dialog"]')) {
-          const target = pickTarget(tuc.target, span, lift, size);
-          all.forEach((b, i) => { b.pending = { at: now + (i ? crew[i - 1].delay : 0), target }; });
-          nextDepart = now + 20000;
+        if (tuc.target && (now > nextDepart || !lead) && !tuc.pending && !document.querySelector('[role="dialog"]')) {
+          const target = pickTarget(tuc.target, span, size);
+          if (target) all.forEach((b, i) => { b.pending = { at: now + (i ? crew[i - 1].delay : 0), target }; });
+          else if (!lead) for (const b of all) b.target = null;
+          nextDepart = now + (target ? 20000 : 3000);
         }
       }
 
       const mate = all[1];
-      if (mate && !still && tuc.phase === "perched" && mate.phase === "perched" && now > nextHeart) {
+      if (mate && lead && !still && tuc.phase === "perched" && mate.phase === "perched" && now > nextHeart) {
         nextHeart = now + 2300;
         setHearts((cur) => [...cur.slice(-2), { id: ++heartId, x: (tuc.pos.x + mate.pos.x) / 2, y: tuc.pos.y - size + 8 }]);
       }
 
       // One short line per page, when Tuc is settled; it fades by itself.
-      if (queued.current && now >= queued.current.at && tuc.phase === "perched") {
+      if (queued.current && now >= queued.current.at && lead && tuc.phase === "perched") {
         setBubble(queued.current.line);
         bubbleUntil = now + 7000;
         queued.current = null;
       }
       if (bubbleUntil && now > bubbleUntil) { bubbleUntil = 0; setBubble(null); }
       if (bubbleEl.current) {
+        bubbleEl.current.style.visibility = tuc.phase !== "perched" || lead ? "visible" : "hidden";
         const x = Math.min(Math.max(tuc.pos.x, 150), innerWidth - 150);
         bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${Math.max(tuc.pos.y - size - 6, 70).toFixed(1)}px) translate(-50%, -100%)`;
       }
@@ -327,9 +323,6 @@ function Stage({ company, chapter, scene, city }: { company: Company; chapter: C
 
   return (
     <div data-tuc-skip className="pointer-events-none fixed inset-0 z-30 print:hidden">
-      <div className="absolute right-0 transition-[bottom] duration-300" style={{ width: W * k, height: H * k, bottom: lift }}>
-        <Scene kind={scene} width={W * k} height={H * k} />
-      </div>
       {crew.map((m, k) => bird(k + 1, m.variant, Math.round(size * m.scale))).reverse()}
       {bird(0, "tuc", size)}
       {hearts.map((h) => (
@@ -354,5 +347,5 @@ export function TucCompanion() {
   const step = id ? (steps[id] ?? 0) : 0;
   const chapter = useMemo(() => chapterFor(path, step, company), [path, step, company]);
   if (tucOpen) return null;
-  return <Stage key={company} company={company} chapter={chapter} scene={sceneFor(path)} city={d?.id ?? null} />;
+  return <Stage key={company} company={company} chapter={chapter} city={d?.id ?? null} />;
 }

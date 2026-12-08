@@ -126,24 +126,6 @@ body {
   }
 }
 
-/* Folhas do galho onde o Tuc pousa: balançam de leve com a brisa. */
-@keyframes brisa {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(5deg); }
-}
-
-.tuc-folha {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: brisa 5s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tuc-folha {
-    animation: none;
-  }
-}
-
 /* Coração que sobe quando o Tuc e a Tuca pousam juntos. */
 @keyframes coracao {
   0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
@@ -155,46 +137,8 @@ body {
   animation: coracao 2.2s ease-out forwards;
 }
 
-@keyframes fio {
-  to { stroke-dashoffset: -24; }
-}
-
-.tuc-agua {
-  stroke-dasharray: 8 16;
-  animation: fio 1.2s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .tuc-coracao,
-  .tuc-agua {
+  .tuc-coracao {
     animation: none;
   }
-}
-
-/* Detalhes vivos dos cenários do Tuc: vento, neve, ondas, vagalumes. Todos desligam com reduzir movimento. */
-@keyframes deriva {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-14px, -6px); }
-}
-@keyframes queda {
-  from { transform: translateY(-8px); opacity: 0; }
-  15% { opacity: 1; }
-  to { transform: translateY(70px); opacity: 0; }
-}
-@keyframes onda {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-16px); }
-}
-@keyframes pisca {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
-}
-
-.tuc-deriva { animation: deriva 9s ease-in-out infinite; }
-.tuc-queda { animation: queda 4.5s linear infinite; }
-.tuc-onda { animation: onda 5s ease-in-out infinite; }
-.tuc-pisca { animation: pisca 2.8s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .tuc-deriva, .tuc-queda, .tuc-onda, .tuc-pisca { animation: none; }
 }

@@ -183,18 +183,16 @@ test("destinations on a phone: filters open as a panel and apply", async ({ page
 });
 
 // The Tuc is a character that lives on the page: one at a time, scenery by context, the Tuca on couple trips.
-test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lands", async ({ page }) => {
+test("Tuc: one bird, Tuca on couple trips, flies and lands", async ({ page }) => {
   const birds = (variant: string) => page.locator(`[data-tuc-variant="${variant}"]`);
   await page.goto("/viajometro/destino/bonito");
   await expect(birds("tuc")).toHaveCount(1);
   await expect(birds("tuca")).toHaveCount(0);
-  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "agua");
   await expect(page.getByRole("button", { name: "Perguntar ao Tuc" })).toHaveCount(0);
 
   await page.goto("/viajometro/destino/gramado");
   await expect(birds("tuc")).toHaveCount(1);
   await expect(birds("tuca")).toHaveCount(1);
-  await expect(page.locator("[data-tuc-scene]")).toHaveAttribute("data-tuc-scene", "serra");
 
   // perched -> flying -> perched again, and the page stays clickable
   await expect(birds("tuc")).toHaveAttribute("data-tuc-mode", "flying", { timeout: 15_000 });
@@ -205,6 +203,12 @@ test("Tuc: one bird, scenery by destination, Tuca on couple trips, flies and lan
   await page.getByRole("button", { name: "Conversar com o Tuc" }).click();
   await expect(page.getByRole("dialog", { name: "Conversa com o Tuc" })).toBeVisible();
   await expect(birds("tuc")).toHaveCount(0);
+});
+
+test("Tuc has no fixed scenery: he stands on the page, not on the corner of the screen", async ({ page }) => {
+  await page.goto("/viajometro/destino/bonito");
+  await expect(page.getByRole("button", { name: "Conversar com o Tuc" })).toBeVisible();
+  await expect(page.locator("[data-tuc-scene]")).toHaveCount(0);
 });
 
 test("Tuc stays still with reduced motion", async ({ page }) => {
