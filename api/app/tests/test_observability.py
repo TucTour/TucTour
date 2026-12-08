@@ -63,7 +63,7 @@ def test_forced_500_is_reported_without_personal_data(
     monkeypatch.setattr("app.core.requests.capture", seen.append)
     res = TestClient(app).get("/_boom")
     assert res.status_code == 500
-    assert res.json()["request_id"] == res.headers["x-request-id"]
+    assert res.json()["requestId"] == res.headers["x-request-id"]
     assert SECRET not in res.text + json.dumps(lines)
     assert lines[0]["exc"] == "RuntimeError"
     assert len(seen) == 1

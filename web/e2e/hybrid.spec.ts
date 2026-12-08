@@ -289,12 +289,12 @@ test("city page shows the backend forecast, and nothing when the backend has non
   await expect(page.getByText("Previsão hoje")).toBeVisible();
   await expect(page.getByText("14–24 °C · Tempo nublado · chuva 40%")).toBeVisible();
 
-  await page.route("**/api/forecasts/bonito", (route) => route.fulfill({ status: 503, json: { detail: "Previsão indisponível agora." } }));
+  await page.route("**/api/forecasts/bonito", (route) => route.fulfill({ status: 503, json: { message: "Previsão indisponível agora." } }));
   await page.goto("/viajometro/destino/bonito");
   await expect(page.getByRole("heading", { level: 1, name: "Bonito" })).toBeVisible();
   await expect(page.getByText("Previsão hoje")).toHaveCount(0);
 
-  await page.route("**/api/forecasts/florianopolis", (route) => route.fulfill({ status: 404, json: { detail: "Destino desconhecido" } }));
+  await page.route("**/api/forecasts/florianopolis", (route) => route.fulfill({ status: 404, json: { message: "Destino desconhecido" } }));
   await page.goto("/viajometro/destino/florianopolis"); // the backend does not know it
   await expect(page.getByText("Previsão hoje")).toHaveCount(0);
 });
@@ -302,7 +302,7 @@ test("city page shows the backend forecast, and nothing when the backend has non
 test("the catalogue is asked of the API: a failure shows a retry and then the screen", async ({ page }) => {
   test.skip(!!process.env.E2E_API, "needs the server to start without the API");
   let down = true;
-  await page.route("**/api/destinations", (route) => (down ? route.fulfill({ status: 503, json: { detail: "off" } }) : route.fallback()));
+  await page.route("**/api/destinations", (route) => (down ? route.fulfill({ status: 503, json: { message: "off" } }) : route.fallback()));
   await page.goto("/viajometro");
   await expect(page.getByText("Não consegui carregar os destinos")).toBeVisible();
   down = false;

@@ -1,11 +1,63 @@
-"""Optional error tracking (Sentry). Nothing personal leaves the server."""
+"""The one shape every error response has, plus optional error tracking (Sentry).
 
+Nothing personal leaves the server: no submitted value is echoed back or sent to Sentry.
+"""
+
+from http import HTTPStatus
 from typing import Any
 
 import sentry_sdk
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from app.core.config import settings
 from app.core.logging import request_id
+from app.schemas.error import ErrorOut, FieldError
+
+# Replaces the English reason phrase the framework uses when nobody wrote a message.
+DEFAULT_MESSAGES = {404: "Não encontrado.", 405: "Método não permitido."}
+
+
+def error_response(
+    status: int,
+    message: str,
+    *,
+    code: str | None = None,
+    errors: list[FieldError] | None = None,
+    headers: dict[str, str] | None = None,
+) -> JSONResponse:
+    body = ErrorOut(
+        code=code or HTTPStatus(status).name.lower(),
+        message=message,
+        requestId=request_id.get(),
+        errors=errors,
+    )
+    return JSONResponse(body.model_dump(exclude_none=True), status, headers)
+
+
+async def http_error(_: Request, error: Exception) -> JSONResponse:
+    assert isinstance(error, HTTPException)
+    status, message = error.status_code, str(error.detail)
+    if message == HTTPStatus(status).phrase:
+        message = DEFAULT_MESSAGES.get(status, message)
+    headers = dict(error.headers) if error.headers else None
+    code = "validation_error" if status == 422 else None
+    return error_response(status, message, code=code, headers=headers)
+
+
+async def validation_error(_: Request, error: Exception) -> JSONResponse:
+    assert isinstance(error, RequestValidationError)
+    errors = [
+        FieldError(
+            field=".".join(str(part) for part in item["loc"]),
+            message=item["msg"].removeprefix("Value error, "),
+        )
+        for item in error.errors()
+    ]
+    message = errors[0].message if errors else "Dados inválidos."
+    return error_response(422, message, code="validation_error", errors=errors)
 
 
 def scrub(event: Any, hint: Any = None) -> Any:

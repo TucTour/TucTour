@@ -16,14 +16,10 @@ export class ApiError extends Error {
   }
 }
 
-function detailMessage(body: unknown, fallback: string): string {
-  const detail = (body as { detail?: unknown } | null)?.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail) && detail.length > 0) {
-    const first = detail[0] as { msg?: unknown };
-    if (typeof first.msg === "string") return first.msg.replace(/^Value error, /, "");
-  }
-  return fallback;
+/** Every API error is `{ code, message, requestId }`; anything else (a proxy page) gets the fallback. */
+function errorMessage(body: unknown, fallback: string): string {
+  const message = (body as { message?: unknown } | null)?.message;
+  return typeof message === "string" ? message : fallback;
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS): Promise<T> {
@@ -32,7 +28,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, timeoutM
   try {
     const res = await fetch(`${BASE}${path}`, { ...init, signal: controller.signal });
     const body: unknown = await res.json().catch(() => null); // 204 has no body
-    if (!res.ok) throw new ApiError(res.status, detailMessage(body, `Erro ${res.status}`));
+    if (!res.ok) throw new ApiError(res.status, errorMessage(body, `Erro ${res.status}`));
     return body as T;
   } catch (error) {
     if (error instanceof ApiError) throw error;

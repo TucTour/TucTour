@@ -2,10 +2,9 @@ import re
 import time
 import uuid
 
-from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.core.errors import capture
+from app.core.errors import capture, error_response
 from app.core.logging import get_logger, request_id
 
 log = get_logger("http")
@@ -44,8 +43,8 @@ class RequestContextMiddleware:
                 capture(error)
                 if sent:
                     raise
-                body = {"detail": "Erro interno. Tente de novo.", "request_id": current}
-                await JSONResponse(body, status_code=500)(scope, receive, tagged_send)
+                response = error_response(500, "Erro interno. Tente de novo.")
+                await response(scope, receive, tagged_send)
         finally:
             ms = round((time.perf_counter() - started) * 1000)
             ctx = {"method": scope["method"], "path": scope["path"], "status": status, "ms": ms}

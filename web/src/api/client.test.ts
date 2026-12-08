@@ -20,9 +20,9 @@ describe("apiFetch", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/health");
   });
 
-  it("turns a 422 detail list into a readable ApiError", async () => {
+  it("turns a 422 into a readable ApiError", async () => {
     vi.stubGlobal("fetch", () =>
-      json(422, { detail: [{ msg: "Value error, WhatsApp inválido: informe DDD e número" }] }),
+      json(422, { code: "validation_error", message: "WhatsApp inválido: informe DDD e número" }),
     );
     await expect(apiFetch("/events")).rejects.toMatchObject({
       status: 422,
@@ -30,8 +30,8 @@ describe("apiFetch", () => {
     });
   });
 
-  it("uses the string detail of a 503", async () => {
-    vi.stubGlobal("fetch", () => json(503, { detail: "Não foi possível salvar agora." }));
+  it("uses the message of a 503", async () => {
+    vi.stubGlobal("fetch", () => json(503, { code: "service_unavailable", message: "Não foi possível salvar agora." }));
     await expect(apiFetch("/events")).rejects.toThrow("Não foi possível salvar agora.");
   });
 
