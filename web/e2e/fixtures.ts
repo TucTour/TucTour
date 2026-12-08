@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 import { expect, test as base } from "@playwright/test";
 
 // The API serves this same file (api/app/data/destinations.json). Without a real API (the default), the browser gets it from here.
-const catalog = JSON.parse(readFileSync(resolve(process.cwd(), "../api/app/data/destinations.json"), "utf-8"));
+const file = JSON.parse(readFileSync(resolve(process.cwd(), "../api/app/data/destinations.json"), "utf-8"));
+// Drafts are not served by the API, so they are not mocked either.
+export const catalog = { ...file, destinations: file.destinations.filter((d: { reviewPending?: boolean; reviewedBy?: string }) => d.reviewPending || d.reviewedBy) };
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const km = (aLat: number, aLng: number, bLat: number, bLng: number) => {
