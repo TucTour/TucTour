@@ -1,6 +1,30 @@
 {
   "components": {
     "schemas": {
+      "About": {
+        "properties": {
+          "destination": {
+            "title": "Destination",
+            "type": "string"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene"
+          }
+        },
+        "required": [
+          "destination"
+        ],
+        "title": "About",
+        "type": "object"
+      },
       "BudgetLineOut": {
         "properties": {
           "kind": {
@@ -49,6 +73,134 @@
           "options"
         ],
         "title": "BudgetOut",
+        "type": "object"
+      },
+      "Chip": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "open": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Open"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "say": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Say"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "title": "Chip",
+        "type": "object"
+      },
+      "Choices": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "const": "choices",
+            "default": "choices",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Choices",
+        "type": "object"
+      },
+      "Compare": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ids",
+            "type": "array"
+          },
+          "kind": {
+            "const": "compare",
+            "default": "compare",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "Compare",
+        "type": "object"
+      },
+      "Context": {
+        "description": "What Tuc remembers between turns. The client keeps it; the server holds no session.",
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "interests": {
+            "items": {
+              "enum": [
+                "agua",
+                "cachoeira",
+                "trilha",
+                "praia",
+                "frio",
+                "comida",
+                "cultura",
+                "bichos"
+              ],
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Interests",
+            "type": "array"
+          },
+          "prefs": {
+            "$ref": "#/components/schemas/PrefsIn"
+          },
+          "seen": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 60,
+            "title": "Seen",
+            "type": "array"
+          }
+        },
+        "required": [
+          "prefs"
+        ],
+        "title": "Context",
         "type": "object"
       },
       "CriterionOut": {
@@ -607,6 +759,24 @@
         "title": "InterpretOut",
         "type": "object"
       },
+      "Item": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "note"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
       "LeadIn": {
         "properties": {
           "categoria_hotel": {
@@ -766,6 +936,61 @@
         "title": "MatchOut",
         "type": "object"
       },
+      "Message": {
+        "properties": {
+          "block": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reveal"
+              },
+              {
+                "$ref": "#/components/schemas/Choices"
+              },
+              {
+                "$ref": "#/components/schemas/Photos"
+              },
+              {
+                "$ref": "#/components/schemas/Compare"
+              },
+              {
+                "$ref": "#/components/schemas/Months"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Message",
+        "type": "object"
+      },
+      "Months": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "months",
+            "default": "months",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Months",
+        "type": "object"
+      },
       "MunicipalityCountOut": {
         "properties": {
           "code": {
@@ -817,6 +1042,30 @@
         "title": "MunicipalityOut",
         "type": "object"
       },
+      "Open": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Open",
+        "type": "object"
+      },
       "OriginOut": {
         "properties": {
           "id": {
@@ -843,6 +1092,33 @@
           "lng"
         ],
         "title": "OriginOut",
+        "type": "object"
+      },
+      "Photos": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "photos",
+            "default": "photos",
+            "title": "Kind",
+            "type": "string"
+          },
+          "scenes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scenes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "scenes"
+        ],
+        "title": "Photos",
         "type": "object"
       },
       "PickOut": {
@@ -1912,6 +2188,107 @@
         "title": "RecommendedOut",
         "type": "object"
       },
+      "ReplyIn": {
+        "properties": {
+          "about": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/About"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "title": "ReplyIn",
+        "type": "object"
+      },
+      "ReplyOut": {
+        "properties": {
+          "chips": {
+            "items": {
+              "$ref": "#/components/schemas/Chip"
+            },
+            "title": "Chips",
+            "type": "array"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "mood": {
+            "enum": [
+              "greet",
+              "ask",
+              "reveal",
+              "think"
+            ],
+            "title": "Mood",
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "messages",
+          "chips",
+          "mood"
+        ],
+        "title": "ReplyOut",
+        "type": "object"
+      },
+      "Reveal": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "reveal",
+            "default": "reveal",
+            "title": "Kind",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "reasons"
+        ],
+        "title": "Reveal",
+        "type": "object"
+      },
       "TransportOptionOut": {
         "properties": {
           "difference": {
@@ -2082,6 +2459,47 @@
         "summary": "Get Budget",
         "tags": [
           "budgets"
+        ]
+      }
+    },
+    "/conversations/replies": {
+      "post": {
+        "operationId": "create_reply_conversations_replies_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Create Reply",
+        "tags": [
+          "conversations"
         ]
       }
     },

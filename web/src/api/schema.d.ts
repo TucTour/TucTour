@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/conversations/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Reply */
+        post: operations["create_reply_conversations_replies_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/destinations": {
         parameters: {
             query?: never;
@@ -303,6 +320,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** About */
+        About: {
+            /** Destination */
+            destination: string;
+            /** Scene */
+            scene?: string | null;
+        };
         /** BudgetLineOut */
         BudgetLineOut: {
             /**
@@ -319,6 +343,49 @@ export interface components {
         BudgetOut: {
             /** Options */
             options: components["schemas"]["TransportOptionOut"][];
+        };
+        /** Chip */
+        Chip: {
+            /** Label */
+            label: string;
+            open?: components["schemas"]["Open"] | null;
+            /** Say */
+            say?: string | null;
+        };
+        /** Choices */
+        Choices: {
+            /** Items */
+            items: components["schemas"]["Item"][];
+            /**
+             * Kind
+             * @default choices
+             * @constant
+             */
+            kind?: "choices";
+        };
+        /** Compare */
+        Compare: {
+            /** Ids */
+            ids: string[];
+            /**
+             * Kind
+             * @default compare
+             * @constant
+             */
+            kind?: "compare";
+        };
+        /**
+         * Context
+         * @description What Tuc remembers between turns. The client keeps it; the server holds no session.
+         */
+        Context: {
+            /** Current */
+            current?: string | null;
+            /** Interests */
+            interests?: ("agua" | "cachoeira" | "trilha" | "praia" | "frio" | "comida" | "cultura" | "bichos")[];
+            prefs: components["schemas"]["PrefsIn"];
+            /** Seen */
+            seen?: string[];
         };
         /** CriterionOut */
         CriterionOut: {
@@ -505,6 +572,13 @@ export interface components {
         InterpretOut: {
             preferences: components["schemas"]["Preferences"] | null;
         };
+        /** Item */
+        Item: {
+            /** Id */
+            id: string;
+            /** Note */
+            note: string;
+        };
         /** LeadIn */
         LeadIn: {
             /**
@@ -567,6 +641,24 @@ export interface components {
             /** Scorebymonth */
             scoreByMonth?: number[] | null;
         };
+        /** Message */
+        Message: {
+            /** Block */
+            block?: components["schemas"]["Reveal"] | components["schemas"]["Choices"] | components["schemas"]["Photos"] | components["schemas"]["Compare"] | components["schemas"]["Months"] | null;
+            /** Text */
+            text: string;
+        };
+        /** Months */
+        Months: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default months
+             * @constant
+             */
+            kind?: "months";
+        };
         /** MunicipalityCountOut */
         MunicipalityCountOut: {
             /** Code */
@@ -587,6 +679,13 @@ export interface components {
             /** Uf */
             uf: string;
         };
+        /** Open */
+        Open: {
+            /** Id */
+            id: string;
+            /** Scene */
+            scene?: string | null;
+        };
         /** OriginOut */
         OriginOut: {
             /** Id */
@@ -597,6 +696,19 @@ export interface components {
             lng: number;
             /** Name */
             name: string;
+        };
+        /** Photos */
+        Photos: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default photos
+             * @constant
+             */
+            kind?: "photos";
+            /** Scenes */
+            scenes: string[];
         };
         /**
          * PickOut
@@ -931,6 +1043,39 @@ export interface components {
             score: number | null;
             source: components["schemas"]["PlaceSourceOut"];
         };
+        /** ReplyIn */
+        ReplyIn: {
+            about?: components["schemas"]["About"] | null;
+            context: components["schemas"]["Context"];
+            /** Text */
+            text?: string | null;
+        };
+        /** ReplyOut */
+        ReplyOut: {
+            /** Chips */
+            chips: components["schemas"]["Chip"][];
+            context: components["schemas"]["Context"];
+            /** Messages */
+            messages: components["schemas"]["Message"][];
+            /**
+             * Mood
+             * @enum {string}
+             */
+            mood: "greet" | "ask" | "reveal" | "think";
+        };
+        /** Reveal */
+        Reveal: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @default reveal
+             * @constant
+             */
+            kind?: "reveal";
+            /** Reasons */
+            reasons: string[];
+        };
         /** TransportOptionOut */
         TransportOptionOut: {
             /** Difference */
@@ -987,6 +1132,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BudgetOut"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    create_reply_conversations_replies_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplyOut"];
                 };
             };
             /** @description Unprocessable Entity */

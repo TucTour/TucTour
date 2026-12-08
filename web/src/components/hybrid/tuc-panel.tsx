@@ -13,7 +13,7 @@ import { X } from "lucide-react";
 
 /** H6: the conversation as an optional layer over any screen. */
 export function TucPanel() {
-  const { talk, tucOpen, setTucOpen, ask, prefs, toggleCompare, compare } = useTrip();
+  const { talk, thinking, tucOpen, setTucOpen, ask, prefs, toggleCompare, compare } = useTrip();
   const [text, setText] = useState("");
   const field = useRef<HTMLInputElement>(null);
 
@@ -37,8 +37,8 @@ export function TucPanel() {
   );
 
   const card = (block: Block) => {
-    if (block.kind === "choices") return block.items.map((i) => <p key={i.id}>{open(i.id)} · {i.note}</p>);
-    if (block.kind === "compare")
+    if ("items" in block) return block.items.map((i) => <p key={i.id}>{open(i.id)} · {i.note}</p>);
+    if ("ids" in block)
       return (
         <Button variant="chip" onClick={() => block.ids.forEach((id) => !compare.includes(id) && toggleCompare(id))}>
           Marcar para comparar
@@ -72,6 +72,7 @@ export function TucPanel() {
             {m.block && <div className="mt-2 space-y-1">{card(m.block)}</div>}
           </li>
         ))}
+        {thinking && <li className="mr-8 rounded-xl border border-mata/10 bg-white p-3 text-mata/60">Tuc está pensando…</li>}
       </ol>
       <div className="border-t border-mata/10 p-4">
         <ul className="flex flex-wrap gap-2">
@@ -86,7 +87,7 @@ export function TucPanel() {
                   {c.label}
                 </Link>
               ) : (
-                <Button variant="chip" onClick={() => ask(c.say ?? c.label)}>
+                <Button variant="chip" disabled={thinking} onClick={() => ask(c.say ?? c.label)}>
                   {c.label}
                 </Button>
               )}
@@ -97,7 +98,8 @@ export function TucPanel() {
           className="mt-3 flex gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            if (text.trim()) ask(text.trim());
+            if (thinking || !text.trim()) return;
+            ask(text.trim());
             setText("");
           }}
         >
@@ -110,7 +112,7 @@ export function TucPanel() {
             maxLength={300}
             className={`min-w-0 flex-1 rounded-xl border border-mata/25 bg-white px-3 py-2 ${focusRing}`}
           />
-          <Button type="submit" disabled={!text.trim()}>
+          <Button type="submit" disabled={thinking || !text.trim()}>
             Enviar
           </Button>
         </form>

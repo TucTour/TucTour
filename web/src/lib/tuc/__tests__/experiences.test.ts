@@ -1,21 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { interpret } from "@/lib/tuc/engine";
 import { categoryName, mapUrl, outingPreferences, reasonMark } from "@/lib/tuc/experiences";
 
 describe("outing preferences", () => {
   it("keeps the filters, vibes and month, not the trip budget or profile", () => {
-    const said = "cachoeira barata em julho com 4 mil, com as crianças";
-    expect(outingPreferences(interpret(said))).toEqual({
-      categories: ["waterfall"],
-      price: "cheap",
-      children: true,
-      vibes: ["natureza"],
-      month: 6,
-    });
+    const read = { categories: ["waterfall" as const], price: "cheap" as const, children: true, vibes: ["natureza" as const], month: 0, budget: 4000, profile: "familia" as const, days: null };
+    expect(outingPreferences(read)).toEqual({ categories: ["waterfall"], price: "cheap", children: true, vibes: ["natureza"], month: 0 });
   });
 
-  it("sends nothing when nothing was said", () => {
-    expect(outingPreferences(interpret("qualquer coisa"))).toEqual({});
+  it("sends nothing when nothing was read", () => {
+    expect(outingPreferences(null)).toEqual({});
+    expect(outingPreferences({ categories: [], price: null })).toEqual({});
   });
 
   it("marks a known no differently from a yes and from not knowing", () => {

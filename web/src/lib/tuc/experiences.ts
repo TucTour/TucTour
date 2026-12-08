@@ -1,16 +1,15 @@
 // What the experiences screen sends to the API and how it names what comes back.
 import type { components } from "@/api/schema";
-import type { Intent } from "./engine";
 
 export type OutingPreferences = components["schemas"]["Preferences"];
 
 /** Only what is about an outing: trip budget, days and profile mean nothing here. */
-export function outingPreferences({ filters, patch }: Intent): OutingPreferences {
-  return {
-    ...filters,
-    ...(patch.vibes?.length ? { vibes: patch.vibes } : {}),
-    ...(patch.month === undefined ? {} : { month: patch.month }),
-  };
+const FILTERS = ["categories", "when", "radius_km", "hours", "price", "children", "accessible", "vibes", "month"] as const;
+
+/** From what the API read in the sentence, only what an outing search takes. */
+export function outingPreferences(read: components["schemas"]["Preferences"] | null | undefined): OutingPreferences {
+  const said = FILTERS.map((key) => [key, read?.[key]] as const).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length));
+  return Object.fromEntries(said) as OutingPreferences;
 }
 
 const NAMES: Record<string, string> = {
