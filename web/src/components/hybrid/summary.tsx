@@ -7,12 +7,13 @@ import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
-import { hasAffiliateId, mercadoLivreUrl, MODES, productsFor, routeUrl } from "@/lib/tuc/trip";
+import { MODES, routeUrl } from "@/lib/tuc/trip";
 import { BudgetStatus } from "./budget-status";
 import { Itinerary } from "./itinerary";
 import { KnownQuestion } from "./known-question";
 import { useTrip } from "./state";
 import { useBudget } from "./use-budget";
+import { useProducts } from "./use-products";
 import { useRanking } from "./use-ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check } from "lucide-react";
@@ -24,6 +25,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
   const similar = useRanking({ prefs, similarTo: d.id, limit: 3 }).matches ?? [];
   const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
   const budget = options?.[mode];
+  const bring = useProducts(d.id, prefs.month);
   const marked = picks[d.id] ?? [];
   const here = chosen === d.id;
   const mainVibes = (Object.keys(d.vibes) as Vibe[]).filter((v) => d.vibes[v] === 3);
@@ -63,24 +65,27 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
             </a>
           </div>
 
+          {/* Secondary content: on a failure it is left out rather than shown broken. */}
+          {bring && (
           <div>
             <h2 className="font-titulo text-3xl font-semibold">Para levar</h2>
             <p className="mt-1 max-w-3xl text-sm text-mata/75">
               Sugestões pelo clima de {MONTHS[prefs.month]} ({weather(d, prefs.month)}) e pelo estilo do destino. Cada uma abre a busca no Mercado Livre
-              {hasAffiliateId ? "; podemos receber uma comissão, sem custo extra para você" : ""}. Não mudam a nota nem a ordem.
+              {bring.affiliate ? "; podemos receber uma comissão, sem custo extra para você" : ""}. Não mudam a nota nem a ordem.
             </p>
             <ul className="mt-4 divide-y divide-mata/12 border-y border-mata/12">
-              {productsFor(d, prefs.month).map((p) => (
+              {bring.products.map((p) => (
                 <li key={p.term} className="grid items-baseline gap-x-6 gap-y-1 py-4 sm:grid-cols-[14rem_1fr_auto]">
                   <p className="font-semibold first-letter:uppercase">{p.term}</p>
                   <p className="text-sm text-mata/75">{p.why}</p>
-                  <a href={mercadoLivreUrl(p.term)} target="_blank" rel={hasAffiliateId ? "sponsored noopener noreferrer" : "noopener noreferrer"} onClick={() => track("clique_afiliado", { destino: d.id })} className={`text-sm font-semibold text-urucum underline ${focusRing}`}>
+                  <a href={p.url} target="_blank" rel={bring.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} onClick={() => track("clique_afiliado", { destino: d.id })} className={`text-sm font-semibold text-urucum underline ${focusRing}`}>
                     Buscar no Mercado Livre<span className="sr-only">: {p.term} (abre em nova aba)</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
+          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-[calc(var(--shell-h,4rem)+4rem)] lg:self-start" aria-label="Orçamento e decisão">

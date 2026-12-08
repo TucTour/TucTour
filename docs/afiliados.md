@@ -25,6 +25,8 @@ Preencher as variáveis no ambiente de produção (Vercel). Os nomes exatos dos 
 
 Localiza (citada na reunião) ainda não tem link no código.
 
+Mercado Livre: os IDs são configuração da API (`AFILIADO_ML_TOOL`, `AFILIADO_ML_WORD`, no projeto `tuctour-api`), e a API monta o link (`GET /products`).
+
 ## Como validar depois de ter a conta
 
 1. Definir a variável na Vercel e fazer novo build (as variáveis `NEXT_PUBLIC_*` entram no build).

@@ -100,3 +100,6 @@ export type TransportOption = components["schemas"]["TransportOptionOut"];
 
 export const getBudget = (query: BudgetQuery) =>
   apiFetch<components["schemas"]["BudgetOut"]>(`/budgets?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}`);
+
+export const getProducts = (destination: string, month: number) =>
+  apiFetch<components["schemas"]["ProductsOut"]>(`/products?destination=${encodeURIComponent(destination)}&month=${month}`);

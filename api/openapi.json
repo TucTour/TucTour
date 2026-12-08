@@ -1453,6 +1453,50 @@
         "title": "PrefsIn",
         "type": "object"
       },
+      "ProductOut": {
+        "properties": {
+          "term": {
+            "title": "Term",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "why",
+          "url"
+        ],
+        "title": "ProductOut",
+        "type": "object"
+      },
+      "ProductsOut": {
+        "properties": {
+          "affiliate": {
+            "title": "Affiliate",
+            "type": "boolean"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductOut"
+            },
+            "title": "Products",
+            "type": "array"
+          }
+        },
+        "required": [
+          "affiliate",
+          "products"
+        ],
+        "title": "ProductsOut",
+        "type": "object"
+      },
       "RankingIn": {
         "properties": {
           "exclude": {
@@ -2615,6 +2659,59 @@
         "summary": "Search Places",
         "tags": [
           "places"
+        ]
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "list_products_products_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "title": "Destination",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "maximum": 11,
+              "minimum": 0,
+              "title": "Month",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "List Products",
+        "tags": [
+          "products"
         ]
       }
     },

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     environment: str = "dev"
     weather_ttl_s: PositiveInt = 1800
     open_meteo_api_key: str = ""  # commercial plan; empty uses the non-commercial free one
+    afiliado_ml_tool: str = ""  # Mercado Livre affiliate: links carry it only with both
+    afiliado_ml_word: str = ""
     llm_api_key: str = ""  # empty: no model, the web uses its predefined answers
     llm_url: str = "https://api.groq.com/openai/v1/chat/completions"
     llm_model: str = "openai/gpt-oss-20b"
