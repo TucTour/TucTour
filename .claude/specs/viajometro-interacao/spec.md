@@ -89,6 +89,25 @@ Pronto por fase: gate verde; e2e com reduced motion; 360 px sem rolagem lateral;
 
 Proposta de orçamento (confirmar após medir): no máximo +45 kb de JS comprimido; LCP < 2,5 s; INP < 200 ms.
 
+## Base medida (2026-12-08)
+
+`next start` local com API, 390 px, CPU 4x mais lenta, sem limitar a rede. INP não medido.
+
+| Rota | JS comprimido | LCP | CLS antes | CLS depois |
+|---|---|---|---|---|
+| `/viajometro` | 207 kb | 448 ms | 0,041 | 0,041 |
+| `/viajometro/destinos` | 184 kb | 324 ms | 0 | 0 |
+| `/viajometro/destino/bonito` | 207 kb | 1020 ms | 0,494 | 0,017 |
+| `/viajometro/comparar` | 191 kb | 1288 ms | 0,456 | 0 |
+
+Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
+
+## Estado
+
+- [x] Fase 0: base medida e `DESIGN.md` reescrito.
+- [x] Fase 1: `SharedPhoto` entre lista e cidade. A foto só viaja se a cidade já foi buscada (`prefetch` nos
+  links). `tokens`, `tier` e `MotionRoot` passam para a fase 2, quando o `motion` entrar com o que animar.
+
 ## Decisões (2026-12-08, Lorenzo)
 
 1. `motion` é adotado (revoga o "sem dependência nova" da spec `hybrid-frontend`).
