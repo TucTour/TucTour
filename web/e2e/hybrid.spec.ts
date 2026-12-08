@@ -314,3 +314,14 @@ test("home shows the next holiday the backend gives", async ({ page }) => {
   await page.goto("/viajometro");
   await expect(page.getByText(/Próximo feriado: .+, .+\./)).toBeVisible();
 });
+
+test("saved and compared destinations are still there on the next visit", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  await page.getByRole("button", { name: "Quero ir: Bonito" }).click();
+  await page.getByRole("button", { name: "Comparar Bonito" }).click();
+  await page.reload();
+  await page.getByText("Pular e ver todos").click();
+  await expect(page.getByRole("button", { name: "Quero ir: Bonito" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Comparando Bonito" })).toBeVisible();
+});

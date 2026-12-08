@@ -7,6 +7,8 @@ import { getNearestOrigin } from "@/api/client";
 import { track } from "@/lib/tuc/track";
 import type { Comfort } from "@/lib/tuc/facts";
 import type { Mode } from "@/lib/tuc/trip";
+import { isDays, isMaybeString, isPicks, isStringList } from "@/lib/tuc/stored";
+import { useStored } from "./use-stored";
 import { worldById, type Scene } from "@/data/immersive/worlds";
 
 export const MAX_COMPARE = 3;
@@ -53,6 +55,10 @@ interface Trip {
 
 const Context = createContext<Trip | null>(null);
 
+const NONE: string[] = [];
+const NO_PICKS: Record<string, string[]> = {};
+const NO_DAYS: Record<string, Record<string, number>> = {};
+
 /** Lives in the layout, so filters, lists and the conversation survive moving between screens. */
 export function TripProvider({ children }: { children: ReactNode }) {
   const [chosenPrefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
@@ -64,11 +70,12 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [region, setRegion] = useState("");
   const [onlyFits, setOnlyFits] = useState(false);
   const [discovered, setDiscovered] = useState(false);
-  const [compare, setCompare] = useState<string[]>([]);
-  const [saved, setSaved] = useState<string[]>([]);
-  const [chosen, setChosen] = useState<string | null>(null);
-  const [picks, setPicks] = useState<Record<string, string[]>>({});
-  const [assigned, setAssigned] = useState<Record<string, Record<string, number>>>({});
+  // Lists and itinerary survive closing the tab; the filters and the conversation do not.
+  const [compare, setCompare] = useStored("compare", NONE, isStringList);
+  const [saved, setSaved] = useStored("saved", NONE, isStringList);
+  const [chosen, setChosen] = useStored<string | null>("chosen", null, isMaybeString);
+  const [picks, setPicks] = useStored("picks", NO_PICKS, isPicks);
+  const [assigned, setAssigned] = useStored("days", NO_DAYS, isDays);
   const [steps, setSteps] = useState<Record<string, number>>({});
   const [comfort, setComfort] = useState<Comfort>("medio");
   const [mode, setMode] = useState<Mode>("aviao");
