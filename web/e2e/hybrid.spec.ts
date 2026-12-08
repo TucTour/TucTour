@@ -345,6 +345,24 @@ test("home shows the next holiday the backend gives", async ({ page }) => {
   await expect(page.getByText(/Próximo feriado: .+, .+\./)).toBeVisible();
 });
 
+// The home has one month, one list and one set of filters: what is shown matches what was asked.
+test("home: the month drives the ranking, and the journey goes on without the questions", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-07T12:00:00-03:00"));
+  await page.goto("/viajometro");
+  const months = page.getByRole("group", { name: "Mês do ranking" });
+  await expect(months.getByRole("button", { name: "dez" })).toHaveAttribute("aria-pressed", "true");
+
+  await months.getByRole("button", { name: "mar" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Em alta para março" })).toBeVisible();
+  await expect(page.getByLabel("Quando?")).toHaveValue("2");
+
+  await page.getByRole("button", { name: /^Comparar / }).first().click();
+  await expect(page.getByRole("link", { name: "Comparar (1 de 3)" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Ver ranking completo" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Destinos para março" })).toBeVisible();
+});
+
 test("saved and compared destinations are still there on the next visit", async ({ page }) => {
   await page.goto("/viajometro/destinos");
   await page.getByText("Pular e ver todos").click();
