@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -17,6 +18,8 @@ import { focusRing, grade } from "./ui";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
 import { buttonClass } from "./button-style";
 import { SharedPhoto } from "../motion/shared-photo";
+import { SlideIn } from "../motion/slide-in";
+import { useSwipe } from "../motion/use-swipe";
 
 interface Slide {
   key: string;
@@ -105,9 +108,9 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
   const match = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const forecast = useForecast(d.id);
-  const [index, setIndex] = useState(0);
+  // The chapter on screen and the side it came from.
+  const [{ index, direction }, setAt] = useState({ index: 0, direction: 0 });
   const [more, setMore] = useState(false);
-  const touch = useRef(0);
 
   const pool = [...(world ? [world.arrival.media, world.story.media, ...world.scenes.map((s) => s.media)] : []), ...d.gallery.map((src) => ({ src, alt: d.name }))].filter((m, i, all) => all.findIndex((o) => o.src === m.src) === i);
   const sceneMedia = (interest: "cultura" | "comida") => world?.scenes.find((s) => s.interests.includes(interest))?.media;
@@ -147,9 +150,10 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
   ];
 
   const go = (i: number) => {
-    setIndex((i + slides.length) % slides.length);
+    setAt({ index: (i + slides.length) % slides.length, direction: Math.sign(i - index) });
     setMore(false);
   };
+  const { x, pan } = useSwipe((step) => go(index + step));
   const last = index === slides.length - 1;
   const slide = slides[index];
   const credit = creditFor(slide.media.src);
@@ -159,28 +163,27 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, select, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight") setIndex((i) => Math.min(i + 1, slides.length - 1));
-      if (e.key === "ArrowLeft") setIndex((i) => Math.max(i - 1, 0));
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) setAt((at) => ({ index: Math.max(0, Math.min(at.index + step, slides.length - 1)), direction: step }));
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [slides.length]);
 
   return (
-    <section
+    <m.section
       aria-roledescription="apresentação"
       aria-label={`Conhecer ${d.name}`}
-      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
-      }}
-      className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] in-[:fullscreen]:min-h-[calc(100svh-3.4rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white"
+      {...pan}
+      className="relative isolate flex min-h-[calc(100svh-var(--shell-h,4rem)-3.4rem)] in-[:fullscreen]:min-h-[calc(100svh-3.4rem)] flex-col justify-between overflow-hidden bg-mata-fundo text-white touch-pan-y"
     >
       {/* Photo and veil travel from the list as one piece. */}
       <SharedPhoto id={d.id}>
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
+          {/* Wider than the screen, so it can follow the finger without showing an edge. */}
+          <m.div style={{ x }} className="absolute inset-y-0 -inset-x-16 -z-10">
+            {slides.map((s, i) => <SlideMedia key={s.key} media={s.media} on={i === index} />)}
+          </m.div>
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/65 to-mata-fundo/35" />
         </div>
       </SharedPhoto>
@@ -196,7 +199,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
         </div>
 
         <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 pb-6 lg:grid-cols-[1fr_22rem] lg:items-end">
-          <div key={slide.key} className="sobe-rapido" aria-live="polite">
+          <SlideIn key={slide.key} direction={direction} aria-live="polite">
             <p className="text-sm font-semibold text-sol">{slide.kicker} · {index + 1} de {slides.length}</p>
             <Title className="font-titulo mt-2 max-w-3xl text-5xl leading-[1.02] font-semibold sm:text-7xl">{slide.title}</Title>
             <p className="mt-4 max-w-xl text-lg sm:text-xl">{slide.lede}</p>
@@ -211,7 +214,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
                 {more ? <X className="size-4" aria-hidden /> : <Info className="size-4" aria-hidden />} {more ? "Fechar" : "Mais sobre isso"}
               </button>
             )}
-          </div>
+          </SlideIn>
           <div className="space-y-3">
             {more && slide.extra && <div className={`${glass} sobe-rapido max-h-72 overflow-y-auto`}>{slide.extra}</div>}
             {index === 0 && (
@@ -244,6 +247,6 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
           )}
         </div>
       </div>
-    </section>
+    </m.section>
   );
 }
