@@ -117,7 +117,7 @@ function Catalogue() {
             </SharedPhoto>
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
               <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>
-              <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-mata shadow-md transition-transform active:scale-90 ${focusRing}`}>
+              <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-urucum shadow-md transition-transform active:scale-90 ${focusRing}`}>
                 <Heart className="size-5" fill={saved.includes(first.destination.id) ? "currentColor" : "none"} aria-hidden />
               </button>
             </div>

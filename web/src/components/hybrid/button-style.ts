@@ -8,19 +8,20 @@ const base =
 const action = "min-h-11 rounded-xl px-5 py-2 text-[15px]";
 const pill = "min-h-9 rounded-full px-4 py-1.5 text-sm";
 
-// Buttons are always light: no dark fills, on any background.
-const overPhoto = "border-white bg-white/90 text-mata hover:bg-white aria-pressed:border-sol aria-pressed:bg-sol";
+// Dark orange is the colour of action: it fills the main buttons and tints the icons of the light ones.
+const orangeIcon = "[&_svg]:text-urucum";
+const overPhoto = `border-white bg-white/90 text-mata hover:bg-white aria-pressed:border-sol aria-pressed:bg-sol ${orangeIcon}`;
 
 const variants = {
-  primary: `${action} border-2 border-anil bg-white text-anil shadow-sm hover:bg-louca`,
-  // The warmer edge under it reads as a glazed tile.
-  hot: `${action} border-sol bg-sol text-mata shadow-[0_3px_0_var(--color-brasa)] hover:brightness-105 active:shadow-[0_1px_0_var(--color-brasa)]`,
-  ghost: `${action} border-mata/20 bg-white text-mata shadow-sm hover:border-anil hover:text-anil`,
+  primary: `${action} border-urucum bg-urucum text-white shadow-sm hover:border-urucum-escuro hover:bg-urucum-escuro`,
+  // The darker edge under it reads as a glazed tile.
+  hot: `${action} border-urucum bg-urucum text-white shadow-[0_3px_0_var(--color-urucum-escuro)] hover:border-urucum-escuro hover:bg-urucum-escuro active:shadow-[0_1px_0_var(--color-urucum-escuro)]`,
+  ghost: `${action} border-mata/20 bg-white text-mata shadow-sm hover:border-urucum hover:text-urucum ${orangeIcon}`,
   "ghost-dark": `${action} ${overPhoto}`,
-  chip: `${pill} border-mata/20 bg-white text-mata hover:border-anil hover:text-anil aria-pressed:border-sol aria-pressed:bg-sol aria-pressed:text-mata`,
+  chip: `${pill} border-mata/20 bg-white text-mata hover:border-urucum hover:text-urucum aria-pressed:border-sol aria-pressed:bg-sol aria-pressed:text-mata ${orangeIcon}`,
   "chip-dark": `${pill} ${overPhoto}`,
   overlay: `${pill} ${overPhoto}`,
-  icon: "size-9 shrink-0 rounded-full border-mata/20 bg-white text-mata hover:border-anil hover:text-anil",
+  icon: `size-9 shrink-0 rounded-full border-mata/20 bg-white text-mata hover:border-urucum hover:text-urucum ${orangeIcon}`,
 };
 
 export type ButtonVariant = keyof typeof variants;

@@ -93,7 +93,7 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
       <button ref={trigger} type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`${buttonClass("chip")} ${isOpen ? "!border-anil" : ""}`}>
         <span className="text-mata/65">{label}</span>
         {value && <strong className="capitalize">{value}</strong>}
-        <ChevronDown aria-hidden className={`size-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+        <ChevronDown aria-hidden className={`size-4 text-urucum transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>
       {isOpen && <div className={`sobe-rapido absolute top-full left-0 z-30 mt-2 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-mata/10 ${width}`}>{children}</div>}
     </div>
@@ -218,7 +218,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-sol text-mata" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors [&_svg]:text-urucum ${view === v ? "bg-sol text-mata" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
             ))}
           </div>
         </div>

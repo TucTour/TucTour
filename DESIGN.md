@@ -49,7 +49,8 @@ Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 Sem verde **escuro**: não combina com a azulejaria (Lorenzo, 2026-12-08); o verde claro `folha` fica. Os nomes `mata*` vieram da
 paleta antiga e hoje são azuis.
 
-Botões são sempre claros (Lorenzo, 2026-12-08): ação principal em `sol`, as demais em branco; selecionado em `sol`.
+Laranja escuro (`urucum`) é a cor da ação (Lorenzo, 2026-12-08): preenche os botões principais e colore os ícones.
+Botões secundários são claros; selecionado em `sol`.
 
 Sem cor escrita à mão em componente novo: falta um papel, cria-se o token.
 
