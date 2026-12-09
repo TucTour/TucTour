@@ -356,8 +356,14 @@ test("home: the month drives the ranking, and the journey goes on without the qu
   const months = page.getByRole("group", { name: "Mês do ranking" });
   await expect(months.getByRole("button", { name: "dez" })).toHaveAttribute("aria-pressed", "true");
 
+  await expect(months.getByRole("button")).toHaveCount(12);
+  await expect(months.getByRole("button", { name: "mar" })).toContainText("na época");
+
   await months.getByRole("button", { name: "mar" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Em alta para março" })).toBeVisible();
+  // The picked tile shows the month's first place instead of the count.
+  await expect(months.getByRole("button", { name: "mar" })).not.toContainText("na época");
+  await expect(months.getByRole("button", { name: "mar" }).locator("img")).toBeVisible();
   await expect(page.getByLabel("Quando?")).toHaveValue("2");
 
   await page.getByRole("button", { name: /^Comparar / }).first().click();
