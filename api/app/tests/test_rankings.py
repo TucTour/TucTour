@@ -175,3 +175,37 @@ def test_group_is_validated() -> None:
     for bad in ({"adults": 0}, {"adults": 2, "children": -1}, {"adults": 11}):
         res = client.post("/rankings", json={"prefs": {**prefs, "group": bad}})
         assert res.status_code == 422, bad
+
+
+def test_school_breaks_and_holidays_take_points_off_the_season() -> None:
+    from app.recommend.destinations import criteria
+    from app.recommend.seasons import pressure
+    from app.schemas.ranking import PrefsIn
+
+    assert pressure(0)[0] > pressure(1)[0] > pressure(5)[0] == 0  # summer break > Carnaval > quiet
+    assert "férias escolares de inverno" in pressure(6)[1] and pressure(7) == (0, "")
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    origin = next(o for o in full.origins if o.id == GOLDEN["cases"][0]["prefs"]["origin"])
+    # The same destination, with every month a best month: only the crowd differs.
+    flat = dest.model_copy(update={"best_months": list(range(12))})
+
+    def epoca(month: int) -> tuple[int, str]:
+        prefs = PrefsIn.model_validate({**GOLDEN["cases"][0]["prefs"], "month": month})
+        c = next(c for c in criteria(flat, origin, prefs) if c.key == "epoca")
+        return c.score, c.note
+
+    quiet, busy = epoca(5), epoca(0)
+    assert quiet[0] == 100 and busy[0] == 80
+    assert "mais cheio" not in quiet[1] and "férias escolares de verão" in busy[1]
+
+
+def test_season_holidays_match_the_holiday_list() -> None:
+    from app.recommend.seasons import HOLIDAY_MONTHS
+    from app.services.holidays import HOLIDAYS
+
+    listed: dict[int, set[str]] = {}
+    for h in HOLIDAYS:
+        listed.setdefault(h.date.month - 1, set()).add(h.name)
+    assert {m: set(names) for m, names in HOLIDAY_MONTHS.items()} == listed

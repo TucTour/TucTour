@@ -14,6 +14,7 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from app.recommend.seasons import pressure
 from app.schemas.destination import DestinationOut, OriginOut, Profile
 from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
 
@@ -156,7 +157,10 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
         note = f"{month} fica na beirada da melhor época"
     else:
         note = f"{month} não é a época mais forte"
-    add("epoca", "Época", 2, 100 if best else 70 if near else 40, note)
+    crowd, why = pressure(p.month)
+    if crowd:
+        note += f", mas costuma estar mais cheio ({why})"
+    add("epoca", "Época", 2, (100 if best else 70 if near else 40) - crowd, note)
 
     # Rain is its own criterion: full marks up to 100 mm, zero from 300 mm, no step in between.
     add(
