@@ -580,3 +580,27 @@ test("Tuc answers to what the traveller does: saving, and a new first place", as
   await page.getByRole("combobox", { name: "Ordenar" }).selectOption("nome");
   await expect(page.getByRole("status").filter({ hasText: /Mudou o topo: agora .+ está em 1º/ })).toBeAttached();
 });
+
+test("a technical tie on a phone: named on the leader and on the card, silent without one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let second = 86; // one point under the leader
+  await page.route("**/api/rankings", (route) => {
+    const row = (destinationId: string, score: number, cost: number) => ({ destinationId, score, cost, headline: "x", criteria: [] });
+    return route.fulfill({ json: { matches: [row("bonito", 87, 2000), row("paraty", second, 2250)] } });
+  });
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  const note = page.getByRole("note");
+  await expect(note).toContainText("Empate técnico com Paraty");
+  await expect(note).toContainText("mais caro");
+  await expect(page.getByText(/Empate técnico com o nº 1/)).toBeVisible();
+  expect((await note.boundingBox())!.x + (await note.boundingBox())!.width).toBeLessThanOrEqual(390);
+
+  second = 80;
+  await page.reload();
+  const skip = page.getByRole("button", { name: "Pular e ver todos" });
+  await expect(skip.or(page.getByRole("heading", { name: /Destinos para/ })).first()).toBeVisible();
+  if (await skip.isVisible()) await skip.click();
+  await expect(page.getByText(/Nº 1 em/)).toBeVisible();
+  await expect(page.getByText(/Empate/)).toHaveCount(0);
+});

@@ -2,7 +2,7 @@
 import type { components } from "@/api/schema";
 import type { Destination } from "@/data/tuc/destinations";
 import { byId } from "./catalog";
-import type { Prefs } from "./engine";
+import { brl, type Prefs } from "./engine";
 
 export type Sort = "nota" | "custo" | "nome";
 export type Criterion = components["schemas"]["CriterionOut"];
@@ -49,6 +49,20 @@ export const bodyOf = (a: Ask): components["schemas"]["RankingIn"] => ({
   limit: a.limit ?? null,
   with_months: a.withMonths ?? false,
 });
+
+/** Scores this close to the leader (0-100) are a technical tie: one day or R$ 200 can swap them (#254). */
+export const TIE_MARGIN = 1;
+
+/** The others tied with the leader of a list ordered by grade. */
+export const tiedWithLeader = (matches: Match[]): Match[] =>
+  matches.slice(1).filter((m) => matches[0].score - m.score <= TIE_MARGIN);
+
+/** What tells a tied destination apart from the leader: money. */
+export function costGap(leader: Match, other: Match): string {
+  const gap = other.cost - leader.cost;
+  if (!gap) return "mesmo custo";
+  return `${brl(Math.abs(gap))} mais ${gap > 0 ? "caro" : "barato"}`;
+}
 
 export const toMatches = (out: components["schemas"]["RankingOut"]): Match[] =>
   out.matches.flatMap((m) => {
