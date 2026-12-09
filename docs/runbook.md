@@ -1,6 +1,6 @@
 # Runbook da API
 
-A API ainda não está publicada: hospedagem, domínio e painel de erros dependem de contas (#18, #44).
+A API roda na Vercel (projeto `tuctour-api`, Root Directory `api`). Domínio próprio e painel de erros dependem de contas (#18, #44).
 
 ## Subir e reiniciar
 
@@ -33,7 +33,6 @@ Backup diário e restauração testada são a #81 e ainda não existem. Não há
 Ver `api/.env.example`. Em produção: `DATABASE_URL`, `CORS_ORIGINS`, `REDIS_URL`, `TRUSTED_PROXY_HOPS`.
 No `web/`: `API_URL` aponta para a API (lida no build).
 
-## Deploy (a decidir)
+## Deploy
 
-Antes do primeiro deploy, registrar um ADR com a hospedagem (Render, Fly ou outra), o domínio
-`api.tuctour.com.br` e o deploy automático da `main` para staging.
+A hospedagem é a Vercel (`tuctour-api`). Falta decidir o domínio `api.tuctour.com.br` e o deploy automático da `main` para staging; registrar num ADR quando decidir.

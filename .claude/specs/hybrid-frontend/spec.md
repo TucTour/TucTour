@@ -14,7 +14,7 @@ Fonte: seção "VERSÃO HÍBRIDA (proposta)" do diagrama do responsável
 
 | Tela | Rota | Conteúdo | Base no código atual |
 |---|---|---|---|
-| H1 Início | `/viajometro` (`/` redireciona) | vídeo no topo, busca com 4 campos e atalhos, como funciona, em alta no mês, calendário, estilos, convite ao Tuc | `components/tuc/home.tsx` |
+| H1 Início | `/viajometro` (`/` redireciona) | vídeo no topo, busca com 4 campos e atalhos, como funciona, em alta no mês, calendário, estilos, convite ao Tuc | `components/hybrid/home.tsx` |
 | H2 Destinos | `/viajometro/destinos` | filtros laterais, destaque do nº 1 com motivo, grade/mapa, ordenar, bandeja de comparação | `viajometro.tsx`, `explore.tsx` |
 | H3 Chegada | `/viajometro/destino/{id}` | mídia em tela cheia, faixa de fatos, começar visita ou ir ao planejar | `components/immersive` |
 | H4 Cena | `/viajometro/destino/{id}/{cena}` | uma experiência por tela, preço, duração e época, anterior/próxima, âncoras | `data/immersive/worlds.ts` |

@@ -39,4 +39,4 @@ Next.js (App Router) + TypeScript + Tailwind. Telas em `web/src/components/hybri
 
 ## Limites conhecidos
 
-- 8 destinos de exemplo; notas, climas e preços são ilustrativos. Visita imersiva em 5 deles.
+- 51 destinos na API (`api/app/data/destinations.json`); 43 revisados, os 8 mais antigos ainda com aviso de não revisado. Custos e notas por perfil são estimativas. Visita imersiva em 5 (`api/app/data/worlds.json`).
