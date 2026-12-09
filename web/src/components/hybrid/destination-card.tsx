@@ -11,7 +11,7 @@ import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
 import { SharedPhoto } from "../motion/shared-photo";
 
-export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "wide" }) {
+export function DestinationCard({ match, position, layout = "stack", tie }: { match: Match; position: number; layout?: "stack" | "wide"; tie?: string }) {
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
   const d = match.destination;
   const spare = prefs.budget - match.cost;
@@ -56,6 +56,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
         <p className={`text-sm font-semibold ${spare >= 0 ? "text-folha" : "text-urucum"}`}>
           {spare >= 0 ? `Cabe: sobram ${brl(spare)}` : `Passa ${brl(-spare)} do orçamento`}
         </p>
+        {tie && <p className="w-fit rounded-xl bg-louca px-2.5 py-0.5 text-xs font-bold">Empate técnico com o nº 1: {tie}</p>}
         <dl className="space-y-0.5 text-sm">
           <div className="flex justify-between gap-3">
             <dt className="text-mata/70 capitalize">{MONTHS[prefs.month]}</dt>

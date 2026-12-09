@@ -17,6 +17,7 @@ import { PageCover, coverTitle } from "./cover";
 import { Discovery } from "./discovery";
 import { RankingStatus } from "./ranking-status";
 import { useRanking } from "./use-ranking";
+import { costGap, tiedWithLeader } from "@/lib/tuc/ranking";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Heart } from "lucide-react";
@@ -41,6 +42,9 @@ function Catalogue() {
   const { matches: list, loading, error, retry } = useRanking({ prefs, region, onlyFits, matchVibes: true, sort });
   const matches = list ?? [];
   const first = matches[0];
+  // Only a list ordered by grade has a leader to tie with.
+  const tied = sort === "nota" && first ? tiedWithLeader(matches) : [];
+  const gaps = new Map(tied.map((t) => [t.destination.id, costGap(first, t)]));
 
   useTucRanking(first, prefs.budget, !loading);
 
@@ -119,7 +123,7 @@ function Catalogue() {
               </div>
             </SharedPhoto>
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
-              <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>
+              <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">{tied.length ? "Empate no topo" : "Nº 1"} em {MONTHS[prefs.month]}</p>
               <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-urucum shadow-md transition-transform active:scale-90 ${focusRing}`}>
                 <Heart className="size-5" fill={saved.includes(first.destination.id) ? "currentColor" : "none"} aria-hidden />
               </button>
@@ -150,6 +154,13 @@ function Catalogue() {
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
             <span><strong>Tuc:</strong> {first.headline}.</span>
           </p>
+          {tied.length > 0 && (
+            <p role="note" className="mx-4 mt-3 text-sm sm:mx-8">
+              <strong>Empate técnico</strong> com{" "}
+              {tied.slice(0, 2).map((t) => `${t.destination.name} (${gaps.get(t.destination.id)})`).join(" e ")}
+              {tied.length > 2 && ` e mais ${tied.length - 2}`}: a nota quase não separa, escolha pelo que importa para você.
+            </p>
+          )}
           </m.div>
           )}
 
@@ -159,7 +170,7 @@ function Catalogue() {
               <AnimatePresence mode="popLayout" initial={false}>
                 {cards.map((match, i) => (
                   <m.li key={match.destination.id} layout="position" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`flex ${i < pairSize ? "lg:col-span-3" : "lg:col-span-2"}`}>
-                    <DestinationCard match={match} position={offset + (page === 1 ? 2 : 1) + i} layout={i < pairSize ? "wide" : "stack"} />
+                    <DestinationCard match={match} position={offset + (page === 1 ? 2 : 1) + i} layout={i < pairSize ? "wide" : "stack"} tie={gaps.get(match.destination.id)} />
                   </m.li>
                 ))}
               </AnimatePresence>
