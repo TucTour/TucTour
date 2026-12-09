@@ -99,15 +99,6 @@ Só entregar como concluído com **zero erro** nos dois comandos (ou explicar o 
 
 ---
 
-## Skills Locais do Projeto
-
-Consulte e aplique automaticamente as skills em `.agents/skills/`:
-- [guardiao-equilibrado](.agents/skills/guardiao-equilibrado/SKILL.md)
-- [arquitetura-cartucho](.agents/skills/arquitetura-cartucho/SKILL.md)
-- [qa-visual-375](.agents/skills/qa-visual-375/SKILL.md)
-
----
-
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
