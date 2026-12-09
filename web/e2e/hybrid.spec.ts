@@ -540,3 +540,13 @@ test("the destination filters stay on one line", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
+
+test("Tuc answers to what the traveller does: saving, and a new first place", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  await expect(page.getByRole("button", { name: "Conversar com o Tuc" })).toBeAttached();
+  await page.getByRole("button", { name: /^Quero ir: / }).first().click();
+  await expect(page.getByRole("status").filter({ hasText: "entrou no seu Quero ir" })).toBeAttached();
+  await page.getByRole("combobox", { name: "Ordenar" }).selectOption("nome");
+  await expect(page.getByRole("status").filter({ hasText: /Mudou o topo: agora .+ está em 1º/ })).toBeAttached();
+});

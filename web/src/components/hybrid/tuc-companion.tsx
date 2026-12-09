@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Heart } from "lucide-react";
 import { byId } from "@/lib/tuc/catalog";
+import { onTucReaction, type Reaction } from "@/lib/tuc/reactions";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
 import { TucAnimatedRig, type TucCharacterVariant, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
@@ -155,6 +156,7 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
   const birds = useRef<Bird[]>(progress.map(newBird));
   const bubbleEl = useRef<HTMLDivElement>(null);
   const queued = useRef<{ line: string; at: number } | null>(null);
+  const reaction = useRef<Reaction | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const wantFocus = useRef(false);
 
@@ -167,6 +169,9 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       queued.current = { line: chapter.line, at: performance.now() + 900 };
     }
   }, [chapter]);
+
+  // What the traveller just did is answered at once, ahead of the page's story.
+  useEffect(() => onTucReaction((next) => { reaction.current = next; }), []);
 
   // Coming back from the conversation, focus returns to Tuc instead of vanishing with him.
   useEffect(() => {
@@ -186,6 +191,7 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
     let nextSearch = 0;
     let nextHeart = 0;
     let bubbleUntil = 0;
+    let answering = false; // the line on show answers something the traveller just did
     let heartId = 0;
     let raf = 0;
     const sizeOf = (i: number) => (i === 0 ? size : Math.round(size * crew[i - 1].scale));
@@ -283,9 +289,23 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
         setHearts((cur) => [...cur.slice(-2), { id: ++heartId, x: (tuc.pos.x + mate.pos.x) / 2, y: tuc.pos.y - size + 8 }]);
       }
 
+      // A reaction does not wait for Tuc to land: it is said, with a gesture, as soon as it happens.
+      if (reaction.current) {
+        const { line, gesture } = reaction.current;
+        reaction.current = null;
+        queued.current = null;
+        setBubble(`Tuc: ${line}`);
+        answering = true;
+        bubbleUntil = now + 6000;
+        setIdles(all.map(() => gesture));
+        setReplay((k) => k + 1);
+        nextIdle = now + 3000;
+      }
+
       // One short line per page, when Tuc is settled; it fades by itself.
       if (queued.current && now >= queued.current.at && lead && tuc.phase === "perched") {
         setBubble(queued.current.line);
+        answering = false;
         bubbleUntil = now + 7000;
         queued.current = null;
       }
@@ -293,16 +313,21 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       if (bubbleEl.current) {
         const { offsetWidth: w, offsetHeight: h } = bubbleEl.current;
         const x = Math.min(Math.max(tuc.pos.x, 150), innerWidth - 150);
-        // Above his head, else under his feet. On a phone it only shows where it covers nothing
-        // (faded rather than hidden, so screen readers still hear it).
-        const above = tuc.pos.y - size - 6 - h;
-        const below = tuc.pos.y + 8;
-        const free = (y: number) => innerWidth >= 640 || !covers(x - w / 2, y, w, h);
-        const fitsAbove = above >= TOP_SAFE - 30 && free(above);
-        const fitsBelow = !fitsAbove && below + h <= innerHeight && free(below);
-        bubbleEl.current.style.visibility = tuc.phase !== "perched" || lead ? "visible" : "hidden";
-        bubbleEl.current.style.opacity = fitsAbove || fitsBelow ? "1" : "0";
-        bubbleEl.current.style.transform = `translate(${x.toFixed(1)}px, ${(fitsAbove ? above : below).toFixed(1)}px) translateX(-50%)`;
+        const mid = tuc.pos.y - size / 2 - h / 2;
+        // Above his head, under his feet, or beside the group: the first place that covers nothing. With none, it
+        // stays faded rather than hidden, so screen readers still hear it.
+        const spots: [number, number][] = [
+          [x - w / 2, tuc.pos.y - size - 6 - h],
+          [x - w / 2, tuc.pos.y + 8],
+          [tuc.pos.x + span + size / 2 + 6, mid],
+          [tuc.pos.x - size / 2 - 6 - w, mid],
+        ];
+        const spot = spots.find(([left, top]) => top >= TOP_SAFE - 30 && top + h <= innerHeight && left >= 8 && left + w <= innerWidth - 8 && !covers(left, top, w, h));
+        const beside = spot && (tuc.phase !== "perched" || lead);
+        // An answer has to be seen: with no free air by the bird it goes to the foot of the screen.
+        const [left, top] = beside ? spot : answering ? [(innerWidth - w) / 2, innerHeight - h - 88] : spots[0];
+        bubbleEl.current.style.opacity = beside || answering ? "1" : "0";
+        bubbleEl.current.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
       }
       raf = requestAnimationFrame(tick);
     };
