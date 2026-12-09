@@ -10,6 +10,8 @@
 <Node x="-3.75" y="-73.75" name="wingFolded" id="1:26">
 <Image x="11.25" y="3.75" assetId="1:25" name="wing-folded"/>
 </Node>
+<RootBone x="8.5" y="-26" length="0" name="legFrontHip" id="2:10"/>
+<RootBone x="-6.5" y="-26" length="0" name="legBackHip" id="2:11"/>
 <RootBone x="5.5" y="-58" length="0" name="neckBone" id="2:2">
 <Node x="13.5" y="-66.75" name="eye" id="1:16"><DataBindContext sourcePathIds="1:10-1:17" propertyKey="13"/><DataBindContext sourcePathIds="1:10-1:18" propertyKey="14"/><DataBindContext sourcePathIds="1:10-1:19" propertyKey="16"/><DataBindContext sourcePathIds="1:10-1:19" propertyKey="17"/>
 <Shape name="eyeHappy" id="1:13" opacity="0"><PointsPath isClosed="false" name="Path"><CubicDetachedVertex x="-4.5" y="0.8" outRotation="-1.05" outDistance="4"/><CubicDetachedVertex x="4.5" y="0.8" inRotation="-2.09" inDistance="4"/></PointsPath><Stroke thickness="2.4" cap="round" name="S"><SolidColor colorValue="FF0D1141" name="C"/></Stroke></Shape>
@@ -264,13 +266,15 @@
 </Node>
 </Node>
 <Node x="161" y="214" name="legFront" id="2:5">
-<Shape name="shank"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="0" radius="0"/><StraightVertex x="3" y="29" radius="0"/></PointsPath><Stroke thickness="5.5" cap="round" join="round" name="S"><SolidColor colorValue="FFFF7A14" name="C"/></Stroke></Shape>
+<Shape name="shank"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="-10"><Weight values="255" indices="1"/></StraightVertex><StraightVertex x="3" y="29"><Weight values="255" indices="2"/></StraightVertex><Skin tx="123.5" ty="164" name="Skin"><Tendon boneId="2:10" tx="123.5" ty="154" name="hip"/><Tendon boneId="2:20" tx="126.5" ty="193" name="ankle"/></Skin></PointsPath><Stroke thickness="5.5" cap="round" name="S"><SolidColor colorValue="FFFF7A14" name="C"/></Stroke></Shape>
+<RootBone x="3" y="29" length="0" name="legFrontAnkle" id="2:20"/>
 <Shape name="toeFront"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="11" y="30" radius="4"/><StraightVertex x="16" y="34" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFFF7A14" name="C"/></Stroke></Shape>
 <Shape name="toeMiddle"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="8" y="32" radius="3"/><StraightVertex x="9" y="36" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFFF7A14" name="C"/></Stroke></Shape>
 <Shape name="toeBack"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="-5" y="30" radius="4"/><StraightVertex x="-9" y="34" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFFF7A14" name="C"/></Stroke></Shape>
 </Node>
 <Node x="146" y="214" name="legBack" id="2:4">
-<Shape name="shank"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="0" radius="0"/><StraightVertex x="3" y="29" radius="0"/></PointsPath><Stroke thickness="5.5" cap="round" join="round" name="S"><SolidColor colorValue="FFE8620C" name="C"/></Stroke></Shape>
+<Shape name="shank"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="-10"><Weight values="255" indices="1"/></StraightVertex><StraightVertex x="3" y="29"><Weight values="255" indices="2"/></StraightVertex><Skin tx="108.5" ty="164" name="Skin"><Tendon boneId="2:11" tx="108.5" ty="154" name="hip"/><Tendon boneId="2:21" tx="111.5" ty="193" name="ankle"/></Skin></PointsPath><Stroke thickness="5.5" cap="round" name="S"><SolidColor colorValue="FFE8620C" name="C"/></Stroke></Shape>
+<RootBone x="3" y="29" length="0" name="legBackAnkle" id="2:21"/>
 <Shape name="toeFront"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="11" y="30" radius="4"/><StraightVertex x="16" y="34" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFE8620C" name="C"/></Stroke></Shape>
 <Shape name="toeMiddle"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="8" y="32" radius="3"/><StraightVertex x="9" y="36" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFE8620C" name="C"/></Stroke></Shape>
 <Shape name="toeBack"><PointsPath isClosed="false" name="Path"><StraightVertex x="3" y="29" radius="0"/><StraightVertex x="-5" y="30" radius="4"/><StraightVertex x="-9" y="34" radius="0"/></PointsPath><Stroke thickness="4.2" cap="round" join="round" name="S"><SolidColor colorValue="FFE8620C" name="C"/></Stroke></Shape>
