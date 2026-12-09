@@ -129,3 +129,22 @@ def test_distance_costs_points_from_the_first_kilometres() -> None:
 
     assert nota(275) - nota(442) >= 3
     assert nota(50) > nota(150) > nota(300)  # no free band any more
+
+
+def test_rain_is_graded_without_a_step() -> None:
+    from app.recommend.destinations import criteria
+    from app.schemas.ranking import PrefsIn
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    prefs = PrefsIn.model_validate(GOLDEN["cases"][0]["prefs"])
+    origin = next(o for o in full.origins if o.id == prefs.origin)
+
+    def chuva(mm: int) -> int:
+        rain = [mm] * 12
+        wet = dest.model_copy(update={"rain": rain})
+        return next(c.score for c in criteria(wet, origin, prefs) if c.key == "chuva")
+
+    assert chuva(100) == 100 and chuva(300) == 0
+    assert chuva(150) > chuva(195) > chuva(250)
+    assert abs(chuva(195) - chuva(205)) <= 5  # the old rule jumped 20 points at 200 mm

@@ -1,6 +1,6 @@
 """Scores, filters and orders destinations for a traveller's preferences. Pure: no I/O.
 
-Seven weighted criteria, each 0-100. A criterion the traveller did not ask for (climate,
+Eight weighted criteria, each 0-100. A criterion the traveller did not ask for (climate,
 experience) has weight 0: it is explained but never scored. Cost is a straight-line
 estimate, not a fare.
 
@@ -129,9 +129,14 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
         note = f"{month} fica na beirada da melhor época"
     else:
         note = f"{month} não é a época mais forte"
+    add("epoca", "Época", 2, 100 if best else 70 if near else 40, note)
+
+    # Rain is its own criterion: full marks up to 100 mm, zero from 300 mm, no step in between.
     add(
-        "epoca", "Época", 2, (100 if best else 70 if near else 40) - (20 if rain > 200 else 0), note
-    )
+        "chuva", "Chuva", 1.5, 100 - (rain - 100) / 2,
+        f"{rain} mm em {month}: "
+        + ("pouca chuva" if rain < 120 else "chuva média" if rain < 180 else "muita chuva"),
+    )  # fmt: skip
 
     if p.climate == "qualquer":
         add("clima", "Clima", 0, 0, f"Média de {temp} °C; você não pediu um clima")
