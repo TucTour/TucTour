@@ -23,6 +23,7 @@ HOLIDAY_MONTHS = {
     10: ["Finados", "Proclamação da República"],
     11: ["Natal"],
 }
+PEAK_POINTS = 10  # a month that takes this much or more off the season is a peak
 SCHOOL_POINTS = 15
 HOLIDAY_POINTS = {"Carnaval": 10}  # the busiest long weekend of the year
 DEFAULT_HOLIDAY_POINTS = 5

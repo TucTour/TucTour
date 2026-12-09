@@ -56,6 +56,14 @@ class CriterionOut(Wire):
     note: str
 
 
+class PeakOut(Wire):
+    """The month asked for is a peak: why, and a calmer month that scores higher (if any)."""
+
+    reason: str
+    better_month: int | None = None  # 0 = January
+    better_score: int | None = None
+
+
 class MatchOut(Wire):
     destination_id: str
     score: int
@@ -63,6 +71,7 @@ class MatchOut(Wire):
     headline: str
     criteria: list[CriterionOut]
     score_by_month: list[int] | None = None
+    peak: PeakOut | None = None  # only with `with_months`; absent when the month is not a peak
 
 
 class RankingOut(Wire):
