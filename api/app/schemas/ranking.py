@@ -11,14 +11,24 @@ CriterionKey = Literal[
 ]
 
 
+class GroupIn(BaseModel):
+    """Who travels. Children (up to 11) pay part of the price; teens and adults all of it."""
+
+    adults: int = Field(ge=1, le=10)
+    teens: int = Field(default=0, ge=0, le=10)
+    children: int = Field(default=0, ge=0, le=10)
+
+
 class PrefsIn(BaseModel):
     """What the traveller asked for; the web's `Prefs`."""
 
     origin: str
-    budget: int = Field(ge=1, le=1_000_000)  # reais per person
+    # Reais per person; with `group` it is the budget of the whole group instead.
+    budget: int = Field(ge=1, le=1_000_000)
     month: int = Field(ge=0, le=11)  # 0 = January
     days: int = Field(ge=1, le=60)
-    profile: Profile
+    profile: Profile  # with `group`, the profile is derived from it and this is ignored
+    group: GroupIn | None = None
     vibes: list[Vibe] = Field(default_factory=list, max_length=8)
     climate: Climate = "qualquer"
     nearby: bool = False

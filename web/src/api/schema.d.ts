@@ -546,6 +546,24 @@ export interface components {
             /** Stale */
             stale: boolean;
         };
+        /**
+         * GroupIn
+         * @description Who travels. Children (up to 11) pay part of the price; teens and adults all of it.
+         */
+        GroupIn: {
+            /** Adults */
+            adults: number;
+            /**
+             * Children
+             * @default 0
+             */
+            children?: number;
+            /**
+             * Teens
+             * @default 0
+             */
+            teens?: number;
+        };
         /** GuideOut */
         GuideOut: {
             /** Handle */
@@ -872,6 +890,7 @@ export interface components {
             climate?: "qualquer" | "calor" | "ameno" | "frio";
             /** Days */
             days: number;
+            group?: components["schemas"]["GroupIn"] | null;
             /** Month */
             month: number;
             /**

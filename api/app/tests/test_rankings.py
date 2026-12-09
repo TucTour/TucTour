@@ -148,3 +148,30 @@ def test_rain_is_graded_without_a_step() -> None:
     assert chuva(100) == 100 and chuva(300) == 0
     assert chuva(150) > chuva(195) > chuva(250)
     assert abs(chuva(195) - chuva(205)) <= 5  # the old rule jumped 20 points at 200 mm
+
+
+def test_group_makes_the_budget_the_total_and_derives_the_profile() -> None:
+    prefs = {**GOLDEN["cases"][0]["prefs"], "budget": 20_000}
+    (alone,) = ask(prefs, ids=["bonito"])
+    couple = ask({**prefs, "group": {"adults": 2}}, ids=["bonito"])[0]
+    family = ask({**prefs, "group": {"adults": 2, "children": 2}}, ids=["bonito"])[0]
+
+    assert couple["cost"] == 2 * alone["cost"]
+    assert abs(family["cost"] - round(3.2 * alone["cost"])) <= 1  # children pay 60%
+
+    def perfil(match: dict[str, Any]) -> str:
+        return str(next(c["note"] for c in match["criteria"] if c["key"] == "perfil"))
+
+    assert perfil(family).endswith("família com crianças")
+    assert perfil(couple).endswith("casal")
+    solo = ask({**prefs, "group": {"adults": 1}}, ids=["bonito"])[0]
+    assert solo["cost"] == alone["cost"] and perfil(solo).endswith("só eu")
+    friends = ask({**prefs, "group": {"adults": 3}}, ids=["bonito"])[0]
+    assert perfil(friends).endswith("amigos")
+
+
+def test_group_is_validated() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+    for bad in ({"adults": 0}, {"adults": 2, "children": -1}, {"adults": 11}):
+        res = client.post("/rankings", json={"prefs": {**prefs, "group": bad}})
+        assert res.status_code == 422, bad

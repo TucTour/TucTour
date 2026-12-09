@@ -14,7 +14,7 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.schemas.destination import DestinationOut, OriginOut
+from app.schemas.destination import DestinationOut, OriginOut, Profile
 from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
 
 MONTHS = [
@@ -94,8 +94,32 @@ def trip_cost(d: DestinationOut, origin: OriginOut, days: int) -> int:
     return transport + d.daily * days
 
 
-def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
+CHILD_SHARE = 0.6  # ponytail: one flat share of an adult's cost; per-age fares if it matters
+
+
+def profile_of(p: PrefsIn) -> Profile:
+    """The suitability profile: the one asked for, or derived from who travels."""
+    g = p.group
+    if g is None:
+        return p.profile
+    if g.children:
+        return "familia"
+    if g.adults + g.teens == 1:
+        return "solo"
+    return "casal" if g.adults == 2 and not g.teens else "amigos"
+
+
+def group_cost(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> int:
+    """Per person, or the whole group's cost when `group` is given (budget is then the total)."""
     cost = trip_cost(d, origin, p.days)
+    g = p.group
+    if g is None:
+        return cost
+    return js_round(cost * (g.adults + g.teens + g.children * CHILD_SHARE))
+
+
+def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
+    cost = group_cost(d, origin, p)
     km = distance_km(d, origin)
     temp = d.temps[p.month]
     rain = d.rain[p.month]
@@ -174,10 +198,11 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
         (total / (len(p.vibes) * 3)) * 100 if p.vibes else 0, note,
     )  # fmt: skip
 
-    level = d.fit[p.profile]
+    profile = profile_of(p)
+    level = d.fit[profile]
     add(
         "perfil", "Perfil", 1.5, level / 3 * 100,
-        f"{FIT_NOTES[level - 1]} para {PROFILES[p.profile].lower()}",
+        f"{FIT_NOTES[level - 1]} para {PROFILES[profile].lower()}",
     )  # fmt: skip
     return out
 
@@ -192,7 +217,7 @@ def evaluate(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> Match:
     score = weighted / weight
     if p.novelty:
         score += 4 if d.hidden else -6
-    return Match(d, clamp(score), trip_cost(d, origin, p.days), listed)
+    return Match(d, clamp(score), group_cost(d, origin, p), listed)
 
 
 def _plain(text: str) -> str:
