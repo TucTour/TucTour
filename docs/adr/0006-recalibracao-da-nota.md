@@ -25,9 +25,9 @@ Medição com o motor real (`api/app/recommend/destinations.py`, 51 destinos, or
 Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12 meses × 4 perfis) anexada à PR:
 
 1. **Custo contínuo no Orçamento** (#224, feito): cabendo, 65 + 35 × (1 − custo/orçamento); estourando, a curva antiga (65 − 200 × estouro). Contínua em 65 no limite.
-2. **Distância** (#225): sem faixa grátis, peso padrão maior; 442 km contra 275 km devem separar pelo menos 3 pontos.
-3. **Chuva** (#226): critério próprio, rampa em mm sem degrau no corte de 200.
-4. **Normalização** (#227): por último, sobre as notas já corrigidas; teto 9,5.
+2. **Distância** (#225, feito): `100 − km/12` sem faixa grátis; peso 2,5 (6 com "perto"). 442 km contra 275 km separam 3,5 pontos.
+3. **Chuva** (#226, feito): critério próprio (peso 1,5), 100 até 100 mm e 0 a partir de 300 mm, linear; Época perde o desconto de 20 pontos acima de 200 mm.
+4. **Normalização por candidato** (#227): **descartada**. Medido em 4.032 consultas após os passos 1–3: 9% têm mais de 3 destinos com 9 ou mais, quase sempre origem perto, orçamento folgado e mês bom. Min-max faria o nº 1 valer sempre 9,5 e não muda a ordem.
 5. Escala 0–10 e semana no lugar de mês seguem em #201 e não mudam aqui.
 
 ## Consequências
