@@ -4,16 +4,16 @@ description: Azulejaria brasileira contemporânea e fotografia editorial; o azul
 colors:
   anil: "#17458f"
   louca: "#eef4fb"
-  mata: "#0d2b25"
-  mata-fundo: "#0a211c"
-  mata-viva: "#173f35"
-  folha: "#1b6b52"
+  mata: "#0b1f45"
+  mata-fundo: "#08162f"
+  mata-viva: "#0f3069"
+  folha: "#2a62b8"
   urucum: "#a8420f"
   urucum-escuro: "#8f3609"
   brasa: "#e0602b"
   sol: "#e6b84b"
   oceano: "#183c50"
-  grafite: "#202925"
+  grafite: "#1f2633"
 typography:
   display: "var(--font-titulos) (Fraunces), Georgia, serif"
   body: "var(--font-geist-sans) (Geist), Segoe UI, system-ui, sans-serif"
@@ -45,6 +45,9 @@ Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 | `urucum` (`urucum-escuro`) | ação principal; texto branco com contraste AA |
 | `brasa` | anel de foco e detalhes |
 | `sol` | destaque e seleção sobre fundo escuro |
+
+Sem verde escuro: não combina com a azulejaria (Lorenzo, 2026-12-08). Os nomes `mata*` e `folha` ficaram da
+paleta antiga e hoje são azuis.
 
 Sem cor escrita à mão em componente novo: falta um papel, cria-se o token.
 
