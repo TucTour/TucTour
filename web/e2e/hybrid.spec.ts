@@ -484,3 +484,15 @@ test("a city opens at the top even when the list was scrolled", async ({ page })
   await expect(page.getByRole("region", { name: "Conhecer Gramado" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("a filter rearranges the ranking instead of rebuilding it", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const cards = page.locator("main ol > li");
+  await expect(cards.first()).toBeVisible();
+  await cards.evaluateAll((items) => items.forEach((li) => ((li as HTMLElement).dataset.was = "here")));
+  await page.getByRole("combobox", { name: "Ordenar" }).selectOption("nome");
+  // At least one card survives the new order as the same element, so it can slide to its place.
+  await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => (li as HTMLElement).dataset.was === "here").length)).toBeGreaterThan(0);
+  await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => !(li as HTMLElement).dataset.was).length)).toBeGreaterThan(0);
+});
