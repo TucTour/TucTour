@@ -8,7 +8,6 @@ colors:
   mata-fundo: "#08162f"
   mata-viva: "#0f3069"
   folha: "#1b6b52"
-  folha-clara: "#d6efe0"
   urucum: "#a8420f"
   urucum-escuro: "#8f3609"
   brasa: "#e0602b"

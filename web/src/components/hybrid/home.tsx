@@ -196,9 +196,9 @@ export function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="estilos-titulo" className="fundo-marajoara bg-folha-clara py-10 lg:py-14">
+      <section aria-labelledby="estilos-titulo" className="fundo-marajoara bg-folha py-10 lg:py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 id="estilos-titulo" className="font-titulo text-3xl font-semibold text-mata sm:text-4xl">Explore por estilo</h2>
+          <h2 id="estilos-titulo" className="font-titulo text-3xl font-semibold text-white sm:text-4xl">Explore por estilo</h2>
           {/* A mosaic: the first style takes a large tile and the last a wide one, so the grid closes with no holes. */}
           <ul className="mt-4 grid auto-rows-[8rem] grid-cols-2 gap-1.5 sm:auto-rows-[11rem] sm:grid-cols-4 sm:gap-2">
             {styleTiles.map(({ id, name, photo }, i) => (

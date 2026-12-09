@@ -5,8 +5,7 @@
   --color-mata: #0b1f45; /* texto e superfícies escuras */
   --color-mata-fundo: #08162f; /* véu sobre fotos */
   --color-mata-viva: #0f3069; /* dobra escura */
-  --color-folha: #1b6b52; /* verde: o que cabe no orçamento, hover e realce */
-  --color-folha-clara: #d6efe0; /* verde claro: dobra de estilos */
+  --color-folha: #1b6b52; /* verde: dobra de estilos, o que cabe no orçamento e realce */
   --color-urucum: #a8420f; /* ação principal (contraste AA com branco) */
   --color-urucum-escuro: #8f3609; /* hover da ação principal */
   --color-brasa: #e0602b; /* foco, números e detalhes */
