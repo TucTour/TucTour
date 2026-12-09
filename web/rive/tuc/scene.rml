@@ -5,10 +5,53 @@
 <Node x="152.5" y="195" name="body" id="1:38">
 <Node x="0.0" y="35" name="squash" id="1:37">
 <Node x="-3.75" y="-73.75" name="wingOpen" id="1:24" opacity="0">
-<Image x="11.25" y="3.75" assetId="1:23" name="wing-open-front"/>
+<Shape name="wingOpen0"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="1.25" y="-32.25" inRotation="1.1903" inDistance="10.7703" outRotation="-2.4805" outDistance="11.4018"></CubicDetachedVertex>
+<CubicDetachedVertex x="-17.75" y="-55.25" inRotation="0.6202" inDistance="8.6023" outRotation="-2.5536" outDistance="21.6333"></CubicDetachedVertex>
+<CubicDetachedVertex x="-64.75" y="-103.25" inRotation="1.0391" inDistance="19.7231" outRotation="1.7506" outDistance="11.1803"></CubicDetachedVertex>
+<CubicDetachedVertex x="-53.75" y="-74.25" inRotation="-2.3562" inDistance="11.3137" outRotation="-2.7828" outDistance="8.544"></CubicDetachedVertex>
+<CubicDetachedVertex x="-76.75" y="-96.25" inRotation="1.0637" inDistance="10.2956" outRotation="1.6539" outDistance="12.0416"></CubicDetachedVertex>
+<CubicDetachedVertex x="-58.75" y="-66.25" inRotation="-2.5749" inDistance="13.0384" outRotation="-2.7828" outDistance="8.544"></CubicDetachedVertex>
+<CubicDetachedVertex x="-83.75" y="-83.25" inRotation="0.8622" inDistance="9.2195" outRotation="1.5708" outDistance="10"></CubicDetachedVertex>
+<CubicDetachedVertex x="-63.75" y="-60.25" inRotation="-2.7928" inDistance="11.7047" outRotation="3.1416" outDistance="7"></CubicDetachedVertex>
+<CubicDetachedVertex x="-86.75" y="-70.25" inRotation="0.7854" inDistance="8.4853" outRotation="1.4711" outDistance="10.0499"></CubicDetachedVertex>
+<CubicDetachedVertex x="-60.75" y="-50.25" inRotation="-2.9997" inDistance="14.1421" outRotation="3.0172" outDistance="8.0623"></CubicDetachedVertex>
+<CubicDetachedVertex x="-83.75" y="-56.25" inRotation="0.6947" inDistance="7.8102" outRotation="1.3734" outDistance="10.198"></CubicDetachedVertex>
+<CubicDetachedVertex x="-60.75" y="-42.25" inRotation="2.9442" inDistance="10.198" outRotation="2.7611" outDistance="5.3852"></CubicDetachedVertex>
+<CubicDetachedVertex x="-78.75" y="-44.25" inRotation="0.6747" inDistance="6.4031" outRotation="1.249" outDistance="9.4868"></CubicDetachedVertex>
+<CubicDetachedVertex x="-53.75" y="-34.25" inRotation="2.8753" inDistance="11.4018" outRotation="2.4669" outDistance="6.4031"></CubicDetachedVertex>
+<CubicDetachedVertex x="-70.75" y="-31.25" inRotation="0.3805" inDistance="5.3852" outRotation="1.1071" outDistance="8.9443"></CubicDetachedVertex>
+<CubicDetachedVertex x="-50.75" y="-25.25" inRotation="2.7367" inDistance="7.6158" outRotation="2.3562" outDistance="5.6569"></CubicDetachedVertex>
+<CubicDetachedVertex x="-63.75" y="-22.25" inRotation="0.4636" inDistance="4.4721" outRotation="0.8622" outDistance="9.2195"></CubicDetachedVertex>
+<CubicDetachedVertex x="-43.75" y="-18.25" inRotation="2.6779" inDistance="6.7082" outRotation="2.2143" outDistance="5"></CubicDetachedVertex>
+<CubicDetachedVertex x="-55.75" y="-13.25" inRotation="0.4636" inDistance="4.4721" outRotation="0.8761" outDistance="7.8102"></CubicDetachedVertex>
+<CubicDetachedVertex x="-36.75" y="-11.25" inRotation="2.6779" inDistance="6.7082" outRotation="2.0344" outDistance="4.4721"></CubicDetachedVertex>
+<CubicDetachedVertex x="-45.75" y="-6.25" inRotation="0.3218" inDistance="3.1623" outRotation="0.6947" outDistance="7.8102"></CubicDetachedVertex>
+<CubicDetachedVertex x="-26.75" y="-6.25" inRotation="2.4669" inDistance="6.4031" outRotation="1.3734" outDistance="10.198"></CubicDetachedVertex>
+<CubicDetachedVertex x="-2.75" y="4.75" inRotation="2.5536" inDistance="10.8167" outRotation="-0.9098" outDistance="11.4018"></CubicDetachedVertex>
+</PointsPath><Fill name="Fill"><SolidColor colorValue="FF0F2361" name="C"/></Fill></Shape>
 </Node>
 <Node x="-3.75" y="-73.75" name="wingFolded" id="1:26">
-<Image x="11.25" y="3.75" assetId="1:25" name="wing-folded"/>
+<Shape name="wingFolded2"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="-37.75" y="20.75" inRotation="-0.8761" inDistance="15.6205" outRotation="-1.0391" outDistance="19.7231"></CubicDetachedVertex>
+<CubicDetachedVertex x="1.25" y="-7.75" inRotation="-3.1083" inDistance="15.0083" outRotation="0.0713" outDistance="7.0178"></CubicDetachedVertex>
+<CubicDetachedVertex x="16.25" y="-0.25" inRotation="-2.2143" inDistance="5" outRotation="-2.5703" outDistance="8.3217"></CubicDetachedVertex>
+<CubicDetachedVertex x="-4.75" y="-4.25" inRotation="-0.245" inDistance="6.1847" outRotation="2.8966" outDistance="12.3693"></CubicDetachedVertex>
+</PointsPath><Fill name="Fill"><SolidColor colorValue="FF2F4783" name="C"/></Fill></Shape>
+<Shape name="wingFolded1"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="4.25" y="-6.25" inRotation="0.7854" inDistance="9.8995" outRotation="0.2915" outDistance="10.4403"></CubicDetachedVertex>
+<CubicDetachedVertex x="17.25" y="13.75" inRotation="-1.4601" inDistance="9.0554" outRotation="1.7682" outDistance="15.2971"></CubicDetachedVertex>
+<CubicDetachedVertex x="-16.75" y="50.75" inRotation="-0.5124" inDistance="18.3576" outRotation="2.6779" outDistance="11.1803"></CubicDetachedVertex>
+<CubicDetachedVertex x="-48.75" y="59.75" inRotation="-0.0997" inDistance="10.0499" outRotation="-0.3805" outDistance="26.9258"></CubicDetachedVertex>
+<CubicDetachedVertex x="5.25" y="21.75" inRotation="2.1588" inDistance="18.0278" outRotation="-1.0304" outDistance="11.6619"></CubicDetachedVertex>
+</PointsPath><Fill name="Fill"><SolidColor colorValue="FF24356F" name="C"/></Fill></Shape>
+<Shape name="wingFolded0"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="-0.75" y="-8.25" inRotation="3.0828" inDistance="17.0294" outRotation="-0.0997" outDistance="10.0499"></CubicDetachedVertex>
+<CubicDetachedVertex x="19.25" y="9.75" inRotation="-1.5708" inDistance="12" outRotation="1.5708" outDistance="16"></CubicDetachedVertex>
+<CubicDetachedVertex x="-11.75" y="49.75" inRotation="-0.5071" inDistance="20.5913" outRotation="2.6516" outDistance="17"></CubicDetachedVertex>
+<CubicDetachedVertex x="-55.75" y="60.75" inRotation="0.0768" inDistance="13.0384" outRotation="-1.1071" outDistance="11.1803"></CubicDetachedVertex>
+<CubicDetachedVertex x="-42.75" y="28.75" inRotation="2.0701" inDistance="12.53" outRotation="-1.1071" outDistance="22.3607"></CubicDetachedVertex>
+</PointsPath><Fill name="Fill"><SolidColor colorValue="FF1A2C66" name="C"/></Fill></Shape>
 </Node>
 <RootBone x="8.5" y="-26" length="0" name="legFrontHip" id="2:10"/>
 <RootBone x="-6.5" y="-26" length="0" name="legBackHip" id="2:11"/>
@@ -30,238 +73,214 @@
 </RootBone>
 <RootBone x="-0.5" y="-30" length="0" name="chestBone" id="2:1"/>
 <RootBone x="-36.5" y="-14" length="0" name="tailBone" id="2:3"/>
-<Image x="15.5" y="-49.5" assetId="1:21" name="body">
-<Mesh triangleIndexBytes="AAE4ADg3AQI5ATk4AgM6Ajo5AwQ7Azs6BAU8BDw7BQY9BT08Bgc+Bj49Bwg/Bz8+CAlACEA/CQpBCUFACgtCCkJBCwxDC0NCDA1EDERDDQ4PDQ9ENzhFN0U2ODlGOEZFOTpHOUdGOjtIOkhHOzxJO0lIPD1KPEpJPT5LPUtKPj9MPkxLP0BNP01MQEFOQE5NQUJPQU9OQkNQQlBPQ0RRQ1FQRA8QRBBRNkVSNlI1RUZTRVNSRkdURlRTR0hVR1VUSElWSFZVSUpXSVdWSktYSlhXS0xZS1lYTE1aTFpZTU5bTVtaTk9cTlxbT1BdT11cUFFeUF5dURARURFeNVJfNV80UlNgUmBfU1RhU2FgVFViVGJhVVZjVWNiVldkVmRjV1hlV2VkWFlmWGZlWVpnWWdmWltoWmhnW1xpW2loXF1qXGppXV5rXWtqXhESXhJrNF9sNGwzX2BtX21sYGFuYG5tYWJvYW9uYmNwYnBvY2RxY3FwZGVyZHJxZWZzZXNyZmd0ZnRzZ2h1Z3V0aGl2aHZ1aWp3aXd2amt4anh3axITaxN4M2x5M3kybG16bHp5bW57bXt6bm98bnx7b3B9b318cHF+cH59cXJ/cX9+cnOAAXKAAX9zdIEBc4EBgAF0dYIBdIIBgQF1doMBdYMBggF2d4QBdoQBgwF3eIUBd4UBhAF4ExR4FIUBMnmGATKGATF5eocBeYcBhgF6e4gBeogBhwF7fIkBe4kBiAF8fYoBfIoBiQF9fosBfYsBigF+f4wBfowBiwF/gAGNAX+NAYwBgAGBAY4BgAGOAY0BgQGCAY8BgQGPAY4BggGDAZABggGQAY8BgwGEAZEBgwGRAZABhAGFAZIBhAGSAZEBhQEUFYUBFZIBMYYBkwExkwEwhgGHAZQBhgGUAZMBhwGIAZUBhwGVAZQBiAGJAZYBiAGWAZUBiQGKAZcBiQGXAZYBigGLAZgBigGYAZcBiwGMAZkBiwGZAZgBjAGNAZoBjAGaAZkBjQGOAZsBjQGbAZoBjgGPAZwBjgGcAZsBjwGQAZ0BjwGdAZwBkAGRAZ4BkAGeAZ0BkQGSAZ8BkQGfAZ4BkgEVFpIBFp8BMJMBoAEwoAEvkwGUAaEBkwGhAaABlAGVAaIBlAGiAaEBlQGWAaMBlQGjAaIBlgGXAaQBlgGkAaMBlwGYAaUBlwGlAaQBmAGZAaYBmAGmAaUBmQGaAacBmQGnAaYBmgGbAagBmgGoAacBmwGcAakBmwGpAagBnAGdAaoBnAGqAakBnQGeAasBnQGrAaoBngGfAawBngGsAasBnwEWF58BF6wBL6ABrQEvrQEuoAGhAa4BoAGuAa0BoQGiAa8BoQGvAa4BogGjAbABogGwAa8BowGkAbEBowGxAbABpAGlAbIBpAGyAbEBpQGmAbMBpQGzAbIBpgGnAbQBpgG0AbMBpwGoAbUBpwG1AbQBqAGpAbYBqAG2AbUBqQGqAbcBqQG3AbYBqgGrAbgBqgG4AbcBqwGsAbkBqwG5AbgBrAEXGKwBGLkBLq0BugEuugEtrQGuAbsBrQG7AboBrgGvAbwBrgG8AbsBrwGwAb0BrwG9AbwBsAGxAb4BsAG+Ab0BsQGyAb8BsQG/Ab4BsgGzAcABsgHAAb8BswG0AcEBswHBAcABtAG1AcIBtAHCAcEBtQG2AcMBtQHDAcIBtgG3AcQBtgHEAcMBtwG4AcUBtwHFAcQBuAG5AcYBuAHGAcUBuQEYGbkBGcYBLboBxwEtxwEsugG7AcgBugHIAccBuwG8AckBuwHJAcgBvAG9AcoBvAHKAckBvQG+AcsBvQHLAcoBvgG/AcwBvgHMAcsBvwHAAc0BvwHNAcwBwAHBAc4BwAHOAc0BwQHCAc8BwQHPAc4BwgHDAdABwgHQAc8BwwHEAdEBwwHRAdABxAHFAdIBxAHSAdEBxQHGAdMBxQHTAdIBxgEZGsYBGtMBLMcB1AEs1AErxwHIAdUBxwHVAdQByAHJAdYByAHWAdUByQHKAdcByQHXAdYBygHLAdgBygHYAdcBywHMAdkBywHZAdgBzAHNAdoBzAHaAdkBzQHOAdsBzQHbAdoBzgHPAdwBzgHcAdsBzwHQAd0BzwHdAdwB0AHRAd4B0AHeAd0B0QHSAd8B0QHfAd4B0gHTAeAB0gHgAd8B0wEaG9MBG+ABK9QBKSspKtQB1QEo1AEoKdUB1gEn1QEnKNYB1wEm1gEmJ9cB2AEl1wElJtgB2QEk2AEkJdkB2gEj2QEjJNoB2wEi2gEiI9sB3AEh2wEhItwB3QEg3AEgId0B3gEf3QEfIN4B3wEe3gEeH98B4AEd3wEdHuABGxzgARwd" name="Mesh">
-<ContourMeshVertex x="-108.0" y="-100.5" u="0.0" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-92.571" y="-100.5" u="0.07143" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-77.143" y="-100.5" u="0.14286" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-61.714" y="-100.5" u="0.21429" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-46.286" y="-100.5" u="0.28571" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-30.857" y="-100.5" u="0.35714" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-15.429" y="-100.5" u="0.42857" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="0.0" y="-100.5" u="0.5" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="15.429" y="-100.5" u="0.57143" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="30.857" y="-100.5" u="0.64286" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="46.286" y="-100.5" u="0.71429" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="61.714" y="-100.5" u="0.78571" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="77.143" y="-100.5" u="0.85714" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="92.571" y="-100.5" u="0.92857" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-100.5" u="1.0" v="0.0"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-86.143" u="1.0" v="0.07143"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-71.786" u="1.0" v="0.14286"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-57.429" u="1.0" v="0.21429"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-43.071" u="1.0" v="0.28571"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-28.714" u="1.0" v="0.35714"><Weight values="4080" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="-14.357" u="1.0" v="0.42857"><Weight values="25500" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="0.0" u="1.0" v="0.5"><Weight values="51510" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="14.357" u="1.0" v="0.57143"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="28.714" u="1.0" v="0.64286"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="43.071" u="1.0" v="0.71429"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="57.429" u="1.0" v="0.78571"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="71.786" u="1.0" v="0.85714"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="86.143" u="1.0" v="0.92857"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="108.0" y="100.5" u="1.0" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="92.571" y="100.5" u="0.92857" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="77.143" y="100.5" u="0.85714" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="61.714" y="100.5" u="0.78571" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="46.286" y="100.5" u="0.71429" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="30.857" y="100.5" u="0.64286" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="15.429" y="100.5" u="0.57143" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="0.0" y="100.5" u="0.5" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="-15.429" y="100.5" u="0.42857" v="1.0"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="-30.857" y="100.5" u="0.35714" v="1.0"><Weight values="61710" indices="259"/></ContourMeshVertex>
-<ContourMeshVertex x="-46.286" y="100.5" u="0.28571" v="1.0"><Weight values="1530" indices="259"/></ContourMeshVertex>
-<ContourMeshVertex x="-61.714" y="100.5" u="0.21429" v="1.0"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-77.143" y="100.5" u="0.14286" v="1.0"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-92.571" y="100.5" u="0.07143" v="1.0"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="100.5" u="0.0" v="1.0"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="86.143" u="0.0" v="0.92857"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="71.786" u="0.0" v="0.85714"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="57.429" u="0.0" v="0.78571"><Weight values="255" indices="3"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="43.071" u="0.0" v="0.71429"><Weight values="24480" indices="259"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="28.714" u="0.0" v="0.64286"><Weight values="63240" indices="259"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="14.357" u="0.0" v="0.57143"><Weight values="255" indices="1"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="0.0" u="0.0" v="0.5"><Weight values="51510" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-14.357" u="0.0" v="0.42857"><Weight values="25500" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-28.714" u="0.0" v="0.35714"><Weight values="4080" indices="258"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-43.071" u="0.0" v="0.28571"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-57.429" u="0.0" v="0.21429"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-71.786" u="0.0" v="0.14286"><Weight values="255" indices="2"/></ContourMeshVertex>
-<ContourMeshVertex x="-108.0" y="-86.143" u="0.0" v="0.07143"><Weight values="255" indices="2"/></ContourMeshVertex>
-<MeshVertex x="-92.571" y="-86.143" u="0.07143" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-77.143" y="-86.143" u="0.14286" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-61.714" y="-86.143" u="0.21429" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-46.286" y="-86.143" u="0.28571" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-30.857" y="-86.143" u="0.35714" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-15.429" y="-86.143" u="0.42857" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="0.0" y="-86.143" u="0.5" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="15.429" y="-86.143" u="0.57143" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="30.857" y="-86.143" u="0.64286" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="46.286" y="-86.143" u="0.71429" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="61.714" y="-86.143" u="0.78571" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="77.143" y="-86.143" u="0.85714" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="92.571" y="-86.143" u="0.92857" v="0.07143"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-92.571" y="-71.786" u="0.07143" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-77.143" y="-71.786" u="0.14286" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-61.714" y="-71.786" u="0.21429" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-46.286" y="-71.786" u="0.28571" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-30.857" y="-71.786" u="0.35714" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-15.429" y="-71.786" u="0.42857" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="0.0" y="-71.786" u="0.5" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="15.429" y="-71.786" u="0.57143" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="30.857" y="-71.786" u="0.64286" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="46.286" y="-71.786" u="0.71429" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="61.714" y="-71.786" u="0.78571" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="77.143" y="-71.786" u="0.85714" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="92.571" y="-71.786" u="0.92857" v="0.14286"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-92.571" y="-57.429" u="0.07143" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-77.143" y="-57.429" u="0.14286" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-61.714" y="-57.429" u="0.21429" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-46.286" y="-57.429" u="0.28571" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-30.857" y="-57.429" u="0.35714" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-15.429" y="-57.429" u="0.42857" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="0.0" y="-57.429" u="0.5" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="15.429" y="-57.429" u="0.57143" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="30.857" y="-57.429" u="0.64286" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="46.286" y="-57.429" u="0.71429" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="61.714" y="-57.429" u="0.78571" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="77.143" y="-57.429" u="0.85714" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="92.571" y="-57.429" u="0.92857" v="0.21429"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-92.571" y="-43.071" u="0.07143" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-77.143" y="-43.071" u="0.14286" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-61.714" y="-43.071" u="0.21429" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-46.286" y="-43.071" u="0.28571" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-30.857" y="-43.071" u="0.35714" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-15.429" y="-43.071" u="0.42857" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="0.0" y="-43.071" u="0.5" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="15.429" y="-43.071" u="0.57143" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="30.857" y="-43.071" u="0.64286" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="46.286" y="-43.071" u="0.71429" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="61.714" y="-43.071" u="0.78571" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="77.143" y="-43.071" u="0.85714" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="92.571" y="-43.071" u="0.92857" v="0.28571"><Weight values="255" indices="2"/></MeshVertex>
-<MeshVertex x="-92.571" y="-28.714" u="0.07143" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-77.143" y="-28.714" u="0.14286" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-61.714" y="-28.714" u="0.21429" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-46.286" y="-28.714" u="0.28571" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-30.857" y="-28.714" u="0.35714" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-15.429" y="-28.714" u="0.42857" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="0.0" y="-28.714" u="0.5" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="15.429" y="-28.714" u="0.57143" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="30.857" y="-28.714" u="0.64286" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="46.286" y="-28.714" u="0.71429" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="61.714" y="-28.714" u="0.78571" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="77.143" y="-28.714" u="0.85714" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="92.571" y="-28.714" u="0.92857" v="0.35714"><Weight values="4080" indices="258"/></MeshVertex>
-<MeshVertex x="-92.571" y="-14.357" u="0.07143" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-77.143" y="-14.357" u="0.14286" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-61.714" y="-14.357" u="0.21429" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-46.286" y="-14.357" u="0.28571" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-30.857" y="-14.357" u="0.35714" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-15.429" y="-14.357" u="0.42857" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="0.0" y="-14.357" u="0.5" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="15.429" y="-14.357" u="0.57143" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="30.857" y="-14.357" u="0.64286" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="46.286" y="-14.357" u="0.71429" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="61.714" y="-14.357" u="0.78571" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="77.143" y="-14.357" u="0.85714" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="92.571" y="-14.357" u="0.92857" v="0.42857"><Weight values="25500" indices="258"/></MeshVertex>
-<MeshVertex x="-92.571" y="0.0" u="0.07143" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-77.143" y="0.0" u="0.14286" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-61.714" y="0.0" u="0.21429" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-46.286" y="0.0" u="0.28571" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-30.857" y="0.0" u="0.35714" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-15.429" y="0.0" u="0.42857" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="0.0" y="0.0" u="0.5" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="15.429" y="0.0" u="0.57143" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="30.857" y="0.0" u="0.64286" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="46.286" y="0.0" u="0.71429" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="61.714" y="0.0" u="0.78571" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="77.143" y="0.0" u="0.85714" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="92.571" y="0.0" u="0.92857" v="0.5"><Weight values="51510" indices="258"/></MeshVertex>
-<MeshVertex x="-92.571" y="14.357" u="0.07143" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-77.143" y="14.357" u="0.14286" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-61.714" y="14.357" u="0.21429" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-46.286" y="14.357" u="0.28571" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-30.857" y="14.357" u="0.35714" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-15.429" y="14.357" u="0.42857" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="14.357" u="0.5" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="14.357" u="0.57143" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="14.357" u="0.64286" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="14.357" u="0.71429" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="14.357" u="0.78571" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="14.357" u="0.85714" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="14.357" u="0.92857" v="0.57143"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-92.571" y="28.714" u="0.07143" v="0.64286"><Weight values="63240" indices="259"/></MeshVertex>
-<MeshVertex x="-77.143" y="28.714" u="0.14286" v="0.64286"><Weight values="63240" indices="259"/></MeshVertex>
-<MeshVertex x="-61.714" y="28.714" u="0.21429" v="0.64286"><Weight values="63240" indices="259"/></MeshVertex>
-<MeshVertex x="-46.286" y="28.714" u="0.28571" v="0.64286"><Weight values="63240" indices="259"/></MeshVertex>
-<MeshVertex x="-30.857" y="28.714" u="0.35714" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-15.429" y="28.714" u="0.42857" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="28.714" u="0.5" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="28.714" u="0.57143" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="28.714" u="0.64286" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="28.714" u="0.71429" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="28.714" u="0.78571" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="28.714" u="0.85714" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="28.714" u="0.92857" v="0.64286"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-92.571" y="43.071" u="0.07143" v="0.71429"><Weight values="24480" indices="259"/></MeshVertex>
-<MeshVertex x="-77.143" y="43.071" u="0.14286" v="0.71429"><Weight values="24480" indices="259"/></MeshVertex>
-<MeshVertex x="-61.714" y="43.071" u="0.21429" v="0.71429"><Weight values="24480" indices="259"/></MeshVertex>
-<MeshVertex x="-46.286" y="43.071" u="0.28571" v="0.71429"><Weight values="25245" indices="259"/></MeshVertex>
-<MeshVertex x="-30.857" y="43.071" u="0.35714" v="0.71429"><Weight values="62985" indices="259"/></MeshVertex>
-<MeshVertex x="-15.429" y="43.071" u="0.42857" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="43.071" u="0.5" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="43.071" u="0.57143" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="43.071" u="0.64286" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="43.071" u="0.71429" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="43.071" u="0.78571" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="43.071" u="0.85714" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="43.071" u="0.92857" v="0.71429"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-92.571" y="57.429" u="0.07143" v="0.78571"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-77.143" y="57.429" u="0.14286" v="0.78571"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-61.714" y="57.429" u="0.21429" v="0.78571"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-46.286" y="57.429" u="0.28571" v="0.78571"><Weight values="1530" indices="259"/></MeshVertex>
-<MeshVertex x="-30.857" y="57.429" u="0.35714" v="0.78571"><Weight values="61710" indices="259"/></MeshVertex>
-<MeshVertex x="-15.429" y="57.429" u="0.42857" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="57.429" u="0.5" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="57.429" u="0.57143" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="57.429" u="0.64286" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="57.429" u="0.71429" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="57.429" u="0.78571" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="57.429" u="0.85714" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="57.429" u="0.92857" v="0.78571"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-92.571" y="71.786" u="0.07143" v="0.85714"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-77.143" y="71.786" u="0.14286" v="0.85714"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-61.714" y="71.786" u="0.21429" v="0.85714"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-46.286" y="71.786" u="0.28571" v="0.85714"><Weight values="1530" indices="259"/></MeshVertex>
-<MeshVertex x="-30.857" y="71.786" u="0.35714" v="0.85714"><Weight values="61710" indices="259"/></MeshVertex>
-<MeshVertex x="-15.429" y="71.786" u="0.42857" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="71.786" u="0.5" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="71.786" u="0.57143" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="71.786" u="0.64286" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="71.786" u="0.71429" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="71.786" u="0.78571" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="71.786" u="0.85714" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="71.786" u="0.92857" v="0.85714"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="-92.571" y="86.143" u="0.07143" v="0.92857"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-77.143" y="86.143" u="0.14286" v="0.92857"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-61.714" y="86.143" u="0.21429" v="0.92857"><Weight values="255" indices="3"/></MeshVertex>
-<MeshVertex x="-46.286" y="86.143" u="0.28571" v="0.92857"><Weight values="1530" indices="259"/></MeshVertex>
-<MeshVertex x="-30.857" y="86.143" u="0.35714" v="0.92857"><Weight values="61710" indices="259"/></MeshVertex>
-<MeshVertex x="-15.429" y="86.143" u="0.42857" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="0.0" y="86.143" u="0.5" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="15.429" y="86.143" u="0.57143" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="30.857" y="86.143" u="0.64286" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="46.286" y="86.143" u="0.71429" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="61.714" y="86.143" u="0.78571" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="77.143" y="86.143" u="0.85714" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<MeshVertex x="92.571" y="86.143" u="0.92857" v="0.92857"><Weight values="255" indices="1"/></MeshVertex>
-<Skin tx="130.5" ty="130.5" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin>
-</Mesh>
-</Image>
+<Shape name="body10"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="10" y="-124" inRotation="1.5708" inDistance="3" outRotation="-1.5084" outDistance="4.0078"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="15.5625" y="-133" inRotation="2.5812" inDistance="3.763" outRotation="-0.5604" outDistance="3.763"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="27.5" y="-136" inRotation="3.1416" inDistance="4.5" outRotation="0.6747" outDistance="1.6008"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="30.125" y="-130.5" inRotation="-1.7682" inDistance="2.5495" outRotation="1.3734" outDistance="2.5495"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="30.5" y="-122" inRotation="-1.4877" inDistance="3.0104" outRotation="1.7682" outDistance="5.099"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="22.5" y="-114" inRotation="0" inDistance="5" outRotation="3.1416" outDistance="3.5"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="13.625" y="-116.75" inRotation="0.661" inDistance="2.8504" outRotation="-2.4805" outDistance="2.8504"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFFB7A17" name="C"/></Fill></Shape>
+<Shape name="body9"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="28.5" y="-140" inRotation="0" inDistance="0" outRotation="0.5404" outDistance="2.9155"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="33.8125" y="-133.125" inRotation="-1.9248" inDistance="3.065" outRotation="1.2168" outDistance="3.065"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="35" y="-124" inRotation="-1.4877" inDistance="3.0104" outRotation="1.6952" outDistance="4.0311"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="31.5" y="-115" inRotation="-0.7854" inDistance="2.8284" outRotation="0.4636" outDistance="3.3541"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="39" y="-108.875" inRotation="-2.3292" inDistance="3.2716" outRotation="0.8124" outDistance="3.2716"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="46.5" y="-102" inRotation="-2.5536" inDistance="3.6056" outRotation="2.9997" outDistance="3.5355"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="36.5625" y="-102.875" inRotation="0.3657" inDistance="3.1456" outRotation="-2.7758" outDistance="3.1456"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="30" y="-109" inRotation="1.176" inDistance="3.25" outRotation="-2.0344" outDistance="3.3541"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="28.5" y="-118" inRotation="2.0344" inDistance="2.2361" outRotation="-1.1071" outDistance="3.3541"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="30.0625" y="-128.875" inRotation="1.4584" inDistance="3.8996" outRotation="-1.6832" outDistance="3.8996"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="26" y="-139" inRotation="0.838" inDistance="3.3634" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FF0C1442" name="C"/></Fill></Shape>
+<Shape name="body8"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="93.5" y="-122" inRotation="1.6952" inDistance="4.0311" outRotation="-1.3734" outDistance="5.099"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="105.5" y="-124" inRotation="-2.6779" inDistance="6.7082" outRotation="0.6202" outDistance="4.3012"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="113.875" y="-113.875" inRotation="-2.0222" inDistance="4.5843" outRotation="1.1193" outDistance="2.2921"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="116.188" y="-107.266" inRotation="-1.7951" inDistance="2.388" outRotation="1.3464" outDistance="2.388"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="117" y="-100" inRotation="-1.5708" inDistance="2.5" outRotation="-2.3192" outDistance="4.7762"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="107.188" y="-108.375" inRotation="0.588" inDistance="3.8309" outRotation="-2.5536" outDistance="3.8309"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="98.5" y="-113" inRotation="0.3805" inDistance="2.6926" outRotation="-2.6779" outDistance="4.4721"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FF111441" name="C"/></Fill></Shape>
+<Shape name="body7"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="38.5" y="-136.5" inRotation="1.5708" inDistance="2" outRotation="-1.2925" outDistance="1.82"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="42.875" y="-140.062" inRotation="2.8598" inDistance="2.4725" outRotation="-0.2818" outDistance="2.4725"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="52.5" y="-141" inRotation="3.1416" inDistance="4" outRotation="0" outDistance="4.25"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="64.7812" y="-140.289" inRotation="-3.0241" inDistance="3.9334" outRotation="0.1175" outDistance="3.9334"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="75.75" y="-138.312" inRotation="-2.8966" inDistance="3.4789" outRotation="0.245" outDistance="3.4789"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="84.8438" y="-135.305" inRotation="-2.7335" inDistance="2.8939" outRotation="0.4081" outDistance="2.8939"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="91.5" y="-131.5" inRotation="-2.4756" inDistance="2.2256" outRotation="1.5708" outDistance="2.5"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="81.5" y="-131.5" inRotation="0.245" inDistance="6.1847" outRotation="-2.8966" outDistance="3.0923"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="72.1875" y="-133.148" inRotation="0.1147" inDistance="3.2086" outRotation="-3.0269" outDistance="3.2086"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="62.5" y="-133.812" inRotation="0.0288" inDistance="3.2514" outRotation="-3.1128" outDistance="3.2514"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="52.8125" y="-133.82" inRotation="-0.0221" inDistance="3.1883" outRotation="3.1195" outDistance="3.1883"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="43.5" y="-133.5" inRotation="-0.0416" inDistance="3.0026" outRotation="3.1416" outDistance="3"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFFDC23A" name="C"/></Fill></Shape>
+<Shape name="body6"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="31.5" y="-115" inRotation="0.5404" inDistance="2.9155" outRotation="-0.245" outDistance="4.1231"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="44.4375" y="-117.406" inRotation="3.0122" inDistance="4.601" outRotation="-0.1294" outDistance="4.601"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="58.5" y="-118.5" inRotation="3.1153" inDistance="4.7516" outRotation="-0.0263" outDistance="4.7516"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="72.5625" y="-118.094" inRotation="-3.0528" inDistance="4.5806" outRotation="0.0888" outDistance="4.5806"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="85.5" y="-116" inRotation="-2.8966" inDistance="4.1231" outRotation="0.245" outDistance="4.1231"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="96.3984" y="-112.656" inRotation="-2.7852" inDistance="3.493" outRotation="0.3564" outDistance="3.493"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="105.188" y="-108.75" inRotation="-2.6541" inDistance="2.9357" outRotation="0.4875" outDistance="2.9357"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="112.008" y="-104.469" inRotation="-2.4987" inDistance="2.45" outRotation="0.6429" outDistance="2.45"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="117" y="-100" inRotation="-2.3127" inDistance="2.0349" outRotation="-2.4669" outDistance="2.4012"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="110.555" y="-103.906" inRotation="0.4254" inDistance="2.6503" outRotation="-2.7162" outDistance="2.6503"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="102.562" y="-106.5" inRotation="0.2118" inDistance="2.9727" outRotation="-2.9298" outDistance="2.9727"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="93.1641" y="-107.594" inRotation="0.028" inDistance="3.3529" outRotation="-3.1136" outDistance="3.3529"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="82.5" y="-107" inRotation="-0.1326" inDistance="3.7832" outRotation="3.1416" outDistance="3.25"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="72.9375" y="-106.5" inRotation="-0.0997" inDistance="3.1406" outRotation="3.0419" outDistance="3.1406"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="63.75" y="-105.25" inRotation="-0.1651" inDistance="3.0414" outRotation="2.9764" outDistance="3.0414"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="54.9375" y="-103.625" inRotation="-0.1932" inDistance="2.9295" outRotation="2.9484" outDistance="2.9295"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="46.5" y="-102" inRotation="-0.1799" inDistance="2.7951" outRotation="-2.5536" outDistance="3.6056"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="38.625" y="-108.875" inRotation="0.7854" inDistance="3.3588" outRotation="-2.3562" outDistance="3.3588"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFF96A1B" name="C"/></Fill></Shape>
+<Shape name="body5"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="28.5" y="-140" inRotation="0.7086" inDistance="4.6098" outRotation="-0.3488" outDistance="2.9262"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="38.2344" y="-142.414" inRotation="2.9792" inDistance="3.7208" outRotation="-0.1624" outDistance="3.7208"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="50.125" y="-143.562" inRotation="3.1043" inDistance="4.1904" outRotation="-0.0373" outDistance="4.1904"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="62.9531" y="-143.305" inRotation="-3.0636" inDistance="4.31" outRotation="0.078" outDistance="4.31"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="75.5" y="-141.5" inRotation="-2.9262" inDistance="4.0946" outRotation="0.245" outDistance="5.6693"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="90.7656" y="-135.914" inRotation="-2.6806" inDistance="5.1814" outRotation="0.461" outDistance="5.1814"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="103.125" y="-127.938" inRotation="-2.4469" inDistance="4.6373" outRotation="0.6947" outDistance="4.6373"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="111.922" y="-118.367" inRotation="-2.1631" inDistance="4.0584" outRotation="0.9785" outDistance="4.0584"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="116.5" y="-108" inRotation="-1.7819" inDistance="3.5795" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="117" y="-100" inRotation="0" inDistance="0" outRotation="-2.4669" outDistance="2.4012"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="110.508" y="-104.062" inRotation="0.4496" inDistance="2.7325" outRotation="-2.692" outDistance="2.7325"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="102.188" y="-107" inRotation="0.2378" inDistance="3.1834" outRotation="-2.9038" outDistance="3.1834"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="91.8984" y="-108.438" inRotation="0.0496" inDistance="3.7781" outRotation="-3.0919" outDistance="3.7781"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="79.5" y="-108" inRotation="-0.1107" inDistance="4.5277" outRotation="3.0585" outDistance="3.0104"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="70.5625" y="-106.922" inRotation="-0.153" inDistance="2.9722" outRotation="2.9885" outDistance="2.9722"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="62" y="-105.375" inRotation="-0.2018" inDistance="2.8069" outRotation="2.9398" outDistance="2.8069"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="54.1875" y="-103.641" inRotation="-0.2329" inDistance="2.5051" outRotation="2.9087" outDistance="2.5051"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="47.5" y="-102" inRotation="-0.245" inDistance="2.0616" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="40.5" y="-108" inRotation="0.7086" inDistance="4.6098" outRotation="-2.433" outDistance="4.6098"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="33.5" y="-114" inRotation="0" inDistance="0" outRotation="-1.1071" outDistance="4.4721"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="35.125" y="-127.75" inRotation="1.3886" inDistance="4.8299" outRotation="-1.753" outDistance="4.8299"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFF7A417" name="C"/></Fill></Shape>
+<Shape name="body4"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="27.5" y="-115" inRotation="1.4801" inDistance="2.7613" outRotation="1.1659" outDistance="3.8079"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="34" y="-107" inRotation="-2.3562" inDistance="3.182" outRotation="0.7854" outDistance="3.182"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="37.5" y="-99" inRotation="-1.4289" inDistance="3.5355" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="38.5" y="-93" inRotation="0" inDistance="0" outRotation="-2.6779" outDistance="3.3541"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="31.125" y="-101" inRotation="1.1071" inDistance="4.1926" outRotation="-2.0344" outDistance="2.0963"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="28.7969" y="-107.344" inRotation="1.3164" inDistance="2.4217" outRotation="-1.8252" outDistance="2.4217"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFD6D9DD" name="C"/></Fill></Shape>
+<Shape name="body3"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="27.5" y="-116" inRotation="0" inDistance="0" outRotation="1.4711" outDistance="5.0249"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="33.75" y="-104.25" inRotation="-2.2731" inDistance="4.2573" outRotation="0.8685" outDistance="4.2573"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="38.5" y="-94" inRotation="-1.4464" inDistance="4.0311" outRotation="0.8761" outDistance="3.9051"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="44.5" y="-82.75" inRotation="-1.8417" inDistance="4.6704" outRotation="1.2998" outDistance="2.3352"><CubicWeight values="1020" indices="258" inValues="255" inIndices="2" outValues="2295" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="45.5312" y="-75.4375" inRotation="-1.5827" inDistance="2.6252" outRotation="1.5589" outDistance="2.6252"><CubicWeight values="7140" indices="258" inValues="4335" inIndices="258" outValues="10710" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="44.5" y="-67" inRotation="-1.3258" inDistance="3.0923" outRotation="2.8198" outDistance="3.1623"><CubicWeight values="19890" indices="258" inValues="15045" inIndices="258" outValues="21675" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="35.5" y="-68" inRotation="0.4636" inDistance="2.2361" outRotation="-1.6539" outDistance="3.0104"><CubicWeight values="18360" indices="258" inValues="19890" inIndices="258" outValues="13260" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="34.3594" y="-77.6406" inRotation="1.4199" inDistance="3.4296" outRotation="-1.7217" outDistance="3.4296"><CubicWeight values="4845" indices="258" inValues="8670" inIndices="258" outValues="2040" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="32.375" y="-88.125" inRotation="1.3466" inDistance="3.654" outRotation="-1.795" outDistance="3.654"><CubicWeight values="255" indices="2" inValues="510" inIndices="258" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="29.4531" y="-98.7969" inRotation="1.2571" inDistance="3.696" outRotation="-1.8845" outDistance="3.696"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="25.5" y="-109" inRotation="1.1384" inDistance="3.5795" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFF1F3F4" name="C"/></Fill></Shape>
+<Shape name="body2"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="25.5" y="-134" inRotation="0" inDistance="0" outRotation="2.9889" outDistance="3.2882"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="16.5781" y="-131.219" inRotation="-0.466" inDistance="2.9907" outRotation="2.6756" outDistance="2.9907"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="9.625" y="-126" inRotation="-0.8315" inDistance="2.8757" outRotation="2.3101" outDistance="2.8757"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="5.1094" y="-118.531" inRotation="-1.2181" inDistance="3.0303" outRotation="1.9235" outDistance="3.0303"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="3.5" y="-109" inRotation="-1.5708" inDistance="3.5" outRotation="1.5708" outDistance="5.5"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="6.6719" y="-93.1562" inRotation="-1.9616" inDistance="5.3738" outRotation="1.18" outDistance="5.3738"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="15.375" y="-79.75" inRotation="-2.3314" inDistance="5.3491" outRotation="0.8102" outDistance="5.3491"><CubicWeight values="2805" indices="258" inValues="765" inIndices="258" outValues="6630" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="28.3906" y="-70.4688" inRotation="-2.7181" inDistance="5.3989" outRotation="0.4235" outDistance="5.3989"><CubicWeight values="14280" indices="258" inValues="10965" inIndices="258" outValues="17850" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="44.5" y="-67" inRotation="3.1416" inDistance="5.75" outRotation="-1.3258" outDistance="3.0923"><CubicWeight values="19890" indices="258" inValues="19890" inIndices="258" outValues="15045" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="45.5156" y="-75.2812" inRotation="1.5523" inDistance="2.5317" outRotation="-1.5893" outDistance="2.5317"><CubicWeight values="7395" indices="258" inValues="10710" inIndices="258" outValues="4590" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="44.375" y="-82.25" inRotation="1.2579" inDistance="2.2334" outRotation="-1.8837" outDistance="4.4669"><CubicWeight values="1275" indices="258" inValues="2550" inIndices="258" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="37.5" y="-93" inRotation="0.7854" inDistance="4.2426" outRotation="-1.6815" outDistance="4.5277"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="33.625" y="-105.75" inRotation="1.1325" inDistance="4.4176" outRotation="-2.0091" outDistance="4.4176"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="27.5" y="-117" inRotation="1.0517" inDistance="4.0311" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="26.5" y="-125.5" inRotation="1.4537" inDistance="4.2793" outRotation="-1.6879" outDistance="4.2793"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+<Shape name="body1"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="-46.5" y="-7" inRotation="0" inDistance="0" outRotation="0" outDistance="0"><CubicWeight values="26265" indices="259" inValues="26265" inIndices="259" outValues="26265" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-50.0938" y="-0.5156" inRotation="-1.0647" inDistance="4.4482" outRotation="2.0769" outDistance="4.4482"><CubicWeight values="8160" indices="259" inValues="18360" inIndices="259" outValues="1785" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-58" y="13.75" inRotation="-1.0647" inDistance="5.9309" outRotation="2.0769" outDistance="5.9309"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-65.9062" y="28.0156" inRotation="-1.0647" inDistance="4.4482" outRotation="2.0769" outDistance="4.4482"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-69.5" y="34.5" inRotation="0" inDistance="0" outRotation="0.3948" outDistance="3.25"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-60.375" y="34.8125" inRotation="2.7876" inDistance="3.065" outRotation="-0.354" outDistance="3.065"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-53.5" y="28" inRotation="1.9757" inDistance="3.8079" outRotation="0" outDistance="0"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-51.3125" y="23" inRotation="1.9832" inDistance="3.2745" outRotation="-1.1584" outDistance="3.2745"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-46.5" y="12" inRotation="1.9832" inDistance="4.3661" outRotation="-1.1584" outDistance="4.3661"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-41.6875" y="1" inRotation="1.9832" inDistance="3.2745" outRotation="-1.1584" outDistance="3.2745"><CubicWeight values="5100" indices="259" inValues="1020" inIndices="259" outValues="11730" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-39.5" y="-4" inRotation="0" inDistance="0" outRotation="0" outDistance="0"><CubicWeight values="17085" indices="259" inValues="17085" inIndices="259" outValues="17085" outIndices="259"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FF0C1442" name="C"/></Fill></Shape>
+<Shape name="body0"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="17.5" y="-142.5" inRotation="0" inDistance="4" outRotation="3.1416" outDistance="4.25"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="5.875" y="-139.609" inRotation="-0.4921" inDistance="3.9357" outRotation="2.6495" outDistance="3.9357"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-3.125" y="-131.75" inRotation="-0.9243" inDistance="4.15" outRotation="2.2173" outDistance="4.15"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-8.9375" y="-120.141" inRotation="-1.2718" inDistance="4.5618" outRotation="1.8698" outDistance="4.5618"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-11" y="-106" inRotation="-1.5708" inDistance="5" outRotation="1.59" outDistance="6.5012"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-15.5234" y="-88.0469" inRotation="-1.123" inDistance="6.1884" outRotation="2.0186" outDistance="6.1884"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="1020" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-25.8125" y="-71.875" inRotation="-0.9292" inDistance="6.6313" outRotation="2.2124" outDistance="6.6313"><CubicWeight values="11985" indices="258" inValues="5100" inIndices="258" outValues="20655" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-38.0703" y="-55.5156" inRotation="-0.9601" inDistance="6.9616" outRotation="2.1815" outDistance="6.9616"><CubicWeight values="41055" indices="258" inValues="30600" inIndices="258" outValues="51000" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-48.5" y="-37" inRotation="-1.1839" inDistance="7.2887" outRotation="1.9513" outDistance="5.3852"><CubicWeight values="64770" indices="258" inValues="59160" inIndices="258" outValues="255" outIndices="1"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-53.2344" y="-23.8125" inRotation="-1.2624" inDistance="4.0669" outRotation="1.8792" outDistance="4.0669"><CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="61965" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-56.375" y="-13.25" inRotation="-1.29" inDistance="3.3825" outRotation="1.8516" outDistance="3.3825"><CubicWeight values="46155" indices="259" inValues="55080" inIndices="259" outValues="35955" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-59.3281" y="-3.8125" inRotation="-1.2297" inDistance="3.3161" outRotation="1.9119" outDistance="3.3161"><CubicWeight values="16575" indices="259" inValues="26010" inIndices="259" outValues="8415" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-63.5" y="6" inRotation="-1.1071" inDistance="3.9131" outRotation="0" outDistance="0"><CubicWeight values="255" indices="3" inValues="2805" inIndices="259" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-66.625" y="11" inRotation="-1.0122" inDistance="3.5377" outRotation="2.1294" outDistance="3.5377"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-73.5" y="22" inRotation="-1.0122" inDistance="4.717" outRotation="2.1294" outDistance="4.717"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-80.375" y="33" inRotation="-1.0122" inDistance="3.5377" outRotation="2.1294" outDistance="3.5377"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-83.5" y="38" inRotation="0" inDistance="0" outRotation="2.1112" outDistance="5.831"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-73.5" y="41" inRotation="2.5536" inDistance="7.2111" outRotation="0" outDistance="0"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-68.5" y="35" inRotation="0" inDistance="0" outRotation="0.3218" outDistance="3.1623"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-59.875" y="34.5" inRotation="2.6972" inDistance="2.9074" outRotation="-0.4444" outDistance="2.9074"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-53.5" y="28" inRotation="2.0344" inDistance="3.3541" outRotation="0" outDistance="0"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-51" y="22.2188" inRotation="1.9789" inDistance="3.7792" outRotation="-1.1626" outDistance="3.7792"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="255" outIndices="3"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-45.5" y="9.5" inRotation="1.9789" inDistance="5.0389" outRotation="-1.1626" outDistance="5.0389"><CubicWeight values="255" indices="3" inValues="255" inIndices="3" outValues="510" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-40" y="-3.2188" inRotation="1.9789" inDistance="3.7792" outRotation="-1.1626" outDistance="3.7792"><CubicWeight values="14790" indices="259" inValues="6630" inIndices="259" outValues="25245" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-37.5" y="-9" inRotation="0" inDistance="0" outRotation="0.6055" outDistance="3.9528"><CubicWeight values="32640" indices="259" inValues="32640" inIndices="259" outValues="25500" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-26.3438" y="-3.5156" inRotation="-2.821" inDistance="4.3135" outRotation="0.3206" outDistance="4.3135"><CubicWeight values="27030" indices="259" inValues="21165" inIndices="259" outValues="39780" outIndices="259"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-13.5" y="-1.125" inRotation="-3.0988" inDistance="4.379" outRotation="0.0428" outDistance="4.379"><CubicWeight values="64770" indices="259" inValues="55335" inIndices="259" outValues="255" outIndices="1"/></CubicDetachedVertex>
+<CubicDetachedVertex x="-0.6562" y="-2.6719" inRotation="2.8418" inDistance="4.2849" outRotation="-0.2998" outDistance="4.2849"><CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1"/></CubicDetachedVertex>
+<CubicDetachedVertex x="10.5" y="-9" inRotation="2.3962" inDistance="4.423" outRotation="-0.7141" outDistance="4.9624"><CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1"/></CubicDetachedVertex>
+<CubicDetachedVertex x="22.2969" y="-19.75" inRotation="2.3621" inDistance="5.6017" outRotation="-0.7795" outDistance="5.6017"><CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1"/></CubicDetachedVertex>
+<CubicDetachedVertex x="33.625" y="-32.75" inRotation="2.1972" inDistance="5.8634" outRotation="-0.9444" outDistance="5.8634"><CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="64515" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="42.1406" y="-48.375" inRotation="1.9259" inDistance="6.0661" outRotation="-1.2156" outDistance="6.0661"><CubicWeight values="53040" indices="258" inValues="60435" inIndices="258" outValues="43605" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="45.5" y="-67" inRotation="1.5708" inDistance="6.75" outRotation="-1.494" outDistance="3.2596"><CubicWeight values="19890" indices="258" inValues="32385" inIndices="258" outValues="14535" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="45.2344" y="-75.8438" inRotation="1.4248" inDistance="2.6848" outRotation="-1.7168" outDistance="2.6848"><CubicWeight values="6630" indices="258" inValues="10200" inIndices="258" outValues="3825" outIndices="258"/></CubicDetachedVertex>
+<CubicDetachedVertex x="43.375" y="-83" inRotation="1.2056" inDistance="2.275" outRotation="-1.936" outDistance="4.5501"><CubicWeight values="765" indices="258" inValues="2040" inIndices="258" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="37.5" y="-93" inRotation="0.8961" inDistance="3.2016" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="36.5" y="-100.5" inRotation="1.4382" inDistance="3.7832" outRotation="-1.7033" outDistance="3.7832"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="35.5" y="-108" inRotation="0" inDistance="0" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="31.5" y="-117" inRotation="0" inDistance="0" outRotation="0" outDistance="0"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="30" y="-128.5" inRotation="1.4411" inDistance="5.7987" outRotation="-1.7005" outDistance="5.7987"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<CubicDetachedVertex x="28.5" y="-140" inRotation="0" inDistance="0" outRotation="-2.5536" outDistance="3.6056"><CubicWeight values="255" indices="2" inValues="255" inIndices="2" outValues="255" outIndices="2"/></CubicDetachedVertex>
+<Skin tx="115.0" ty="180" name="Skin"><Tendon boneId="2:1" tx="114.5" ty="150" name="chest"/><Tendon boneId="2:2" tx="120.5" ty="122" name="neck"/><Tendon boneId="2:3" tx="78.5" ty="166" name="tail"/></Skin></PointsPath><Fill name="Fill"><SolidColor colorValue="FF0B2063" name="C"/></Fill></Shape>
 <Node x="7.0" y="-78" name="wingBack" id="1:36" opacity="0">
-<Image x="0.5" y="8" assetId="1:35" name="wing-open-back"/>
+<Shape name="wingBack0"><PointsPath isClosed="true" name="Path">
+<CubicDetachedVertex x="-9.5" y="-28" inRotation="1.1903" inDistance="10.7703" outRotation="-2.4805" outDistance="11.4018"></CubicDetachedVertex>
+<CubicDetachedVertex x="-28.5" y="-51" inRotation="0.6202" inDistance="8.6023" outRotation="-2.5783" outDistance="22.4722"></CubicDetachedVertex>
+<CubicDetachedVertex x="-70.5" y="-95" inRotation="1.1071" inDistance="15.6525" outRotation="1.7895" outDistance="9.2195"></CubicDetachedVertex>
+<CubicDetachedVertex x="-60.5" y="-69" inRotation="-2.4228" inDistance="10.6301" outRotation="-2.7828" outDistance="8.544"></CubicDetachedVertex>
+<CubicDetachedVertex x="-81.5" y="-89" inRotation="1.1071" inDistance="8.9443" outRotation="1.6705" outDistance="10.0499"></CubicDetachedVertex>
+<CubicDetachedVertex x="-65.5" y="-61" inRotation="-2.5749" inDistance="13.0384" outRotation="-2.8966" outDistance="8.2462"></CubicDetachedVertex>
+<CubicDetachedVertex x="-88.5" y="-77" inRotation="0.9505" inDistance="8.6023" outRotation="1.5708" outDistance="9"></CubicDetachedVertex>
+<CubicDetachedVertex x="-69.5" y="-55" inRotation="-2.7928" inDistance="11.7047" outRotation="3.1416" outDistance="8"></CubicDetachedVertex>
+<CubicDetachedVertex x="-91.5" y="-65" inRotation="0.8761" inDistance="7.8102" outRotation="1.4601" outDistance="9.0554"></CubicDetachedVertex>
+<CubicDetachedVertex x="-67.5" y="-45" inRotation="-2.9889" inDistance="13.1529" outRotation="2.9997" outDistance="7.0711"></CubicDetachedVertex>
+<CubicDetachedVertex x="-88.5" y="-51" inRotation="0.7854" inDistance="7.0711" outRotation="1.3521" outDistance="9.2195"></CubicDetachedVertex>
+<CubicDetachedVertex x="-67.5" y="-37" inRotation="3.0309" inDistance="9.0554" outRotation="2.7611" outDistance="5.3852"></CubicDetachedVertex>
+<CubicDetachedVertex x="-85.5" y="-40" inRotation="0.7854" inDistance="7.0711" outRotation="1.1526" outDistance="9.8489"></CubicDetachedVertex>
+<CubicDetachedVertex x="-61.5" y="-29" inRotation="2.9442" inDistance="10.198" outRotation="2.6012" outDistance="5.831"></CubicDetachedVertex>
+<CubicDetachedVertex x="-78.5" y="-28" inRotation="0.5404" inDistance="5.831" outRotation="1.0637" outDistance="10.2956"></CubicDetachedVertex>
+<CubicDetachedVertex x="-58.5" y="-21" inRotation="2.6779" inDistance="6.7082" outRotation="2.3562" outDistance="5.6569"></CubicDetachedVertex>
+<CubicDetachedVertex x="-72.5" y="-19" inRotation="0.6435" inDistance="5" outRotation="0.9273" outDistance="10"></CubicDetachedVertex>
+<CubicDetachedVertex x="-51.5" y="-14" inRotation="2.6779" inDistance="6.7082" outRotation="2.3562" outDistance="5.6569"></CubicDetachedVertex>
+<CubicDetachedVertex x="-64.5" y="-10" inRotation="0.4636" inDistance="4.4721" outRotation="0.8622" outDistance="9.2195"></CubicDetachedVertex>
+<CubicDetachedVertex x="-44.5" y="-7" inRotation="2.6779" inDistance="6.7082" outRotation="2.2143" outDistance="5"></CubicDetachedVertex>
+<CubicDetachedVertex x="-55.5" y="-3" inRotation="0.4636" inDistance="4.4721" outRotation="0.7854" outDistance="8.4853"></CubicDetachedVertex>
+<CubicDetachedVertex x="-36.5" y="-2" inRotation="2.4669" inDistance="6.4031" outRotation="1.249" outDistance="9.4868"></CubicDetachedVertex>
+<CubicDetachedVertex x="-13.5" y="8" inRotation="2.5536" inDistance="10.8167" outRotation="-0.852" outDistance="10.6301"></CubicDetachedVertex>
+</PointsPath><Fill name="Fill"><SolidColor colorValue="FF0A1948" name="C"/></Fill></Shape>
 </Node>
 </Node>
 </Node>
@@ -413,9 +432,5 @@
 </LinearAnimation>
 <LinearAnimation duration="600" loopValue="loop" name="life" id="1:49"><KeyedObject objectId="1:12"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="-13" interpolationType="linear"/><KeyFrameDouble frame="130" value="-13" interpolationType="linear"/><KeyFrameDouble frame="134" value="0" interpolationType="linear"/><KeyFrameDouble frame="136" value="0" interpolationType="linear"/><KeyFrameDouble frame="140" value="-13" interpolationType="linear"/><KeyFrameDouble frame="330" value="-13" interpolationType="linear"/><KeyFrameDouble frame="334" value="0" interpolationType="linear"/><KeyFrameDouble frame="336" value="0" interpolationType="linear"/><KeyFrameDouble frame="340" value="-13" interpolationType="linear"/><KeyFrameDouble frame="346" value="-13" interpolationType="linear"/><KeyFrameDouble frame="350" value="0" interpolationType="linear"/><KeyFrameDouble frame="352" value="0" interpolationType="linear"/><KeyFrameDouble frame="356" value="-13" interpolationType="linear"/><KeyFrameDouble frame="540" value="-13" interpolationType="linear"/><KeyFrameDouble frame="544" value="0" interpolationType="linear"/><KeyFrameDouble frame="546" value="0" interpolationType="linear"/><KeyFrameDouble frame="550" value="-13" interpolationType="linear"/></KeyedProperty></KeyedObject><KeyedObject objectId="1:14"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="200" value="0" interpolationType="linear"/><KeyFrameDouble frame="206" value="1.4" interpolationType="linear"/><KeyFrameDouble frame="270" value="1.4" interpolationType="linear"/><KeyFrameDouble frame="276" value="0" interpolationType="linear"/><KeyFrameDouble frame="420" value="0" interpolationType="linear"/><KeyFrameDouble frame="426" value="-1.2" interpolationType="linear"/><KeyFrameDouble frame="480" value="-1.2" interpolationType="linear"/><KeyFrameDouble frame="486" value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="200" value="0" interpolationType="linear"/><KeyFrameDouble frame="206" value="-0.6" interpolationType="linear"/><KeyFrameDouble frame="270" value="-0.6" interpolationType="linear"/><KeyFrameDouble frame="276" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject></LinearAnimation>
 </Artboard>
-<ImageAsset file="images/body.png" name="body" id="1:21"/>
-<ImageAsset file="images/wing-folded.png" name="wing-folded" id="1:25"/>
-<ImageAsset file="images/wing-open-back.png" name="wing-open-back" id="1:35"/>
-<ImageAsset file="images/wing-open-front.png" name="wing-open-front" id="1:23"/>
 <ViewModel defaultInstanceId="1:64" name="Tuc" id="1:10"><ViewModelPropertyNumber name="mode" id="1:58"/><ViewModelPropertyNumber name="behavior" id="1:51"/><ViewModelPropertyTrigger name="play" id="1:50"/><ViewModelPropertyColor name="lid" id="1:11"/><ViewModelPropertyNumber name="eyeX" id="1:17"/><ViewModelPropertyNumber name="eyeY" id="1:18"/><ViewModelPropertyNumber name="eyeScale" id="1:19"/><ViewModelInstance exports="true" name="Default" id="1:64"><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:58"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:51"/><ViewModelInstanceColor propertyValue="FFFC7817" viewModelPropertyId="1:11"/><ViewModelInstanceNumber propertyValue="13.5" viewModelPropertyId="1:17"/><ViewModelInstanceNumber propertyValue="-66.75" viewModelPropertyId="1:18"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:19"/></ViewModelInstance></ViewModel>
 </Rive>

@@ -1,9 +1,9 @@
 # Tuc (Rive)
 
 Animation source for the on-site Tuc, built with the [Rive CLI](https://rive.app/docs/cli/overview).
-`scene.rml` is the source: edit it directly. `images/` derive from `web/public/viajometro/puppet/`: `body.png`
-is tail, torso and head flattened into one picture, bent by a skinned mesh so no joint can open; the open wings
-are flat-coloured. Legs are vectors in the scene.
+`scene.rml` is the source: edit it directly. Everything is vector: the art was traced into `../tuc-art.svg`
+and copied into the scene as shapes (the two are not synced automatically). Body, head and tail shapes are
+skinned to three bones, so no joint can open.
 
 ```sh
 rive web/rive/tuc --verify                 # compile check, no account needed
