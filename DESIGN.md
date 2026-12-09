@@ -1,126 +1,85 @@
 ---
 name: TucTour | Viajômetro
-description: Radar climático e calendário inteligente da TucTour — plumagem marinho-profundo, bico tucano-toco laranja/manga e fundo creme-solar com contraste WCAG AA.
+description: Azulejaria brasileira contemporânea e fotografia editorial; o azulejo é a unidade de composição e de movimento.
 colors:
-  primary: "#011e69"
-  accent: "#0137a1"
-  toucan: "#f97316"
-  toucan-deep: "#b84209"
-  mango: "#f59e0b"
-  success: "#047857"
-  warning: "#8f5c0c"
-  gold-light: "#e6d2a4"
-  gold: "#c4a068"
-  bg: "#fcf9f2"
-  surface: "#ffffff"
+  anil: "#17458f"
+  louca: "#eef4fb"
+  mata: "#0d2b25"
+  mata-fundo: "#0a211c"
+  mata-viva: "#173f35"
+  folha: "#1b6b52"
+  urucum: "#a8420f"
+  urucum-escuro: "#8f3609"
+  brasa: "#e0602b"
+  sol: "#e6b84b"
+  oceano: "#183c50"
+  grafite: "#202925"
 typography:
-  display:
-    fontFamily: "var(--font-titulos), Georgia, Times New Roman, serif"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
-  body:
-    fontFamily: "var(--font-geist-sans), Segoe UI, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "var(--font-geist-sans), Segoe UI, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "0.06em"
+  display: "var(--font-titulos) (Fraunces), Georgia, serif"
+  body: "var(--font-geist-sans) (Geist), Segoe UI, system-ui, sans-serif"
 rounded:
-  botao: "12px"
-  cartao: "24px"
+  action: "0.75rem"
   pill: "9999px"
-spacing:
-  area-x: "16px"
-  area-x-sm: "24px"
-  secao-y: "64px"
-components:
-  button-acao:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.botao}"
-    padding: "12px 20px"
-  button-acao-hover:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface}"
-  button-conversao:
-    backgroundColor: "{colors.toucan-deep}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.botao}"
-    padding: "12px 28px"
-  button-conversao-hover:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-  cartao-solar:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.cartao}"
-    padding: "24px 28px"
 ---
 
 # Design System: TucTour | Viajômetro
 
-## Overview
+**TucTour** é a marca principal; **Viajômetro** é a ferramenta de quando ir e quanto custa.
 
-**Creative North Star: "Tucano-toco no Céu Brasileiro"**
+A fonte dos valores é o código: cores em `web/src/app/globals.css` (`@theme`), botões em
+`web/src/components/hybrid/button-style.ts`, campos em `ui.tsx`. Este documento diz o papel de cada coisa.
 
-**TucTour** é a marca principal e **Viajômetro** é a marca secundária (módulo de inteligência de datas e clima). A identidade nasce diretamente do mascote chefe **Tuc (tucano-toco)**: plumagem azul-marinho profundo (`--bv-primary: #011e69`), asa cobalto (`--bv-accent: #0137a1`), bico laranja/manga (`--bv-toucan: #f97316` e `--bv-toucan-deep: #b84209` para texto/CTA com contraste AA), peito claro (`--bv-surface: #ffffff`) e papel creme solar (`--bv-bg: #fcf9f2`). A serifa **Fraunces** aquece os títulos editoriais (`font-display`); a **Geist Sans** (`font-sans`) sustenta calendários, filtros, dados climáticos e leitura mobile.
+## Direção
 
-Rejeições confirmadas: clichê genérico de “agência de viagens” sem prova local; jargão de praia/maré vazando para serra, cachoeira ou cidade histórica; métricas inventadas; empilhamento de cartão dentro de cartão com molduras pesadas; texto branco sobre laranja claro com contraste abaixo de 4.5:1.
+Experiência editorial interativa: a foto é a protagonista, o azulejo brasileiro organiza e se move.
+Não é painel administrativo: nem tudo é cartão. Ousadia em um lugar por tela; o resto é calmo.
+Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 
-**Key Characteristics:**
-- Hierarquia clara: **TucTour** (marca mãe) + **Viajômetro** (ferramenta de datas)
-- Paleta inspirada no Tucano-toco (`--bv-primary`, `--bv-accent`, `--bv-toucan-deep`, `--bv-mango`, `--bv-bg`, `--bv-surface`, `--bv-success`, `--bv-warning`)
-- Títulos em Fraunces; interface e números (`tabular-nums`) em Geist Sans
-- Contraste WCAG AA (`>= 4.5:1`) inclusive em badges de pódio (`.bv-podium-ouro/prata/bronze/economico`), botões laranja (`--bv-toucan-deep`) e textos auxiliares (`.bv-muted-text`)
-- Movimento suave e significativo com respeito a `prefers-reduced-motion`
-- Linguagem adaptada por bioma (`litoral`, `serra`, `ecoturismo`, `cataratas`, `historico`) via `biome-adapter.ts`
+## Cores
 
-## Colors
+| Token | Papel |
+|---|---|
+| `anil` | capa, seleção, títulos de dados |
+| `louca` | fundo claro sob dados (cartões brancos por cima) e rodapé |
+| `mata`, `mata-fundo`, `mata-viva` | texto e véu sobre foto |
+| `urucum` (`urucum-escuro`) | ação principal; texto branco com contraste AA |
+| `brasa` | anel de foco e detalhes |
+| `sol` | destaque e seleção sobre fundo escuro |
 
-A paleta é centralizada em tokens `--bv-*` definidos em `src/app/globals.css`.
+Sem cor escrita à mão em componente novo: falta um papel, cria-se o token.
 
-### Primary
-- **Marinho Tuc (`--bv-primary`, `#011e69`)**: texto principal, cabeçalhos, botões operacionais e superfície escura de destaque.
-- **Azul Asa (`--bv-accent`, `#0137a1`)**: foco, interações ativas, bordas selecionadas e estados secundários.
-- **Laranja Bico AA (`--bv-toucan-deep`, `#b84209`)**: ações emocionais, destaques de conversão e textos laranja sobre fundo claro com contraste >= 4.5:1.
+## Tipografia
 
-### Secondary
-- **Laranja Tucano (`--bv-toucan`, `#f97316`)**: detalhes decorativos, ícones ilustrativos e seleção (`::selection` suave). Nunca usar texto branco direto sobre `#f97316`.
-- **Manga Ouro (`--bv-mango`, `#f59e0b`)** & **Dourado (`--bv-gold`, `#c4a068`)**: acentos sazonais e bordas suaves.
-- **Verde Cerrado (`--bv-success`, `#047857`)** & **Âmbar Atenção (`--bv-warning`, `#8f5c0c`)**: estados positivos e alertas legíveis em AA.
+Fraunces (`font-titulo`) em títulos e números de destaque; Geist (`font-sans`) no resto, com `tabular-nums`
+em valores. Rótulos em caixa baixa de frase, nunca em maiúsculas espaçadas.
 
-### Neutral
-- **Creme Solar (`--bv-bg`, `#fcf9f2`)**: fundo base das páginas.
-- **Branco Peito (`--bv-surface`, `#ffffff`)**: cartões principais e calendário.
-- **Texto Suave (`.bv-muted-text`)**: `color-mix` de `--bv-primary` a 76% para leitura confortável em AA.
+## Azulejo
 
-## Typography
+- `azulejo-faixa`: friso entre capa e conteúdo.
+- `azulejo-claro`, `fundo-marajoara`, `fundo-bulcao`: um padrão por dobra, sem repetir o vizinho.
+- Dobra com muitos dados fica lisa.
 
-**Display Font:** Fraunces (`next/font/google` via `--font-titulos` em `src/app/layout.tsx`) — títulos principais.
-**Body Font:** Geist Sans (`next/font/google` via `--font-geist-sans`) — interface, calendários, formulários e cartões.
-**Minimum Scale:** texto funcional e rótulos principais evitam microfontes ilegíveis (`>= 11px` em UI e legendas).
+## Forma
 
-## Elevation & Depth & Shapes
+Ação é quadrado macio (`rounded-xl`); escolha e controle sobre foto são pílula. Selecionado é `anil`
+(`sol` sobre escuro). Evitar cartão com borda dentro de cartão com borda.
 
-Predomina **hierarquia plana**: cartões `rounded-2xl` / `rounded-3xl` sobre `--bv-bg` com borda sutil (`bv-border-subtle`). **Regra Flat-Card:** evitar empilhar cartão branco com borda completa dentro de outro cartão com borda; blocos secundários (como os 5 pilares no painel lateral) usam separador sutil (`border-t`) ou tint leve sem dupla caixa.
+## Movimento
 
-### Navigation & Chips
-- Cabeçalho exibe `TucTour | Viajômetro` como marca oficial (`BrandLogoSlot.tsx`).
-- Chips e abas sobre foto usam contraste sólido (scrim escuro `rgba(1, 20, 64, ...)` e texto branco legível, evitando opacidade baixa sobre imagens).
+- Responde a uma ação ou acontece uma vez. Só `transform` e `opacity`.
+- Foto de destino viaja entre lista e cidade (`components/motion/shared-photo.tsx`).
+- **Sempre ligado.** Não depende de `prefers-reduced-motion` e não há botão para desligar (decisão do
+  Lorenzo, 2026-12-08). Não usar `motion-reduce:` nem `@media (prefers-reduced-motion)`.
+- Nenhuma informação existe só no movimento; nada pisca.
 
-## Do's and Don'ts
+## Tuc
 
-### Do:
-- **Do** usar exclusivamente as variáveis `--bv-*` em `src/app/globals.css`.
-- **Do** adaptar todo texto ao bioma da cidade via `biome-adapter.ts` (zero "maré" na Serra ou Cataratas).
-- **Do** manter 1 CTA principal claro por bloco sem duplicar 4–6 botões concorrentes no mesmo painel.
-- **Do** validar legibilidade e zero overflow horizontal em desktop (`1440px`) e mobile (`375px`).
+Acompanha e comenta o contexto sem dominar a tela. Sem piada em preço, clima,
+segurança ou erro.
 
-### Don't:
-- **Don't** colocar texto branco sobre `--bv-toucan` (`#f97316`) ou sobre badges claros; usar `--bv-toucan-deep` (`#b84209`) e classes `.bv-podium-*`.
-- **Don't** inventar avaliações, contadores regressivos ou códigos internos na interface.
-- **Don't** vazar termos de marca antiga nos textos públicos — a marca principal é **TucTour** e a ferramenta é **Viajômetro**.
+## Regras
+
+- Um botão principal por bloco.
+- Sem avaliação inventada, contagem regressiva ou métrica sem fonte.
+- Texto sobre foto precisa de véu; nada de texto branco sobre laranja claro.
+- Conferir 360 px sem rolagem lateral e foco visível.

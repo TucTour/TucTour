@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { byId } from "@/lib/tuc/catalog";
 import { TucCompanion } from "./tuc-companion";
-import { useTucMotion } from "./tuc-motion";
 import { useTrip } from "./state";
 import { TucPanel } from "./tuc-panel";
 import { focusRing } from "./ui";
@@ -40,16 +39,6 @@ function Links({ links, path }: { links: { href: string; label: string }[]; path
   );
 }
 
-/** Tuc flies on his own; this stops it for people who find moving things distracting. */
-function MotionToggle() {
-  const [on, toggle] = useTucMotion();
-  return (
-    <button type="button" onClick={toggle} aria-pressed={!on} className={`w-fit cursor-pointer text-left hover:text-sol ${focusRing}`}>
-      {on ? "Deixar o Tuc parado" : "Deixar o Tuc voar"}
-    </button>
-  );
-}
-
 export function Shell({ children }: { children: ReactNode }) {
   const { saved, chosen, setStep } = useTrip();
   const header = useRef<HTMLElement>(null);
@@ -65,7 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
   return (
     <div className="min-h-screen bg-white text-mata">
-      <header ref={header} className="sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
+      <header ref={header} className="[view-transition-name:cabecalho] sticky top-0 z-30 border-b border-mata/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:gap-y-2 sm:py-3">
           <Link href="/viajometro" aria-label="TucTour, início" className={`flex items-center ${focusRing}`}>
             <Image src="/viajometro/logo-tuctour-horizontal.png" alt="" width={404} height={180} priority className="-my-2 h-11 w-auto sm:h-14" />
@@ -89,25 +78,22 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
+      <footer className="relative isolate mt-24 overflow-hidden bg-louca text-mata/80">
         <div aria-hidden className="azulejo-faixa" />
-        <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-anil/10 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="inline-flex rounded-lg bg-white px-3 py-1">
-              <Image src="/viajometro/logo-tuctour-horizontal.png" alt="TucTour" width={404} height={180} className="h-12 w-auto" />
-            </p>
+            <Image src="/viajometro/logo-tuctour-horizontal.png" alt="TucTour" width={404} height={180} className="h-14 w-auto" />
             <p className="mt-4 max-w-md text-sm">Descubra quando ir, para onde e quanto custa viajar pelo Brasil.</p>
           </div>
-          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-white">
-            <Link href="/viajometro/destinos" className={`w-fit hover:text-sol ${focusRing}`}>Destinos</Link>
-            <Link href="/viajometro#como-funciona" className={`w-fit hover:text-sol ${focusRing}`}>Como funciona a nota</Link>
-            <Link href="/viajometro/passeios" className={`w-fit hover:text-sol ${focusRing}`}>Passeios perto de você</Link>
-            <Link href="/viajometro/comparar" className={`w-fit hover:text-sol ${focusRing}`}>Comparar</Link>
-            <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
-            <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
-            <Link href="/creditos" className={`w-fit hover:text-sol ${focusRing}`}>Créditos</Link>
-            <MotionToggle />
+          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-mata">
+            <Link href="/viajometro/destinos" className={`w-fit hover:text-urucum ${focusRing}`}>Destinos</Link>
+            <Link href="/viajometro#como-funciona" className={`w-fit hover:text-urucum ${focusRing}`}>Como funciona a nota</Link>
+            <Link href="/viajometro/passeios" className={`w-fit hover:text-urucum ${focusRing}`}>Passeios perto de você</Link>
+            <Link href="/viajometro/comparar" className={`w-fit hover:text-urucum ${focusRing}`}>Comparar</Link>
+            <Link href="/privacidade" className={`w-fit hover:text-urucum ${focusRing}`}>Privacidade</Link>
+            <Link href="/termos" className={`w-fit hover:text-urucum ${focusRing}`}>Termos</Link>
+            <Link href="/creditos" className={`w-fit hover:text-urucum ${focusRing}`}>Créditos</Link>
           </nav>
         </div>
       </footer>

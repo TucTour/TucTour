@@ -9,6 +9,7 @@ import type { Match } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, grade, Photo } from "./ui";
 import { Check, Heart } from "lucide-react";
+import { SharedPhoto } from "../motion/shared-photo";
 
 export function DestinationCard({ match, position, layout = "stack" }: { match: Match; position: number; layout?: "stack" | "wide" }) {
   const { prefs, saved, toggleSaved, compare, toggleCompare } = useTrip();
@@ -18,10 +19,15 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-mata/10 bg-white">
       <div className="relative isolate overflow-hidden">
-        <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+        <SharedPhoto id={d.id}>
+          <div className="relative">
+            <Photo src={d.gallery[0]} alt="" className={`transition-transform duration-700 group-hover:scale-105 ${layout === "wide" ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[4/5]"}`} sizes="(min-width: 640px) 20rem, 100vw" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-viva/90 via-transparent to-transparent" />
+          </div>
+        </SharedPhoto>
+        {/* `prefetch` fetches the city itself before the click, so the photo has somewhere to travel to. */}
         {/* The photo opens the city too; keyboard and screen readers use the "Ver cidade" link below. */}
-        <Link href={city} tabIndex={-1} aria-hidden className="absolute inset-0" />
+        <Link href={city} prefetch tabIndex={-1} aria-hidden className="absolute inset-0" />
         <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold">#{position}</span>
         <button
           type="button"
@@ -79,7 +85,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
             {compare.includes(d.id) ? <><Check className="size-4" aria-hidden /> Comparando</> : "Comparar"}
             <span className="sr-only"> {d.name}</span>
           </Button>
-          <Link href={city} className={`text-sm font-semibold underline ${focusRing}`}>
+          <Link href={city} prefetch className={`text-sm font-semibold underline ${focusRing}`}>
             Ver cidade<span className="sr-only"> {d.name} em {MONTHS[prefs.month]}</span>
           </Link>
         </div>

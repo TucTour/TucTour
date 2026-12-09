@@ -10,7 +10,7 @@ const STEPS = ["Conhecer", "Explorar", "Como chegar", "Resumo"] as const;
 /** The four steps pinned under the site header: quiet, always there, and every step is one click away. */
 export function JourneyNav({ step, go, full, onFullscreen }: { step: number; go: (step: number) => void; full: boolean; onFullscreen?: () => void }) {
   return (
-    <nav aria-label="Etapas da viagem" className="sticky top-[var(--shell-h,4rem)] in-[:fullscreen]:top-0 z-20 border-b border-mata/10 bg-white/95 backdrop-blur">
+    <nav aria-label="Etapas da viagem" className="[view-transition-name:etapas] sticky top-[var(--shell-h,4rem)] in-[:fullscreen]:top-0 z-20 border-b border-mata/10 bg-white/95 backdrop-blur">
       <ol className="mx-auto flex max-w-6xl items-center gap-0.5 px-2 py-2 sm:gap-2 sm:px-4">
         {STEPS.map((label, i) => (
           <Fragment key={label}>

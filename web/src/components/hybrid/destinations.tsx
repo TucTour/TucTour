@@ -19,6 +19,7 @@ import { FilterBar, useClearFilters, type Sort, type View } from "./filters";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { CountUp } from "./effects";
 import { buttonClass } from "./button-style";
+import { SharedPhoto } from "../motion/shared-photo";
 
 /** The first page is the big card plus 11, which closes the grid in whole rows. */
 const PAGE_SIZE = 12;
@@ -106,8 +107,12 @@ function Catalogue() {
           {page === 1 && (
           <>
           <article className="relative isolate flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl text-white sm:min-h-[36rem]">
-            <div className="absolute inset-0 -z-20"><Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority /></div>
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
+            <SharedPhoto id={first.destination.id}>
+              <div className="absolute inset-0 -z-10">
+                <Photo src={first.destination.gallery[0]} alt={first.destination.name} className="size-full" sizes="(min-width: 1152px) 72rem, 100vw" priority />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-fundo via-mata-fundo/35 to-mata-fundo/30" />
+              </div>
+            </SharedPhoto>
             <div className="flex items-start justify-between gap-3 p-5 sm:p-8">
               <p className="rounded-full bg-sol px-3.5 py-1.5 text-sm font-bold text-mata">Nº 1 em {MONTHS[prefs.month]}</p>
               <button type="button" onClick={() => toggleSaved(first.destination.id)} aria-pressed={saved.includes(first.destination.id)} aria-label={`Quero ir: ${first.destination.name}`} className={`grid size-11 cursor-pointer place-items-center rounded-full bg-white text-mata shadow-md transition-transform active:scale-90 ${focusRing}`}>
@@ -124,7 +129,7 @@ function Catalogue() {
                   <div><dt className="text-white/75">Duração</dt><dd className="font-titulo text-xl font-semibold">{prefs.days} dias <span className="font-sans text-sm font-normal text-white/75">(mín. {first.destination.minDays})</span></dd></div>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/viajometro/destino/${first.destination.id}`} className={`group ${buttonClass("hot")}`}>
+                  <Link href={`/viajometro/destino/${first.destination.id}`} prefetch className={`group ${buttonClass("hot")}`}>
                     Ver cidade <ArrowRight aria-hidden className="inline size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <button type="button" aria-pressed={compare.includes(first.destination.id)} onClick={() => toggleCompare(first.destination.id)} className={buttonClass("ghost-dark")}>

@@ -6,7 +6,6 @@ import { Heart } from "lucide-react";
 import { byId } from "@/lib/tuc/catalog";
 import { useTrip } from "./state";
 import { focusRing } from "./ui";
-import { useTucMotion } from "./tuc-motion";
 import { TucAnimatedRig, type TucCharacterVariant, type TucIdleBehavior, type TucRigMode } from "./tuc-rig";
 import { chapterFor, destinationOf, type Chapter, type Company } from "./tuc-story";
 
@@ -54,7 +53,6 @@ interface Bird {
 const told = new Set<string>();
 let refocus = false;
 
-const reducedQuery = "(prefers-reduced-motion: reduce)";
 const useMedia = (query: string, server: boolean) =>
   useSyncExternalStore(
     (notify) => {
@@ -142,9 +140,7 @@ function pickTarget(current: Target | null, span: number, size: number): Target 
 
 function Stage({ company, chapter, city }: { company: Company; chapter: Chapter | null; city: string | null }) {
   const { setTucOpen, askScene } = useTrip();
-  const [motion] = useTucMotion();
   const wide = useMedia("(min-width: 640px)", true);
-  const still = useMedia(reducedQuery, true) || !motion;
   const size = wide ? 60 : 40; // a companion on the page, not its subject
   const k = size / 84;
   const crew = useMemo(() => CREW[company].map((m) => ({ ...m, off: m.off * k })), [company, k]);
@@ -196,8 +192,8 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
 
     const tick = (now: number) => {
       let lead = surfaceOf(tuc.target, span, size);
-      // Not on screen, or standing still on something that scrolled away: appear on a free spot, without a flight.
-      if (!lead && tuc.phase === "perched" && !tuc.pending && (still || !tuc.target) && now >= nextSearch) {
+      // Not on screen, or standing on something that scrolled away: appear on a free spot, without a flight.
+      if (!lead && tuc.phase === "perched" && !tuc.pending && !tuc.target && now >= nextSearch) {
         nextSearch = now + 300;
         const target = pickTarget(tuc.target, span, size);
         for (const b of all) { b.target = target; b.phase = "perched"; b.pending = null; }
@@ -265,7 +261,7 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       // The button only becomes focusable once Tuc is on screen (he starts hidden until placed).
       if (wantFocus.current && button.current && tuc.el?.style.visibility === "visible") { wantFocus.current = false; button.current.focus(); }
 
-      if (tuc.phase === "perched" && !still) {
+      if (tuc.phase === "perched") {
         if (now > nextIdle) {
           const pick = (): TucIdleBehavior => IDLE[Math.floor(Math.random() * IDLE.length)];
           setIdles(all.map(pick));
@@ -282,7 +278,7 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
       }
 
       const mate = all[1];
-      if (mate && lead && !still && tuc.phase === "perched" && mate.phase === "perched" && now > nextHeart) {
+      if (mate && lead && tuc.phase === "perched" && mate.phase === "perched" && now > nextHeart) {
         nextHeart = now + 2300;
         setHearts((cur) => [...cur.slice(-2), { id: ++heartId, x: (tuc.pos.x + mate.pos.x) / 2, y: tuc.pos.y - size + 8 }]);
       }
@@ -312,7 +308,7 @@ function Stage({ company, chapter, city }: { company: Company; chapter: Chapter 
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [company, count, span, crew, still, wide, size]);
+  }, [company, count, span, crew, wide, size]);
 
   const open = () => {
     refocus = true;
