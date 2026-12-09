@@ -132,7 +132,7 @@ export function Home() {
             </Field>
             <Field name="Estilo" icon={Sparkles}>
               <Select bare value={prefs.vibes.length > 1 ? "varios" : (prefs.vibes[0] ?? "")} onChange={(e) => update({ vibes: e.target.value ? [e.target.value as Vibe] : [] })}>
-                <option value="">Qualquer um</option>
+                <option value="">Todos</option>
                 {prefs.vibes.length > 1 && <option value="varios" disabled>{prefs.vibes.length} estilos</option>}
                 {Object.entries(VIBES).map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
