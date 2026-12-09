@@ -1,0 +1,27 @@
+{
+  "defaults": {"origin": "sao", "budget": 6000, "month": 4, "days": 5, "profile": "casal"},
+  "scenarios": [
+    {"id": "nada-cabe-lista-vazia", "family": "orcamento", "rule": "Sem destino que caiba, o filtro devolve lista vazia", "prefs": {"budget": 500}, "nothing_fits": true},
+    {"id": "nada-cabe-nota-baixa", "family": "orcamento", "rule": "Sem destino que caiba, nenhum recebe nota alta", "prefs": {"budget": 500}, "max_top_score": 60, "xfail": "orçamento zerado só pesa 3 de ~14: o líder ainda tira 71 e nada avisa que não cabe (#242)"},
+    {"id": "cabe-um-por-pouco", "family": "orcamento", "rule": "Com folga para um só, só ele passa pelo filtro", "prefs": {"budget": 1765}, "only_fits_count": 1},
+    {"id": "estouro-pequeno-antes-de-grande", "family": "orcamento", "rule": "Estourar 5% pesa menos que estourar 80%", "prefs": {"budget": 1900}, "order": [["ubatuba", "trancoso"]]},
+    {"id": "todos-cabem-folga-enorme", "family": "orcamento", "rule": "Com folga enorme, o destino mais caro não lidera", "prefs": {"budget": 50000}, "not_top1": ["fernando-de-noronha", "trancoso"]},
+    {"id": "chuva-forte-janeiro-praia", "family": "chuva", "rule": "Destino com chuva alta não lidera sem aviso", "prefs": {"month": 0, "vibes": ["praia"]}, "not_top1": ["bombinhas", "florianopolis", "ubatuba", "praia-do-rosa", "ilhabela"], "xfail": "bombinhas lidera com 196 mm em janeiro, sem aviso de chuva no topo (#243, #244)"},
+    {"id": "chuva-ubatuba-janeiro", "family": "chuva", "rule": "Com 236 mm no mês a praia não passa de 80", "prefs": {"month": 0, "vibes": ["praia"]}, "max_score": {"ubatuba": 80}},
+    {"id": "chuva-abril-nordeste", "family": "chuva", "rule": "No mês chuvoso do Nordeste, o menos chuvoso lidera entre iguais", "prefs": {"origin": "rec", "month": 3, "vibes": ["praia"]}, "order": [["maceio", "pipa"]]},
+    {"id": "inverno-seco-nao-penaliza", "family": "chuva", "rule": "Mês seco não tira ponto de chuva de ninguém no topo", "prefs": {"month": 6, "vibes": ["serra"]}, "top1_in": ["monte-verde", "campos-do-jordao"]},
+    {"id": "sem-serra-ubatuba", "family": "experiencia", "rule": "Destino sem 'serra' não passa do teto, por melhor que seja o resto", "prefs": {"vibes": ["serra"]}, "max_score": {"ubatuba": 70}},
+    {"id": "sem-praia-monte-verde", "family": "experiencia", "rule": "Destino sem 'praia' não passa do teto, por melhor que seja o resto", "prefs": {"vibes": ["praia"]}, "max_score": {"monte-verde": 70}},
+    {"id": "sem-cultura-caldas-novas", "family": "experiencia", "rule": "Destino sem 'cultura' não passa do teto, por melhor que seja o resto", "prefs": {"vibes": ["cultura"]}, "max_score": {"caldas-novas": 70}},
+    {"id": "sem-aventura-campos-do-jordao", "family": "experiencia", "rule": "Destino sem 'aventura' não passa do teto, por melhor que seja o resto", "prefs": {"vibes": ["aventura"]}, "max_score": {"campos-do-jordao": 70}},
+    {"id": "sem-gastronomia-capitolio", "family": "experiencia", "rule": "Destino sem 'gastronomia' não passa do teto, por melhor que seja o resto", "prefs": {"vibes": ["gastronomia"]}, "max_score": {"capitolio": 70}},
+    {"id": "julho-casal-serra-antes-de-litoral", "family": "perfil", "rule": "Casal no inverno: serra romântica antes de praia", "prefs": {"month": 6, "budget": 8000}, "order": [["monte-verde", "guaruja"]]},
+    {"id": "julho-casal-serra-antes-de-cidade", "family": "perfil", "rule": "Casal: serra romântica antes de cidade grande", "prefs": {"month": 6, "budget": 8000}, "order": [["monte-verde", "belo-horizonte"]]},
+    {"id": "julho-familia-prefere-campos", "family": "perfil", "rule": "Família: o destino feito para família antes do de casal", "prefs": {"month": 6, "budget": 8000, "profile": "familia"}, "order": [["campos-do-jordao", "monte-verde"]]},
+    {"id": "janeiro-familia-parque-antes-de-trilha", "family": "perfil", "rule": "Família: parque aquático antes de trekking", "prefs": {"month": 0, "budget": 8000, "profile": "familia"}, "order": [["olimpia", "chapada-diamantina"]]},
+    {"id": "julho-solo-cidade-antes-de-resort-de-casal", "family": "perfil", "rule": "Sozinho: cidade histórica antes de destino de casal", "prefs": {"month": 6, "budget": 8000, "profile": "solo"}, "order": [["ouro-preto", "monte-verde"]]},
+    {"id": "dominancia-sao-maio", "family": "contradicao", "rule": "Quem vence em todos os critérios não perde na nota", "prefs": {}, "no_dominance": true},
+    {"id": "dominancia-recife-janeiro-familia", "family": "contradicao", "rule": "Idem, outra origem e perfil", "prefs": {"origin": "rec", "month": 0, "profile": "familia"}, "no_dominance": true},
+    {"id": "dominancia-sem-folga", "family": "contradicao", "rule": "Idem, com orçamento apertado e tipo pedido", "prefs": {"budget": 1800, "vibes": ["praia"], "climate": "calor"}, "no_dominance": true}
+  ]
+}
