@@ -29,6 +29,21 @@ Consultas em que o nº 1 muda em mais passos:
 
 Violações de monotonicidade: 0
 
+## Orçamento apertado (R$ 2.000), antes e depois da curva por faixas (#242)
+
+A tabela acima usa R$ 6.000, em que quase tudo cabe, e não mudou com o #242. Mesma grade com R$ 2.000:
+
+| Passo | Top 5 mantido (antes → depois) | Nº 1 muda (antes → depois) |
+|---|---|---|
+| orçamento +R$ 200 | 88% → 92% | 16% → 9% |
+| orçamento −R$ 200 | 89% → 88% | 25% → 15% |
+| dias +1 | 83% → 80% | 38% → 30% |
+| dias −1 | 79% → 88% | 29% → 18% |
+| mês seguinte / anterior | 88% → 85% | 24% → 30% |
+| perto ligado | 82% → 81% | 27% → 35% |
+
+Violações de monotonicidade: 0. O nº 1 não cabe em 133 de 384 consultas (antes 94), sempre até 35% acima.
+
 ## Por que o nº 1 muda com ±1 dia (investigado em 2026-12-09)
 
 Não há degrau nas curvas: o topo é apertado. Nas 384 consultas-base, o 1º e o 2º têm a mesma nota em 99 e diferem em
