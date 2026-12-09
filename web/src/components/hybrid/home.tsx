@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -7,6 +9,8 @@ import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from 
 import { allOrigins, byId, originOf } from "@/lib/tuc/catalog";
 import { brl, BUDGETS, CLIMATES, DEFAULT_PREFS } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
+import { MonthWall } from "../motion/month-wall";
+import { TileReveal } from "../motion/tile-reveal";
 import { CompareBar } from "./compare-bar";
 import { DestinationCard } from "./destination-card";
 import { useClearFilters } from "./filters";
@@ -153,19 +157,8 @@ export function Home() {
       <section id="calendario" aria-labelledby="alta-titulo" className="scroll-mt-28 bg-louca py-10 lg:py-14">
         <div className="mx-auto max-w-6xl px-4">
           <h2 id="alta-titulo" className="font-titulo text-3xl font-semibold text-anil sm:text-4xl">Em alta para {MONTHS[prefs.month]}</h2>
-          <div className="mt-4 grid grid-cols-6 gap-1 rounded-2xl bg-white p-1.5 lg:grid-cols-12" role="group" aria-label="Mês do ranking">
-            {MONTHS.map((m, i) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={i === prefs.month}
-                onClick={() => update({ month: i })}
-                className={`h-9 cursor-pointer rounded-lg text-sm font-semibold capitalize transition-colors ${i === prefs.month ? "bg-sol text-mata" : "text-mata hover:bg-louca"} ${focusRing}`}
-              >
-                {m.slice(0, 3)}
-              </button>
-            ))}
-          </div>
+          <MonthWall month={prefs.month} onPick={(month) => update({ month })} winner={!loading && trending[0] ? { name: trending[0].destination.name, photo: trending[0].destination.gallery[0] } : undefined} />
+          <p className="mt-2 text-xs text-mata/70">Em cada mês, quantos destinos estão na melhor época.</p>
           <p className="mt-3 text-sm" aria-live="polite">
             Ranking para: {[...asked, ...narrowed].join(" · ")}
             {(narrowed.length > 0 || prefs.days !== DEFAULT_PREFS.days) && (
@@ -182,9 +175,13 @@ export function Home() {
               {/* The previous answer stays while the new one is on its way, visibly marked as such.
                   On a phone the four are a swipeable row, so the next one peeks in. */}
               <ol aria-busy={loading} className={`relative -mx-4 mt-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 transition-opacity sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4 ${loading ? "opacity-50" : ""}`}>
-                {trending.map((m, i) => (
-                  <li key={m.destination.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto"><DestinationCard match={m} position={i + 1} /></li>
-                ))}
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {trending.map((match, i) => (
+                    <m.li key={match.destination.id} layout="position" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="flex w-[78%] shrink-0 snap-start sm:w-auto">
+                      <DestinationCard match={match} position={i + 1} />
+                    </m.li>
+                  ))}
+                </AnimatePresence>
               </ol>
               <div className="mt-6 text-center">
                 <Button variant="primary" onClick={() => see()}>
@@ -202,13 +199,13 @@ export function Home() {
           {/* A mosaic: the first style takes a large tile and the last a wide one, so the grid closes with no holes. */}
           <ul className="mt-4 grid auto-rows-[8rem] grid-cols-2 gap-1.5 sm:auto-rows-[11rem] sm:grid-cols-4 sm:gap-2">
             {styleTiles.map(({ id, name, photo }, i) => (
-              <li key={id} className={i === 0 ? "col-span-2 sm:row-span-2" : i === styleTiles.length - 1 ? "col-span-2" : ""}>
+              <TileReveal key={id} order={i} className={i === 0 ? "col-span-2 sm:row-span-2" : i === styleTiles.length - 1 ? "col-span-2" : ""}>
                 <button type="button" onClick={() => see({ vibes: [id as Vibe] })} className={`group relative size-full cursor-pointer overflow-hidden rounded-xl ${focusRing}`}>
                   {photo ? <Photo src={photo} alt="" className="size-full transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 36rem, 100vw" /> : <span aria-hidden className="block size-full bg-white/10" />}
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-mata-fundo/80 via-transparent to-transparent" />
                   <span className="font-titulo absolute inset-x-0 bottom-0 p-3 text-left text-lg leading-tight font-semibold text-white">{name}</span>
                 </button>
-              </li>
+              </TileReveal>
             ))}
           </ul>
         </div>

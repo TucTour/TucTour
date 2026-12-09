@@ -79,6 +79,19 @@
   animation: subir 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Azulejo da parede de meses virando, em onda a partir do escolhido. */
+@keyframes virar {
+  from {
+    opacity: 0.3;
+    transform: rotateX(-90deg);
+  }
+}
+
+.vira {
+  animation: virar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
 /* Coração que sobe quando o Tuc e a Tuca pousam juntos. */
 @keyframes coracao {
   0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
