@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MONTHS, PROFILES } from "@/data/tuc/destinations";
@@ -44,7 +46,7 @@ function Catalogue() {
     if (topId) track("recomendacao_exibida", { destino: topId });
   }, [topId]);
 
-  // The grid re-enters (a short fade) whenever the filters change what is listed.
+  // Tells one list from another, to go back to its first page.
   const signature = matches.map((m) => m.destination.id).join();
   // ponytail: the page lives in memory like sort and view; move it to the URL if "back" must return to it.
   const [at, setAt] = useState({ signature: "", page: 1 });
@@ -53,8 +55,7 @@ function Catalogue() {
   const offset = (page - 1) * PAGE_SIZE;
   const shown = matches.slice(offset, offset + PAGE_SIZE);
   const cards = page === 1 ? shown.slice(1) : shown;
-  const pair = page === 1 ? cards.slice(0, 2) : [];
-  const others = cards.slice(pair.length);
+  const pairSize = page === 1 ? 2 : 0; // the second and third get wider cards
   const listTop = useRef<HTMLDivElement>(null);
   const goTo = (next: number) => {
     setAt({ signature, page: next });
@@ -103,9 +104,10 @@ function Catalogue() {
           </div>
         </>
       ) : (
-        <div key={`${signature}:${page}`} ref={listTop} className="sobe-rapido mt-5 scroll-mt-28">
+        // Only a page turn starts over; a filter keeps the cards and moves them.
+        <div key={page} ref={listTop} className="sobe-rapido mt-5 scroll-mt-28">
           {page === 1 && (
-          <>
+          <m.div key={first.destination.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
           <article className="relative isolate flex min-h-[30rem] flex-col justify-between overflow-hidden rounded-2xl text-white sm:min-h-[36rem]">
             <SharedPhoto id={first.destination.id}>
               <div className="absolute inset-0 -z-10">
@@ -145,17 +147,19 @@ function Catalogue() {
           <p className="relative z-10 mx-4 -mt-7 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-mata/10 sm:mx-8">
             <span><strong>Tuc:</strong> {first.headline}.</span>
           </p>
-          </>
+          </m.div>
           )}
 
           {cards.length > 0 && (
-            <ol className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-6 ${page === 1 ? "mt-8" : ""}`} start={page === 1 ? 2 : offset + 1}>
-              {pair.map((m, i) => (
-                <li key={m.destination.id} className="flex lg:col-span-3"><DestinationCard match={m} position={i + 2} layout="wide" /></li>
-              ))}
-              {others.map((m, i) => (
-                <li key={m.destination.id} className="flex lg:col-span-2"><DestinationCard match={m} position={offset + (page === 1 ? 4 : 1) + i} /></li>
-              ))}
+            <ol className={`relative grid gap-6 sm:grid-cols-2 lg:grid-cols-6 ${page === 1 ? "mt-8" : ""}`} start={page === 1 ? 2 : offset + 1}>
+              {/* Cards that stay slide to their new place; the others leave and arrive around them. */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                {cards.map((match, i) => (
+                  <m.li key={match.destination.id} layout="position" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`flex ${i < pairSize ? "lg:col-span-3" : "lg:col-span-2"}`}>
+                    <DestinationCard match={match} position={offset + (page === 1 ? 2 : 1) + i} layout={i < pairSize ? "wide" : "stack"} />
+                  </m.li>
+                ))}
+              </AnimatePresence>
             </ol>
           )}
           {pages > 1 && (
