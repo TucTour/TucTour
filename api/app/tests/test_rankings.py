@@ -111,3 +111,21 @@ def test_budget_score_rewards_slack_and_is_continuous_at_the_limit() -> None:
 
     assert budget_score(cost * 3) > budget_score(cost * 2) > budget_score(cost) == 65
     assert budget_score(cost) > budget_score(cost * 9 // 10)  # 10% over the budget
+
+
+def test_distance_costs_points_from_the_first_kilometres() -> None:
+    """Same destination, same prefs: only the origin moves, so only the distance does."""
+    from app.recommend.destinations import evaluate
+    from app.schemas.ranking import PrefsIn
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    prefs = PrefsIn.model_validate({**GOLDEN["cases"][0]["prefs"], "budget": 1_000_000})
+    origin = next(o for o in full.origins if o.id == prefs.origin)
+
+    def nota(km_north: float) -> int:
+        moved = origin.model_copy(update={"lat": dest.lat + km_north / 111, "lng": dest.lng})
+        return evaluate(dest, moved, prefs).score
+
+    assert nota(275) - nota(442) >= 3
+    assert nota(50) > nota(150) > nota(300)  # no free band any more
