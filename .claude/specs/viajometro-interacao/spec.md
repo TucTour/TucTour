@@ -111,6 +111,10 @@ Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
   **Acima do orçamento:** +61 kb de JS comprimido por rota (teto proposto: 45), sendo uns 37 kb de `domMax`
   carregados depois da página e uns 25 kb na carga inicial. LCP e CLS não pioraram.
 
+- [x] Fase 3: parede de meses (cada azulejo mostra quantos destinos estão na melhor época, dado do catálogo; o
+  escolhido mostra a foto do 1º lugar), ranking da home que se reorganiza e `TileReveal` em "Explore por estilo".
+  Desvios: a onda é CSS, não `TileFlip` em Motion; a capa do topo não troca, a foto do mês fica no próprio azulejo.
+
 ## Decisões (2026-12-08, Lorenzo)
 
 1. `motion` é adotado (revoga o "sem dependência nova" da spec `hybrid-frontend`).
