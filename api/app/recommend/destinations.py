@@ -109,13 +109,16 @@ def profile_of(p: PrefsIn) -> Profile:
     return "casal" if g.adults == 2 and not g.teens else "amigos"
 
 
+def group_weight(p: PrefsIn) -> float:
+    """How many full fares the traveller pays for: 1 without a group."""
+    g = p.group
+    return 1 if g is None else g.adults + g.teens + g.children * CHILD_SHARE
+
+
 def group_cost(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> int:
     """Per person, or the whole group's cost when `group` is given (budget is then the total)."""
     cost = trip_cost(d, origin, p.days)
-    g = p.group
-    if g is None:
-        return cost
-    return js_round(cost * (g.adults + g.teens + g.children * CHILD_SHARE))
+    return js_round(cost * group_weight(p))
 
 
 def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
