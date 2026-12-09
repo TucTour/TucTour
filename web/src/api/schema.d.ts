@@ -400,6 +400,7 @@ export interface components {
             note: string;
             /** Score */
             score: number;
+            season?: components["schemas"]["SeasonOut"] | null;
             /** Weight */
             weight: number;
         };
@@ -1116,6 +1117,18 @@ export interface components {
             kind?: "reveal";
             /** Reasons */
             reasons: string[];
+        };
+        /**
+         * SeasonOut
+         * @description What the season score is made of.
+         */
+        SeasonOut: {
+            /** Calendar */
+            calendar: number;
+            /** Condition */
+            condition: number;
+            /** Crowding */
+            crowding: number | null;
         };
         /**
          * SourceOut

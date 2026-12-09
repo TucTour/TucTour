@@ -14,7 +14,7 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.recommend.seasons import PEAK_POINTS, pressure
+from app.recommend.seasons import PEAK_POINTS, crowding_points, pressure
 from app.schemas.destination import DestinationOut, OriginOut, Profile
 from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
 
@@ -172,10 +172,19 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     month = MONTHS[p.month]
     out: list[CriterionOut] = []
 
-    def add(key: str, label: str, weight: float, score: float, note: str) -> None:
+    def add(
+        key: str, label: str, weight: float, score: float, note: str, season: object = None
+    ) -> None:
         out.append(
             CriterionOut.model_validate(
-                {"key": key, "label": label, "weight": weight, "score": clamp(score), "note": note}
+                {
+                    "key": key,
+                    "label": label,
+                    "weight": weight,
+                    "score": clamp(score),
+                    "note": note,
+                    "season": season,
+                }
             )
         )
 
@@ -194,7 +203,14 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     crowd, why = pressure(p.month)
     if crowd:
         note += f", mas costuma estar mais cheio ({why})"
-    add("epoca", "Época", 2, (100 if best else 70 if near else 40) - crowd, note)
+    own = crowding_points(d.crowding, p.month)
+    if own:
+        note += "; o aeroporto fica mais cheio que a média"
+    condition = 100 if best else 70 if near else 40
+    add(
+        "epoca", "Época", 2, condition - crowd - (own or 0), note,
+        {"condition": condition, "calendar": crowd, "crowding": own},
+    )  # fmt: skip
 
     # Rain is its own criterion: full marks up to 100 mm, zero from 300 mm, no step in between.
     add(

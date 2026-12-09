@@ -231,6 +231,16 @@
             "title": "Score",
             "type": "integer"
           },
+          "season": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeasonOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "weight": {
             "title": "Weight",
             "type": "number"
@@ -2406,6 +2416,37 @@
           "reasons"
         ],
         "title": "Reveal",
+        "type": "object"
+      },
+      "SeasonOut": {
+        "description": "What the season score is made of.",
+        "properties": {
+          "calendar": {
+            "title": "Calendar",
+            "type": "integer"
+          },
+          "condition": {
+            "title": "Condition",
+            "type": "integer"
+          },
+          "crowding": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crowding"
+          }
+        },
+        "required": [
+          "condition",
+          "calendar",
+          "crowding"
+        ],
+        "title": "SeasonOut",
         "type": "object"
       },
       "SourceOut": {

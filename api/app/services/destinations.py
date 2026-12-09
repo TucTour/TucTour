@@ -19,9 +19,28 @@ PATH = Path(__file__).resolve().parent.parent / "data" / "destinations.json"
 WORLDS_PATH = PATH.with_name("worlds.json")
 
 
+def _crowding() -> dict[str, list[int]]:
+    """The ANAC index of the destinations most travellers fly to (see destination_airports.json)."""
+    airports = json.loads(PATH.with_name("destination_airports.json").read_text("utf-8"))
+    index = json.loads(PATH.with_name("crowding.json").read_text("utf-8"))["destinations"]
+    return {
+        dest: index[dest]["index"]
+        for dest, entry in airports.items()
+        if isinstance(entry, dict) and entry.get("byAir") and index.get(dest, {}).get("index")
+    }
+
+
 @lru_cache(maxsize=1)
 def catalog() -> CatalogFile:
-    return CatalogFile.model_validate(json.loads(PATH.read_text("utf-8")))
+    full = CatalogFile.model_validate(json.loads(PATH.read_text("utf-8")))
+    crowding = _crowding()
+    return full.model_copy(
+        update={
+            "destinations": [
+                d.model_copy(update={"crowding": crowding.get(d.id)}) for d in full.destinations
+            ]
+        }
+    )
 
 
 @lru_cache(maxsize=1)

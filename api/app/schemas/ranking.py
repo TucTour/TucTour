@@ -48,12 +48,21 @@ class RankingIn(BaseModel):
     with_months: bool = False  # also the score of each month, for the month chart
 
 
+class SeasonOut(Wire):
+    """What the season score is made of."""
+
+    condition: int  # how good the month is for the place, 0-100
+    calendar: int  # points taken off by school breaks and long weekends
+    crowding: int | None  # points taken off by a full airport; null = no reliable data
+
+
 class CriterionOut(Wire):
     key: CriterionKey
     label: str
     score: int
     weight: float  # 0 = the traveller did not ask for it, so it does not count
     note: str
+    season: SeasonOut | None = None  # only on "epoca"
 
 
 class PeakOut(Wire):

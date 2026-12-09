@@ -29,6 +29,20 @@ HOLIDAY_POINTS = {"Carnaval": 10}  # the busiest long weekend of the year
 DEFAULT_HOLIDAY_POINTS = 5
 
 
+CROWD_CAP = 10  # at most this many points for a full airport
+CROWD_STEP = 3  # one point for each 3 of index above the average month
+
+
+def crowding_points(index: list[int] | None, month: int) -> int | None:
+    """Points for the destination's own demand; None when there is no reliable index.
+
+    ponytail: linear above the average month, hypothesis; calibrate when #200/#129 bring more data.
+    """
+    if index is None:
+        return None
+    return min(CROWD_CAP, max(0, int((index[month] - 100) / CROWD_STEP + 0.5)))
+
+
 def pressure(month: int) -> tuple[int, str]:
     """Points to take off the season score and why; (0, "") for a month with neither."""
     points = 0
