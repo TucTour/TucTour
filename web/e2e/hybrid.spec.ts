@@ -356,8 +356,14 @@ test("home: the month drives the ranking, and the journey goes on without the qu
   const months = page.getByRole("group", { name: "Mês do ranking" });
   await expect(months.getByRole("button", { name: "dez" })).toHaveAttribute("aria-pressed", "true");
 
+  await expect(months.getByRole("button")).toHaveCount(12);
+  await expect(months.getByRole("button", { name: "mar" })).toContainText("na época");
+
   await months.getByRole("button", { name: "mar" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Em alta para março" })).toBeVisible();
+  // The picked tile shows the month's first place instead of the count.
+  await expect(months.getByRole("button", { name: "mar" })).not.toContainText("na época");
+  await expect(months.getByRole("button", { name: "mar" }).locator("img")).toBeVisible();
   await expect(page.getByLabel("Quando?")).toHaveValue("2");
 
   await page.getByRole("button", { name: /^Comparar / }).first().click();
@@ -483,4 +489,16 @@ test("a city opens at the top even when the list was scrolled", async ({ page })
   await link.click();
   await expect(page.getByRole("region", { name: "Conhecer Gramado" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("a filter rearranges the ranking instead of rebuilding it", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const cards = page.locator("main ol > li");
+  await expect(cards.first()).toBeVisible();
+  await cards.evaluateAll((items) => items.forEach((li) => ((li as HTMLElement).dataset.was = "here")));
+  await page.getByRole("combobox", { name: "Ordenar" }).selectOption("nome");
+  // At least one card survives the new order as the same element, so it can slide to its place.
+  await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => (li as HTMLElement).dataset.was === "here").length)).toBeGreaterThan(0);
+  await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => !(li as HTMLElement).dataset.was).length)).toBeGreaterThan(0);
 });

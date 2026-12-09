@@ -8,15 +8,18 @@ const base =
 const action = "min-h-11 rounded-xl px-5 py-2 text-[15px]";
 const pill = "min-h-9 rounded-full px-4 py-1.5 text-sm";
 
+// Buttons are always light: no dark fills, on any background.
+const overPhoto = "border-white bg-white/90 text-mata hover:bg-white aria-pressed:border-sol aria-pressed:bg-sol";
+
 const variants = {
-  primary: `${action} border-mata bg-mata text-white shadow-sm hover:border-folha hover:bg-folha`,
-  // The darker edge under it reads as a glazed tile.
-  hot: `${action} border-urucum bg-urucum text-white shadow-[0_3px_0_var(--color-urucum-escuro)] hover:border-urucum-escuro hover:bg-urucum-escuro active:shadow-[0_1px_0_var(--color-urucum-escuro)]`,
+  primary: `${action} border-2 border-anil bg-white text-anil shadow-sm hover:bg-louca`,
+  // The warmer edge under it reads as a glazed tile.
+  hot: `${action} border-sol bg-sol text-mata shadow-[0_3px_0_var(--color-brasa)] hover:brightness-105 active:shadow-[0_1px_0_var(--color-brasa)]`,
   ghost: `${action} border-mata/20 bg-white text-mata shadow-sm hover:border-anil hover:text-anil`,
-  "ghost-dark": `${action} border-white/50 text-white hover:border-white hover:bg-white/12 aria-pressed:bg-white/20`,
-  chip: `${pill} border-mata/20 bg-white text-mata hover:border-anil hover:text-anil aria-pressed:border-anil aria-pressed:bg-anil aria-pressed:text-white`,
-  "chip-dark": `${pill} border-white/40 text-white hover:border-white hover:bg-white/12 aria-pressed:border-sol aria-pressed:bg-sol aria-pressed:text-mata`,
-  overlay: `${pill} border-white/60 bg-mata-fundo/60 text-white backdrop-blur-sm hover:bg-white hover:text-mata aria-pressed:bg-white aria-pressed:text-mata`,
+  "ghost-dark": `${action} ${overPhoto}`,
+  chip: `${pill} border-mata/20 bg-white text-mata hover:border-anil hover:text-anil aria-pressed:border-sol aria-pressed:bg-sol aria-pressed:text-mata`,
+  "chip-dark": `${pill} ${overPhoto}`,
+  overlay: `${pill} ${overPhoto}`,
   icon: "size-9 shrink-0 rounded-full border-mata/20 bg-white text-mata hover:border-anil hover:text-anil",
 };
 

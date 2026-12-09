@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, allRegions } from "@/lib/tuc/catalog";
@@ -216,18 +218,22 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-anil text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-sol text-mata" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
             ))}
           </div>
         </div>
       </div>
 
       {chips.length > 0 && (
-        <ul className="mt-3 flex flex-wrap items-center gap-2" aria-label="Filtros ativos">
-          {chips.map(([label, remove]) => (
-            <li key={label} className="sobe-rapido"><Button variant="chip" onClick={remove}>{label} <X className="size-3.5" aria-hidden /><span className="sr-only"> (remover filtro)</span></Button></li>
-          ))}
-          <li><button type="button" onClick={clear} className={`cursor-pointer text-sm underline ${focusRing}`}>Limpar tudo</button></li>
+        <ul className="relative mt-3 flex flex-wrap items-center gap-2" aria-label="Filtros ativos">
+          <AnimatePresence mode="popLayout">
+            {chips.map(([label, remove]) => (
+              <m.li key={label} layout initial={{ opacity: 0, scale: 0.6, y: -12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }}>
+                <Button variant="chip" onClick={remove}>{label} <X className="size-3.5" aria-hidden /><span className="sr-only"> (remover filtro)</span></Button>
+              </m.li>
+            ))}
+          </AnimatePresence>
+          <m.li layout><button type="button" onClick={clear} className={`cursor-pointer text-sm underline ${focusRing}`}>Limpar tudo</button></m.li>
         </ul>
       )}
       {panel && <Panel count={count} onClose={closePanel} />}

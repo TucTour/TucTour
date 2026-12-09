@@ -106,6 +106,15 @@ Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
 - [x] Fase 1: `SharedPhoto` entre lista e cidade. A foto só viaja se a cidade já foi buscada (`prefetch` nos
   links). `tokens` e `MotionRoot` passam para a fase 2, quando o `motion` entrar com o que animar.
 
+- [x] Fase 2: `motion` com `LazyMotion`; a lista de destinos mantém e desloca os cards, o destaque nº 1 troca com
+  transição e os filtros ativos entram e saem. `RankList` não virou componente: há um só uso.
+  **Acima do orçamento:** +61 kb de JS comprimido por rota (teto proposto: 45), sendo uns 37 kb de `domMax`
+  carregados depois da página e uns 25 kb na carga inicial. LCP e CLS não pioraram.
+
+- [x] Fase 3: parede de meses (cada azulejo mostra quantos destinos estão na melhor época, dado do catálogo; o
+  escolhido mostra a foto do 1º lugar), ranking da home que se reorganiza e `TileReveal` em "Explore por estilo".
+  Desvios: a onda é CSS, não `TileFlip` em Motion; a capa do topo não troca, a foto do mês fica no próprio azulejo.
+
 ## Decisões (2026-12-08, Lorenzo)
 
 1. `motion` é adotado (revoga o "sem dependência nova" da spec `hybrid-frontend`).
