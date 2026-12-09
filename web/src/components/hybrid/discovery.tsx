@@ -1,19 +1,20 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { MONTHS, PROFILES, VIBES, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, VIBES, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, allRegions, originOf } from "@/lib/tuc/catalog";
-import { brl, BUDGET_RANGE, BUDGETS, CLIMATES, DAYS_RANGE, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE, BUDGETS, CLIMATES, DAYS_RANGE, DEFAULT_PREFS, patchPrefs, type Prefs } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { useTrip } from "./state";
 import { useRanking, useRankings } from "./use-ranking";
 import { focusRing, Photo } from "./ui";
 import { ArrowRight, Check, ChevronLeft } from "lucide-react";
 import { buttonClass } from "./button-style";
+import { GroupPicker } from "./group-picker";
 
 const STEPS = [
   { title: "Quando você quer viajar?", hint: "O mês muda o clima, o preço e a nota de cada lugar." },
-  { title: "Quanto quer gastar, e com quem?", hint: "O orçamento é por pessoa, com transporte e estadia." },
+  { title: "Quanto quer gastar, e com quem?", hint: "O orçamento é o da viagem toda, para o grupo, com transporte e estadia." },
   { title: "O que você quer viver?", hint: "Escolha quantos quiser. Sem escolha, mostro de tudo um pouco." },
   { title: "Onde prefere buscar?", hint: "Última pergunta. Dá para mudar tudo depois, na lista." },
 ] as const;
@@ -75,7 +76,7 @@ export function Discovery() {
   const [draft, setDraft] = useState<Prefs>(prefs);
   const [region, setDraftRegion] = useState(savedRegion);
   const [onlyFits, setDraftFits] = useState(savedFits);
-  const set = (patch: Partial<Prefs>) => setDraft((d) => ({ ...d, ...patch }));
+  const set = (patch: Partial<Prefs>) => setDraft((d) => patchPrefs(d, patch));
   const { matches: counted } = useRanking({ prefs: draft, region, onlyFits, matchVibes: true });
   const count = counted?.length ?? 0;
   const last = step === STEPS.length - 1;
@@ -151,10 +152,10 @@ export function Discovery() {
 
             {step === 1 && (
               <>
-                <Group legend="Orçamento por pessoa">
+                <Group legend="Orçamento da viagem">
                   <label className="block">
                     <span className="font-titulo text-5xl font-semibold tabular-nums">{brl(draft.budget)}</span>
-                    <input type="range" {...BUDGET_RANGE} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento por pessoa" className="mt-3 w-full accent-sol" />
+                    <input type="range" {...BUDGET_RANGE} value={draft.budget} onChange={(e) => set({ budget: Number(e.target.value) })} aria-label="Orçamento da viagem" className="mt-3 w-full accent-sol" />
                   </label>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {BUDGETS.map((b) => (
@@ -170,13 +171,7 @@ export function Discovery() {
                   </div>
                 </Group>
                 <Group legend="Quem vai">
-                  <div className="grid grid-cols-2 gap-2">
-                    {(Object.entries(PROFILES) as [Profile, string][]).map(([id, name]) => (
-                      <Option key={id} pressed={draft.profile === id} onClick={() => set({ profile: id })}>
-                        {name}
-                      </Option>
-                    ))}
-                  </div>
+                  <GroupPicker dark group={draft.group} onChange={(group) => set({ group })} />
                 </Group>
                 <Group legend="Saindo de">
                   <div className="flex flex-wrap gap-2">

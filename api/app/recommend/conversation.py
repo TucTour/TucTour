@@ -13,8 +13,11 @@ from app.recommend.destinations import (
     PROFILES,
     brl,
     distance_km,
+    group_cost,
+    group_weight,
+    js_round,
+    profile_of,
     thousands,
-    trip_cost,
 )
 from app.recommend.interpret import has, interpret, strip
 from app.schemas.conversation import (
@@ -127,7 +130,13 @@ class Talk:
         return self.destinations[destination_id].name
 
     def cost(self, destination_id: str, days: int | None = None) -> int:
-        return trip_cost(self.destinations[destination_id], self.origin, days or self.prefs.days)
+        p = self.prefs if days is None else self.prefs.model_copy(update={"days": days})
+        return group_cost(self.destinations[destination_id], self.origin, p)
+
+    @property
+    def per(self) -> str:
+        """What a cost is for: one person, or the whole group when the traveller gave one."""
+        return "por pessoa" if self.prefs.group is None else "no total"
 
     def scene_title(self, destination_id: str, interest: Interest) -> str | None:
         scenes = self.worlds[destination_id].scenes
@@ -148,7 +157,7 @@ class Talk:
                 strength * 10
                 + (6 if self.cost(i) <= p.budget else 0)
                 + (4 if p.month in d.best_months else 0)
-                + d.fit[p.profile]
+                + d.fit[profile_of(p)]
                 - (distance_km(d, self.origin) / 100 if p.nearby else 0)
             )
 
@@ -172,9 +181,9 @@ class Talk:
         )
         total = self.cost(destination_id)
         found.append(
-            f"Estimo {brl(total)} por pessoa em {p.days} dias, dentro dos seus {brl(p.budget)}."
+            f"Estimo {brl(total)} {self.per} em {p.days} dias, dentro dos seus {brl(p.budget)}."
             if total <= p.budget
-            else f"Estimo {brl(total)} por pessoa em {p.days} dias: "
+            else f"Estimo {brl(total)} {self.per} em {p.days} dias: "
             f"{brl(total - p.budget)} acima do que você quer gastar."
         )
         return found
@@ -304,10 +313,10 @@ class Talk:
             return self.cheaper(i)
         if has(r"quanto|preco|custa|valor", text):
             total = self.cost(i)
-            stay = self.destinations[i].daily * self.prefs.days
+            stay = js_round(self.destinations[i].daily * self.prefs.days * group_weight(self.prefs))
             return self.stay(
                 i,
-                f"Para {here}, estimo {brl(total)} por pessoa: {brl(total - stay)} de transporte "
+                f"Para {here}, estimo {brl(total)} {self.per}: {brl(total - stay)} de transporte "
                 f"e {brl(stay)} de estadia por {self.prefs.days} dias. "
                 "São valores estimados, não cotação.",
             )
@@ -385,7 +394,7 @@ class Talk:
         if current and heard.only_days and not heard.interests:
             return self.stay(
                 current,
-                f"Com {self.prefs.days} dias, estimo {brl(self.cost(current))} por pessoa em "
+                f"Com {self.prefs.days} dias, estimo {brl(self.cost(current))} {self.per} em "
                 f"{self.name(current)}. É estimativa, não cotação.",
             )
 

@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, byId, originOf } from "@/lib/tuc/catalog";
-import { brl, BUDGETS, CLIMATES, DEFAULT_PREFS } from "@/lib/tuc/engine";
+import { brl, BUDGETS, CLIMATES, companyName, DEFAULT_PREFS, groupLabel, presetOf } from "@/lib/tuc/engine";
 import { track } from "@/lib/tuc/track";
 import { MonthWall } from "../motion/month-wall";
 import { TileReveal } from "../motion/tile-reveal";
@@ -52,9 +52,9 @@ export function Home() {
   })();
   // What the ranking below is answering to, so a result never looks out of place.
   const asked = [
-    `até ${brl(prefs.budget)} por pessoa`,
+    `até ${brl(prefs.budget)} no total`,
     `${prefs.days} dias`,
-    PROFILES[prefs.profile].toLowerCase(),
+    presetOf(prefs.group) ? companyName(prefs.group).toLowerCase() : groupLabel(prefs.group),
     `saindo de ${originOf(prefs.origin).name}`,
   ];
   const narrowed = [
@@ -118,18 +118,19 @@ export function Home() {
                 ))}
               </Select>
             </Field>
-            <Field name="Por pessoa" icon={Wallet}>
-              <Select bare aria-label="Orçamento por pessoa" value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })}>
+            <Field name="Orçamento" icon={Wallet}>
+              <Select bare aria-label="Orçamento da viagem" value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })}>
                 {[...new Set([...BUDGETS, prefs.budget])].sort((a, b) => a - b).map((b) => (
                   <option key={b} value={b}>Até R$ {b.toLocaleString("pt-BR")}</option>
                 ))}
               </Select>
             </Field>
             <Field name="Quem vai" icon={Users}>
-              <Select bare value={prefs.profile} onChange={(e) => update({ profile: e.target.value as Profile })}>
+              <Select bare aria-label="Quem vai" value={presetOf(prefs.group) ?? "custom"} onChange={(e) => update({ profile: e.target.value as Profile })}>
                 {Object.entries(PROFILES).map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
                 ))}
+                {!presetOf(prefs.group) && <option value="custom" disabled>{companyName(prefs.group)}</option>}
               </Select>
             </Field>
             <Field name="Estilo" icon={Sparkles}>

@@ -1,6 +1,6 @@
 """Scores, filters and orders destinations for a traveller's preferences. Pure: no I/O.
 
-Seven weighted criteria, each 0-100. A criterion the traveller did not ask for (climate,
+Eight weighted criteria, each 0-100. A criterion the traveller did not ask for (climate,
 experience) has weight 0: it is explained but never scored. Cost is a straight-line
 estimate, not a fare.
 
@@ -14,7 +14,8 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.schemas.destination import DestinationOut, OriginOut
+from app.recommend.seasons import PEAK_POINTS, pressure
+from app.schemas.destination import DestinationOut, OriginOut, Profile
 from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
 
 MONTHS = [
@@ -94,8 +95,35 @@ def trip_cost(d: DestinationOut, origin: OriginOut, days: int) -> int:
     return transport + d.daily * days
 
 
-def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
+CHILD_SHARE = 0.6  # ponytail: one flat share of an adult's cost; per-age fares if it matters
+
+
+def profile_of(p: PrefsIn) -> Profile:
+    """The suitability profile: the one asked for, or derived from who travels."""
+    g = p.group
+    if g is None:
+        return p.profile
+    if g.children:
+        return "familia"
+    if g.adults + g.teens == 1:
+        return "solo"
+    return "casal" if g.adults == 2 and not g.teens else "amigos"
+
+
+def group_weight(p: PrefsIn) -> float:
+    """How many full fares the traveller pays for: 1 without a group."""
+    g = p.group
+    return 1 if g is None else g.adults + g.teens + g.children * CHILD_SHARE
+
+
+def group_cost(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> int:
+    """Per person, or the whole group's cost when `group` is given (budget is then the total)."""
     cost = trip_cost(d, origin, p.days)
+    return js_round(cost * group_weight(p))
+
+
+def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
+    cost = group_cost(d, origin, p)
     km = distance_km(d, origin)
     temp = d.temps[p.month]
     rain = d.rain[p.month]
@@ -129,9 +157,17 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
         note = f"{month} fica na beirada da melhor época"
     else:
         note = f"{month} não é a época mais forte"
+    crowd, why = pressure(p.month)
+    if crowd:
+        note += f", mas costuma estar mais cheio ({why})"
+    add("epoca", "Época", 2, (100 if best else 70 if near else 40) - crowd, note)
+
+    # Rain is its own criterion: full marks up to 100 mm, zero from 300 mm, no step in between.
     add(
-        "epoca", "Época", 2, (100 if best else 70 if near else 40) - (20 if rain > 200 else 0), note
-    )
+        "chuva", "Chuva", 1.5, 100 - (rain - 100) / 2,
+        f"{rain} mm em {month}: "
+        + ("pouca chuva" if rain < 120 else "chuva média" if rain < 180 else "muita chuva"),
+    )  # fmt: skip
 
     if p.climate == "qualquer":
         add("clima", "Clima", 0, 0, f"Média de {temp} °C; você não pediu um clima")
@@ -152,7 +188,7 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     )  # fmt: skip
 
     add(
-        "distancia", "Distância", 3 if p.nearby else 0.5, 100 - max(0, km - 300) / 14,
+        "distancia", "Distância", 6 if p.nearby else 2.5, 100 - km / 12,
         f"{thousands(km)} km de {origin.name}",
     )  # fmt: skip
 
@@ -169,10 +205,11 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
         (total / (len(p.vibes) * 3)) * 100 if p.vibes else 0, note,
     )  # fmt: skip
 
-    level = d.fit[p.profile]
+    profile = profile_of(p)
+    level = d.fit[profile]
     add(
         "perfil", "Perfil", 1.5, level / 3 * 100,
-        f"{FIT_NOTES[level - 1]} para {PROFILES[p.profile].lower()}",
+        f"{FIT_NOTES[level - 1]} para {PROFILES[profile].lower()}",
     )  # fmt: skip
     return out
 
@@ -187,7 +224,7 @@ def evaluate(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> Match:
     score = weighted / weight
     if p.novelty:
         score += 4 if d.hidden else -6
-    return Match(d, clamp(score), trip_cost(d, origin, p.days), listed)
+    return Match(d, clamp(score), group_cost(d, origin, p), listed)
 
 
 def _plain(text: str) -> str:
@@ -237,6 +274,17 @@ def run(
     elif query.sort == "nome":
         matches.sort(key=lambda m: _plain(m.destination.name))
     return matches[: query.limit]
+
+
+def peak_of(by_month: Sequence[int], month: int) -> tuple[str, int | None]:
+    """(reason, calmer month that scores higher) when `month` is a peak, else ("", None)."""
+    points, why = pressure(month)
+    if points < PEAK_POINTS:
+        return "", None
+    calmer = [
+        m for m in range(12) if pressure(m)[0] < PEAK_POINTS and by_month[m] > by_month[month]
+    ]
+    return why, max(calmer, key=lambda m: (by_month[m], -m), default=None)
 
 
 def score_by_month(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[int]:

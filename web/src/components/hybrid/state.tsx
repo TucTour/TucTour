@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { contextOf, initialTalk, replied, said, unanswered, type Talk } from "@/lib/immersive/conversation";
-import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
+import { currentMonth, DEFAULT_PREFS, groupSize, patchPrefs, type Prefs } from "@/lib/tuc/engine";
 import { getNearestOrigin, postReply } from "@/api/client";
 import { tucReact } from "@/lib/tuc/reactions";
 import { track } from "@/lib/tuc/track";
@@ -48,8 +48,8 @@ interface Trip {
   setComfort: (comfort: Comfort) => void;
   mode: Mode;
   setMode: (mode: Mode) => void;
+  /** How many travel: the size of the group in the preferences. */
   people: number;
-  setPeople: (people: number) => void;
   talk: Talk;
   /** Tuc is answering: one message at a time, so each reply sees the one before. */
   thinking: boolean;
@@ -90,7 +90,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [steps, setSteps] = useState<Record<string, number>>({});
   const [comfort, setComfort] = useState<Comfort>("medio");
   const [mode, setMode] = useState<Mode>("aviao");
-  const [people, setPeople] = useState(2);
+  const people = groupSize(chosenPrefs.group);
   const [talk, setTalk] = useState<Talk>(initialTalk);
   const [thinking, setThinking] = useState(false);
   const busy = useRef(false);
@@ -99,7 +99,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const update = useCallback((patch: Partial<Prefs>) => {
     if (patch.month !== undefined) setPickedMonth(patch.month);
     if (patch.origin !== undefined) pickedOrigin.current = true;
-    setPrefs((p) => ({ ...p, ...patch }));
+    setPrefs((p) => patchPrefs(p, patch));
   }, []);
 
   const resetPrefs = useCallback((origin: Prefs["origin"]) => {
@@ -171,7 +171,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Context value={{ prefs, update, resetPrefs, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, setPeople, talk, thinking, tucOpen, setTucOpen, ask, askScene }}>
+    <Context value={{ prefs, update, resetPrefs, region, setRegion, onlyFits, setOnlyFits, discovered, setDiscovered, compare, toggleCompare, saved, toggleSaved, chosen, choose, picks, togglePick, assigned, setDay, resetDays, steps, setStep, comfort, setComfort, mode, setMode, people, talk, thinking, tucOpen, setTucOpen, ask, askScene }}>
       {children}
     </Context>
   );

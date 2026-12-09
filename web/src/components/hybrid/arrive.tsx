@@ -2,9 +2,9 @@
 
 import { PageCover, coverTitle, kicker } from "./cover";
 import type { ReactNode } from "react";
-import { type Destination, type OriginId } from "@/data/tuc/destinations";
+import { PROFILES, type Destination, type OriginId, type Profile } from "@/data/tuc/destinations";
 import { allOrigins, originOf } from "@/lib/tuc/catalog";
-import { brl } from "@/lib/tuc/engine";
+import { brl, companyName, perPerson, presetOf } from "@/lib/tuc/engine";
 import type { Comfort } from "@/lib/tuc/facts";
 import { mapsUrl, MODES, routeUrl, type Mode } from "@/lib/tuc/trip";
 import { BudgetStatus } from "./budget-status";
@@ -25,8 +25,8 @@ const NOTES: Record<Mode, [string, string]> = {
 
 /** Step 3: compare how to get there and watch the budget follow the choice. */
 export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
-  const { prefs, update, mode, setMode, people, setPeople, comfort, setComfort } = useTrip();
-  const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
+  const { prefs, update, mode, setMode, people, comfort, setComfort } = useTrip();
+  const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: perPerson(prefs) });
   const budget = options?.[mode];
 
   return (
@@ -41,9 +41,10 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
               {allOrigins().map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </Select>
           </Field>
-          <Field name="Pessoas" icon={Users}>
-            <Select bare value={people} onChange={(e) => setPeople(Number(e.target.value))}>
-              {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
+          <Field name="Quem vai" icon={Users}>
+            <Select bare aria-label="Quem vai" value={presetOf(prefs.group) ?? "custom"} onChange={(e) => update({ profile: e.target.value as Profile })}>
+              {Object.entries(PROFILES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+              {!presetOf(prefs.group) && <option value="custom" disabled>{companyName(prefs.group)}</option>}
             </Select>
           </Field>
         </div>
@@ -108,7 +109,7 @@ export function Arrive({ d, onNext }: { d: Destination; onNext: () => void }) {
           <p className="text-sm text-white/75">Total estimado para {people} {people === 1 ? "pessoa" : "pessoas"}{budget.partial ? ", sem atividades" : ""}</p>
           <p className="font-titulo text-5xl font-semibold"><CountUp value={budget.total} format={(n) => `~${brl(Math.round(n))}`} /></p>
           <p className="mt-1 text-sm" aria-live="polite">
-            {budget.fits ? `Cabe: sobram ~${brl(budget.difference)} por pessoa` : `Passa ~${brl(-budget.difference)} por pessoa`} do orçamento de {brl(prefs.budget)}.
+            {budget.fits ? `Cabe: sobram ~${brl(budget.difference * people)}` : `Passa ~${brl(-budget.difference * people)}`} do orçamento de {brl(prefs.budget)} para a viagem toda.
           </p>
           </>
           )}

@@ -393,7 +393,7 @@ export interface components {
              * Key
              * @enum {string}
              */
-            key: "orcamento" | "epoca" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
+            key: "orcamento" | "epoca" | "chuva" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
             /** Label */
             label: string;
             /** Note */
@@ -546,6 +546,24 @@ export interface components {
             /** Stale */
             stale: boolean;
         };
+        /**
+         * GroupIn
+         * @description Who travels. Children (up to 11) pay part of the price; teens and adults all of it.
+         */
+        GroupIn: {
+            /** Adults */
+            adults: number;
+            /**
+             * Children
+             * @default 0
+             */
+            children?: number;
+            /**
+             * Teens
+             * @default 0
+             */
+            teens?: number;
+        };
         /** GuideOut */
         GuideOut: {
             /** Handle */
@@ -645,6 +663,7 @@ export interface components {
             destinationId: string;
             /** Headline */
             headline: string;
+            peak?: components["schemas"]["PeakOut"] | null;
             /** Score */
             score: number;
             /** Scorebymonth */
@@ -705,6 +724,18 @@ export interface components {
             lng: number;
             /** Name */
             name: string;
+        };
+        /**
+         * PeakOut
+         * @description The month asked for is a peak: why, and a calmer month that scores higher (if any).
+         */
+        PeakOut: {
+            /** Bettermonth */
+            betterMonth?: number | null;
+            /** Betterscore */
+            betterScore?: number | null;
+            /** Reason */
+            reason: string;
         };
         /** Photos */
         Photos: {
@@ -872,6 +903,7 @@ export interface components {
             climate?: "qualquer" | "calor" | "ameno" | "frio";
             /** Days */
             days: number;
+            group?: components["schemas"]["GroupIn"] | null;
             /** Month */
             month: number;
             /**

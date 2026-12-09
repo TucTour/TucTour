@@ -51,7 +51,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-titulo text-xl font-semibold tabular-nums">~{brl(match.cost)}</span>
-          <span className="text-xs text-mata/70">por pessoa · {prefs.days} dias</span>
+          <span className="text-xs text-mata/70">no total · {prefs.days} dias</span>
         </p>
         <p className={`text-sm font-semibold ${spare >= 0 ? "text-folha" : "text-urucum"}`}>
           {spare >= 0 ? `Cabe: sobram ${brl(spare)}` : `Passa ${brl(-spare)} do orçamento`}

@@ -22,6 +22,9 @@ comercial em parte delas. Leitura de páginas oficiais em 2026-12-04. Não é pa
 | Wikimedia Commons | por arquivo | autor e licença de cada arquivo | depende do arquivo; cuidado com pessoas retratadas | #131 |
 | IBGE Localidades | sim, com base no Decreto 8.777/2016 (ver nota) | crédito à fonte | sim, pelo decreto | #115 |
 | Open-Meteo (plano gratuito) | não verificado | CC BY 4.0 | **não**: afiliados pedem plano pago | #16, #129 |
+| ANAC, Dados Estatísticos do Transporte Aéreo | sim, só o índice mensal agregado por destino (`api/app/data/crowding.json`), não o arquivo bruto | "Fonte: ANAC" | sim, pelo decreto (inferência nossa, ver nota) | #198 |
+
+Nota sobre a ANAC (2026-12-09): o arquivo `Dados_Estatisticos.csv` (~360 MB, atualizado diariamente) está em `sistemas.anac.gov.br/dadosabertos`. Não consegui ler a licença do conjunto: a página do gov.br depende de JavaScript e a busca não achou o campo de licença no dados.gov.br. Vale a mesma inferência do IBGE (Decreto 8.777/2016, autarquia federal). Confirmar no dataset antes de publicar o índice. Guardamos só o agregado por mês, com fonte, período e data de coleta.
 
 Nota sobre o IBGE (2026-12-04): as páginas do IBGE responderam 403, então não há texto próprio do IBGE sobre
 licença, cache ou limite de uso. A aprovação se apoia no Decreto 8.777/2016, que define dados abertos do Executivo
@@ -62,6 +65,13 @@ inferência nossa; confirmar na revisão jurídica.
    openstreetmap.org/copyright.
 5. Sem scraping. Fonte nova só entra com uma linha nesta ADR.
 6. Texto vindo de fonte externa é dado, nunca instrução para o modelo.
+
+### Sem fonte externa (nossa tabela)
+
+| Dado | Origem | Observação | Issue |
+|---|---|---|---|
+| Férias escolares (verão, inverno, fim de ano) | tabela própria em `api/app/recommend/seasons.py`, padrão nacional | aproximação: cada estado e município fixa o calendário; a OpenHolidaysAPI não respondeu em 2026-12-08 | #197 |
+| Feriados prolongados | lista própria em `api/app/services/holidays.py` (2026-12 a 2027-12) | feriados móveis (Carnaval, Páscoa, Corpus Christi) estão no mês de 2027 | #197 |
 
 ## Consequências
 

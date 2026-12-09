@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
-import { brl } from "@/lib/tuc/engine";
+import { brl, perPerson } from "@/lib/tuc/engine";
 import { creditFor } from "@/lib/tuc/credits";
 import { bestSeason, weather } from "@/lib/tuc/facts";
 import { mapsUrl } from "@/lib/tuc/trip";
@@ -15,6 +15,7 @@ import { useForecast } from "./use-forecast";
 import { useRanking } from "./use-ranking";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
+import { PeakAlert } from "./peak-alert";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
 import { buttonClass } from "./button-style";
 import { SharedPhoto } from "../motion/shared-photo";
@@ -105,7 +106,7 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
 export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
   const world = worldById(d.id);
   const { prefs, compare, toggleCompare, people, comfort } = useTrip();
-  const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
+  const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: perPerson(prefs) });
   const match = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const forecast = useForecast(d.id);
   // The chapter on screen and the side it came from.
@@ -129,6 +130,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       body: (
         <div className="max-w-xl space-y-2 text-sm">
           {match && <p><strong>Por que combina:</strong> {match.headline}.</p>}
+          <PeakAlert match={match} dark />
           <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`inline-block font-semibold underline ${focusRing}`}>Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span></a>
         </div>
       ),

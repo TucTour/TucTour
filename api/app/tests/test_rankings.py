@@ -111,3 +111,120 @@ def test_budget_score_rewards_slack_and_is_continuous_at_the_limit() -> None:
 
     assert budget_score(cost * 3) > budget_score(cost * 2) > budget_score(cost) == 65
     assert budget_score(cost) > budget_score(cost * 9 // 10)  # 10% over the budget
+
+
+def test_distance_costs_points_from_the_first_kilometres() -> None:
+    """Same destination, same prefs: only the origin moves, so only the distance does."""
+    from app.recommend.destinations import evaluate
+    from app.schemas.ranking import PrefsIn
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    prefs = PrefsIn.model_validate({**GOLDEN["cases"][0]["prefs"], "budget": 1_000_000})
+    origin = next(o for o in full.origins if o.id == prefs.origin)
+
+    def nota(km_north: float) -> int:
+        moved = origin.model_copy(update={"lat": dest.lat + km_north / 111, "lng": dest.lng})
+        return evaluate(dest, moved, prefs).score
+
+    assert nota(275) - nota(442) >= 3
+    assert nota(50) > nota(150) > nota(300)  # no free band any more
+
+
+def test_rain_is_graded_without_a_step() -> None:
+    from app.recommend.destinations import criteria
+    from app.schemas.ranking import PrefsIn
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    prefs = PrefsIn.model_validate(GOLDEN["cases"][0]["prefs"])
+    origin = next(o for o in full.origins if o.id == prefs.origin)
+
+    def chuva(mm: int) -> int:
+        rain = [mm] * 12
+        wet = dest.model_copy(update={"rain": rain})
+        return next(c.score for c in criteria(wet, origin, prefs) if c.key == "chuva")
+
+    assert chuva(100) == 100 and chuva(300) == 0
+    assert chuva(150) > chuva(195) > chuva(250)
+    assert abs(chuva(195) - chuva(205)) <= 5  # the old rule jumped 20 points at 200 mm
+
+
+def test_group_makes_the_budget_the_total_and_derives_the_profile() -> None:
+    prefs = {**GOLDEN["cases"][0]["prefs"], "budget": 20_000}
+    (alone,) = ask(prefs, ids=["bonito"])
+    couple = ask({**prefs, "group": {"adults": 2}}, ids=["bonito"])[0]
+    family = ask({**prefs, "group": {"adults": 2, "children": 2}}, ids=["bonito"])[0]
+
+    assert couple["cost"] == 2 * alone["cost"]
+    assert abs(family["cost"] - round(3.2 * alone["cost"])) <= 1  # children pay 60%
+
+    def perfil(match: dict[str, Any]) -> str:
+        return str(next(c["note"] for c in match["criteria"] if c["key"] == "perfil"))
+
+    assert perfil(family).endswith("família com crianças")
+    assert perfil(couple).endswith("casal")
+    solo = ask({**prefs, "group": {"adults": 1}}, ids=["bonito"])[0]
+    assert solo["cost"] == alone["cost"] and perfil(solo).endswith("só eu")
+    friends = ask({**prefs, "group": {"adults": 3}}, ids=["bonito"])[0]
+    assert perfil(friends).endswith("amigos")
+
+
+def test_group_is_validated() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+    for bad in ({"adults": 0}, {"adults": 2, "children": -1}, {"adults": 11}):
+        res = client.post("/rankings", json={"prefs": {**prefs, "group": bad}})
+        assert res.status_code == 422, bad
+
+
+def test_school_breaks_and_holidays_take_points_off_the_season() -> None:
+    from app.recommend.destinations import criteria
+    from app.recommend.seasons import pressure
+    from app.schemas.ranking import PrefsIn
+
+    assert pressure(0)[0] > pressure(1)[0] > pressure(5)[0] == 0  # summer break > Carnaval > quiet
+    assert "férias escolares de inverno" in pressure(6)[1] and pressure(7) == (0, "")
+
+    full = destinations.catalog()
+    dest = full.destinations[0]
+    origin = next(o for o in full.origins if o.id == GOLDEN["cases"][0]["prefs"]["origin"])
+    # The same destination, with every month a best month: only the crowd differs.
+    flat = dest.model_copy(update={"best_months": list(range(12))})
+
+    def epoca(month: int) -> tuple[int, str]:
+        prefs = PrefsIn.model_validate({**GOLDEN["cases"][0]["prefs"], "month": month})
+        c = next(c for c in criteria(flat, origin, prefs) if c.key == "epoca")
+        return c.score, c.note
+
+    quiet, busy = epoca(5), epoca(0)
+    assert quiet[0] == 100 and busy[0] == 80
+    assert "mais cheio" not in quiet[1] and "férias escolares de verão" in busy[1]
+
+
+def test_season_holidays_match_the_holiday_list() -> None:
+    from app.recommend.seasons import HOLIDAY_MONTHS
+    from app.services.holidays import HOLIDAYS
+
+    listed: dict[int, set[str]] = {}
+    for h in HOLIDAYS:
+        listed.setdefault(h.date.month - 1, set()).add(h.name)
+    assert {m: set(names) for m, names in HOLIDAY_MONTHS.items()} == listed
+
+
+def test_a_peak_month_says_why_and_offers_a_calmer_better_month() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+
+    def match(month: int, **extra: Any) -> dict[str, Any]:
+        (m,) = ask({**prefs, "month": month}, ids=["bonito"], **extra)
+        return m
+
+    jan = match(0, with_months=True)
+    peak = jan["peak"]
+    assert "férias escolares de verão" in peak["reason"]
+    better = peak["betterMonth"]
+    assert better is not None and better not in (0, 6, 11, 1)  # not another peak
+    assert peak["betterScore"] == jan["scoreByMonth"][better] > jan["scoreByMonth"][0]
+
+    quiet = match(5, with_months=True)
+    assert quiet["peak"] is None  # June: no break, no holiday: nothing is claimed
+    assert match(0)["peak"] is None  # not asked for months, so no verdict either
