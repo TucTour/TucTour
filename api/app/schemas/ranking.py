@@ -7,7 +7,7 @@ from app.schemas.destination import Profile, Region, Vibe, Wire
 Climate = Literal["qualquer", "calor", "ameno", "frio"]
 Sort = Literal["nota", "custo", "nome"]
 CriterionKey = Literal[
-    "orcamento", "epoca", "clima", "duracao", "distancia", "experiencia", "perfil"
+    "orcamento", "epoca", "chuva", "clima", "duracao", "distancia", "experiencia", "perfil"
 ]
 
 

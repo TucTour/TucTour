@@ -393,7 +393,7 @@ export interface components {
              * Key
              * @enum {string}
              */
-            key: "orcamento" | "epoca" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
+            key: "orcamento" | "epoca" | "chuva" | "clima" | "duracao" | "distancia" | "experiencia" | "perfil";
             /** Label */
             label: string;
             /** Note */

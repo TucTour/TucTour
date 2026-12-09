@@ -209,6 +209,7 @@
             "enum": [
               "orcamento",
               "epoca",
+              "chuva",
               "clima",
               "duracao",
               "distancia",
