@@ -83,9 +83,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="inline-flex rounded-lg bg-white px-3 py-1">
-              <Image src="/viajometro/logo-tuctour-horizontal.png" alt="TucTour" width={404} height={180} className="h-12 w-auto" />
-            </p>
+            <Image src="/viajometro/logo-tuctour-horizontal-clara.png" alt="TucTour" width={404} height={180} className="h-14 w-auto" />
             <p className="mt-4 max-w-md text-sm">Descubra quando ir, para onde e quanto custa viajar pelo Brasil.</p>
           </div>
           <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-white">
