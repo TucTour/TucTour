@@ -115,6 +115,9 @@ Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
   escolhido mostra a foto do 1º lugar), ranking da home que se reorganiza e `TileReveal` em "Explore por estilo".
   Desvios: a onda é CSS, não `TileFlip` em Motion; a capa do topo não troca, a foto do mês fica no próprio azulejo.
 
+- [x] Fase 4: a foto da cidade segue o dedo (`useSwipe`, só toque e caneta) e capítulos e etapas entram pelo lado
+  para onde se anda (`SlideIn`). `SwipeDeck` virou um hook, não um componente: a foto continua dentro do `SharedPhoto`.
+
 ## Decisões (2026-12-08, Lorenzo)
 
 1. `motion` é adotado (revoga o "sem dependência nova" da spec `hybrid-frontend`).

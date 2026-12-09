@@ -503,6 +503,29 @@ test("a filter rearranges the ranking instead of rebuilding it", async ({ page }
   await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => !(li as HTMLElement).dataset.was).length)).toBeGreaterThan(0);
 });
 
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 780 } });
+
+  test("a swipe turns the city chapters, both ways", async ({ page }) => {
+    await page.goto("/viajometro/destino/bonito");
+    const show = page.getByRole("region", { name: "Conhecer Bonito" });
+    await expect(show.getByText("Visão geral · 1 de")).toBeVisible();
+    const touch = await page.context().newCDPSession(page);
+    const swipe = async (from: number, to: number) => {
+      const send = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y: 260 }] });
+      await send("touchStart", from);
+      for (let i = 1; i <= 8; i++) await send("touchMove", from + ((to - from) * i) / 8);
+      await send("touchEnd");
+    };
+    await expect(async () => {
+      await swipe(320, 60);
+      await expect(show.getByText("História · 2 de")).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await swipe(60, 320);
+    await expect(show.getByText("Visão geral · 1 de")).toBeVisible();
+  });
+});
+
 test("the destination filters stay on one line", async ({ page }) => {
   await page.goto("/viajometro/destinos");
   await page.getByText("Pular e ver todos").click();
