@@ -90,12 +90,20 @@ Decisão proposta, pendente de confirmação de Lorenzo e Matheus:
 
 Pendências antes de integrar a ANAC:
 
-1. O download fica em `sas.anac.gov.br/sas/downloads`, que bloqueia acesso por script ("Requisição Bloqueada"); o
-   diretório de dados abertos (`sistemas.anac.gov.br/dadosabertos`) não lista tarifas. Alguém precisa baixar um mês pelo
-   navegador para confirmar as colunas e se dá para ligar tarifa a destino.
-2. Licença: a página de dados abertos de tarifas declara o conteúdo do site sob CC BY-ND 3.0 (sem derivações). Não está
+1. **Colunas lidas (2026-12-09, arquivo baixado à mão de `sas.anac.gov.br`; o site bloqueia script).** Um CSV por mês,
+   com `ano; mês; empresa (ICAO); aeroporto de origem (ICAO); aeroporto de destino (ICAO); tarifa; assentos`. Cada linha
+   é uma tarifa com o número de assentos vendidos a ela, então dá para tirar média ponderada. Janeiro a outubro de 2026,
+   8,3 milhões de linhas, 17 dos nossos destinos com aeroporto em até 60 km. Ligar a destino funciona pelo mesmo mapa do
+   #198 (`destination_airports.json`).
+2. **Limite que muda o uso: não há data de viagem.** O mês é o da referência do registro (pela descrição oficial, tarifas
+   comercializadas no mês), não o mês do voo. O índice mede quando o preço está caro para comprar, não quanto custa viajar
+   em julho. Os dados mostram isso: de São Paulo a Florianópolis, janeiro sai 58 e abril 137 (média de jan a out = 100).
+   Serve para "melhor mês para comprar", não direto para "preço por mês de viagem" (o que a #200 pede).
+3. **Amostra por rota:** de São Paulo é grande (mín. 7 a 55 mil assentos por mês nos grandes destinos); de BH e do Rio cai
+   para centenas em Caldas Novas, Noronha, Chapada e Búzios, onde o índice não presta.
+4. Licença: a página de dados abertos de tarifas declara o conteúdo do site sob CC BY-ND 3.0 (sem derivações). Não está
    claro se isso vale para o dado nem se um agregado conta como derivação. Confirmar antes de publicar.
-3. A Consulta Pública 03/2025 propõe mudar o registro de tarifas; não sei se já vale.
+5. A Consulta Pública 03/2025 propõe mudar o registro de tarifas; não sei se já vale.
 
 Fontes comerciais (Amadeus, Skyscanner, Kayak, Kiwi, Duffel, Booking) e seus termos foram lidos só em guias de terceiros e
 em páginas de suporte, não nos contratos; ver a tabela "Não integrar agora".
