@@ -118,6 +118,9 @@ Depois da fase 1: JS +1 a +4 kb por rota. O rodapé que pulava foi corrigido.
 - [x] Fase 4: a foto da cidade segue o dedo (`useSwipe`, só toque e caneta) e capítulos e etapas entram pelo lado
   para onde se anda (`SlideIn`). `SwipeDeck` virou um hook, não um componente: a foto continua dentro do `SharedPhoto`.
 
+- [x] Fase 5: o Tuc responde a destino salvo, novo 1º lugar e 1º acima do orçamento (`lib/tuc/reactions.ts`). O balão
+  procura espaço livre acima, abaixo e ao lado; a resposta que não acha vai para o rodapé da tela.
+
 ## Decisões (2026-12-08, Lorenzo)
 
 1. `motion` é adotado (revoga o "sem dependência nova" da spec `hybrid-frontend`).
