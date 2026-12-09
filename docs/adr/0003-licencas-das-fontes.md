@@ -63,6 +63,13 @@ inferência nossa; confirmar na revisão jurídica.
 5. Sem scraping. Fonte nova só entra com uma linha nesta ADR.
 6. Texto vindo de fonte externa é dado, nunca instrução para o modelo.
 
+### Sem fonte externa (nossa tabela)
+
+| Dado | Origem | Observação | Issue |
+|---|---|---|---|
+| Férias escolares (verão, inverno, fim de ano) | tabela própria em `api/app/recommend/seasons.py`, padrão nacional | aproximação: cada estado e município fixa o calendário; a OpenHolidaysAPI não respondeu em 2026-12-08 | #197 |
+| Feriados prolongados | lista própria em `api/app/services/holidays.py` (2026-12 a 2027-12) | feriados móveis (Carnaval, Páscoa, Corpus Christi) estão no mês de 2027 | #197 |
+
 ## Consequências
 
 - A importação (#114) precisa dos campos de procedência desde o começo.
