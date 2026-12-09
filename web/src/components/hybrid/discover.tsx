@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MONTHS, type Destination } from "@/data/tuc/destinations";
 import { worldById, type Media } from "@/data/immersive/worlds";
-import { brl } from "@/lib/tuc/engine";
+import { brl, perPerson } from "@/lib/tuc/engine";
 import { creditFor } from "@/lib/tuc/credits";
 import { bestSeason, weather } from "@/lib/tuc/facts";
 import { mapsUrl } from "@/lib/tuc/trip";
@@ -105,7 +105,7 @@ function SlideMedia({ media, on }: { media: Media; on: boolean }) {
 export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) {
   const world = worldById(d.id);
   const { prefs, compare, toggleCompare, people, comfort } = useTrip();
-  const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
+  const { options } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: perPerson(prefs) });
   const match = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const forecast = useForecast(d.id);
   // The chapter on screen and the side it came from.
