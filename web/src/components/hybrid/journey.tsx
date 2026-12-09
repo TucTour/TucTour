@@ -21,7 +21,7 @@ export function JourneyNav({ step, go, full, onFullscreen }: { step: number; go:
                 aria-current={i === step ? "step" : undefined}
                 className={`flex cursor-pointer items-center gap-2 rounded-full py-1 pr-1 pl-1 text-sm whitespace-nowrap sm:pr-3 font-semibold transition-colors ${i === step ? "bg-louca text-anil" : "hover:bg-louca"} ${focusRing}`}
               >
-                <span aria-hidden className={`grid size-7 place-items-center rounded-full text-xs tabular-nums transition-colors ${i === step ? "bg-anil text-white" : i < step ? "bg-folha text-white" : "border border-mata/25 text-mata/70"}`}>
+                <span aria-hidden className={`grid size-7 place-items-center rounded-full text-xs tabular-nums transition-colors ${i === step ? "bg-sol text-mata" : i < step ? "bg-folha text-white" : "border border-mata/25 text-mata/70"}`}>
                   {i < step ? <Check className="size-3.5" /> : i + 1}
                 </span>
                 <span className={i === step ? "" : "sr-only sm:not-sr-only"}>{label}</span>
