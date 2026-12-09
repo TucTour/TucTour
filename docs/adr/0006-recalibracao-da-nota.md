@@ -28,8 +28,18 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
 2. **Distância** (#225, feito): `100 − km/12` sem faixa grátis; peso 2,5 (6 com "perto"). 442 km contra 275 km separam 3,5 pontos.
 3. **Chuva** (#226, feito): critério próprio (peso 1,5), 100 até 100 mm e 0 a partir de 300 mm, linear; Época perde o desconto de 20 pontos acima de 200 mm.
 4. **Normalização por candidato** (#227): **descartada**. Medido em 4.032 consultas após os passos 1–3: 9% têm mais de 3 destinos com 9 ou mais, quase sempre origem perto, orçamento folgado e mês bom. Min-max faria o nº 1 valer sempre 9,5 e não muda a ordem.
-5. **Teto da nota:** não há teto artificial. O nº 1 de cada mês fica entre 85 e 94 (de 100) e isso é aceito.
-6. Escala e período foram decididos na ADR 0007.
+5. Escala 0–10 e semana no lugar de mês seguem em #201 e não mudam aqui.
+6. **Curva de orçamento por faixas** (#242). Estouro = (custo − orçamento) / orçamento.
+   - Cabendo: como no passo 1 (65 a 100).
+   - Até 15% acima: de 65 a 55, "passa um pouco". O orçamento do viajante é estimativa.
+   - De 15% a 50%: de 55 a 0, mais íngreme. Acima de 50%: 0, "fora do orçamento".
+   - Um critério sozinho (peso 3 de cerca de 14) não derruba uma viagem que ninguém paga, então a **nota inteira** é
+     multiplicada, de 1 em 35% de estouro até 0,7 em 50% ou mais. A rampa evita degrau e mantém a dominância entre
+     critérios. Nada é filtrado.
+   - Os números (15%, 35%, 50%, 0,7) são hipóteses. Calibrados só contra os cenários do #240 (o caso "nada cabe" caiu de
+     71 para menos de 60) e o relatório do #241.
+   - Efeito colateral medido com orçamento de R$ 2.000 nas 384 consultas-base: o nº 1 não cabe em **133** (antes 94), 75
+     deles até 15% acima e 58 entre 15% e 35%. É a tolerância funcionando; se for demais, baixar `OVER_TOLERANCE`.
 
 ## Consequências
 

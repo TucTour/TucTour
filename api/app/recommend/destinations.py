@@ -129,6 +129,41 @@ def group_cost(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> int:
     return js_round(cost * group_weight(p))
 
 
+# How far over the budget, as a share of it (ADR 0006, step 6). Hypotheses, calibrated by #240/#241.
+OVER_TOLERANCE = 0.15  # a stretch the traveller may well accept
+OVER_UNVIABLE = 0.50  # past this the trip is out of the budget
+UNVIABLE_FROM = 0.35  # where the whole grade starts to drop, so there is no step at the edge
+UNVIABLE_FACTOR = 0.7  # what is left of the grade of an unviable trip
+
+
+def budget_score(cost: int, budget: int) -> float:
+    """65-100 when it fits, then gently down to 55 at the tolerance, then fast to 0."""
+    over = (cost - budget) / budget
+    if over <= 0:
+        return 65 + 35 * -over
+    if over <= OVER_TOLERANCE:
+        return 65 - 10 * over / OVER_TOLERANCE
+    return max(0.0, 55 * (OVER_UNVIABLE - over) / (OVER_UNVIABLE - OVER_TOLERANCE))
+
+
+def viability(cost: int, budget: int) -> float:
+    """Multiplies the grade: one criterion out of seven cannot sink a trip nobody can pay for."""
+    over = (cost - budget) / budget
+    ramp = clamp(100 * (over - UNVIABLE_FROM) / (OVER_UNVIABLE - UNVIABLE_FROM)) / 100
+    return 1 - (1 - UNVIABLE_FACTOR) * ramp
+
+
+def budget_note(cost: int, budget: int) -> str:
+    over = cost - budget
+    if over <= 0:
+        return f"Cabe com {brl(-over)} de folga"
+    if over <= budget * OVER_TOLERANCE:
+        return f"Passa um pouco: {brl(over)} acima do que você quer gastar"
+    if over <= budget * OVER_UNVIABLE:
+        return f"Passa {brl(over)} do que você quer gastar"
+    return f"Fora do orçamento: passa {brl(over)}"
+
+
 def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
     cost = group_cost(d, origin, p)
     km = distance_km(d, origin)
@@ -144,15 +179,7 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
             )
         )
 
-    over = cost - p.budget
-    add(
-        "orcamento", "Orçamento", 3,
-        # Fits: 65-100, cheaper is better. Over: below 65, falling fast. Same 65 at the line.
-        65 + 35 * (1 - cost / p.budget) if over <= 0 else 65 - (over / p.budget) * 200,
-        f"Cabe com {brl(-over)} de folga"
-        if over <= 0
-        else f"Passa {brl(over)} do que você quer gastar",
-    )  # fmt: skip
+    add("orcamento", "Orçamento", 3, budget_score(cost, p.budget), budget_note(cost, p.budget))
 
     best = p.month in d.best_months
     near = any(abs(m - p.month) in (1, 11) for m in d.best_months)
@@ -231,7 +258,8 @@ def evaluate(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> Match:
     score = weighted / weight
     if p.novelty:
         score += 4 if d.hidden else -6
-    return Match(d, clamp(score), group_cost(d, origin, p), listed)
+    cost = group_cost(d, origin, p)
+    return Match(d, clamp(score * viability(cost, p.budget)), cost, listed)
 
 
 def _plain(text: str) -> str:

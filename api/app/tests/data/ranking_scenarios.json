@@ -2,7 +2,7 @@
   "defaults": {"origin": "sao", "budget": 6000, "month": 4, "days": 5, "profile": "casal"},
   "scenarios": [
     {"id": "nada-cabe-lista-vazia", "family": "orcamento", "rule": "Sem destino que caiba, o filtro devolve lista vazia", "prefs": {"budget": 500}, "nothing_fits": true},
-    {"id": "nada-cabe-nota-baixa", "family": "orcamento", "rule": "Sem destino que caiba, nenhum recebe nota alta", "prefs": {"budget": 500}, "max_top_score": 60, "xfail": "orçamento zerado só pesa 3 de ~14: o líder ainda tira 71 e nada avisa que não cabe (#242)"},
+    {"id": "nada-cabe-nota-baixa", "family": "orcamento", "rule": "Sem destino que caiba, nenhum recebe nota alta", "prefs": {"budget": 500}, "max_top_score": 60},
     {"id": "cabe-um-por-pouco", "family": "orcamento", "rule": "Com folga para um só, só ele passa pelo filtro", "prefs": {"budget": 1765}, "only_fits_count": 1},
     {"id": "estouro-pequeno-antes-de-grande", "family": "orcamento", "rule": "Estourar 5% pesa menos que estourar 80%", "prefs": {"budget": 1900}, "order": [["ubatuba", "trancoso"]]},
     {"id": "todos-cabem-folga-enorme", "family": "orcamento", "rule": "Com folga enorme, o destino mais caro não lidera", "prefs": {"budget": 50000}, "not_top1": ["fernando-de-noronha", "trancoso"]},

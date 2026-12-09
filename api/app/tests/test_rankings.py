@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.recommend.destinations import budget_note, budget_score, viability
 from app.services import destinations
 
 pytestmark = pytest.mark.unit
@@ -228,3 +229,20 @@ def test_a_peak_month_says_why_and_offers_a_calmer_better_month() -> None:
     quiet = match(5, with_months=True)
     assert quiet["peak"] is None  # June: no break, no holiday: nothing is claimed
     assert match(0)["peak"] is None  # not asked for months, so no verdict either
+
+
+def test_budget_curve_is_gradual_continuous_and_monotonic_up_to_double() -> None:
+    budget = 10_000
+    scores = [budget_score(cost, budget) for cost in range(budget, 3 * budget + 1, 10)]
+    grades = [viability(cost, budget) for cost in range(budget, 3 * budget + 1, 10)]
+    assert all(a >= b and a - b < 0.5 for a, b in zip(scores, scores[1:], strict=False))
+    assert all(a >= b and a - b < 0.01 for a, b in zip(grades, grades[1:], strict=False))
+    assert budget_score(10_500, budget) > 60 > 20 > budget_score(14_000, budget) > 0
+    assert budget_score(15_000, budget) == budget_score(30_000, budget) == 0
+    assert (viability(13_500, budget), viability(15_000, budget)) == (1, 0.7)
+    notes = [budget_note(c, budget).split()[0:3] for c in (10_500, 14_000, 16_000)]
+    assert [" ".join(n) for n in notes] == [
+        "Passa um pouco:",
+        "Passa R$ 4.000",
+        "Fora do orçamento:",
+    ]
