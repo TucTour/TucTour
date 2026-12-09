@@ -168,7 +168,7 @@ function Catalogue() {
                 <ChevronLeft className="size-4" aria-hidden /><span className="sr-only">Página anterior</span>
               </Button>
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                <button key={n} type="button" onClick={() => goTo(n)} aria-label={`Página ${n}`} aria-current={n === page ? "page" : undefined} className={`size-10 cursor-pointer rounded-full text-sm font-semibold tabular-nums transition-colors hover:bg-louca aria-[current=page]:bg-anil aria-[current=page]:text-white ${focusRing}`}>
+                <button key={n} type="button" onClick={() => goTo(n)} aria-label={`Página ${n}`} aria-current={n === page ? "page" : undefined} className={`size-10 cursor-pointer rounded-full text-sm font-semibold tabular-nums transition-colors hover:bg-louca aria-[current=page]:bg-sol ${focusRing}`}>
                   {n}
                 </button>
               ))}

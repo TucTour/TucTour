@@ -8,6 +8,7 @@ colors:
   mata-fundo: "#08162f"
   mata-viva: "#0f3069"
   folha: "#1b6b52"
+  folha-clara: "#d6efe0"
   urucum: "#a8420f"
   urucum-escuro: "#8f3609"
   brasa: "#e0602b"
@@ -48,6 +49,8 @@ Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 
 Sem verde **escuro**: não combina com a azulejaria (Lorenzo, 2026-12-08); o verde claro `folha` fica. Os nomes `mata*` vieram da
 paleta antiga e hoje são azuis.
+
+Botões são sempre claros (Lorenzo, 2026-12-08): ação principal em `sol`, as demais em branco; selecionado em `sol`.
 
 Sem cor escrita à mão em componente novo: falta um papel, cria-se o token.
 

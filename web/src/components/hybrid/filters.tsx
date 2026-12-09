@@ -218,7 +218,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
           </label>
           <div className="flex rounded-full border border-mata/15 p-0.5" role="group" aria-label="Visualização">
             {(["grade", "mapa"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-anil text-white" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? "bg-sol text-mata" : "hover:bg-mata/5"} ${focusRing}`}>{v === "grade" ? <LayoutGrid className="size-4" aria-hidden /> : <MapIcon className="size-4" aria-hidden />}<span className="sr-only">{v === "grade" ? "Grade" : "Mapa"}</span></button>
             ))}
           </div>
         </div>
