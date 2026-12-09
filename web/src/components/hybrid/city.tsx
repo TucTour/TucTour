@@ -1,9 +1,10 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { byId } from "@/lib/tuc/catalog";
 import { track } from "@/lib/tuc/track";
+import { SlideIn } from "../motion/slide-in";
 import { Arrive } from "./arrive";
 import { Discover } from "./discover";
 import { Explore } from "./explore";
@@ -17,6 +18,7 @@ export function City({ id }: { id: string }) {
   if (!d) notFound(); // the API does not know this city
   const { steps, setStep } = useTrip();
   const step = steps[id] ?? 0;
+  const [direction, setDirection] = useState(0); // 0 until the traveller changes step
   const root = useRef<HTMLElement>(null);
   const canFullscreen = useSyncExternalStore(() => () => {}, () => document.fullscreenEnabled, () => false);
   const full = useSyncExternalStore(
@@ -43,18 +45,21 @@ export function City({ id }: { id: string }) {
   }, [id]);
 
   const go = (next: number) => {
+    setDirection(Math.sign(next - step));
     setStep(id, next);
     (document.fullscreenElement ?? window).scrollTo({ top: 0 });
   };
 
   return (
-    <article ref={root} className={`${step === 0 ? "-mb-24" : ""} [&:fullscreen]:h-svh [&:fullscreen]:overflow-y-auto [&:fullscreen]:bg-white`}>
+    <article ref={root} className={`${step === 0 ? "-mb-24" : ""} [&:fullscreen]:h-svh [&:fullscreen]:overflow-y-auto [&:fullscreen]:bg-white overflow-x-clip`}>
       <title>{`${d.name} | Viajômetro`}</title>
       <JourneyNav step={step} go={go} full={full} onFullscreen={canFullscreen ? toggleFullscreen : undefined} />
-      {step === 0 && <Discover d={d} onNext={() => go(1)} />}
-      {step === 1 && <Explore d={d} onNext={() => go(2)} />}
-      {step === 2 && <Arrive d={d} onNext={() => go(3)} />}
-      {step === 3 && <Summary d={d} go={go} />}
+      <SlideIn key={step} direction={direction}>
+        {step === 0 && <Discover d={d} onNext={() => go(1)} />}
+        {step === 1 && <Explore d={d} onNext={() => go(2)} />}
+        {step === 2 && <Arrive d={d} onNext={() => go(3)} />}
+        {step === 3 && <Summary d={d} go={go} />}
+      </SlideIn>
     </article>
   );
 }
