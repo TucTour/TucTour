@@ -357,7 +357,7 @@ test("home: the month drives the ranking, and the journey goes on without the qu
   await expect(months.getByRole("button", { name: "dez" })).toHaveAttribute("aria-pressed", "true");
 
   await expect(months.getByRole("button")).toHaveCount(12);
-  await expect(months.getByRole("button", { name: "mar" })).toContainText("na época");
+  await expect(months.getByRole("button", { name: "mar" })).toContainText("destinos ótimos na época");
 
   await months.getByRole("button", { name: "mar" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Em alta para março" })).toBeVisible();
