@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37.5 50 245 240" width="490" height="480">
+  <!-- Tuc v2: the v1 silhouette, simplified. One group per rig part, back to front; data-pivot is the joint. -->
+  <g id="tail" data-pivot="112 212">
+    <path d="M104 204 C94 226 80 248 68 265 C64 273 73 277 80 270 C96 254 112 236 126 220 Z" fill="#0C1442"/>
+  </g>
+
+  <g id="legBack" data-pivot="146 216" fill="none" stroke="#E8620C" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 214 L148 244" stroke-width="4.5"/>
+    <path id="footBack" d="M137 249 Q141 244 148 244 Q155 244 159 249" stroke-width="3.8"/>
+  </g>
+  <g id="legFront" data-pivot="163 216" fill="none" stroke="#FF7A14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M163 214 L165 244" stroke-width="5"/>
+    <path id="footFront" d="M154 250 Q158 244 165 244 Q173 244 178 250 M165 244 Q168 247 168 251" stroke-width="4"/>
+  </g>
+
+  <g id="body" data-pivot="150 205">
+    <path d="M169 85 C151 85 140 99 140 118 C140 146 117 163 106 188 C97 208 101 224 119 229 C139 235 162 229 177 212 C190 197 197 181 196 164 C195 149 190 140 190 128 L188 102 C186 91 179 85 169 85 Z" fill="#0B2063"/>
+    <path id="bib" d="M176 95 C163 97 156 109 156 123 C156 145 173 162 195 164 C198 151 196 142 191 136 C186 128 185 118 185 108 Z" fill="#FFF8EC"/>
+  </g>
+
+  <g id="head" data-pivot="165 145">
+    <g id="beakLower" transform="translate(183 102) scale(1.12 1.05) translate(-183 -102)" data-pivot="185 112">
+      <path d="M184 111 C196 118 212 115 228 116 C238 117 246 119 251 122 C241 130 222 133 207 131 C195 129 187 122 184 111 Z" fill="#F96A1B"/>
+    </g>
+    <g id="beakUpper" transform="translate(183 102) scale(1.12 1.05) translate(-183 -102)">
+      <path d="M182 93 C197 83 226 84 244 94 C257 101 264 113 262 125 C261 130 257 130 254 126 C247 118 235 115 218 116 C202 117 191 117 184 111 C186 105 186 98 182 93 Z" fill="#F7A417"/>
+      <path d="M240 92 C255 100 264 113 262 125 C261 130 257 130 254 126 C251 123 248 121 245 119.5 C237 112 235 101 240 92 Z" fill="#0C1442"/>
+      <path d="M196 93 C207 89.5 220 90 230 93.5" fill="none" stroke="#FFD04A" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <g id="eye" data-pivot="171 102">
+      <circle id="eyePatch" cx="171" cy="102" r="13.5" fill="#FB7A17"/>
+      <circle id="eyeWhite" cx="171" cy="102" r="9" fill="#FFFFFF"/>
+      <mask id="eyeClip" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="320"><circle cx="171" cy="102" r="9" fill="#FFFFFF"/></mask>
+      <g mask="url(#eyeClip)">
+        <g id="pupil">
+          <circle cx="172.5" cy="102" r="6.6" fill="#0C1442"/>
+          <circle cx="175" cy="99.5" r="2.5" fill="#FFFFFF"/>
+          <circle cx="170" cy="105" r="1" fill="#FFFFFF"/>
+        </g>
+        <g id="lidTop"><path d="M160 70 H182 V91.5 Q171 88 160 91.5 Z" fill="#FB7A17"/></g>
+        <g id="lidBottom"><path d="M160 111 Q171 106.5 182 111 V124 H160 Z" fill="#FB7A17"/></g>
+      </g>
+    </g>
+  </g>
+
+  <g id="wing" data-pivot="158 158">
+    <g id="wingTip" data-pivot="122 202">
+      <path d="M126 193 C114 207 102 217 90 223 C93 212 101 200 112 191 Z" fill="#17388E"/>
+    </g>
+    <g id="wingArm">
+      <path d="M150 147 C163 147 169 158 166 171 C161 191 138 206 104 213 C107 190 128 149 150 147 Z" fill="#1B3A8C"/>
+      <path d="M130 168 C137 157 145 152 153 153" fill="none" stroke="#4C74D9" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
