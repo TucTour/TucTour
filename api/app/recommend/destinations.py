@@ -14,7 +14,7 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.recommend.seasons import pressure
+from app.recommend.seasons import PEAK_POINTS, pressure
 from app.schemas.destination import DestinationOut, OriginOut, Profile
 from app.schemas.ranking import CriterionOut, PrefsIn, RankingIn
 
@@ -274,6 +274,17 @@ def run(
     elif query.sort == "nome":
         matches.sort(key=lambda m: _plain(m.destination.name))
     return matches[: query.limit]
+
+
+def peak_of(by_month: Sequence[int], month: int) -> tuple[str, int | None]:
+    """(reason, calmer month that scores higher) when `month` is a peak, else ("", None)."""
+    points, why = pressure(month)
+    if points < PEAK_POINTS:
+        return "", None
+    calmer = [
+        m for m in range(12) if pressure(m)[0] < PEAK_POINTS and by_month[m] > by_month[month]
+    ]
+    return why, max(calmer, key=lambda m: (by_month[m], -m), default=None)
 
 
 def score_by_month(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[int]:

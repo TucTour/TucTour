@@ -970,6 +970,16 @@
             "title": "Headline",
             "type": "string"
           },
+          "peak": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeakOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "score": {
             "title": "Score",
             "type": "integer"
@@ -1155,6 +1165,42 @@
           "lng"
         ],
         "title": "OriginOut",
+        "type": "object"
+      },
+      "PeakOut": {
+        "description": "The month asked for is a peak: why, and a calmer month that scores higher (if any).",
+        "properties": {
+          "betterMonth": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bettermonth"
+          },
+          "betterScore": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Betterscore"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "PeakOut",
         "type": "object"
       },
       "Photos": {

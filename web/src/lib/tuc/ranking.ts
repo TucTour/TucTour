@@ -16,6 +16,8 @@ export interface Match {
   criteria: Criterion[];
   /** The score of each month (January first), only when asked for. */
   scoreByMonth?: number[];
+  /** The month asked for is high season (only when months were asked for): why, and a calmer month that scores higher. */
+  peak?: { reason: string; betterMonth?: number | null; betterScore?: number | null };
 }
 
 /** What to rank: the preferences plus how to narrow and order the answer. */
@@ -52,5 +54,5 @@ export const toMatches = (out: components["schemas"]["RankingOut"]): Match[] =>
   out.matches.flatMap((m) => {
     const destination = byId(m.destinationId);
     if (!destination) return []; // the catalogue the screen holds is older than the answer
-    return [{ destination, score: m.score, cost: m.cost, headline: m.headline, criteria: m.criteria, scoreByMonth: m.scoreByMonth ?? undefined }];
+    return [{ destination, score: m.score, cost: m.cost, headline: m.headline, criteria: m.criteria, scoreByMonth: m.scoreByMonth ?? undefined, peak: m.peak ?? undefined }];
   });

@@ -209,3 +209,22 @@ def test_season_holidays_match_the_holiday_list() -> None:
     for h in HOLIDAYS:
         listed.setdefault(h.date.month - 1, set()).add(h.name)
     assert {m: set(names) for m, names in HOLIDAY_MONTHS.items()} == listed
+
+
+def test_a_peak_month_says_why_and_offers_a_calmer_better_month() -> None:
+    prefs = GOLDEN["cases"][0]["prefs"]
+
+    def match(month: int, **extra: Any) -> dict[str, Any]:
+        (m,) = ask({**prefs, "month": month}, ids=["bonito"], **extra)
+        return m
+
+    jan = match(0, with_months=True)
+    peak = jan["peak"]
+    assert "férias escolares de verão" in peak["reason"]
+    better = peak["betterMonth"]
+    assert better is not None and better not in (0, 6, 11, 1)  # not another peak
+    assert peak["betterScore"] == jan["scoreByMonth"][better] > jan["scoreByMonth"][0]
+
+    quiet = match(5, with_months=True)
+    assert quiet["peak"] is None  # June: no break, no holiday: nothing is claimed
+    assert match(0)["peak"] is None  # not asked for months, so no verdict either

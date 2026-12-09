@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
 from app.recommend import destinations as engine
-from app.schemas.ranking import MatchOut, RankingIn, RankingOut
+from app.schemas.ranking import MatchOut, PeakOut, RankingIn, RankingOut
 from app.services import destinations
 
 router = APIRouter()
@@ -19,18 +19,29 @@ def create_ranking(query: RankingIn) -> RankingOut:
     except engine.UnknownOrigin:
         raise HTTPException(422, "Cidade de saída desconhecida") from None
     origin = origins[query.prefs.origin]
-    return RankingOut(
-        matches=[
+    out: list[MatchOut] = []
+    for m in matches:
+        months = (
+            engine.score_by_month(m.destination, origin, query.prefs) if query.with_months else None
+        )
+        peak = None
+        if months is not None:
+            why, better = engine.peak_of(months, query.prefs.month)
+            if why:
+                peak = PeakOut(
+                    reason=why,
+                    better_month=better,
+                    better_score=None if better is None else months[better],
+                )
+        out.append(
             MatchOut(
                 destination_id=m.destination.id,
                 score=m.score,
                 cost=m.cost,
                 headline=m.headline,
                 criteria=m.criteria,
-                score_by_month=engine.score_by_month(m.destination, origin, query.prefs)
-                if query.with_months
-                else None,
+                score_by_month=months,
+                peak=peak,
             )
-            for m in matches
-        ]
-    )
+        )
+    return RankingOut(matches=out)
