@@ -7,7 +7,7 @@ colors:
   mata: "#0b1f45"
   mata-fundo: "#08162f"
   mata-viva: "#0f3069"
-  folha: "#2a62b8"
+  folha: "#1b6b52"
   urucum: "#a8420f"
   urucum-escuro: "#8f3609"
   brasa: "#e0602b"
@@ -46,7 +46,7 @@ Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 | `brasa` | anel de foco e detalhes |
 | `sol` | destaque e seleção sobre fundo escuro |
 
-Sem verde escuro: não combina com a azulejaria (Lorenzo, 2026-12-08). Os nomes `mata*` e `folha` ficaram da
+Sem verde **escuro**: não combina com a azulejaria (Lorenzo, 2026-12-08); o verde claro `folha` fica. Os nomes `mata*` vieram da
 paleta antiga e hoje são azuis.
 
 Sem cor escrita à mão em componente novo: falta um papel, cria-se o token.
