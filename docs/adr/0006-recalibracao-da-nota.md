@@ -40,6 +40,15 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
      71 para menos de 60) e o relatório do #241.
    - Efeito colateral medido com orçamento de R$ 2.000 nas 384 consultas-base: o nº 1 não cabe em **133** (antes 94), 75
      deles até 15% acima e 58 entre 15% e 35%. É a tolerância funcionando; se for demais, baixar `OVER_TOLERANCE`.
+7. **Época em três parcelas** (#243). Época = condição (100/70/40 pelos `bestMonths`, **digitados à mão**) − calendário
+   (férias e feriados, #197) − lotação do destino (índice ANAC, #198). A API devolve as três em `season`.
+   - Lotação desconta 1 ponto para cada 3 de índice acima do mês médio, até 10. Abaixo da média não soma nada.
+   - Só nos destinos marcados `byAir` em `destination_airports.json` (a maioria chega de avião): litoral do Nordeste,
+     Noronha e Foz, 11 destinos. Nos outros, lotação é **desconhecida** e não desconta. A lista é julgamento nosso.
+   - Risco aceito: conta em parte a alta temporada duas vezes (correlação 0,62 do índice com o calendário).
+   - Medido nas 384 consultas-base: o nº 1 muda em 12; 905 de 19.392 notas caem, no máximo 2 pontos; nenhuma sobe.
+     Com ±1 dia o nº 1 passa a mudar em 17–19% (antes 15–16%).
+   - Falta: condição por tipo de experiência (#129 clima mensal, #130 regras por atividade).
 
 ## Consequências
 
