@@ -1,6 +1,6 @@
 # 0006. Recalibração da nota dos destinos
 
-- Status: proposta (aguarda Lorenzo e Matheus; ver #201)
+- Status: aceita (Lorenzo e Matheus, 2026-12-09; #223)
 - Data: 2026-12-09
 
 ## Contexto
@@ -28,7 +28,8 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
 2. **Distância** (#225, feito): `100 − km/12` sem faixa grátis; peso 2,5 (6 com "perto"). 442 km contra 275 km separam 3,5 pontos.
 3. **Chuva** (#226, feito): critério próprio (peso 1,5), 100 até 100 mm e 0 a partir de 300 mm, linear; Época perde o desconto de 20 pontos acima de 200 mm.
 4. **Normalização por candidato** (#227): **descartada**. Medido em 4.032 consultas após os passos 1–3: 9% têm mais de 3 destinos com 9 ou mais, quase sempre origem perto, orçamento folgado e mês bom. Min-max faria o nº 1 valer sempre 9,5 e não muda a ordem.
-5. Escala 0–10 e semana no lugar de mês seguem em #201 e não mudam aqui.
+5. **Teto da nota:** não há teto artificial. O nº 1 de cada mês fica entre 85 e 94 (de 100) e isso é aceito.
+6. Escala e período foram decididos na ADR 0007.
 
 ## Consequências
 
