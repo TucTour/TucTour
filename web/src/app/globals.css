@@ -1,24 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Paleta neo-tropical: cada cor com um papel. */
-  --color-mata: #0d2b25; /* texto e superfícies escuras */
-  --color-mata-fundo: #0a211c; /* véu sobre fotos */
-  --color-mata-viva: #173f35; /* verde da capa */
-  --color-folha: #1b6b52; /* hover e realce verde */
+  /* Paleta de azulejaria: cada cor com um papel. "mata" é só o nome antigo da tinta escura, hoje azul. */
+  --color-mata: #0b1f45; /* texto e superfícies escuras */
+  --color-mata-fundo: #08162f; /* véu sobre fotos */
+  --color-mata-viva: #0f3069; /* dobra escura */
+  --color-folha: #2a62b8; /* hover e realce */
   --color-urucum: #a8420f; /* ação principal (contraste AA com branco) */
   --color-urucum-escuro: #8f3609; /* hover da ação principal */
   --color-brasa: #e0602b; /* foco, números e detalhes */
-  --color-sol: #e6b84b; /* seleção e destaque sobre verde */
+  --color-sol: #e6b84b; /* seleção e destaque sobre azul escuro */
   --color-oceano: #183c50; /* contraponto frio */
-  --color-grafite: #202925;
+  --color-grafite: #1f2633;
   --color-anil: #17458f; /* azul de azulejo: capa e seleção */
   --color-louca: #eef4fb; /* esmalte claro de fundo */
   --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
   --font-titulo: var(--font-titulos), Georgia, "Times New Roman", serif;
 }
-
-/* Neo-tropicalismo brasileiro: mata atlântica, areia de calçadão, urucum e ouro. */
 
 /* Cobogó (elemento vazado do modernismo brasileiro): círculos em grade, só como textura. */
 .cobogo {
@@ -116,7 +114,7 @@
       border: 1px solid color-mix(in srgb, var(--color-anil) 22%, white);
       border-radius: 0.875rem;
       background: white;
-      box-shadow: 0 14px 32px rgb(13 43 37 / 0.18);
+      box-shadow: 0 14px 32px rgb(11 31 69 / 0.18);
     }
 
     option {
