@@ -40,8 +40,8 @@ Arquitetura de movimento: `.claude/specs/viajometro-interacao/spec.md`.
 | Token | Papel |
 |---|---|
 | `anil` | capa, seleção, títulos de dados |
-| `louca` | fundo claro sob dados; cartões brancos por cima |
-| `mata`, `mata-fundo`, `mata-viva` | texto, véu sobre foto, rodapé |
+| `louca` | fundo claro sob dados (cartões brancos por cima) e rodapé |
+| `mata`, `mata-fundo`, `mata-viva` | texto e véu sobre foto |
 | `urucum` (`urucum-escuro`) | ação principal; texto branco com contraste AA |
 | `brasa` | anel de foco e detalhes |
 | `sol` | destaque e seleção sobre fundo escuro |
