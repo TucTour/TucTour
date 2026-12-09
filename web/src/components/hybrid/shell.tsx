@@ -78,22 +78,22 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="relative isolate mt-24 overflow-hidden bg-mata-fundo text-white/80">
+      <footer className="relative isolate mt-24 overflow-hidden bg-louca text-mata/80">
         <div aria-hidden className="azulejo-faixa" />
-        <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-white/6 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div aria-hidden className="cobogo absolute inset-y-0 right-0 -z-10 w-1/2 text-anil/10 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <Image src="/viajometro/logo-tuctour-horizontal.png" alt="TucTour" width={404} height={180} className="h-14 w-auto" />
             <p className="mt-4 max-w-md text-sm">Descubra quando ir, para onde e quanto custa viajar pelo Brasil.</p>
           </div>
-          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-white">
-            <Link href="/viajometro/destinos" className={`w-fit hover:text-sol ${focusRing}`}>Destinos</Link>
-            <Link href="/viajometro#como-funciona" className={`w-fit hover:text-sol ${focusRing}`}>Como funciona a nota</Link>
-            <Link href="/viajometro/passeios" className={`w-fit hover:text-sol ${focusRing}`}>Passeios perto de você</Link>
-            <Link href="/viajometro/comparar" className={`w-fit hover:text-sol ${focusRing}`}>Comparar</Link>
-            <Link href="/privacidade" className={`w-fit hover:text-sol ${focusRing}`}>Privacidade</Link>
-            <Link href="/termos" className={`w-fit hover:text-sol ${focusRing}`}>Termos</Link>
-            <Link href="/creditos" className={`w-fit hover:text-sol ${focusRing}`}>Créditos</Link>
+          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-mata">
+            <Link href="/viajometro/destinos" className={`w-fit hover:text-urucum ${focusRing}`}>Destinos</Link>
+            <Link href="/viajometro#como-funciona" className={`w-fit hover:text-urucum ${focusRing}`}>Como funciona a nota</Link>
+            <Link href="/viajometro/passeios" className={`w-fit hover:text-urucum ${focusRing}`}>Passeios perto de você</Link>
+            <Link href="/viajometro/comparar" className={`w-fit hover:text-urucum ${focusRing}`}>Comparar</Link>
+            <Link href="/privacidade" className={`w-fit hover:text-urucum ${focusRing}`}>Privacidade</Link>
+            <Link href="/termos" className={`w-fit hover:text-urucum ${focusRing}`}>Termos</Link>
+            <Link href="/creditos" className={`w-fit hover:text-urucum ${focusRing}`}>Créditos</Link>
           </nav>
         </div>
       </footer>
