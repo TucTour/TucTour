@@ -98,3 +98,16 @@ def test_rejects_what_it_cannot_rank() -> None:
         client.post("/rankings", json={"prefs": prefs, "similar_to": "atlantida"}).status_code
         == 404
     )
+
+
+def test_budget_score_rewards_slack_and_is_continuous_at_the_limit() -> None:
+    """Same destination, same month: only the budget changes, so only `orcamento` moves."""
+    prefs = GOLDEN["cases"][0]["prefs"]
+    (cost,) = {m["cost"] for m in ask(prefs, ids=["bonito"])}
+
+    def budget_score(budget: int) -> int:
+        (match,) = ask({**prefs, "budget": budget}, ids=["bonito"])
+        return int(next(c["score"] for c in match["criteria"] if c["key"] == "orcamento"))
+
+    assert budget_score(cost * 3) > budget_score(cost * 2) > budget_score(cost) == 65
+    assert budget_score(cost) > budget_score(cost * 9 // 10)  # 10% over the budget

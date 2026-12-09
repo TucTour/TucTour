@@ -4,9 +4,9 @@ Seven weighted criteria, each 0-100. A criterion the traveller did not ask for (
 experience) has weight 0: it is explained but never scored. Cost is a straight-line
 estimate, not a fare.
 
-This is a port of the web's former engine (`lib/tuc/engine.ts`, `facts.ts`); the golden file
-`tests/data/ranking_golden.json` was written by that code, and the tests require the same order,
-scores and notes.
+This began as a port of the web's former engine (`lib/tuc/engine.ts`, `facts.ts`). The golden file
+`tests/data/ranking_golden.json` was first written by that code and is regenerated from this one
+when a rule changes on purpose (see `docs/adr/0006-recalibracao-da-nota.md`).
 """
 
 import math
@@ -112,7 +112,8 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     over = cost - p.budget
     add(
         "orcamento", "Orçamento", 3,
-        100 if over <= 0 else 65 - (over / p.budget) * 200,  # going over at all must hurt
+        # Fits: 65-100, cheaper is better. Over: below 65, falling fast. Same 65 at the line.
+        65 + 35 * (1 - cost / p.budget) if over <= 0 else 65 - (over / p.budget) * 200,
         f"Cabe com {brl(-over)} de folga"
         if over <= 0
         else f"Passa {brl(over)} do que você quer gastar",
