@@ -502,3 +502,18 @@ test("a filter rearranges the ranking instead of rebuilding it", async ({ page }
   await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => (li as HTMLElement).dataset.was === "here").length)).toBeGreaterThan(0);
   await expect.poll(() => cards.evaluateAll((items) => items.filter((li) => !(li as HTMLElement).dataset.was).length)).toBeGreaterThan(0);
 });
+
+test("the destination filters stay on one line", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByText("Pular e ver todos").click();
+  const view = page.getByRole("group", { name: "Visualização" });
+  const filters = page.getByRole("button", { name: /^Todos os filtros/ });
+  for (const width of [320, 390, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 760 });
+    await expect.poll(async () => {
+      const [a, b] = [await view.boundingBox(), await filters.boundingBox()];
+      return Math.abs(a!.y + a!.height / 2 - (b!.y + b!.height / 2));
+    }).toBeLessThan(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});

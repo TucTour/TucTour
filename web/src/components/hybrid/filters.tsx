@@ -91,8 +91,9 @@ function Pop({ id, open, setOpen, label, value, width, children }: { id: string;
   return (
     <div ref={box} className="relative">
       <button ref={trigger} type="button" aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? null : id)} className={`${buttonClass("chip")} ${isOpen ? "!border-anil" : ""}`}>
-        <span className="text-mata/65">{label}</span>
-        {value && <strong className="capitalize">{value}</strong>}
+        {/* With a value on show the name is only read out, so the whole bar fits one line. */}
+        <span className={value ? "sr-only" : ""}>{label}</span>
+        {value && <strong className="whitespace-nowrap capitalize">{value}</strong>}
         <ChevronDown aria-hidden className={`size-4 text-urucum transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>
       {isOpen && <div className={`sobe-rapido absolute top-full left-0 z-30 mt-2 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-mata/10 ${width}`}>{children}</div>}
@@ -196,15 +197,17 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-mata/10 bg-white p-2 shadow-sm">
+      <div className="flex items-center gap-2 rounded-2xl border border-mata/10 bg-white p-2 shadow-sm">
         <div className="hidden items-center gap-1.5 lg:flex">
           <Pop id="mes" open={open} setOpen={setOpen} label="Quando" value={MONTHS[prefs.month]} width="w-72"><MonthPicker /></Pop>
           <Pop id="orcamento" open={open} setOpen={setOpen} label="Orçamento" value={brl(prefs.budget)} width="w-80"><BudgetControl /></Pop>
           <Pop id="companhia" open={open} setOpen={setOpen} label="Quem vai" value={PROFILES[prefs.profile]} width="w-80"><ProfilePicker /></Pop>
           <Pop id="experiencia" open={open} setOpen={setOpen} label="Experiência" width="w-96"><VibePicker /></Pop>
         </div>
-        <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(null); setPanel(true); }} className={`flex-1 lg:flex-none ${buttonClass("primary")}`}>
-          <SlidersHorizontal className="size-4" aria-hidden /> Todos os filtros
+        <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(null); setPanel(true); }} className={`min-w-0 flex-1 whitespace-nowrap max-[400px]:!px-2 lg:flex-none ${buttonClass("primary")}`}>
+          <SlidersHorizontal className="size-4 shrink-0" aria-hidden />
+          <span className="sr-only">Todos os </span>
+          <span className="capitalize max-[400px]:sr-only">filtros</span>
           {chips.length > 0 && <span className="rounded-full bg-sol px-2 py-0.5 text-xs text-mata">{chips.length}</span>}
         </button>
         <div className="ml-auto flex items-center gap-2">
