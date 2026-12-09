@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { contextOf, initialTalk, replied, said, unanswered, type Talk } from "@/lib/immersive/conversation";
 import { currentMonth, DEFAULT_PREFS, type Prefs } from "@/lib/tuc/engine";
 import { getNearestOrigin, postReply } from "@/api/client";
+import { tucReact } from "@/lib/tuc/reactions";
 import { track } from "@/lib/tuc/track";
 import { byId } from "@/lib/tuc/catalog";
 import type { Comfort } from "@/lib/tuc/facts";
@@ -122,7 +123,10 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const toggleCompare = (id: string) =>
     setCompare((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...known(list), id].slice(-MAX_COMPARE)));
   const toggleSaved = (id: string) => {
-    if (!saved.includes(id)) track("quero_ir", { destino: id });
+    if (!saved.includes(id)) {
+      track("quero_ir", { destino: id });
+      tucReact({ kind: "saved", name: byId(id)?.name ?? id });
+    }
     setSaved((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
   };
   const choose = (id: string | null) => setChosen(id);

@@ -11,6 +11,7 @@ import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
 import { useTrip } from "./state";
+import { useTucRanking } from "./use-tuc-ranking";
 import { CompareBar } from "./compare-bar";
 import { PageCover, coverTitle } from "./cover";
 import { Discovery } from "./discovery";
@@ -37,9 +38,11 @@ function Catalogue() {
   const [sort, setSort] = useState<Sort>("nota");
   const [view, setView] = useState<View>("grade");
   const clear = useClearFilters();
-  const { matches: list, error, retry } = useRanking({ prefs, region, onlyFits, matchVibes: true, sort });
+  const { matches: list, loading, error, retry } = useRanking({ prefs, region, onlyFits, matchVibes: true, sort });
   const matches = list ?? [];
   const first = matches[0];
+
+  useTucRanking(first, prefs.budget, !loading);
 
   const topId = first?.destination.id;
   useEffect(() => {

@@ -18,6 +18,7 @@ import { RankingStatus } from "./ranking-status";
 import { useTrip } from "./state";
 import { useNextHoliday } from "./use-holiday";
 import { useRankings } from "./use-ranking";
+import { useTucRanking } from "./use-tuc-ranking";
 import { Button, Field, focusRing, Photo, Select } from "./ui";
 import { ArrowRight, CalendarDays, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 
@@ -38,6 +39,7 @@ export function Home() {
   // The top four, narrowed exactly like the full list, then the ranking for each style: one answer for the whole page.
   const { lists: home, loading, error, retry } = useRankings([{ prefs, region, onlyFits, matchVibes: true, limit: 4 }, ...vibeIds.map((id) => ({ prefs: { ...prefs, vibes: [id] } }))]);
   const trending = home?.[0] ?? [];
+  useTucRanking(trending[0], prefs.budget, !loading);
   // One tile per style, each showing a different city: the best match not already on a tile.
   const styleTiles = (() => {
     const used = new Set<string>();
