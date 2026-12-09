@@ -102,7 +102,7 @@ export function Select({ icon: Icon, compact, bare, className = "", children, ..
       <select {...props} className={`${look} ${className}`}>
         {children}
       </select>
-      <ChevronDown aria-hidden className={`pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-anil ${bare ? "right-0" : compact ? "right-3" : "right-3 mt-0.5"}`} />
+      <ChevronDown aria-hidden className={`pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-urucum ${bare ? "right-0" : compact ? "right-3" : "right-3 mt-0.5"}`} />
     </span>
   );
 }

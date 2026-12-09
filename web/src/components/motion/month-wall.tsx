@@ -12,7 +12,7 @@ interface Winner {
 }
 
 /**
- * The year as twelve glazed tiles. Each one says how many destinations are in their best season that month;
+ * The year as twelve glazed tiles. Each one says how many destinations are great to visit that month (their best season);
  * picking one turns the wall in a wave from that tile, which then shows the month's first place.
  */
 export function MonthWall({ month, onPick, winner }: { month: number; onPick: (month: number) => void; winner?: Winner }) {
@@ -24,7 +24,7 @@ export function MonthWall({ month, onPick, winner }: { month: number; onPick: (m
       {MONTHS.map((name, i) => {
         const on = i === month;
         return (
-          <button key={name} type="button" aria-pressed={on} onClick={() => onPick(i)} className={`h-24 cursor-pointer rounded-lg [perspective:40rem] aria-pressed:relative aria-pressed:z-10 aria-pressed:ring-4 aria-pressed:ring-sol sm:h-28 ${focusRing}`}>
+          <button key={name} type="button" aria-pressed={on} onClick={() => onPick(i)} className={`h-28 cursor-pointer rounded-lg [perspective:40rem] aria-pressed:relative aria-pressed:z-10 aria-pressed:ring-4 aria-pressed:ring-sol sm:h-32 ${focusRing}`}>
             <span
               key={month}
               style={{ "--d": `${Math.abs(i - month) * 45}ms` } as CSSProperties}
@@ -42,8 +42,9 @@ export function MonthWall({ month, onPick, winner }: { month: number; onPick: (m
               {on && winner ? (
                 <span aria-hidden className="relative mt-auto max-w-full truncate rounded-md bg-sol px-1.5 text-xs font-semibold">{winner.name}</span>
               ) : (
-                <span className="relative mt-auto text-xs leading-tight">
-                  <strong className="font-titulo block text-xl tabular-nums sm:text-2xl">{counts[i]}</strong>na época
+                <span className="relative mt-auto text-[11px] leading-tight sm:text-xs">
+                  <strong className="font-titulo block text-xl tabular-nums sm:text-2xl">{counts[i]}</strong>
+                  {counts[i] === 1 ? "destino ótimo" : "destinos ótimos"} na época
                 </span>
               )}
             </span>

@@ -34,7 +34,7 @@ export function DestinationCard({ match, position, layout = "stack" }: { match: 
           onClick={() => toggleSaved(d.id)}
           aria-pressed={saved.includes(d.id)}
           aria-label={`Quero ir: ${d.name}`}
-          className={`absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-white text-mata transition-transform active:scale-90 ${focusRing}`}
+          className={`absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-white text-urucum transition-transform active:scale-90 ${focusRing}`}
         >
           <Heart className="size-4" fill={saved.includes(d.id) ? "currentColor" : "none"} aria-hidden />
         </button>

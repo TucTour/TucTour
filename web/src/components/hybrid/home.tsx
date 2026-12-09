@@ -132,7 +132,7 @@ export function Home() {
             </Field>
             <Field name="Estilo" icon={Sparkles}>
               <Select bare value={prefs.vibes.length > 1 ? "varios" : (prefs.vibes[0] ?? "")} onChange={(e) => update({ vibes: e.target.value ? [e.target.value as Vibe] : [] })}>
-                <option value="">Qualquer um</option>
+                <option value="">Todos</option>
                 {prefs.vibes.length > 1 && <option value="varios" disabled>{prefs.vibes.length} estilos</option>}
                 {Object.entries(VIBES).map(([id, name]) => (
                   <option key={id} value={id}>{name}</option>
@@ -158,7 +158,6 @@ export function Home() {
         <div className="mx-auto max-w-6xl px-4">
           <h2 id="alta-titulo" className="font-titulo text-3xl font-semibold text-anil sm:text-4xl">Em alta para {MONTHS[prefs.month]}</h2>
           <MonthWall month={prefs.month} onPick={(month) => update({ month })} winner={!loading && trending[0] ? { name: trending[0].destination.name, photo: trending[0].destination.gallery[0] } : undefined} />
-          <p className="mt-2 text-xs text-mata/70">Em cada mês, quantos destinos estão na melhor época.</p>
           <p className="mt-3 text-sm" aria-live="polite">
             Ranking para: {[...asked, ...narrowed].join(" · ")}
             {(narrowed.length > 0 || prefs.days !== DEFAULT_PREFS.days) && (

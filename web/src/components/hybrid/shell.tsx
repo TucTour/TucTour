@@ -70,7 +70,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             )}
             <span className="inline-flex items-center gap-1 text-sm font-semibold" aria-label={`${saved.length} destinos na lista Quero ir`}>
-              <Heart className="size-4" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
+              <Heart className="size-4 text-urucum" fill={saved.length ? "currentColor" : "none"} aria-hidden />{saved.length}
             </span>
           </div>
         </div>
