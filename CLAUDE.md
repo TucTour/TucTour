@@ -2,7 +2,7 @@
 
 ## Contexto no Obsidian
 
-Hub ainda não criado no vault E_Mind (nome a definir). Até lá, a fonte de contexto é `docs/CONTEXTO_PROJETO.md` e `.claude/specs/tuctour-v1/spec.md`.
+Hub ainda não criado no vault E_Mind (nome a definir). Até lá, a fonte de contexto é o `README.md`, `PRODUCT.md` e `.claude/specs/tuctour-v1/spec.md`.
 
 Ver `README.md` na raiz para stack e setup local. Regras para agentes (Cursor, Antigravity, Claude): `AGENTS.md` e `.cursorrules`.
 

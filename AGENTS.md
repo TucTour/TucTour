@@ -23,8 +23,8 @@ Exceção: correções pequenas, óbvias e isoladas (typo, uma linha, ajuste ped
 ## Fonte da verdade
 
 1. Ler **`.claude/specs/tuctour-v1/spec.md`** antes de mudar regras de negócio, preços, cores ou banco.
-2. Ler **`docs/CONTEXTO_PROJETO.md`** para visão geral e limites de escopo.
-3. Cidades Onda 1: **`src/data/cities/`** + **`.claude/specs/tuctour-v1/spec.md`** — não inventar tabelas ou fórmulas fora da spec.
+2. Ler **`README.md`** e **`PRODUCT.md`** para visão geral e limites de escopo.
+3. Destinos: **`api/app/data/destinations.json`** + **`.claude/specs/tuctour-v1/spec.md`** — não inventar tabelas ou fórmulas fora da spec.
 
 ---
 
@@ -41,33 +41,26 @@ Após **cada funcionalidade testada e aprovada** pelo fundador:
 
 | Ferramenta | Pasta | Branch | Dev local |
 |------------|--------|--------|-----------|
-| Cursor | `TucTour` (esta cópia na pasta Documentos) | `main` | `npm run dev` → **3000** |
-| Antigravity | `../tuctour-antigravity` | `feat/antigravity` | `npm run dev:antigravity` → **3001** |
+| Cursor | `TucTour` (este repositório) | uma branch por issue | `npm run dev` (em `web/`) → **3000** |
+| Antigravity | `../tuctour-antigravity` (worktree separado; `web/scripts/` ajuda a criar) | `feat/antigravity` | `npm run dev:antigravity` → **3001** |
 
 Regras:
 
 1. **Nunca** editar os dois worktrees ao mesmo tempo sem combinar merge.
-2. Preferir **territórios separados** quando possível (ex.: Cursor → `src/components/city-hub/`; Antigravity → outra feature em pasta/arquivos distintos).
+2. Preferir **territórios separados** quando possível (cada ferramenta numa feature, em pastas/arquivos distintos).
 3. Antigravity **sempre** na porta **3001** para não brigar com o servidor do Cursor na **3000**.
 
 ---
 
 ## Validação obrigatória (fim de tarefa com código)
 
-Na pasta do projeto em que você alterou arquivos:
-
-```bash
-npx tsc --noEmit
-npm run build
-```
-
-Só entregar como concluído com **zero erro** nos dois comandos (ou explicar o bloqueio com clareza).
+Em `web/`: `npm run check` (lint + tipos + testes) e `npm run build`. Em `api/`: o gate descrito no `CLAUDE.md`. Só entregar como concluído com **zero erro** (ou explicar o bloqueio com clareza).
 
 ---
 
 ## Stack técnica
 
-- Next.js **App Router**, TypeScript estrito, Tailwind, componentes UI no padrão do repo, Lucide, Supabase (quando aplicável).
+- Frontend em `web/`: Next.js **App Router**, TypeScript estrito, Tailwind, Lucide. Backend em `api/`: FastAPI + Postgres/Supabase.
 - Comentários de **lógica de negócio** em português claro.
 - Não remover funcionalidades já entregues ao adicionar features.
 
@@ -90,11 +83,7 @@ Só entregar como concluído com **zero erro** nos dois comandos (ou explicar o 
 
 ## Arquitetura de Cartucho do Viajômetro
 
-- Todo código específico do Viajômetro permanece isolado nas 4 pastas oficiais:
-  - `src/data/viajometro/`
-  - `src/lib/viajometro/`
-  - `src/components/viajometro/`
-  - `src/app/viajometro/`
+- O código do Viajômetro fica em `web/src/app/viajometro/`, `web/src/components/hybrid/`, `web/src/lib/tuc/`, `web/src/lib/immersive/` e `web/src/data/`.
 - **Zero jargões internos na tela:** nunca exibir códigos (`LOCK-*`, `POD-*`, `MS-*`, `C5`, siglas internas ou termos técnicos sem tradução) nem métricas fictícias ou urgência artificial para o viajante.
 
 ---
