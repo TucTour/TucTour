@@ -3,12 +3,13 @@
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { MONTHS, PROFILES, VIBES, type OriginId, type Profile, type Vibe } from "@/data/tuc/destinations";
+import { MONTHS, VIBES, type OriginId, type Vibe } from "@/data/tuc/destinations";
 import { allOrigins, allRegions } from "@/lib/tuc/catalog";
-import { brl, BUDGET_RANGE, CLIMATES, DAYS_RANGE, DEFAULT_PREFS } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE, CLIMATES, DAYS_RANGE, DEFAULT_PREFS, companyName } from "@/lib/tuc/engine";
 import type { Sort } from "@/lib/tuc/ranking";
 import { useTrip } from "./state";
 import { Button, focusRing, Select } from "./ui";
+import { GroupPicker } from "./group-picker";
 import { ChevronDown, Compass, LayoutGrid, Map as MapIcon, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { buttonClass } from "./button-style";
 
@@ -40,7 +41,7 @@ function BudgetControl() {
   return (
     <div className="space-y-3">
       <label className="block text-sm">
-        Por pessoa: <strong className="font-titulo text-xl">{brl(prefs.budget)}</strong>
+        Total da viagem: <strong className="font-titulo text-xl">{brl(prefs.budget)}</strong>
         <input type="range" {...BUDGET_RANGE} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
       </label>
       <label className="flex items-center gap-2 text-sm">
@@ -53,13 +54,7 @@ function BudgetControl() {
 
 function ProfilePicker() {
   const { prefs, update } = useTrip();
-  return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Quem vai">
-      {(Object.entries(PROFILES) as [Profile, string][]).map(([id, name]) => (
-        <Button key={id} variant="chip" pressed={prefs.profile === id} onClick={() => update({ profile: id })}>{name}</Button>
-      ))}
-    </div>
-  );
+  return <GroupPicker group={prefs.group} onChange={(group) => update({ group })} />;
 }
 
 function VibePicker() {
@@ -201,7 +196,7 @@ export function FilterBar({ count, sort, setSort, view, setView }: { count: numb
         <div className="hidden items-center gap-1.5 lg:flex">
           <Pop id="mes" open={open} setOpen={setOpen} label="Quando" value={MONTHS[prefs.month]} width="w-72"><MonthPicker /></Pop>
           <Pop id="orcamento" open={open} setOpen={setOpen} label="Orçamento" value={brl(prefs.budget)} width="w-80"><BudgetControl /></Pop>
-          <Pop id="companhia" open={open} setOpen={setOpen} label="Quem vai" value={PROFILES[prefs.profile]} width="w-80"><ProfilePicker /></Pop>
+          <Pop id="companhia" open={open} setOpen={setOpen} label="Quem vai" value={companyName(prefs.group)} width="w-80"><ProfilePicker /></Pop>
           <Pop id="experiencia" open={open} setOpen={setOpen} label="Experiência" width="w-96"><VibePicker /></Pop>
         </div>
         <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(null); setPanel(true); }} className={`min-w-0 flex-1 whitespace-nowrap max-[400px]:!px-2 lg:flex-none ${buttonClass("primary")}`}>

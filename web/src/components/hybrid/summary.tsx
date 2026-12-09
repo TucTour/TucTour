@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MONTHS, type Destination, type Vibe } from "@/data/tuc/destinations";
 import { byId, originOf } from "@/lib/tuc/catalog";
-import { brl, BUDGET_RANGE } from "@/lib/tuc/engine";
+import { brl, BUDGET_RANGE, perPerson } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { MODES, routeUrl } from "@/lib/tuc/trip";
@@ -23,7 +23,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
   const { prefs, update, compare, toggleCompare, chosen, choose, picks, mode, people, comfort } = useTrip();
   // Secondary content: on a failure it is left out rather than shown broken.
   const similar = useRanking({ prefs, similarTo: d.id, limit: 3 }).matches ?? [];
-  const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: prefs.budget });
+  const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: perPerson(prefs) });
   const budget = options?.[mode];
   const bring = useProducts(d.id, prefs.month);
   const marked = picks[d.id] ?? [];
@@ -45,7 +45,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
             <div><dt className="text-sm text-white/75">Quanto vai custar?</dt><dd className="font-titulo text-3xl font-semibold">{budget ? `~${brl(budget.total)}` : "…"}</dd><dd className="text-sm text-white/75">{budget?.partial ? "estimado, sem atividades" : "estimado"}</dd></div>
             <div><dt className="text-sm text-white/75">O que vou conhecer?</dt><dd className="font-titulo text-3xl font-semibold">{marked.length} {marked.length === 1 ? "lugar" : "lugares"}</dd><dd className="text-sm text-white/75">{marked.length ? "marcados por você" : "nenhum marcado ainda"}</dd></div>
             <div><dt className="text-sm text-white/75">Como vou chegar?</dt><dd className="font-titulo text-3xl font-semibold">{MODES[mode]}</dd><dd className="text-sm text-white/75">{budget ? `~${brl(budget.each)} por pessoa` : "…"}</dd></div>
-            <div><dt className="text-sm text-white/75">Cabe no orçamento?</dt><dd className={`font-titulo text-3xl font-semibold ${budget && !budget.fits ? "text-[#ffb59a]" : "text-sol"}`}>{budget ? (budget.fits ? "Cabe" : "Passa") : "…"}</dd><dd className="text-sm text-white/75">{budget ? `${budget.fits ? `sobram ~${brl(budget.difference)}` : `faltam ~${brl(-budget.difference)}`} por pessoa` : "…"}</dd></div>
+            <div><dt className="text-sm text-white/75">Cabe no orçamento?</dt><dd className={`font-titulo text-3xl font-semibold ${budget && !budget.fits ? "text-[#ffb59a]" : "text-sol"}`}>{budget ? (budget.fits ? "Cabe" : "Passa") : "…"}</dd><dd className="text-sm text-white/75">{budget ? `${budget.fits ? `sobram ~${brl(budget.difference * people)}` : `faltam ~${brl(-budget.difference * people)}`} no total` : "…"}</dd></div>
           </dl>
         </div>
       </div>
@@ -99,14 +99,14 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
                 <div key={l.label} className="flex justify-between gap-4"><dt>{l.label}</dt><dd className={`shrink-0 ${l.value === null ? "text-mata/60" : "font-semibold"}`}>{l.value === null ? "sem valor disponível" : `~${brl(l.value)}`}</dd></div>
               ))}
               <div className="flex justify-between gap-4 border-t border-mata/15 pt-2 font-semibold"><dt>Total estimado{budget.partial ? " (sem atividades)" : ""}</dt><dd>~{brl(budget.total)}</dd></div>
-              <div className="flex justify-between gap-4"><dt>Seu orçamento</dt><dd>{brl(prefs.budget)} por pessoa</dd></div>
+              <div className="flex justify-between gap-4"><dt>Seu orçamento</dt><dd>{brl(prefs.budget)} no total</dd></div>
               <div className="flex justify-between gap-4"><dt>Estimativa por pessoa</dt><dd>~{brl(budget.perPerson)}</dd></div>
-              <div className="flex justify-between gap-4 font-semibold"><dt>{budget.fits ? "Sobra" : "Falta"}</dt><dd className={budget.fits ? "text-folha" : "text-urucum"}>~{brl(Math.abs(budget.difference))} por pessoa</dd></div>
+              <div className="flex justify-between gap-4 font-semibold"><dt>{budget.fits ? "Sobra" : "Falta"}</dt><dd className={budget.fits ? "text-folha" : "text-urucum"}>~{brl(Math.abs(budget.difference * people))} no total</dd></div>
             </dl>
             )}
             <p className="mt-3 text-xs text-mata/65">Transporte e hospedagem são estimativas pela distância e pelo custo médio do destino. Não somamos o que não temos: atividades ficam de fora até haver valores.</p>
             <label className="mt-4 block text-sm">
-              Ajustar orçamento por pessoa: <strong>{brl(prefs.budget)}</strong>
+              Ajustar o orçamento da viagem: <strong>{brl(prefs.budget)}</strong>
               <input type="range" {...BUDGET_RANGE} value={prefs.budget} onChange={(e) => update({ budget: Number(e.target.value) })} className="mt-2 w-full accent-urucum" />
             </label>
           </div>
