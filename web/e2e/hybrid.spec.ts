@@ -297,6 +297,25 @@ test("home form on a phone: the budget is for the whole trip and the group can b
   await expect(page.getByText(/R\$\s?6\.000 por pessoa/)).toHaveCount(0);
 });
 
+test("high season on a phone: says why, offers a calmer month and stays silent otherwise", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date("2026-12-07T12:00:00-03:00")); // December: a peak
+  await page.route("**/api/rankings", (route) => {
+    const q = route.request().postDataJSON();
+    const peak = q.prefs.month === 11 ? { reason: "férias escolares de fim de ano e Natal", betterMonth: 5, betterScore: 90 } : null;
+    const matches = q.ids ? [{ destinationId: q.ids[0], score: 70, cost: 1000, headline: "x", criteria: [], scoreByMonth: Array(12).fill(70), peak }] : [];
+    return route.fulfill({ json: { matches } });
+  });
+  await page.goto("/viajometro/destino/bonito");
+  const note = page.getByRole("note");
+  await expect(note).toContainText("alta temporada");
+  await expect(note).toContainText("férias escolares de fim de ano e Natal");
+  await expect(note).toContainText("a nota sobe de 7,0 para 9,0");
+  expect((await note.boundingBox())!.x + (await note.boundingBox())!.width).toBeLessThanOrEqual(390); // fits the screen
+  await page.getByRole("button", { name: "Ver em junho" }).click();
+  await expect(note).toHaveCount(0); // June is not a peak: nothing is claimed
+});
+
 test("home form starts on the real current month and keeps a month the traveller picks", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-07T12:00:00-03:00"));
   await page.goto("/viajometro");

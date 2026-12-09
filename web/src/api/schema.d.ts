@@ -663,6 +663,7 @@ export interface components {
             destinationId: string;
             /** Headline */
             headline: string;
+            peak?: components["schemas"]["PeakOut"] | null;
             /** Score */
             score: number;
             /** Scorebymonth */
@@ -723,6 +724,18 @@ export interface components {
             lng: number;
             /** Name */
             name: string;
+        };
+        /**
+         * PeakOut
+         * @description The month asked for is a peak: why, and a calmer month that scores higher (if any).
+         */
+        PeakOut: {
+            /** Bettermonth */
+            betterMonth?: number | null;
+            /** Betterscore */
+            betterScore?: number | null;
+            /** Reason */
+            reason: string;
         };
         /** Photos */
         Photos: {

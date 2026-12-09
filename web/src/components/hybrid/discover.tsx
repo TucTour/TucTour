@@ -15,6 +15,7 @@ import { useForecast } from "./use-forecast";
 import { useRanking } from "./use-ranking";
 import { useTrip } from "./state";
 import { focusRing, grade } from "./ui";
+import { PeakAlert } from "./peak-alert";
 import { ArrowRight, ChevronLeft, ChevronRight, Info, Pause, Play, Square, SquareCheck, X } from "lucide-react";
 import { buttonClass } from "./button-style";
 import { SharedPhoto } from "../motion/shared-photo";
@@ -129,6 +130,7 @@ export function Discover({ d, onNext }: { d: Destination; onNext: () => void }) 
       body: (
         <div className="max-w-xl space-y-2 text-sm">
           {match && <p><strong>Por que combina:</strong> {match.headline}.</p>}
+          <PeakAlert match={match} dark />
           <a href={mapsUrl(d)} target="_blank" rel="noopener noreferrer" className={`inline-block font-semibold underline ${focusRing}`}>Abrir {d.name} no Google Maps<span className="sr-only"> (abre em nova aba)</span></a>
         </div>
       ),

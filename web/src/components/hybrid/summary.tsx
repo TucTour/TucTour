@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MONTHS, type Destination, type Vibe } from "@/data/tuc/destinations";
 import { byId, originOf } from "@/lib/tuc/catalog";
 import { brl, BUDGET_RANGE, perPerson } from "@/lib/tuc/engine";
+import { PeakAlert } from "./peak-alert";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { MODES, routeUrl } from "@/lib/tuc/trip";
@@ -23,6 +24,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
   const { prefs, update, compare, toggleCompare, chosen, choose, picks, mode, people, comfort } = useTrip();
   // Secondary content: on a failure it is left out rather than shown broken.
   const similar = useRanking({ prefs, similarTo: d.id, limit: 3 }).matches ?? [];
+  const ranked = useRanking({ prefs, ids: [d.id], withMonths: true }).matches?.[0];
   const { options, error, retry } = useBudget({ destination: d.id, origin: prefs.origin, days: prefs.days, people, comfort, budget: perPerson(prefs) });
   const budget = options?.[mode];
   const bring = useProducts(d.id, prefs.month);
@@ -41,6 +43,7 @@ export function Summary({ d, go }: { d: Destination; go: (step: number) => void 
           <p className="text-sm font-semibold text-sol">Etapa 4, resumo da viagem</p>
           <h1 id="resumo-titulo" className="font-titulo mt-2 text-5xl leading-[1.02] font-semibold sm:text-7xl">{d.name}, {d.uf}</h1>
           <p className="mt-3 text-lg"><span className="capitalize">{MONTHS[prefs.month]}</span> · {prefs.days} dias · {people} {people === 1 ? "pessoa" : "pessoas"} · saindo de {originOf(prefs.origin).name}</p>
+          <div className="mt-4 max-w-2xl"><PeakAlert match={ranked} dark /></div>
           <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div><dt className="text-sm text-white/75">Quanto vai custar?</dt><dd className="font-titulo text-3xl font-semibold">{budget ? `~${brl(budget.total)}` : "…"}</dd><dd className="text-sm text-white/75">{budget?.partial ? "estimado, sem atividades" : "estimado"}</dd></div>
             <div><dt className="text-sm text-white/75">O que vou conhecer?</dt><dd className="font-titulo text-3xl font-semibold">{marked.length} {marked.length === 1 ? "lugar" : "lugares"}</dd><dd className="text-sm text-white/75">{marked.length ? "marcados por você" : "nenhum marcado ainda"}</dd></div>
