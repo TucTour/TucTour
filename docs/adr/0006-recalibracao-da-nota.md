@@ -1,6 +1,6 @@
 # 0006. Recalibração da nota dos destinos
 
-- Status: proposta (aguarda Lorenzo e Matheus; ver #201)
+- Status: aceita (Lorenzo e Matheus, 2026-12-09; #223)
 - Data: 2026-12-09
 
 ## Contexto

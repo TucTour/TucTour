@@ -108,6 +108,25 @@ Pendências antes de integrar a ANAC:
 Fontes comerciais (Amadeus, Skyscanner, Kayak, Kiwi, Duffel, Booking) e seus termos foram lidos só em guias de terceiros e
 em páginas de suporte, não nos contratos; ver a tabela "Não integrar agora".
 
+## Preço sazonal de voos e hospedagem (#200)
+
+Decisão de 2026-12-09: só fonte gratuita que permita uso comercial e guardar o dado. Sem uma que sirva,
+"nenhuma por enquanto". Comparação feita na mesma data, por busca e páginas públicas; contratos não foram
+lidos na íntegra.
+
+| Fonte | Custo | Guardar o dado | Cobertura no Brasil | Resultado |
+|---|---|---|---|---|
+| [ANAC, microdados de tarifas domésticas](https://sas.anac.gov.br/sas/downloads/view/frmDownload.aspx) ([metadados](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/tarifas-aereas-domesticas/46-tarifas-aereas-domesticas)) | grátis | sim, pelo decreto (mesma inferência da nota sobre a ANAC) | passagens vendidas por mês, empresa e rota, desde 2002; sem taxa de embarque nem opcionais | **escolhida para voos** |
+| [Travelpayouts / Aviasales Data API](https://support.travelpayouts.com/hc/en-us/articles/203956163-Aviasales-Data-API) | grátis com token de afiliado | prazo e condições comerciais não confirmados (página respondeu 403) | preços em cache de buscas | não integrar |
+| [Skyscanner Travel API](https://ignav.com/docs/skyscanner-api-access) (fonte secundária) | contrato comercial, mínimo de tráfego | cache proibido | sim | descartada |
+| [Booking.com Demand API](https://developers.booking.com/demand/docs/open-api/demand-api) | só parceiro com contrato | documentação antiga proíbe cache de preço | sim | descartada |
+| Amadeus Self-Service | portal fechado em julho/2026 (#200) | - | - | descartada |
+| [IBGE, IPCA (passagem aérea e hospedagem)](https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256) | grátis | sim | índice por região pesquisada, não por destino | não serve para preço por destino |
+
+- **Voos:** ANAC, como média histórica por rota e mês. É estimativa, nunca cotação. Nada foi integrado; a
+  implementação precisa de issue própria e de confirmar a licença do conjunto antes de publicar.
+- **Hospedagem:** nenhuma por enquanto. A diária continua fixa o ano todo.
+
 ## Consequências
 
 - A importação (#114) precisa dos campos de procedência desde o começo.
