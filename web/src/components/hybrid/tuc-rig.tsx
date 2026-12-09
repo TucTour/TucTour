@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { LEG_JOINTS, skinnedPath, TucVectorBody, TucVectorLeg, TucVectorWing, type LegRefs } from "./tuc-vector-parts";
+
 export type TucRigMode = "perched" | "takeoff" | "flying" | "landing";
 
 export type TucCharacterVariant = "tuc" | "tuca" | "chick";
@@ -47,6 +49,10 @@ interface TucAnimatedRigProps {
   variant?: TucCharacterVariant;
 }
 
+function Sprite({ part, base, query }: { part: string; base: string; query: string }) {
+  return <image href={`${base}/${part}.png${query}`} x="0" y="0" width="1280" height="1280" />;
+}
+
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
@@ -77,6 +83,8 @@ export function TucAnimatedRig({
 
   const spriteBase = PUPPET_SPRITE_BASES[variant];
   const spriteQuery = PUPPET_SPRITE_QUERY[variant];
+  // Tuc and Tuca are drawn as vectors with a skinned body; the chick still uses the PNG cut-outs.
+  const vector = variant !== "chick";
   const eyeCx = variant === "chick" ? 692 : 686;
   const eyeCy = variant === "chick" ? 455 : 421;
   const eyelidColor = variant === "chick" ? "#FB923C" : "#FC7817";
@@ -95,10 +103,13 @@ export function TucAnimatedRig({
   const eyeHappyRef = useRef<SVGPathElement | null>(null);
   const eyelidRef = useRef<SVGEllipseElement | null>(null);
   const shadowRef = useRef<HTMLSpanElement | null>(null);
+  const bodyPathRefs = useRef<(SVGPathElement | null)[]>([]);
+  const legBackRefs = useRef<LegRefs>({ hip: null, knee: null, heel: null, foot: null });
+  const legFrontRefs = useRef<LegRefs>({ hip: null, knee: null, heel: null, foot: null });
 
   // Pré-carrega os 8 PNGs alinhados da variante ao montar/trocar
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || variant !== "chick") return;
     PUPPET_PART_FILES.forEach((file) => {
       const img = new window.Image();
       img.src = `${PUPPET_SPRITE_BASES[variant]}/${file}${PUPPET_SPRITE_QUERY[variant]}`;
@@ -136,6 +147,8 @@ export function TucAnimatedRig({
     let curLegFrontFlyAngle = initFlying ? 44 : 0;
     let curPupilX = 0;
     let curPupilY = 0;
+    let skinHead = Number.NaN;
+    let skinTail = Number.NaN;
 
     // Controle orgânico irregular de piscadas
     let nextBlinkAt = lastTime + 2200;
@@ -338,21 +351,50 @@ export function TucAnimatedRig({
         );
       }
 
-      if (tailGroupRef.current) {
+      const vec = st.variant !== "chick";
+      if (vec) {
+        // The body is one skinned shape: the neck and tail bones bend it, so no joint can open.
+        if (
+          Math.abs(curHeadTilt - skinHead) > 0.02 ||
+          Math.abs(curTailTilt - skinTail) > 0.02
+        ) {
+          skinHead = curHeadTilt;
+          skinTail = curTailTilt;
+          bodyPathRefs.current.forEach((el, i) =>
+            el?.setAttribute("d", skinnedPath(i, skinHead, skinTail))
+          );
+        }
+      } else if (tailGroupRef.current) {
         tailGroupRef.current.setAttribute(
           "transform",
           `rotate(${curTailTilt.toFixed(2)} 448 882)`
         );
       }
 
-      if (legBackGroupRef.current) {
+      if (vec) {
+        // Jointed legs: they fold up for flight (and one lifts for the scratch), like the Rive tuck pose.
+        const s = curScratchAmt;
+        const tuckBack = curLegBackAngle / 44;
+        const tuckFront = curLegFrontFlyAngle / 48;
+        const turn = (refs: LegRefs, v: number[]) =>
+          LEG_JOINTS.forEach((j, i) => refs[j]?.setAttribute("transform", `rotate(${v[i].toFixed(2)})`));
+        turn(legBackRefs.current, [44 * tuckBack, 49 * tuckBack, -31 * tuckBack, 29 * tuckBack]);
+        turn(legFrontRefs.current, [
+          48 * tuckFront * (1 - s) - 38 * s,
+          46 * tuckFront * (1 - s) + 62 * s,
+          -29 * tuckFront * (1 - s) - 20 * s,
+          29 * tuckFront * (1 - s) + 25 * s,
+        ]);
+      }
+
+      if (!vec && legBackGroupRef.current) {
         legBackGroupRef.current.setAttribute(
           "transform",
           `rotate(${curLegBackAngle.toFixed(2)} 576 905)`
         );
       }
 
-      if (legFrontGroupRef.current) {
+      if (!vec && legFrontGroupRef.current) {
         const s = curScratchAmt;
         const scrubOsc =
           s > 0.65 ? Math.sin(bElapsed * Math.PI * 5.2) * 8 * s : 0;
@@ -367,9 +409,10 @@ export function TucAnimatedRig({
 
       if (headGroupRef.current) {
         const hpY = st.variant === "chick" ? 676 : 640;
+        const hpX = vec ? 632 : 635;
         headGroupRef.current.setAttribute(
           "transform",
-          `rotate(${curHeadTilt.toFixed(2)} 635 ${hpY})`
+          `rotate(${curHeadTilt.toFixed(2)} ${hpX} ${vec ? 688 : hpY})`
         );
       }
 
@@ -464,154 +507,112 @@ export function TucAnimatedRig({
         className="relative z-10 h-full w-full overflow-visible select-none"
         aria-hidden="true"
       >
-        {/* ASA DE TRÁS ABERTA */}
-        <g
-          ref={wingOpenBackGroupRef}
-          style={{
-            opacity:
-              mode === "flying" || mode === "landing" ? 1 : 0,
-          }}
-        >
-          <image
-            href={`${spriteBase}/wing-open-back.png${spriteQuery}`}
-            x="0"
-            y="0"
-            width="1280"
-            height="1280"
-          />
-        </g>
-
-        {/* PERNAS PLANTADAS / RECOLHIDAS NO CORPO */}
-        <g ref={bodyGroupRef}>
-          <g ref={tailGroupRef}>
-            <image
-              href={`${spriteBase}/tail.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
-          </g>
-
-          <g ref={legBackGroupRef}>
-            <image
-              href={`${spriteBase}/leg-back.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
-          </g>
-
-          {/* TRONCO LIMPO (SEM ASA) */}
-          <image
-            href={`${spriteBase}/torso.png${spriteQuery}`}
-            x="0"
-            y="0"
-            width="1280"
-            height="1280"
-          />
-
-          {/* CABEÇA + BICO + PAPO BRANCO + OLHO VIVO */}
-          <g ref={headGroupRef}>
-            <image
-              href={`${spriteBase}/head.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
-
-            {/* Olho vivo acompanhando o cliente */}
-            <g ref={eyeOpenGroupRef}>
-              <g ref={pupilGroupRef}>
-                <circle
-                  cx={eyeCx}
-                  cy={eyeCy}
-                  r={variant === "chick" ? 23 : 20}
-                  fill="#0D1141"
-                />
-                <circle
-                  cx={eyeCx + 7}
-                  cy={eyeCy - 7}
-                  r={variant === "chick" ? 7.6 : 6.8}
-                  fill="#FFFFFF"
-                />
-                <circle
-                  cx={eyeCx - 7}
-                  cy={eyeCy + 7}
-                  r="2.8"
-                  fill="#FFFFFF"
-                  fillOpacity="0.72"
-                />
+        <g transform={vector ? "translate(0 -26)" : undefined}>
+          {/* ASA DE TRÁS ABERTA */}
+          <g
+            ref={wingOpenBackGroupRef}
+            style={{ opacity: mode === "flying" || mode === "landing" ? 1 : 0 }}
+          >
+            {vector ? (
+              <g transform="scale(4)">
+                <TucVectorWing kind="back" variant={variant} />
               </g>
+            ) : (
+              <Sprite part="wing-open-back" base={spriteBase} query={spriteQuery} />
+            )}
+          </g>
+
+          <g ref={bodyGroupRef}>
+            {vector ? (
+              <>
+                {/* PATAS ARTICULADAS (atrás do corpo) */}
+                <g transform="scale(4)">
+                  <TucVectorLeg side="back" refs={legBackRefs} />
+                  <TucVectorLeg side="front" refs={legFrontRefs} />
+                  {/* CORPO ÚNICO: cabeça, tronco e cauda dobram juntos pelos ossos */}
+                  <TucVectorBody variant={variant} pathRefs={bodyPathRefs} />
+                </g>
+              </>
+            ) : (
+              <>
+                <g ref={tailGroupRef}>
+                  <Sprite part="tail" base={spriteBase} query={spriteQuery} />
+                </g>
+                <g ref={legBackGroupRef}>
+                  <Sprite part="leg-back" base={spriteBase} query={spriteQuery} />
+                </g>
+                <Sprite part="torso" base={spriteBase} query={spriteQuery} />
+              </>
+            )}
+
+            {/* OLHO VIVO (acompanha a cabeça) */}
+            <g ref={headGroupRef}>
+              {!vector && <Sprite part="head" base={spriteBase} query={spriteQuery} />}
+
+              <g ref={eyeOpenGroupRef}>
+                <g ref={pupilGroupRef}>
+                  <circle cx={eyeCx} cy={eyeCy} r={variant === "chick" ? 23 : 20} fill="#0D1141" />
+                  <circle cx={eyeCx + 7} cy={eyeCy - 7} r={variant === "chick" ? 7.6 : 6.8} fill="#FFFFFF" />
+                  <circle cx={eyeCx - 7} cy={eyeCy + 7} r="2.8" fill="#FFFFFF" fillOpacity="0.72" />
+                </g>
+              </g>
+
+              {/* Olho feliz apertadinho (carinho / alegria / coçar bico) */}
+              <path
+                ref={eyeHappyRef}
+                d={`M${eyeCx - 18} ${eyeCy + 3}C${eyeCx - 10} ${eyeCy - 11} ${eyeCx + 10} ${eyeCy - 11} ${eyeCx + 18} ${eyeCy + 3}`}
+                stroke="#0D1141"
+                strokeWidth="9.5"
+                strokeLinecap="round"
+                style={{ opacity: 0 }}
+              />
+
+              {/* Pálpebra colorida conforme a variante para piscada natural */}
+              <ellipse
+                ref={eyelidRef}
+                cx={eyeCx}
+                cy={eyeCy}
+                rx="26"
+                ry="26"
+                fill={eyelidColor}
+                style={{ opacity: 0 }}
+              />
             </g>
 
-            {/* Olho feliz apertadinho (carinho / alegria / coçar bico) */}
-            <path
-              ref={eyeHappyRef}
-              d={`M${eyeCx - 18} ${eyeCy + 3}C${eyeCx - 10} ${eyeCy - 11} ${eyeCx + 10} ${eyeCy - 11} ${eyeCx + 18} ${eyeCy + 3}`}
-              stroke="#0D1141"
-              strokeWidth="9.5"
-              strokeLinecap="round"
-              style={{ opacity: 0 }}
-            />
+            {/* PATA DA FRENTE (só no filhote; nos vetores ela fica atrás do corpo) */}
+            {!vector && (
+              <g ref={legFrontGroupRef}>
+                <Sprite part="leg-front" base={spriteBase} query={spriteQuery} />
+              </g>
+            )}
 
-            {/* Pálpebra colorida conforme a variante para piscada natural */}
-            <ellipse
-              ref={eyelidRef}
-              cx={eyeCx}
-              cy={eyeCy}
-              rx="26"
-              ry="26"
-              fill={eyelidColor}
-              style={{ opacity: 0 }}
-            />
-          </g>
+            {/* ASA DOBRADA DE REPOUSO */}
+            <g
+              ref={wingFoldedGroupRef}
+              style={{ opacity: mode === "flying" || mode === "landing" ? 0 : 1 }}
+            >
+              {vector ? (
+                <g transform="scale(4)">
+                  <TucVectorWing kind="folded" variant={variant} />
+                </g>
+              ) : (
+                <Sprite part="wing-folded" base={spriteBase} query={spriteQuery} />
+              )}
+            </g>
 
-          {/* PATA DA FRENTE */}
-          <g ref={legFrontGroupRef}>
-            <image
-              href={`${spriteBase}/leg-front.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
-          </g>
-
-          {/* ASA DOBRADA DE REPOUSO */}
-          <g
-            ref={wingFoldedGroupRef}
-            style={{
-              opacity:
-                mode === "flying" || mode === "landing" ? 0 : 1,
-            }}
-          >
-            <image
-              href={`${spriteBase}/wing-folded.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
-          </g>
-
-          {/* ASA ABERTA DA FRENTE */}
-          <g
-            ref={wingOpenFrontGroupRef}
-            style={{
-              opacity:
-                mode === "flying" || mode === "landing" ? 1 : 0,
-            }}
-          >
-            <image
-              href={`${spriteBase}/wing-open-front.png${spriteQuery}`}
-              x="0"
-              y="0"
-              width="1280"
-              height="1280"
-            />
+            {/* ASA ABERTA DA FRENTE */}
+            <g
+              ref={wingOpenFrontGroupRef}
+              style={{ opacity: mode === "flying" || mode === "landing" ? 1 : 0 }}
+            >
+              {vector ? (
+                <g transform="scale(4)">
+                  <TucVectorWing kind="open" variant={variant} />
+                </g>
+              ) : (
+                <Sprite part="wing-open-front" base={spriteBase} query={spriteQuery} />
+              )}
+            </g>
           </g>
         </g>
       </svg>
