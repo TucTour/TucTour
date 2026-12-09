@@ -89,6 +89,13 @@ def distance_km(d: DestinationOut, origin: OriginOut) -> int:
     return js_round(12742 * math.asin(math.sqrt(a)))
 
 
+SAME_CITY_KM = 10  # a destination this close to the origin is the origin: not a trip
+
+
+def is_home(d: DestinationOut, origin: OriginOut) -> bool:
+    return distance_km(d, origin) <= SAME_CITY_KM
+
+
 def trip_cost(d: DestinationOut, origin: OriginOut, days: int) -> int:
     km = distance_km(d, origin)
     transport = js_round(km * 0.55) if km < 600 else js_round(450 + km * 0.45)
@@ -255,6 +262,7 @@ def run(
         for d in destinations
         if (query.ids is None or d.id in query.ids)
         and d.id not in query.exclude
+        and (query.ids is not None or not is_home(d, origin))  # asking for one by id still works
         and (anchor is None or (d.id != anchor.id and _shares_strong_vibe(anchor, d)))
     ]
     matches = sorted((evaluate(d, origin, p) for d in pool), key=lambda m: (-m.score, m.cost))

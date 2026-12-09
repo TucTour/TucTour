@@ -15,6 +15,7 @@ from app.recommend.destinations import (
     distance_km,
     group_cost,
     group_weight,
+    is_home,
     js_round,
     profile_of,
     thousands,
@@ -161,7 +162,12 @@ class Talk:
                 - (distance_km(d, self.origin) / 100 if p.nearby else 0)
             )
 
-        return sorted((i for i in self.worlds if i not in exclude), key=value, reverse=True)
+        found = (
+            i
+            for i in self.worlds
+            if i not in exclude and not is_home(self.destinations[i], self.origin)
+        )
+        return sorted(found, key=value, reverse=True)
 
     def reasons(self, destination_id: str) -> list[str]:
         """Grounds for a recommendation, only from data we have."""
