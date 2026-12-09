@@ -152,7 +152,7 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     )  # fmt: skip
 
     add(
-        "distancia", "Distância", 3 if p.nearby else 0.5, 100 - max(0, km - 300) / 14,
+        "distancia", "Distância", 6 if p.nearby else 2.5, 100 - km / 12,
         f"{thousands(km)} km de {origin.name}",
     )  # fmt: skip
 
