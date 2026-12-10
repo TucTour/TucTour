@@ -604,3 +604,19 @@ test("a technical tie on a phone: named on the leader and on the card, silent wi
   await expect(page.getByText(/Nº 1 em/)).toBeVisible();
   await expect(page.getByText(/Empate/)).toHaveCount(0);
 });
+
+test("grades on a phone go from 0 to 10, criteria included", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/rankings", (route) => {
+    const criteria = [{ key: "orcamento", label: "Orçamento", score: 82, weight: 3, note: "Cabe com folga" }];
+    const row = (destinationId: string, score: number) => ({ destinationId, score, cost: 2000, headline: "x", criteria });
+    return route.fulfill({ json: { matches: [row("bonito", 87), row("paraty", 73)] } });
+  });
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await expect(page.getByLabel("Nota 8,7")).toBeVisible();
+  await page.getByText("Por que nº 2").click();
+  await expect(page.getByText("Orçamento 8,2:")).toBeVisible();
+  await expect(page.getByText("7,3", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^(87|82|73)$/)).toHaveCount(0);
+});
