@@ -19,5 +19,8 @@ com fonte por município (#129) ainda não existem, e a proposta não define pes
 ## Consequências
 
 - Muda a apresentação, não a ordem do ranking: nenhum dado novo entra na nota.
+- Conversão na apresentação (#258): a API e o motor continuam em inteiros de 0 a 100; as telas mostram `score / 10`
+  (`grade` em `web/src/components/hybrid/ui.tsx`). Sem arredondamento perdido: 1 ponto = 0,1, e o empate técnico
+  (até 1 ponto) é o mesmo "até 0,1" na tela.
 - Rever semana ou pilares exige fonte de dados que os sustente e uma nova ADR.
 - A decisão sobre separar a nota em três subnotas continua aberta (#248).
