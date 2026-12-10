@@ -49,6 +49,13 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
    - Medido nas 384 consultas-base: o nº 1 muda em 12; 905 de 19.392 notas caem, no máximo 2 pontos; nenhuma sobe.
      Com ±1 dia o nº 1 passa a mudar em 17–19% (antes 15–16%).
    - Falta: condição por tipo de experiência (#129 clima mensal, #130 regras por atividade).
+8. **Conforto climático** (#244), com a NASA POWER (ADR 0003). Hipóteses:
+   - Chuva = metade volume (mm, curva do passo 3) e metade dias com 5 mm ou mais (100 até 5 dias, 0 a partir de 20).
+     5 mm e não 1 mm porque a reanálise gera garoa demais (19,3 dias em média em janeiro com 1 mm).
+   - Clima, quando a pessoa pede um: tira 3 pontos por grau de ponto de orvalho acima de 20 °C, até 15 ("abafado").
+   - Sem medição, valem as fórmulas antigas (o golden continua igual). Os mm e a temperatura seguem os digitados.
+   - Medido nas 384 consultas-base: o nº 1 muda em 43 sem pedir clima e em 50 pedindo calor; nenhuma nota varia
+     mais de 4 pontos; monotonicidade sem violações. Bombinhas continua liderando "praia em janeiro" (#240 `xfail`).
 
 ## Consequências
 
