@@ -76,7 +76,7 @@ export function DestinationCard({ match, position, layout = "stack", tie }: { ma
               .filter((c) => c.weight > 0)
               .map((c) => (
                 <li key={c.key}>
-                  <strong>{c.label}:</strong> {c.note}
+                  <strong>{c.label} {grade(c.score)}:</strong> {c.note}
                 </li>
               ))}
           </ul>
