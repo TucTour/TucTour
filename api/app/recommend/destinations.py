@@ -164,11 +164,35 @@ def budget_note(cost: int, budget: int) -> str:
     return f"Fora do orçamento: passa {brl(over)}"
 
 
+# Hypotheses (ADR 0006, step 8). Reanalysis drizzles, so a rain day is one with 5 mm or more.
+FREE_RAIN_DAYS = 5  # a month with up to this many costs nothing
+ALL_RAIN_DAYS = 20  # from here the days score is zero
+MUGGY_DEW_POINT = 20.0  # °C; above it the air feels heavy
+MUGGY_POINTS = 3  # per degree of dew point above that
+MUGGY_CAP = 15
+
+
+def rain_score(mm: int, days: float | None) -> float:
+    """Volume, and half and half with how many days it takes up when that is known."""
+    volume = max(0.0, min(100.0, 100 - (mm - 100) / 2))
+    if days is None:
+        return volume
+    spread = 100 * (ALL_RAIN_DAYS - days) / (ALL_RAIN_DAYS - FREE_RAIN_DAYS)
+    return (volume + max(0.0, min(100.0, spread))) / 2
+
+
+def muggy_points(dew_point: float | None) -> float:
+    if dew_point is None:
+        return 0
+    return min(MUGGY_CAP, max(0.0, (dew_point - MUGGY_DEW_POINT) * MUGGY_POINTS))
+
+
 def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[CriterionOut]:
     cost = group_cost(d, origin, p)
     km = distance_km(d, origin)
     temp = d.temps[p.month]
     rain = d.rain[p.month]
+    days = d.rain_days[p.month] if d.rain_days else None
     month = MONTHS[p.month]
     out: list[CriterionOut] = []
 
@@ -214,9 +238,10 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
 
     # Rain is its own criterion: full marks up to 100 mm, zero from 300 mm, no step in between.
     add(
-        "chuva", "Chuva", 1.5, 100 - (rain - 100) / 2,
+        "chuva", "Chuva", 1.5, rain_score(rain, days),
         f"{rain} mm em {month}: "
-        + ("pouca chuva" if rain < 120 else "chuva média" if rain < 180 else "muita chuva"),
+        + ("pouca chuva" if rain < 120 else "chuva média" if rain < 180 else "muita chuva")
+        + (f", cerca de {js_round(days)} dias com chuva forte" if days is not None else ""),
     )  # fmt: skip
 
     if p.climate == "qualquer":
@@ -224,11 +249,15 @@ def criteria(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> list[Criterion
     else:
         low, high = CLIMATE_RANGE[p.climate]
         gap = low - temp if temp < low else temp - high if temp > high else 0
+        muggy = muggy_points(d.dew_point[p.month] if d.dew_point else None)
         add(
-            "clima", "Clima", 2, 100 - gap * 14,
-            f"Média de {temp} °C, como você pediu"
-            if gap == 0
-            else f"Média de {temp} °C, fora do que você pediu",
+            "clima", "Clima", 2, 100 - gap * 14 - muggy,
+            (
+                f"Média de {temp} °C, como você pediu"
+                if gap == 0
+                else f"Média de {temp} °C, fora do que você pediu"
+            )
+            + (", mas o ar é abafado" if muggy else ""),
         )  # fmt: skip
 
     short = d.min_days - p.days
