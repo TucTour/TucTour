@@ -69,6 +69,8 @@ class DestinationOut(Wire):
     reviewed_at: date | None = None
     # The destinations that were already live before reviews existed; see test_publication.py.
     review_pending: bool = Field(default=False, exclude=True)
+    # ANAC passengers by month (100 = average month), only where most travellers fly in.
+    crowding: list[int] | None = Field(default=None, exclude=True)
 
     @model_validator(mode="after")
     def _review_is_whole(self) -> Self:
