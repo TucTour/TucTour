@@ -70,32 +70,32 @@
         "solo": 1
       },
       "temps": [
+        22,
+        22,
         21,
-        21,
-        20,
-        17,
-        14,
-        12,
-        12,
+        18,
+        15,
+        13,
         13,
         14,
         16,
-        18,
-        20
+        17,
+        19,
+        21
       ],
       "rain": [
+        133,
+        89,
+        124,
+        110,
+        163,
+        148,
+        113,
+        95,
         150,
-        140,
-        130,
-        130,
-        140,
-        160,
-        170,
-        160,
-        180,
-        190,
-        140,
-        150
+        153,
+        118,
+        106
       ],
       "bestMonths": [
         4,
@@ -182,7 +182,13 @@
         "familia": "Priorizei o que as crianças aguentam bem: distâncias curtas, parques e chocolate.",
         "amigos": "Para o grupo, vinho, café colonial e parque de neve rendem as melhores histórias.",
         "solo": "Para ir só, o centro a pé e o interior de colônia, onde a conversa vem fácil."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "florianopolis",
@@ -219,24 +225,24 @@
         17,
         16,
         17,
-        18,
+        19,
         20,
-        22,
+        21,
         24
       ],
       "rain": [
-        210,
-        200,
-        180,
-        110,
-        110,
-        90,
-        100,
-        100,
-        140,
-        150,
-        130,
-        150
+        168,
+        116,
+        122,
+        80,
+        114,
+        107,
+        65,
+        85,
+        105,
+        155,
+        135,
+        148
       ],
       "bestMonths": [
         0,
@@ -323,7 +329,13 @@
         "familia": "Comecei pelo mar calmo do norte e por passeios curtos de barco.",
         "amigos": "Trilha, surfe e mesa grande: a ilha rende muito para um grupo.",
         "solo": "Para ir só, a trilha da Lagoinha e o centro açoriano seguem o seu ritmo."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "foz",
@@ -349,32 +361,32 @@
         "solo": 3
       },
       "temps": [
+        28,
         27,
         26,
-        25,
-        22,
-        18,
-        16,
-        16,
-        18,
-        19,
-        22,
         24,
-        26
+        20,
+        17,
+        17,
+        19,
+        23,
+        24,
+        25,
+        27
       ],
       "rain": [
-        180,
         160,
-        140,
-        160,
-        170,
-        150,
-        110,
+        138,
+        119,
+        99,
+        147,
+        101,
+        62,
+        92,
         100,
-        140,
-        230,
-        180,
-        180
+        247,
+        138,
+        142
       ],
       "bestMonths": [
         2,
@@ -464,7 +476,13 @@
         "familia": "Ordenei para cansar pouco: aves, Cataratas por passarela e Itaipu de ônibus.",
         "amigos": "O grupo pede barco debaixo d'água e um dia inteiro no lado argentino.",
         "solo": "Destino fácil para ir só: parques bem sinalizados e gente do mundo todo."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "urubici",
@@ -492,32 +510,32 @@
         "solo": 2
       },
       "temps": [
-        20,
+        21,
+        21,
         20,
         18,
         15,
-        12,
-        10,
-        10,
-        11,
-        12,
-        15,
+        13,
+        13,
+        13,
+        16,
         17,
-        19
+        18,
+        20
       ],
       "rain": [
-        180,
-        170,
+        229,
         130,
-        100,
+        139,
         110,
-        110,
+        146,
         130,
-        130,
-        160,
-        160,
-        130,
-        150
+        90,
+        92,
+        121,
+        181,
+        151,
+        165
       ],
       "bestMonths": [
         3,
@@ -579,7 +597,13 @@
         "familia": "Vão agasalhados: as crianças vão lembrar da primeira geada.",
         "amigos": "Estradas, mirantes e cabana dividida. Vão de carro.",
         "solo": "Para desligar de tudo, com sinal de celular falhando."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "milagres",
@@ -608,31 +632,31 @@
       },
       "temps": [
         27,
-        27,
+        28,
+        28,
         27,
         27,
         26,
         25,
-        24,
-        24,
+        25,
         25,
         26,
         27,
         27
       ],
       "rain": [
-        70,
-        100,
-        160,
-        220,
-        300,
-        290,
-        250,
-        150,
-        90,
-        50,
-        30,
-        40
+        53,
+        55,
+        91,
+        113,
+        198,
+        178,
+        130,
+        77,
+        42,
+        18,
+        27,
+        33
       ],
       "bestMonths": [
         0,
@@ -694,7 +718,13 @@
         "familia": "Mar morno e raso, mas confiram a tábua de marés comigo.",
         "amigos": "Aviso sincero: aqui a noite é quieta.",
         "solo": "Para ler, nadar e dormir cedo."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "veadeiros",
@@ -722,32 +752,32 @@
         "solo": 3
       },
       "temps": [
+        24,
+        24,
+        24,
         23,
         23,
         23,
-        23,
-        21,
-        20,
-        20,
         22,
         24,
+        26,
+        27,
         24,
-        23,
-        23
+        24
       ],
       "rain": [
-        260,
-        220,
-        230,
-        110,
-        30,
-        5,
-        5,
-        10,
-        40,
+        144,
+        132,
         150,
-        230,
-        280
+        99,
+        12,
+        4,
+        0,
+        5,
+        19,
+        85,
+        161,
+        175
       ],
       "bestMonths": [
         4,
@@ -811,7 +841,13 @@
         "familia": "Trilhas podem ser longas: separei as curtas primeiro.",
         "amigos": "O destino de quem volta contando do mergulho gelado.",
         "solo": "Um dos melhores lugares do país para viajar só."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "bonito",
@@ -837,32 +873,32 @@
         "solo": 2
       },
       "temps": [
-        27,
-        27,
+        29,
+        28,
+        28,
         26,
-        24,
-        21,
-        19,
-        19,
+        22,
+        20,
         21,
         23,
-        26,
-        26,
-        27
+        27,
+        28,
+        28,
+        29
       ],
       "rain": [
-        220,
-        180,
-        150,
-        110,
-        100,
+        148,
+        132,
+        98,
+        93,
+        83,
+        50,
+        20,
         60,
-        40,
-        40,
-        80,
-        140,
-        170,
-        200
+        54,
+        106,
+        91,
+        130
       ],
       "bestMonths": [
         4,
@@ -926,7 +962,13 @@
         "familia": "Criança que nada flutua junto. Coloquei o que é leve primeiro.",
         "amigos": "Flutuação, bote e mergulho: agenda cheia.",
         "solo": "Os grupos guiados facilitam ir só."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "tiradentes",
@@ -954,32 +996,32 @@
         "solo": 3
       },
       "temps": [
-        23,
-        23,
+        22,
+        22,
         22,
         21,
+        19,
         18,
-        16,
-        16,
         18,
-        20,
-        21,
+        19,
+        22,
+        22,
         21,
         22
       ],
       "rain": [
-        280,
-        190,
-        170,
-        70,
-        40,
+        203,
+        172,
+        108,
+        50,
         20,
-        10,
-        15,
-        60,
-        120,
-        220,
-        290
+        21,
+        9,
+        25,
+        41,
+        117,
+        174,
+        202
       ],
       "bestMonths": [
         3,
@@ -1044,7 +1086,13 @@
         "familia": "O trem a vapor vira o ponto alto das crianças.",
         "amigos": "Mesa, cachaça e ateliês: fim de semana perfeito.",
         "solo": "Cidade pequena, boa de caminhar e cheia de história."
-      }
+      },
+      "sources": [
+        {
+          "label": "NASA POWER: temperatura e chuva médias por mês (2016-2025)",
+          "url": "https://power.larc.nasa.gov/"
+        }
+      ]
     },
     {
       "id": "rio-de-janeiro", "reviewedBy": "Lorenzo", "reviewedAt": "2026-12-08",
