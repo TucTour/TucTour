@@ -10,7 +10,7 @@ Categories: `official`, `estimate`, `community`, `unknown` (no reference).
 | Weather forecast | `api/app/services/weather.py` | community model | Open-Meteo, fetched at request time (ADR 0002) | Destination forecast |
 | Immersive prices, durations, map positions | `api/app/data/worlds.json`, `web/src/data/immersive/worlds.ts` | estimate | The web file says they are illustrative, not offers | Immersive visit |
 | Photos of the destinations | `web/src/data/tuc/credits.json` | community | Author, license and Commons link per file | Destination pages |
-| Destinations (51; 43 reviewed) | `api/app/data/destinations.json` (`sources`) | text: community (Wikipedia, rewritten); climate: model (NASA POWER climatology at the town's coordinates); cost and scores: estimate | Article and NASA POWER links per destination; `reviewedBy` / `reviewedAt` record who checked the text | Unreviewed ones show a warning on the page |
+| Destinations (51; 43 reviewed) | `api/app/data/destinations.json` (`sources`) | text: community (Wikipedia, rewritten); climate: model (NASA POWER climatology at the town's coordinates; the 8 oldest destinations use `climate.json`, 2016–2025, since 2026-12-10); cost and scores: estimate | Article and NASA POWER links per destination; `reviewedBy` / `reviewedAt` record who checked the text | Unreviewed ones show a warning on the page |
 
 ## Rule
 
