@@ -133,7 +133,7 @@ Preciso para o #129 (média mensal com fonte) e o #244 (dias de chuva, umidade, 
 
 | Fonte | Entrega | Licença e custo | Veredito |
 |---|---|---|---|
-| [NASA POWER](https://power.larc.nasa.gov/) | diário desde 1981 por coordenada: temperatura, umidade, chuva, ponto de orvalho (dias de chuva saem do diário) | [CC BY 4.0](https://registry.opendata.aws/nasa-power/), sem restrição de uso, pede citação; API pública sem chave | **proposta** |
+| [NASA POWER](https://power.larc.nasa.gov/) | diário desde 1981 por coordenada: temperatura, umidade, chuva, ponto de orvalho (dias de chuva saem do diário) | [CC BY 4.0](https://registry.opendata.aws/nasa-power/), sem restrição de uso, pede citação; API pública sem chave | **aprovada** (Lorenzo, 2026-12-10) |
 | [Open-Meteo](https://open-meteo.com/en/terms) | histórico ERA5 com os mesmos campos | gratuito só não comercial; afiliados contam como comercial; plano pago sem preço público | descartada por ora |
 | [Copernicus ERA5](https://cds.climate.copernicus.eu/) direto | reanálise, mais fina que a POWER | CC BY 4.0 desde 07/2025; exige conta e processamento de grade | alternativa se a POWER não bastar |
 | [INMET Normais 1991-2020](https://portal.inmet.gov.br/normais) | estação: temperatura, umidade, dias com chuva ≥ 1 mm | licença não encontrada; o portal não respondeu nesta verificação | não integrar |
