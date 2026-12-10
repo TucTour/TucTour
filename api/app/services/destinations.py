@@ -30,14 +30,24 @@ def _crowding() -> dict[str, list[int]]:
     }
 
 
+def _climate() -> dict[str, dict[str, list[float]]]:
+    entries = json.loads(PATH.with_name("climate.json").read_text("utf-8"))["destinations"]
+    return {
+        dest: {"rain_days": m["rainDays5mm"], "dew_point": m["dewPoint"]}
+        for dest, entry in entries.items()
+        if (m := entry["months"])
+    }
+
+
 @lru_cache(maxsize=1)
 def catalog() -> CatalogFile:
     full = CatalogFile.model_validate(json.loads(PATH.read_text("utf-8")))
-    crowding = _crowding()
+    crowding, climate = _crowding(), _climate()
     return full.model_copy(
         update={
             "destinations": [
-                d.model_copy(update={"crowding": crowding.get(d.id)}) for d in full.destinations
+                d.model_copy(update={"crowding": crowding.get(d.id), **climate.get(d.id, {})})
+                for d in full.destinations
             ]
         }
     )

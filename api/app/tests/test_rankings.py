@@ -22,7 +22,12 @@ GOLDEN: dict[str, Any] = json.loads(
 def _golden_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
     """The golden file was written when the catalogue had only the first destinations."""
     full = destinations.catalog()
-    first = [d for d in full.destinations if d.review_pending]
+    # No climate measurements: the golden file holds the grades of the data the web had.
+    first = [
+        d.model_copy(update={"rain_days": None, "dew_point": None})
+        for d in full.destinations
+        if d.review_pending
+    ]
     golden = full.model_copy(update={"destinations": first})
     monkeypatch.setattr(destinations, "catalog", lambda: golden)
 
