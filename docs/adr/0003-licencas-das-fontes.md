@@ -127,6 +127,28 @@ lidos na íntegra.
   implementação precisa de issue própria e de confirmar a licença do conjunto antes de publicar.
 - **Hospedagem:** nenhuma por enquanto. A diária continua fixa o ano todo.
 
+## Clima mensal por destino (#129, verificado em 2026-12-10)
+
+Preciso para o #129 (média mensal com fonte) e o #244 (dias de chuva, umidade, sensação térmica).
+
+| Fonte | Entrega | Licença e custo | Veredito |
+|---|---|---|---|
+| [NASA POWER](https://power.larc.nasa.gov/) | diário desde 1981 por coordenada: temperatura, umidade, chuva, ponto de orvalho (dias de chuva saem do diário) | [CC BY 4.0](https://registry.opendata.aws/nasa-power/), sem restrição de uso, pede citação; API pública sem chave | **proposta** |
+| [Open-Meteo](https://open-meteo.com/en/terms) | histórico ERA5 com os mesmos campos | gratuito só não comercial; afiliados contam como comercial; plano pago sem preço público | descartada por ora |
+| [Copernicus ERA5](https://cds.climate.copernicus.eu/) direto | reanálise, mais fina que a POWER | CC BY 4.0 desde 07/2025; exige conta e processamento de grade | alternativa se a POWER não bastar |
+| [INMET Normais 1991-2020](https://portal.inmet.gov.br/normais) | estação: temperatura, umidade, dias com chuva ≥ 1 mm | licença não encontrada; o portal não respondeu nesta verificação | não integrar |
+
+Medido em 8 destinos (POWER 2011–2020 contra os nossos valores digitados): erro médio de 0,1 a 1,5 °C na temperatura e de
+8 a 34 mm na chuva mensal. Pior caso: Bonito (até 3,3 °C e 86 mm). Não é validação: os valores digitados não têm fonte.
+
+Limites da POWER, antes de usar:
+
+- Grade de cerca de 50 km: serra e litoral recortado ficam suavizados.
+- Dias com 1 mm ou mais saem altos (Campos do Jordão, janeiro: 24 de 31), efeito conhecido de reanálise. Calibrar o
+  limiar (ou usar 5 mm) antes de pontuar.
+- Não dá sensação térmica pronta; dá temperatura, umidade e ponto de orvalho para calcular.
+- Crédito obrigatório: "NASA POWER Project", com serviço, versão e data de acesso.
+
 ## Consequências
 
 - A importação (#114) precisa dos campos de procedência desde o começo.
