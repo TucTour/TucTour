@@ -57,11 +57,13 @@ test("an admin edits a destination, sees which field is wrong, and publishes it"
   await page.getByRole("link", { name: "Destinos" }).click();
   await page.getByRole("link", { name: /Gramado/ }).click();
   await page.getByLabel("Nome", { exact: true }).fill("Gramado editada");
+  await page.getByLabel("Região").selectOption("Nordeste");
   await page.getByLabel("Mínimo de dias").fill("0");
   await page.getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByLabel("Mínimo de dias")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByText("precisa ser maior que 0")).toBeVisible();
   await expect(page.getByLabel("Nome", { exact: true })).toHaveValue("Gramado editada"); // what was typed is still there
+  await expect(page.getByLabel("Região")).toHaveValue("Nordeste");
   await page.getByLabel("Mínimo de dias").fill("4");
   await page.getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByRole("status")).toHaveText("Salvo.");

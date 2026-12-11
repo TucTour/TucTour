@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { startTransition, useActionState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/hybrid/ui";
 import { PROFILES, REGIONS, VIBES, type Values } from "@/lib/admin/destination-form";
 import { save } from "./actions";
@@ -13,6 +13,13 @@ export function DestinationForm({ initial, updatedAt }: { initial: Values; updat
   // After a refusal the form shows what was typed, not what was stored.
   const values = state?.values ?? initial;
   const errors = state?.errors ?? {};
+  // React resets a form after its action, and a <select> then falls back to the stored value, not the
+  // typed one: submitting by hand skips the reset.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    startTransition(() => action(data));
+  };
 
   const error = (name: string) =>
     errors[name] && (
@@ -72,7 +79,7 @@ export function DestinationForm({ initial, updatedAt }: { initial: Values; updat
   );
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         {text("name", "Nome")}
         {text("id", "Identificador (no endereço da página)", { readOnly: !!updatedAt })}
