@@ -8,6 +8,13 @@ const draft = JSON.parse(readFileSync("../api/app/data/destinations.json", "utf-
 for (const key of ["reviewPending", "reviewedBy", "reviewedAt"]) delete draft[key];
 let stored = { destination: draft, published: false, everPublished: false, updatedAt: "2026-12-11T00:00:00Z" };
 
+// One imported place, waiting to be published.
+const place = {
+  id: 7, name: "Cachoeira do Teste", category: "waterfall", municipality: "João Pessoa", published: false, flags: [], duplicateOf: null, heldReason: null,
+  lat: -7.12, lng: -34.85, attributes: {}, kind: "community", confidence: 55, collectedAt: "2026-12-01T00:00:00Z", missing: false,
+  source: { label: "OpenStreetMap", url: "https://www.openstreetmap.org" }, media: [], similar: [],
+};
+
 const body = async (req) => {
   let raw = "";
   for await (const chunk of req) raw += chunk;
@@ -41,6 +48,18 @@ createServer(async (req, res) => {
       stored = { ...stored, destination: sent, updatedAt: new Date().toISOString() };
     }
     return send(200, stored);
+  }
+  if (url.pathname.startsWith("/admin/places")) {
+    if (req.headers.authorization !== "Bearer admin-token") return send(401, {});
+    if (url.pathname === "/admin/places") {
+      const items = url.searchParams.get("search") === "nada" ? [] : [place];
+      return send(200, { items, total: items.length, municipalities: [[2507507, "João Pessoa"]], categories: ["waterfall"] });
+    }
+    if (url.pathname.endsWith("/publish")) place.published = true;
+    if (url.pathname.endsWith("/hold")) Object.assign(place, { heldReason: (await body(req)).reason, published: false });
+    if (url.pathname.endsWith("/release")) place.heldReason = null;
+    if (url.pathname.endsWith("/media")) place.media = [{ id: 1, ...(await body(req)) }];
+    return send(200, place);
   }
   return send(404, {});
 }).listen(Number(process.argv[2]));

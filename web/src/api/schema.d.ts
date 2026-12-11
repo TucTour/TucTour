@@ -92,6 +92,142 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Places */
+        get: operations["list_places_admin_places_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Place */
+        get: operations["get_place_admin_places__place_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hold Place */
+        post: operations["hold_place_admin_places__place_id__hold_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Media */
+        post: operations["add_media_admin_places__place_id__media_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/media/{media_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Media */
+        delete: operations["remove_media_admin_places__place_id__media__media_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer Pair */
+        post: operations["answer_pair_admin_places__place_id__pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Place */
+        post: operations["publish_place_admin_places__place_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/places/{place_id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release Place */
+        post: operations["release_place_admin_places__place_id__release_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/budgets": {
         parameters: {
             query?: never;
@@ -452,6 +588,85 @@ export interface components {
              */
             id: string;
         };
+        /**
+         * AdminPlace
+         * @description Everything above `media` is shown, never edited: it is what the source said (ADR 0003).
+         */
+        AdminPlace: {
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+            /** Category */
+            category: string;
+            /**
+             * Collectedat
+             * Format: date-time
+             */
+            collectedAt: string;
+            /** Confidence */
+            confidence: number | null;
+            /** Duplicateof */
+            duplicateOf: number | null;
+            /** Flags */
+            flags: string[];
+            /** Heldreason */
+            heldReason: string | null;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Media */
+            media: components["schemas"]["MediaOut"][];
+            /** Missing */
+            missing: boolean;
+            /** Municipality */
+            municipality: string | null;
+            /** Name */
+            name: string;
+            /** Published */
+            published: boolean;
+            /** Similar */
+            similar: components["schemas"]["SimilarPlace"][];
+            source: components["schemas"]["SourceOut"];
+        };
+        /** AdminPlacePage */
+        AdminPlacePage: {
+            /** Categories */
+            categories: string[];
+            /** Items */
+            items: components["schemas"]["AdminPlaceSummary"][];
+            /** Municipalities */
+            municipalities: [
+                number,
+                string
+            ][];
+            /** Total */
+            total: number;
+        };
+        /** AdminPlaceSummary */
+        AdminPlaceSummary: {
+            /** Category */
+            category: string;
+            /** Duplicateof */
+            duplicateOf: number | null;
+            /** Flags */
+            flags: string[];
+            /** Heldreason */
+            heldReason: string | null;
+            /** Id */
+            id: number;
+            /** Municipality */
+            municipality: string | null;
+            /** Name */
+            name: string;
+            /** Published */
+            published: boolean;
+        };
         /** BudgetLineOut */
         BudgetLineOut: {
             /**
@@ -795,6 +1010,11 @@ export interface components {
             /** Whatsapp */
             whatsapp: string | null;
         };
+        /** HoldIn */
+        HoldIn: {
+            /** Reason */
+            reason: string;
+        };
         /** HolidayOut */
         HolidayOut: {
             /**
@@ -884,6 +1104,30 @@ export interface components {
             /** Scorebymonth */
             scoreByMonth?: number[] | null;
         };
+        /** MediaIn */
+        MediaIn: {
+            /** Author */
+            author: string;
+            /** License */
+            license: string;
+            /** Sourceurl */
+            sourceUrl: string;
+            /** Url */
+            url: string;
+        };
+        /** MediaOut */
+        MediaOut: {
+            /** Author */
+            author: string;
+            /** Id */
+            id: number;
+            /** License */
+            license: string;
+            /** Sourceurl */
+            sourceUrl: string;
+            /** Url */
+            url: string;
+        };
         /** Message */
         Message: {
             /** Block */
@@ -939,6 +1183,13 @@ export interface components {
             lng: number;
             /** Name */
             name: string;
+        };
+        /** PairIn */
+        PairIn: {
+            /** Otherid */
+            otherId: number;
+            /** Same */
+            same: boolean;
         };
         /**
          * PeakOut
@@ -1344,6 +1595,17 @@ export interface components {
             /** Crowding */
             crowding: number | null;
         };
+        /** SimilarPlace */
+        SimilarPlace: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Same */
+            same: boolean | null;
+            /** Source */
+            source: string;
+        };
         /**
          * SourceOut
          * @description Where a destination's text or numbers came from.
@@ -1640,6 +1902,270 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminOut"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    list_places_admin_places_get: {
+        parameters: {
+            query?: {
+                search?: string | null;
+                municipality?: number | null;
+                category?: string | null;
+                status?: ("published" | "unpublished" | "held") | null;
+                pending?: boolean;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlacePage"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    get_place_admin_places__place_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    hold_place_admin_places__place_id__hold_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    add_media_admin_places__place_id__media_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MediaIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    remove_media_admin_places__place_id__media__media_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+                media_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    answer_pair_admin_places__place_id__pair_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    publish_place_admin_places__place_id__publish_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    release_place_admin_places__place_id__release_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                place_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPlace"];
                 };
             };
             /** @description Unprocessable Entity */

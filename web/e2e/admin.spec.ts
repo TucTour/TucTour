@@ -73,3 +73,26 @@ test("an admin edits a destination, sees which field is wrong, and publishes it"
   await expect(page.getByRole("button", { name: "Excluir" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("an admin filters places, publishes one, holds it and credits a photo", async ({ page }) => {
+  await signIn(page, "admin@teste.local", "senha-certa");
+  await page.getByRole("link", { name: "Lugares" }).click();
+  await page.getByRole("textbox", { name: "Nome" }).fill("nada");
+  await page.getByRole("button", { name: "Filtrar" }).click();
+  await expect(page.getByText("0 lugares")).toBeVisible();
+  await page.getByRole("textbox", { name: "Nome" }).fill("");
+  await page.getByRole("button", { name: "Filtrar" }).click();
+  await page.getByRole("link", { name: /Cachoeira do Teste/ }).click();
+  await page.getByRole("button", { name: "Publicar" }).click();
+  await expect(page.getByRole("status")).toHaveText("Publicado");
+  await page.getByRole("textbox", { name: "Motivo para reter" }).fill("fechado");
+  await page.getByRole("button", { name: "Reter" }).click();
+  await expect(page.getByRole("status")).toHaveText("Não publicado · retido: fechado");
+  await page.getByRole("textbox", { name: "Endereço do arquivo" }).fill("https://example.org/a.jpg");
+  await page.getByRole("textbox", { name: "Autor" }).fill("Autora");
+  await page.getByRole("textbox", { name: "Licença" }).fill("CC BY 4.0");
+  await page.getByRole("textbox", { name: "Página de origem" }).fill("https://example.org/a");
+  await page.getByRole("button", { name: "Adicionar mídia" }).click();
+  await expect(page.getByText("Autora · CC BY 4.0")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
