@@ -1,18 +1,24 @@
-"""Destination and origin catalogue, read once from app/data/destinations.json.
+"""Destinations (the `destination` table) and departure cities (app/data/destinations.json).
 
-ponytail: a file validated at startup; move to tables when the catalogue is edited by people.
+The file's destinations are only the initial load of the table (migration 0008) and test data.
 """
 
 import json
+import time
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
-from pydantic import TypeAdapter
+import psycopg
+from pydantic import TypeAdapter, ValidationError
 
 from app.core.config import settings
+from app.core.logging import get_logger
 from app.schemas.conversation import World
 from app.schemas.destination import CatalogFile, DestinationOut, OriginOut
 from app.services.geo import distance_km
+
+log = get_logger("destinations")
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "destinations.json"
 # Written from web/src/data/immersive/worlds.ts; a web test fails when they drift apart.
@@ -39,9 +45,18 @@ def _climate() -> dict[str, dict[str, list[float]]]:
     }
 
 
-@lru_cache(maxsize=1)
-def catalog() -> CatalogFile:
-    full = CatalogFile.model_validate(json.loads(PATH.read_text("utf-8")))
+class CatalogUnavailable(Exception):
+    """The database cannot be read and there is no earlier answer to fall back on."""
+
+
+def _rows() -> list[dict[str, Any]]:
+    with psycopg.connect(settings.database_url, connect_timeout=3) as conn:
+        return [doc for (doc,) in conn.execute("SELECT doc FROM destination ORDER BY position")]
+
+
+def _build(rows: list[dict[str, Any]]) -> CatalogFile:
+    origins = json.loads(PATH.read_text("utf-8"))["origins"]
+    full = CatalogFile.model_validate({"origins": origins, "destinations": rows})
     crowding, climate = _crowding(), _climate()
     return full.model_copy(
         update={
@@ -51,6 +66,33 @@ def catalog() -> CatalogFile:
             ]
         }
     )
+
+
+# (when it was read, what was read). Edits made in /admin show up after TTL_S, in every process.
+_cache: tuple[float, CatalogFile] | None = None
+TTL_S = 30.0
+
+
+def forget() -> None:
+    global _cache
+    _cache = None
+
+
+def catalog() -> CatalogFile:
+    """Read from the database at most every TTL_S; if that fails, the last good answer goes on."""
+    global _cache
+    now = time.monotonic()
+    if _cache and now - _cache[0] < TTL_S:
+        return _cache[1]
+    try:
+        fresh = _build(_rows())
+    except (psycopg.Error, ValidationError) as error:
+        log.exception("catalogue read failed")
+        if _cache is None:
+            raise CatalogUnavailable from error
+        fresh = _cache[1]
+    _cache = (now, fresh)
+    return fresh
 
 
 @lru_cache(maxsize=1)
@@ -64,7 +106,9 @@ def destinations() -> list[DestinationOut]:
 
 
 def origins() -> list[OriginOut]:
-    return catalog().origins
+    """Departure cities stay in the file: nobody edits them, and they need no database."""
+    file = json.loads(PATH.read_text("utf-8"))
+    return TypeAdapter(list[OriginOut]).validate_python(file["origins"])
 
 
 def nearest_origin(lat: float, lng: float) -> OriginOut | None:

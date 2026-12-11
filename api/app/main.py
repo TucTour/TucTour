@@ -5,7 +5,12 @@ from starlette.exceptions import HTTPException
 
 from app.core.bodylimit import BodyLimitMiddleware
 from app.core.config import settings
-from app.core.errors import http_error, init_error_tracking, validation_error
+from app.core.errors import (
+    http_error,
+    init_error_tracking,
+    unavailable_error,
+    validation_error,
+)
 from app.core.requests import RequestContextMiddleware
 from app.routes import (
     admin,
@@ -24,11 +29,13 @@ from app.routes import (
     weather,
 )
 from app.schemas.error import ErrorOut
+from app.services.destinations import CatalogUnavailable
 
 init_error_tracking()
 app = FastAPI(title="TucTour API", responses={422: {"model": ErrorOut}})
 app.add_exception_handler(HTTPException, http_error)
 app.add_exception_handler(RequestValidationError, validation_error)
+app.add_exception_handler(CatalogUnavailable, unavailable_error)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","))
 app.add_middleware(BodyLimitMiddleware, path_prefix="/leads", max_bytes=leads.MAX_BODY_BYTES)
 app.add_middleware(BodyLimitMiddleware, path_prefix="/events", max_bytes=events.MAX_BODY_BYTES)

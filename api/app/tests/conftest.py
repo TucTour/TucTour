@@ -1,5 +1,6 @@
 """Shared fixture: a fresh migrated Postgres (compose `db`; skipped if unreachable)."""
 
+import json
 import os
 import subprocess
 import sys
@@ -11,6 +12,7 @@ from fastapi.routing import APIRoute
 from psycopg import sql
 from starlette.types import Receive, Scope, Send
 
+from app.services import destinations
 from app.tests import route_inventory
 
 ADMIN_URL = os.environ.get("TEST_ADMIN_URL", "postgresql://tuctour:tuctour@localhost:5432/postgres")
@@ -35,6 +37,20 @@ def db_url() -> Iterator[str]:
         env={**os.environ, "DATABASE_URL": DB_URL},
     )
     yield DB_URL
+
+
+# Most tests need the catalogue, not Postgres: the table's initial load stands in for it, including
+# for modules that read it while being collected. DATABASE_ROWS is for the table's own tests.
+DATABASE_ROWS = destinations._rows
+FILE_ROWS = json.loads(destinations.PATH.read_text("utf-8"))["destinations"]
+destinations._rows = lambda: FILE_ROWS
+
+
+@pytest.fixture(autouse=True)
+def _fresh_catalogue() -> Iterator[None]:
+    destinations.forget()
+    yield
+    destinations.forget()
 
 
 reached: set[route_inventory.Route] = set()
