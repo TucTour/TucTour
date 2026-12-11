@@ -16,7 +16,7 @@ client = TestClient(app)
 def test_lists_the_destinations_in_camel_case() -> None:
     res = client.get("/destinations")
     assert res.status_code == 200
-    assert res.headers["cache-control"] == "public, max-age=300"
+    assert res.headers["cache-control"] == "public, max-age=60"
     gramado = next(d for d in res.json() if d["id"] == "gramado")
     assert gramado["minDays"] == 3
     assert gramado["bestMonths"] == [4, 5, 6, 7, 10, 11]

@@ -7,7 +7,7 @@ from app.services import destinations
 
 router = APIRouter()
 origins_router = APIRouter()
-CACHE = "public, max-age=300"  # the catalogue changes with a deploy, not per request
+CACHE = "public, max-age=60"  # short: an edit in /admin must show up within minutes
 
 
 @router.get("", response_model=list[DestinationOut])

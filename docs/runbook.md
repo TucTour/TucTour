@@ -36,3 +36,9 @@ No `web/`: `API_URL` aponta para a API (lida no build).
 ## Deploy
 
 A hospedagem é a Vercel (`tuctour-api`). Falta decidir o domínio `api.tuctour.com.br` e o deploy automático da `main` para staging; registrar num ADR quando decidir.
+
+## Migração 0008 (destinos no banco)
+
+Os destinos passam a ser lidos da tabela `destination`. Ordem em produção: exportar o banco, rodar
+`alembic upgrade head` e **só depois** publicar a API nova; sem a tabela, as rotas de destinos respondem 503.
+Depois disso, editar `app/data/destinations.json` não muda mais o site.

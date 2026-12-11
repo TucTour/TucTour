@@ -60,6 +60,10 @@ async def validation_error(_: Request, error: Exception) -> JSONResponse:
     return error_response(422, message, code="validation_error", errors=errors)
 
 
+async def unavailable_error(_: Request, error: Exception) -> JSONResponse:
+    return error_response(503, "Não foi possível carregar agora.")
+
+
 def scrub(event: Any, hint: Any = None) -> Any:
     """Keeps exception types and frames; drops everything that could carry what someone typed."""
     for key in ("request", "user", "breadcrumbs", "extra", "message", "logentry", "server_name"):
