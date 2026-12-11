@@ -1,6 +1,6 @@
 # 0008. Manter a média ponderada em vez de três subnotas
 
-- Status: proposta
+- Status: aceita (2026-12-11; item 3 em #269)
 - Data: 2026-12-10
 
 ## Contexto

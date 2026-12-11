@@ -153,6 +153,19 @@ def viability(cost: int, budget: int) -> float:
     return 1 - (1 - UNVIABLE_FACTOR) * ramp
 
 
+# The average lets other criteria make up for the opposite of the asked climate (ADR 0008).
+CLIMATE_FLOOR = 60  # an asked Clima graded under this starts to cost the whole grade
+CLIMATE_FACTOR = 0.7  # what is left of the grade when Clima is zero
+
+
+def climate_factor(listed: list[CriterionOut]) -> float:
+    """Multiplies the grade; 1 when no climate was asked or it is close enough."""
+    asked = next((c for c in listed if c.key == "clima" and c.weight), None)
+    if asked is None or asked.score >= CLIMATE_FLOOR:
+        return 1.0
+    return CLIMATE_FACTOR + (1 - CLIMATE_FACTOR) * asked.score / CLIMATE_FLOOR
+
+
 def budget_note(cost: int, budget: int) -> str:
     over = cost - budget
     if over <= 0:
@@ -304,7 +317,7 @@ def evaluate(d: DestinationOut, origin: OriginOut, p: PrefsIn) -> Match:
     if p.novelty:
         score += 4 if d.hidden else -6
     cost = group_cost(d, origin, p)
-    return Match(d, clamp(score * viability(cost, p.budget)), cost, listed)
+    return Match(d, clamp(score * viability(cost, p.budget) * climate_factor(listed)), cost, listed)
 
 
 def _plain(text: str) -> str:
