@@ -14,7 +14,7 @@ export default function CreditosPage() {
           <ChevronLeft className="inline size-4" aria-hidden /> Viajômetro
         </Link>
         <h1 className={coverTitle}>Créditos das fotos</h1>
-        <p className="mt-2">As fotografias vêm do Wikimedia Commons, publicadas por seus autores sob as licenças indicadas.</p>
+        <p className="mt-2">As fotografias vêm do Wikimedia Commons, publicadas por seus autores sob as licenças indicadas. Os limites dos estados no mapa são do IBGE.</p>
       </PageCover>
       <div className="mx-auto max-w-3xl px-4 pb-12">
       <ul className="mt-6 space-y-2">
