@@ -38,7 +38,9 @@ const nextConfig: NextConfig = {
   },
   // Screens outside the hybrid model (spec hybrid-frontend) land on the home.
   async redirects() {
-    return [
+    // Hidden until after the launch (#279): temporary, so browsers do not remember it.
+    const hidden = { source: "/viajometro/passeios", destination: "/viajometro", permanent: false };
+    return [hidden, ...[
       "/",
       "/planejador-inteligente",
       "/guias",
@@ -56,7 +58,7 @@ const nextConfig: NextConfig = {
       "/viajometro/imersivo",
       "/viajometro/conheca-o-tuc",
       "/viajometro/:slug(arraial-do-cabo-rj|buzios-rj|cabo-frio-rj|fortaleza-ce|foz-do-iguacu-pr|gramado-canela-rs|jericoacoara-ce|joao-pessoa-pb|maceio-al|maragogi-al|natal-pipa-rn|ouro-preto-tiradentes-capitolio-mg|paraty-ilha-grande-rj|porto-de-galinhas-pe|porto-seguro-ba|recife-olinda-pe|salvador-ba|bonito-ms)",
-    ].map((source) => ({ source, destination: "/viajometro", permanent: true }));
+    ].map((source) => ({ source, destination: "/viajometro", permanent: true }))];
   },
   async rewrites() {
     // /api/* -> FastAPI (/api/geo is a route of this app and wins over the rewrite). API_URL is server-only (read at build time by Next).

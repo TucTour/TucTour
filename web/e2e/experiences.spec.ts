@@ -1,6 +1,9 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
+// The screen is off the site until after the launch (#279); remove this line when it comes back.
+test.skip(true, "Passeios perto de você is hidden (#279)");
+
 const SCREEN = "/viajometro/passeios";
 const SOURCE = {
   name: "OpenStreetMap",
