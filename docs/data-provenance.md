@@ -12,6 +12,8 @@ Categories: `official`, `estimate`, `community`, `unknown` (no reference).
 | Photos of the destinations | `web/src/data/tuc/credits.json` | community | Author, license and Commons link per file | Destination pages |
 | Destinations (51; 43 reviewed) | `api/app/data/destinations.json` (`sources`) | text: community (Wikipedia, rewritten); climate: model (NASA POWER climatology at the town's coordinates; the 8 oldest destinations use `climate.json`, 2016–2025, since 2026-12-10); cost and scores: estimate | Article and NASA POWER links per destination; `reviewedBy` / `reviewedAt` record who checked the text | Unreviewed ones show a warning on the page |
 
+The effect of a wrong value on the ranking, per input: `docs/sensibilidade-fontes.md` (#247).
+
 ## Rule
 
 No screen credits a source for a value without a recorded reference. `web/src/lib/source-claims.test.ts`

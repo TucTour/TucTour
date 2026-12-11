@@ -53,7 +53,8 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
    - Chuva = metade volume (mm, curva do passo 3) e metade dias com 5 mm ou mais (100 até 5 dias, 0 a partir de 20).
      5 mm e não 1 mm porque a reanálise gera garoa demais (19,3 dias em média em janeiro com 1 mm).
    - Clima, quando a pessoa pede um: tira 3 pontos por grau de ponto de orvalho acima de 20 °C, até 15 ("abafado").
-   - Sem medição, valem as fórmulas antigas (o golden continua igual). Os mm e a temperatura seguem os digitados.
+   - Sem medição, valem as fórmulas antigas (o golden continua igual). Os mm e a temperatura seguem os do catálogo (climatologia da POWER em
+     43 destinos; 8 sem referência, ver `docs/sensibilidade-fontes.md`).
    - Medido nas 384 consultas-base: o nº 1 muda em 43 sem pedir clima e em 50 pedindo calor; nenhuma nota varia
      mais de 4 pontos; monotonicidade sem violações. Bombinhas continua liderando "praia em janeiro" (#240 `xfail`).
 9. **Clima pedido** (#269, ADR 0008). Com Clima abaixo de 60, a nota inteira é multiplicada por um fator contínuo de
