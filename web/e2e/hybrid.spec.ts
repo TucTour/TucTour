@@ -620,3 +620,15 @@ test("grades on a phone go from 0 to 10, criteria included", async ({ page }) =>
   await expect(page.getByText("7,3", { exact: true })).toBeVisible();
   await expect(page.getByText(/^(87|82|73)$/)).toHaveCount(0);
 });
+
+test("the map picks a destination and zooms into its region", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
+
+  await page.getByRole("group", { name: "Aproximar uma região" }).getByRole("button", { name: "Nordeste" }).click();
+  const map = page.getByRole("group", { name: "Mapa dos destinos" });
+  await map.getByRole("button", { name: /^Recife, nota/ }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Recife" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver cidade" })).toHaveAttribute("href", "/viajometro/destino/recife");
+});

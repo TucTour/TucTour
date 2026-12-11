@@ -10,6 +10,7 @@ import { brl } from "@/lib/tuc/engine";
 import { weather } from "@/lib/tuc/facts";
 import { track } from "@/lib/tuc/track";
 import { DestinationCard } from "./destination-card";
+import { DestinationMap } from "./destination-map";
 import { useTrip } from "./state";
 import { useTucRanking } from "./use-tuc-ranking";
 import { CompareBar } from "./compare-bar";
@@ -95,21 +96,7 @@ function Catalogue() {
           <Button variant="ghost" className="mt-5" onClick={clear}>Limpar filtros</Button>
         </div>
       ) : view === "mapa" ? (
-        <>
-          {/* ponytail: dots placed by latitude and longitude over Brazil's box; a map library if it must zoom. */}
-          <div className="relative mt-6 aspect-square w-full max-w-xl rounded-xl bg-white" role="group" aria-label="Mapa dos destinos">
-            {matches.map((m) => (
-              <Link
-                key={m.destination.id}
-                href={`/viajometro/destino/${m.destination.id}`}
-                style={{ left: `${((m.destination.lng + 74) / 40) * 100}%`, top: `${((6 - m.destination.lat) / 40) * 100}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-2 py-1 text-xs font-semibold shadow ${focusRing}`}
-              >
-                {m.destination.name} {grade(m.score)}
-              </Link>
-            ))}
-          </div>
-        </>
+        <DestinationMap matches={matches} />
       ) : (
         // Only a page turn starts over; a filter keeps the cards and moves them.
         <div key={page} ref={listTop} className="sobe-rapido mt-5 scroll-mt-28">
