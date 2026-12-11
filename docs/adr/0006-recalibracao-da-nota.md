@@ -56,6 +56,9 @@ Aplicar em ordem, cada passo com o golden regenerado e a simulação em lote (12
    - Sem medição, valem as fórmulas antigas (o golden continua igual). Os mm e a temperatura seguem os digitados.
    - Medido nas 384 consultas-base: o nº 1 muda em 43 sem pedir clima e em 50 pedindo calor; nenhuma nota varia
      mais de 4 pontos; monotonicidade sem violações. Bombinhas continua liderando "praia em janeiro" (#240 `xfail`).
+9. **Clima pedido** (#269, ADR 0008). Com Clima abaixo de 60, a nota inteira é multiplicada por um fator contínuo de
+   1 até 0,7 (Clima zero). Sem clima pedido, nada muda. Hipóteses (piso e fator). Medido em 288 consultas-base com
+   clima pedido: o nº 1 com o clima oposto, havendo opção que atende e cabe, cai de 29 para 6; o nº 1 muda em 52.
 
 ## Consequências
 
