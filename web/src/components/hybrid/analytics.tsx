@@ -14,6 +14,8 @@ const clarity = /^[a-z0-9]+$/i.test(CLARITY) ? CLARITY : "";
 const KEY = "bv_analytics_consent";
 
 function stored() {
+  // The admin area is never measured, and never asks.
+  if (window.location.pathname.startsWith("/admin")) return "denied";
   try {
     return window.localStorage.getItem(KEY);
   } catch {

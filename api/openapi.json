@@ -25,6 +25,20 @@
         "title": "About",
         "type": "object"
       },
+      "AdminOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "AdminOut",
+        "type": "object"
+      },
       "BudgetLineOut": {
         "properties": {
           "kind": {
@@ -2545,6 +2559,42 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/admin/me": {
+      "get": {
+        "operationId": "get_me_admin_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Me",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/budgets": {
       "get": {
         "operationId": "get_budget_budgets_get",

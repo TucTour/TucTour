@@ -34,6 +34,18 @@ The Redis test uses `TEST_REDIS_URL` (default `redis://localhost:6379/15`) and i
 
 Env: `SUPABASE_URL` (asymmetric keys, via JWKS) or `SUPABASE_JWT_SECRET` (legacy HS256).
 
+## Admin login
+
+The site's `/admin` signs in with e-mail and password; every `/admin/*` route here requires the `admin` role.
+To create an admin, in the Supabase dashboard (public sign-up off):
+
+1. Authentication > Users > Invite user (or "Add user" with a password).
+2. SQL editor: `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = '...';`
+3. Sign in at `/admin` (the role goes into the token at sign-in, so sign in again after changing it).
+
+The site needs `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the API needs `SUPABASE_URL`. Password changes are done in
+the Supabase dashboard.
+
 Migrations need PostGIS (`postgis/postgis` image locally; on Supabase it is installed in the `extensions` schema).
 
 ## Imports

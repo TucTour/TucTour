@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.core.errors import http_error, init_error_tracking, validation_error
 from app.core.requests import RequestContextMiddleware
 from app.routes import (
+    admin,
     budgets,
     conversations,
     destinations,
@@ -53,3 +54,4 @@ app.include_router(rankings.router, tags=["rankings"], prefix="/rankings")
 app.include_router(budgets.router, tags=["budgets"], prefix="/budgets")
 app.include_router(products.router, tags=["products"], prefix="/products")
 app.include_router(conversations.router, tags=["conversations"], prefix="/conversations")
+app.include_router(admin.router, tags=["admin"], prefix="/admin")
