@@ -51,3 +51,23 @@ test("a sign-in posted from another origin is refused", async ({ page }) => {
   expect(response.status()).toBeGreaterThanOrEqual(400);
   expect(response.headers()["set-cookie"] ?? "").not.toContain("tt_admin");
 });
+
+test("an admin edits a destination, sees which field is wrong, and publishes it", async ({ page }) => {
+  await signIn(page, "admin@teste.local", "senha-certa");
+  await page.getByRole("link", { name: "Destinos" }).click();
+  await page.getByRole("link", { name: /Gramado/ }).click();
+  await page.getByLabel("Nome", { exact: true }).fill("Gramado editada");
+  await page.getByLabel("Mínimo de dias").fill("0");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.getByLabel("Mínimo de dias")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("precisa ser maior que 0")).toBeVisible();
+  await expect(page.getByLabel("Nome", { exact: true })).toHaveValue("Gramado editada"); // what was typed is still there
+  await page.getByLabel("Mínimo de dias").fill("4");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.getByRole("status")).toHaveText("Salvo.");
+  await expect(page.getByRole("heading", { name: "Gramado editada" })).toBeVisible();
+  await page.getByRole("button", { name: "Publicar" }).click();
+  await expect(page.getByRole("button", { name: "Despublicar" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Excluir" })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

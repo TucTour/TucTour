@@ -40,7 +40,8 @@ The site's `/admin` signs in with e-mail and password; every `/admin/*` route he
 To create an admin, in the Supabase dashboard (public sign-up off):
 
 1. Authentication > Users > Invite user (or "Add user" with a password).
-2. SQL editor: `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = '...';`
+2. SQL editor: `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin","name":"Nome"}' where email = '...';`
+   (`name` is shown publicly as "Revisado por" on what this admin publishes; without it, "Equipe TucTour").
 3. Sign in at `/admin` (the role goes into the token at sign-in, so sign in again after changing it).
 
 The site needs `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the API needs `SUPABASE_URL`. Password changes are done in

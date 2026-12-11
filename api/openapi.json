@@ -25,6 +25,68 @@
         "title": "About",
         "type": "object"
       },
+      "AdminDestination": {
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationOut"
+          },
+          "everPublished": {
+            "title": "Everpublished",
+            "type": "boolean"
+          },
+          "published": {
+            "title": "Published",
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "published",
+          "everPublished",
+          "updatedAt"
+        ],
+        "title": "AdminDestination",
+        "type": "object"
+      },
+      "AdminDestinationSummary": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "published": {
+            "title": "Published",
+            "type": "boolean"
+          },
+          "uf": {
+            "title": "Uf",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "uf",
+          "published",
+          "updatedAt"
+        ],
+        "title": "AdminDestinationSummary",
+        "type": "object"
+      },
       "AdminOut": {
         "properties": {
           "id": {
@@ -353,6 +415,282 @@
         "title": "DailyForecast",
         "type": "object"
       },
+      "DestinationIn": {
+        "description": "What the admin sends; its own name keeps the public schema of DestinationOut unchanged.",
+        "properties": {
+          "attractions": {
+            "items": {
+              "$ref": "#/components/schemas/PickOut"
+            },
+            "title": "Attractions",
+            "type": "array"
+          },
+          "bestMonths": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Bestmonths",
+            "type": "array"
+          },
+          "crowding": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crowding"
+          },
+          "culture": {
+            "title": "Culture",
+            "type": "string"
+          },
+          "daily": {
+            "exclusiveMinimum": 0.0,
+            "title": "Daily",
+            "type": "integer"
+          },
+          "dewPoint": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dewpoint"
+          },
+          "fit": {
+            "additionalProperties": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "casal",
+                "familia",
+                "amigos",
+                "solo"
+              ]
+            },
+            "title": "Fit",
+            "type": "object"
+          },
+          "food": {
+            "items": {
+              "$ref": "#/components/schemas/PickOut"
+            },
+            "title": "Food",
+            "type": "array"
+          },
+          "gallery": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Gallery",
+            "type": "array"
+          },
+          "hidden": {
+            "default": false,
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "intro": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "casal",
+                "familia",
+                "amigos",
+                "solo"
+              ]
+            },
+            "title": "Intro",
+            "type": "object"
+          },
+          "lat": {
+            "maximum": 6.0,
+            "minimum": -34.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": -28.0,
+            "minimum": -74.0,
+            "title": "Lng",
+            "type": "number"
+          },
+          "minDays": {
+            "exclusiveMinimum": 0.0,
+            "title": "Mindays",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rain": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 12,
+            "title": "Rain",
+            "type": "array"
+          },
+          "rainDays": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raindays"
+          },
+          "region": {
+            "enum": [
+              "Sul",
+              "Sudeste",
+              "Centro-Oeste",
+              "Nordeste"
+            ],
+            "title": "Region",
+            "type": "string"
+          },
+          "reviewPending": {
+            "default": false,
+            "title": "Reviewpending",
+            "type": "boolean"
+          },
+          "reviewedAt": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewedat"
+          },
+          "reviewedBy": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewedby"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "story": {
+            "title": "Story",
+            "type": "string"
+          },
+          "tagline": {
+            "title": "Tagline",
+            "type": "string"
+          },
+          "temps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 12,
+            "title": "Temps",
+            "type": "array"
+          },
+          "uf": {
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Uf",
+            "type": "string"
+          },
+          "vibes": {
+            "additionalProperties": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "praia",
+                "natureza",
+                "serra",
+                "romance",
+                "descanso",
+                "aventura",
+                "cultura",
+                "gastronomia"
+              ]
+            },
+            "title": "Vibes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "uf",
+          "region",
+          "lat",
+          "lng",
+          "tagline",
+          "daily",
+          "minDays",
+          "vibes",
+          "fit",
+          "temps",
+          "rain",
+          "bestMonths",
+          "gallery",
+          "story",
+          "culture",
+          "attractions",
+          "food",
+          "intro"
+        ],
+        "title": "DestinationIn",
+        "type": "object"
+      },
       "DestinationOut": {
         "properties": {
           "attractions": {
@@ -579,6 +917,24 @@
           "intro"
         ],
         "title": "DestinationOut",
+        "type": "object"
+      },
+      "DestinationUpdate": {
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationIn"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updatedAt",
+          "destination"
+        ],
+        "title": "DestinationUpdate",
         "type": "object"
       },
       "ErrorOut": {
@@ -2544,6 +2900,20 @@
         ],
         "title": "TransportOptionOut",
         "type": "object"
+      },
+      "Version": {
+        "properties": {
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "updatedAt"
+        ],
+        "title": "Version",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -2559,6 +2929,354 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/admin/destinations": {
+      "get": {
+        "operationId": "list_destinations_admin_destinations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminDestinationSummary"
+                  },
+                  "title": "Response List Destinations Admin Destinations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Destinations",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "create_destination_admin_destinations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DestinationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDestination"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Destination",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/destinations/{destination_id}": {
+      "delete": {
+        "operationId": "delete_destination_admin_destinations__destination_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "updatedAt",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "title": "Updatedat",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Destination",
+        "tags": [
+          "admin"
+        ]
+      },
+      "get": {
+        "operationId": "get_destination_admin_destinations__destination_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDestination"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Destination",
+        "tags": [
+          "admin"
+        ]
+      },
+      "put": {
+        "operationId": "update_destination_admin_destinations__destination_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DestinationUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDestination"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Destination",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/destinations/{destination_id}/publish": {
+      "post": {
+        "operationId": "publish_destination_admin_destinations__destination_id__publish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDestination"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Publish Destination",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/destinations/{destination_id}/unpublish": {
+      "post": {
+        "operationId": "unpublish_destination_admin_destinations__destination_id__unpublish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "destination_id",
+            "required": true,
+            "schema": {
+              "title": "Destination Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDestination"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Unpublish Destination",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/admin/me": {
       "get": {
         "operationId": "get_me_admin_me_get",

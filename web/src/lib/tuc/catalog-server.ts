@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import type { Catalog } from "./catalog";
 
 /**
@@ -9,6 +9,7 @@ import type { Catalog } from "./catalog";
 export async function loadCatalog(): Promise<Catalog | null> {
   "use cache";
   cacheLife("minutes");
+  cacheTag("catalog"); // dropped by an edit in /admin
   const api = (process.env.API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
   try {
     const [destinations, origins] = await Promise.all(
