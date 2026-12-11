@@ -2,7 +2,7 @@
 
 import uuid
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from typing import Annotated
 
@@ -21,6 +21,7 @@ bearer = HTTPBearer(auto_error=False)
 class User:
     id: uuid.UUID
     role: str | None  # "guia", "admin" or nothing (signed in, not invited)
+    name: str = "Equipe TucTour"  # shown as the reviewer of what an admin publishes
 
 
 @lru_cache
@@ -50,7 +51,9 @@ def decode(token: str) -> User:
     )
     metadata = claims.get("app_metadata")
     role = metadata.get("role") if isinstance(metadata, dict) else None
-    return User(uuid.UUID(claims["sub"]), role if isinstance(role, str) else None)
+    name = metadata.get("name") if isinstance(metadata, dict) else None
+    user = User(uuid.UUID(claims["sub"]), role if isinstance(role, str) else None)
+    return replace(user, name=name.strip()) if isinstance(name, str) and name.strip() else user
 
 
 def current_user(

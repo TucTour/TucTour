@@ -4,6 +4,77 @@
  */
 
 export interface paths {
+    "/admin/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Destinations */
+        get: operations["list_destinations_admin_destinations_get"];
+        put?: never;
+        /** Create Destination */
+        post: operations["create_destination_admin_destinations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/destinations/{destination_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Destination */
+        get: operations["get_destination_admin_destinations__destination_id__get"];
+        /** Update Destination */
+        put: operations["update_destination_admin_destinations__destination_id__put"];
+        post?: never;
+        /** Delete Destination */
+        delete: operations["delete_destination_admin_destinations__destination_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/destinations/{destination_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Destination */
+        post: operations["publish_destination_admin_destinations__destination_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/destinations/{destination_id}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Unpublish Destination */
+        post: operations["unpublish_destination_admin_destinations__destination_id__unpublish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/me": {
         parameters: {
             query?: never;
@@ -344,6 +415,35 @@ export interface components {
             /** Scene */
             scene?: string | null;
         };
+        /** AdminDestination */
+        AdminDestination: {
+            destination: components["schemas"]["DestinationOut"];
+            /** Everpublished */
+            everPublished: boolean;
+            /** Published */
+            published: boolean;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** AdminDestinationSummary */
+        AdminDestinationSummary: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Published */
+            published: boolean;
+            /** Uf */
+            uf: string;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
         /** AdminOut */
         AdminOut: {
             /**
@@ -459,6 +559,86 @@ export interface components {
             /** Windmaxknots */
             windMaxKnots: number;
         };
+        /**
+         * DestinationIn
+         * @description What the admin sends; its own name keeps the public schema of DestinationOut unchanged.
+         */
+        DestinationIn: {
+            /** Attractions */
+            attractions: components["schemas"]["PickOut"][];
+            /** Bestmonths */
+            bestMonths: number[];
+            /** Crowding */
+            crowding?: number[] | null;
+            /** Culture */
+            culture: string;
+            /** Daily */
+            daily: number;
+            /** Dewpoint */
+            dewPoint?: number[] | null;
+            /** Fit */
+            fit: {
+                [key: string]: 1 | 2 | 3;
+            };
+            /** Food */
+            food: components["schemas"]["PickOut"][];
+            /** Gallery */
+            gallery: string[];
+            /**
+             * Hidden
+             * @default false
+             */
+            hidden?: boolean;
+            /** Id */
+            id: string;
+            /** Intro */
+            intro: {
+                [key: string]: string;
+            };
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Mindays */
+            minDays: number;
+            /** Name */
+            name: string;
+            /** Rain */
+            rain: number[];
+            /** Raindays */
+            rainDays?: number[] | null;
+            /**
+             * Region
+             * @enum {string}
+             */
+            region: "Sul" | "Sudeste" | "Centro-Oeste" | "Nordeste";
+            /**
+             * Reviewpending
+             * @default false
+             */
+            reviewPending?: boolean;
+            /** Reviewedat */
+            reviewedAt?: string | null;
+            /** Reviewedby */
+            reviewedBy?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources?: components["schemas"]["SourceOut"][];
+            /** Story */
+            story: string;
+            /** Tagline */
+            tagline: string;
+            /** Temps */
+            temps: number[];
+            /** Uf */
+            uf: string;
+            /** Vibes */
+            vibes: {
+                [key: string]: 1 | 2 | 3;
+            };
+        };
         /** DestinationOut */
         DestinationOut: {
             /** Attractions */
@@ -524,6 +704,15 @@ export interface components {
             vibes: {
                 [key: string]: 1 | 2 | 3;
             };
+        };
+        /** DestinationUpdate */
+        DestinationUpdate: {
+            destination: components["schemas"]["DestinationIn"];
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
         };
         /** ErrorOut */
         ErrorOut: {
@@ -1189,6 +1378,14 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Version */
+        Version: {
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -1198,6 +1395,235 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_destinations_admin_destinations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestinationSummary"][];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    create_destination_admin_destinations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DestinationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestination"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    get_destination_admin_destinations__destination_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestination"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    update_destination_admin_destinations__destination_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DestinationUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestination"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    delete_destination_admin_destinations__destination_id__delete: {
+        parameters: {
+            query: {
+                updatedAt: string;
+            };
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    publish_destination_admin_destinations__destination_id__publish_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Version"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestination"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    unpublish_destination_admin_destinations__destination_id__unpublish_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Version"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDestination"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     get_me_admin_me_get: {
         parameters: {
             query?: never;
