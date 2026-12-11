@@ -632,3 +632,24 @@ test("the map picks a destination and zooms into its region", async ({ page }) =
   await expect(page.getByRole("heading", { level: 2, name: "Recife" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Ver cidade" })).toHaveAttribute("href", "/viajometro/destino/recife");
 });
+
+test("on a phone every pin can be tapped, by finger or keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
+
+  const pins = page.getByRole("group", { name: "Mapa dos destinos" }).getByRole("button");
+  await expect(pins.first()).toBeVisible();
+  const closest = () =>
+    pins.evaluateAll((all) => {
+      const at = all.map((el) => el.getBoundingClientRect());
+      return Math.min(...at.flatMap((a, i) => at.slice(i + 1).map((b) => Math.hypot(a.x - b.x, a.y - b.y))));
+    });
+  await expect.poll(closest).toBeGreaterThanOrEqual(22);
+
+  const recife = pins.and(page.getByRole("button", { name: /^Recife, nota/ }));
+  await recife.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 2, name: "Recife" })).toBeVisible();
+});

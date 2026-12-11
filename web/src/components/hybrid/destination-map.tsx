@@ -1,15 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { BRAZIL_STATES } from "@/data/tuc/brazil-outline";
 import { brl } from "@/lib/tuc/engine";
-import { BRAZIL_BOX, fitBox, place } from "@/lib/tuc/map";
+import { BRAZIL_BOX, fitBox, place, spread } from "@/lib/tuc/map";
 import type { Match } from "@/lib/tuc/ranking";
 import { buttonClass } from "./button-style";
 import { useTrip } from "./state";
 import { focusRing, grade, Photo } from "./ui";
+
+/** Glazes of the tiles; neighbouring states rarely share one. */
+const GLAZES = [14, 24, 19, 30];
+
+/** How opaque each of the 4x4 tiles of the pattern is: the unevenness of hand-made glaze. */
+const TILES = [0.05, 0.3, 0.12, 0.22, 0.26, 0, 0.34, 0.08, 0.15, 0.2, 0.03, 0.28, 0.32, 0.1, 0.18, 0];
 
 /**
  * The ranked destinations over the states of Brazil. A pin picks the destination shown beside the map.
@@ -27,6 +33,22 @@ export function DestinationMap({ matches }: { matches: Match[] }) {
   const selected = inside.find((m) => m.destination.id === picked) ?? inside[0];
   const d = selected.destination;
 
+  // The pins keep a touch target's distance, which depends on how wide the map is drawn.
+  const map = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(600);
+  useEffect(() => {
+    const watch = new ResizeObserver(([entry]) => setSize(entry.contentRect.width));
+    watch.observe(map.current!);
+    return () => watch.disconnect();
+  }, []);
+  const spots = inside.map((m) => {
+    const { left, top } = place(m.destination, box);
+    return { x: (left / 100) * size, y: (top / 100) * size };
+  });
+  // Zoomed in, every pin shows its grade and needs the width of one.
+  const pins = spread(spots, region ? 34 : 24, size, 3); // the best three stay put
+  const tile = box.w / 16;
+
   return (
     <div className="mt-5">
       {regions.length > 1 && (
@@ -39,16 +61,38 @@ export function DestinationMap({ matches }: { matches: Match[] }) {
         </div>
       )}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,44rem)_1fr]">
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-sm" role="group" aria-label="Mapa dos destinos">
+        <div ref={map} className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-sm" role="group" aria-label="Mapa dos destinos">
           <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} className="absolute inset-0 size-full" aria-hidden>
-            <path d={BRAZIL_STATES} className="fill-louca stroke-anil/40" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            <defs>
+              <pattern id="azulejos" width={tile} height={tile} patternUnits="userSpaceOnUse">
+                {TILES.map((shine, i) => (
+                  <rect key={i} x={(i % 4) * (tile / 4)} y={Math.floor(i / 4) * (tile / 4)} width={tile / 4} height={tile / 4} fill="white" fillOpacity={shine} stroke="white" strokeWidth={tile / 40} />
+                ))}
+              </pattern>
+            </defs>
+            {BRAZIL_STATES.map(([uf, outline], i) => (
+              <g key={uf}>
+                <path d={outline} style={{ fill: uf === d.uf ? "color-mix(in srgb, var(--color-sol) 55%, white)" : `color-mix(in srgb, var(--color-anil) ${GLAZES[i % GLAZES.length]}%, white)` }} />
+                <path d={outline} fill="url(#azulejos)" className="stroke-white" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              </g>
+            ))}
           </svg>
-          {matches.map((m, rank) => {
-            const { left, top } = place(m.destination, box);
-            if (region && m.destination.region !== region) return null;
+          {/* A pin that had to move keeps a thread to the place itself. */}
+          <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 size-full" aria-hidden>
+            {spots.map((spot, i) =>
+              Math.hypot(pins[i].x - spot.x, pins[i].y - spot.y) > 6 ? (
+                <g key={inside[i].destination.id} className="stroke-mata/50 fill-mata">
+                  <line x1={spot.x} y1={spot.y} x2={pins[i].x} y2={pins[i].y} strokeWidth={1} />
+                  <circle cx={spot.x} cy={spot.y} r={2} />
+                </g>
+              ) : null,
+            )}
+          </svg>
+          {inside.map((m, i) => {
+            const rank = matches.indexOf(m);
             const on = m.destination.id === d.id;
-            // Over the whole country only the leaders and the picked one show the grade; zoomed in, all do.
-            const labelled = on || rank < 3 || region !== "";
+            // Over the whole country only the picked one shows its grade, and the leaders where there is room.
+            const labelled = on || region !== "" || (rank < 3 && size >= 500);
             return (
               <button
                 key={m.destination.id}
@@ -57,7 +101,7 @@ export function DestinationMap({ matches }: { matches: Match[] }) {
                 aria-label={`${m.destination.name}, nota ${grade(m.score)}`}
                 title={m.destination.name}
                 onClick={() => setPicked(m.destination.id)}
-                style={{ left: `${left}%`, top: `${top}%`, zIndex: on ? matches.length + 1 : matches.length - rank }}
+                style={{ left: `${(pins[i].x / size) * 100}%`, top: `${(pins[i].y / size) * 100}%`, zIndex: on ? matches.length + 1 : matches.length - rank }}
                 className={`group absolute grid size-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full hover:!z-[100] ${focusRing}`}
               >
                 {labelled ? (
