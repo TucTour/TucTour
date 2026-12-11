@@ -139,7 +139,8 @@ Preciso para o #129 (média mensal com fonte) e o #244 (dias de chuva, umidade, 
 | [INMET Normais 1991-2020](https://portal.inmet.gov.br/normais) | estação: temperatura, umidade, dias com chuva ≥ 1 mm | licença não encontrada; o portal não respondeu nesta verificação | não integrar |
 
 Medido em 8 destinos (POWER 2011–2020 contra os nossos valores digitados): erro médio de 0,1 a 1,5 °C na temperatura e de
-8 a 34 mm na chuva mensal. Pior caso: Bonito (até 3,3 °C e 86 mm). Não é validação: os valores digitados não têm fonte.
+8 a 34 mm na chuva mensal. Pior caso: Bonito (até 3,3 °C e 86 mm). Não é validação: 43 destinos já traziam
+climatologia da própria POWER (`docs/data-provenance.md`) e só 8 têm valores sem referência.
 
 Limites da POWER, antes de usar:
 
