@@ -639,7 +639,7 @@ test("on a phone every pin can be tapped, by finger or keyboard", async ({ page 
   await page.getByRole("button", { name: "Pular e ver todos" }).click();
   await page.getByRole("button", { name: "Mapa", exact: true }).click();
 
-  const pins = page.getByRole("group", { name: "Mapa dos destinos" }).getByRole("button");
+  const pins = page.getByRole("group", { name: "Mapa dos destinos" }).getByRole("button", { name: /, nota / });
   await expect(pins.first()).toBeVisible();
   const closest = () =>
     pins.evaluateAll((all) => {
@@ -652,4 +652,27 @@ test("on a phone every pin can be tapped, by finger or keyboard", async ({ page 
   await recife.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 2, name: "Recife" })).toBeVisible();
+});
+
+test("the map names the states and follows a drag", async ({ page }) => {
+  await page.goto("/viajometro/destinos");
+  await page.getByRole("button", { name: "Pular e ver todos" }).click();
+  await page.getByRole("button", { name: "Mapa", exact: true }).click();
+
+  const map = page.getByRole("group", { name: "Mapa dos destinos" });
+  await expect(map.getByText("SP", { exact: true })).toBeVisible();
+  await map.getByRole("button", { name: "Aproximar" }).click();
+  await map.getByRole("button", { name: "Aproximar" }).click();
+  await expect(map.getByText("São Paulo", { exact: true })).toBeVisible();
+
+  const label = map.getByText("São Paulo", { exact: true });
+  const before = (await label.boundingBox())!;
+  const box = (await map.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 80, box.y + box.height / 2 - 40, { steps: 8 });
+  await page.mouse.up();
+  const after = (await label.boundingBox())!;
+  expect(before.x - after.x).toBeGreaterThan(60);
+  expect(before.y - after.y).toBeGreaterThan(30);
 });

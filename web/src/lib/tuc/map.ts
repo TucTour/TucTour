@@ -14,6 +14,29 @@ export function fitBox(points: Point[], margin = 1.5, min = 8): Box {
   return { x: (x0 + x1 - side) / 2, y: (y0 + y1 - side) / 2, w: side, h: side };
 }
 
+const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
+const MIN_SIDE = 5;
+
+/** Keeps a view inside the country: it may go no further than half of itself past the edge. */
+function keep(v: Box): Box {
+  const w = clamp(v.w, MIN_SIDE, BRAZIL_BOX.w);
+  return {
+    x: clamp(v.x, BRAZIL_BOX.x - w / 2, BRAZIL_BOX.x + BRAZIL_BOX.w - w / 2),
+    y: clamp(v.y, BRAZIL_BOX.y - w / 2, BRAZIL_BOX.y + BRAZIL_BOX.h - w / 2),
+    w,
+    h: w,
+  };
+}
+
+/** The view moved by some degrees. */
+export const pan = (v: Box, dx: number, dy: number): Box => keep({ ...v, x: v.x + dx, y: v.y + dy });
+
+/** The view zoomed by a factor (more than 1 comes closer) around a spot given as a fraction of its width and height. */
+export function zoomAt(v: Box, factor: number, fx: number, fy: number): Box {
+  const w = clamp(v.w / factor, MIN_SIDE, BRAZIL_BOX.w);
+  return keep({ x: v.x + fx * (v.w - w), y: v.y + fy * (v.h - w), w, h: w });
+}
+
 /** Where a point falls inside the box, in percent. */
 export function place({ lat, lng }: Point, box: Box) {
   return { left: ((lng - box.x) / box.w) * 100, top: ((-lat - box.y) / box.h) * 100 };

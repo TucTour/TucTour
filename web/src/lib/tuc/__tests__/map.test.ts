@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BRAZIL_STATES } from "../../../data/tuc/brazil-outline";
-import { BRAZIL_BOX, fitBox, place, spread, type Pin } from "../map";
+import { BRAZIL_BOX, fitBox, pan, place, spread, zoomAt, type Pin } from "../map";
 
 const recife = { lat: -8.05, lng: -34.9 };
 const salvador = { lat: -12.97, lng: -38.5 };
@@ -52,9 +52,23 @@ describe("map", () => {
     expect(spread(pins, 24, 100)).toEqual(pins);
   });
 
+  it("zooms around the spot under the finger and stays inside the country", () => {
+    const closer = zoomAt(BRAZIL_BOX, 2, 0.25, 0.75);
+    expect(closer.w).toBe(BRAZIL_BOX.w / 2);
+    // The point at a quarter of the width and three quarters of the height has not moved.
+    expect(closer.x + 0.25 * closer.w).toBeCloseTo(BRAZIL_BOX.x + 0.25 * BRAZIL_BOX.w);
+    expect(closer.y + 0.75 * closer.h).toBeCloseTo(BRAZIL_BOX.y + 0.75 * BRAZIL_BOX.h);
+    expect(zoomAt(BRAZIL_BOX, 0.1, 0.5, 0.5)).toEqual(BRAZIL_BOX);
+    expect(zoomAt(BRAZIL_BOX, 100, 0.5, 0.5).w).toBe(5);
+    const lost = pan(closer, 1000, -1000);
+    expect(lost.x).toBeLessThanOrEqual(BRAZIL_BOX.x + BRAZIL_BOX.w - lost.w / 2);
+    expect(lost.y).toBeGreaterThanOrEqual(BRAZIL_BOX.y - lost.h / 2);
+  });
+
   it("has an outline for the state of every destination", () => {
-    const drawn = new Set(BRAZIL_STATES.map(([uf]) => uf));
+    const drawn = new Set(BRAZIL_STATES.map((s) => s.uf));
     expect(drawn.size).toBe(27);
+    for (const s of BRAZIL_STATES) expect(s.name.length).toBeGreaterThan(3);
     for (const d of destinations) expect(drawn).toContain(d.uf);
   });
 });
