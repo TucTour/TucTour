@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/admin/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Me */
+        get: operations["get_me_admin_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/budgets": {
         parameters: {
             query?: never;
@@ -326,6 +343,14 @@ export interface components {
             destination: string;
             /** Scene */
             scene?: string | null;
+        };
+        /** AdminOut */
+        AdminOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
         };
         /** BudgetLineOut */
         BudgetLineOut: {
@@ -1173,6 +1198,35 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_me_admin_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOut"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     get_budget_budgets_get: {
         parameters: {
             query: {
