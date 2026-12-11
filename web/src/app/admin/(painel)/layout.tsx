@@ -10,6 +10,7 @@ export default function PainelLayout({ children }: { children: ReactNode }) {
         <nav aria-label="Admin" className="flex gap-4 font-semibold">
           <Link href="/admin">Painel</Link>
           <Link href="/admin/destinos">Destinos</Link>
+          <Link href="/admin/lugares">Lugares</Link>
         </nav>
         <form action={logout}>
           <button type="submit" className={buttonClass("ghost")}>

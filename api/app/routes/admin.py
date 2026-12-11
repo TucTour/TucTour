@@ -11,6 +11,7 @@ from pydantic import AwareDatetime, ValidationError
 
 from app.core.auth import User, require_role
 from app.core.logging import get_logger
+from app.routes import admin_places
 from app.schemas.admin import (
     AdminDestination,
     AdminDestinationSummary,
@@ -26,6 +27,7 @@ require_admin = require_role("admin")
 AdminUser = Annotated[User, Depends(require_admin)]
 router = APIRouter(dependencies=[Depends(require_admin)])
 log = get_logger("admin")
+router.include_router(admin_places.router, prefix="/places")
 
 SLUG = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 
