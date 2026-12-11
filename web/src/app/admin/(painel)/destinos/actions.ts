@@ -1,6 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { fromValues, type Values } from "@/lib/admin/destination-form";
 import { adminFetch } from "@/lib/admin/session";
@@ -17,6 +17,9 @@ async function refusal(res: Response) {
   const message = res.status === 422 ? "Confira os campos." : (body.message ?? "Não foi possível salvar.");
   return { message, errors, detail: body.message ?? "" };
 }
+
+// In the background: expiring it at once (updateTag) broke navigations of whoever was browsing.
+const refreshSite = () => revalidateTag("catalog", "max");
 
 const path = (id: string) => `/destinations/${encodeURIComponent(id)}`;
 const send = (method: string, body: unknown): RequestInit => ({
@@ -38,7 +41,7 @@ export async function save(updatedAt: string, _: FormState, form: FormData): Pro
     // A rule over the whole destination has no field of its own.
     return { values, message: errors[""] ? `${message} ${detail}` : message, errors };
   }
-  updateTag("catalog");
+  refreshSite();
   redirect(`/admin/destinos/${encodeURIComponent(destination.id)}?feito=salvo`);
 }
 
@@ -53,6 +56,6 @@ export async function changeStatus(id: string, updatedAt: string, step: Step): P
     if (step === "publish" && res.status === 422) return "Para publicar, o destino precisa de pelo menos uma fonte e uma foto.";
     return (await refusal(res)).message;
   }
-  updateTag("catalog");
+  refreshSite();
   redirect(step === "delete" ? "/admin/destinos" : `/admin/destinos/${encodeURIComponent(id)}?feito=${step}`);
 }
