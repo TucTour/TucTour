@@ -89,7 +89,6 @@ export function Shell({ children }: { children: ReactNode }) {
           <nav aria-label="Rodapé" className="grid grid-cols-2 gap-x-6 gap-y-3 self-start text-sm font-semibold text-mata">
             <Link href="/viajometro/destinos" className={`w-fit hover:text-urucum ${focusRing}`}>Destinos</Link>
             <Link href="/viajometro#como-funciona" className={`w-fit hover:text-urucum ${focusRing}`}>Como funciona a nota</Link>
-            <Link href="/viajometro/passeios" className={`w-fit hover:text-urucum ${focusRing}`}>Passeios perto de você</Link>
             <Link href="/viajometro/comparar" className={`w-fit hover:text-urucum ${focusRing}`}>Comparar</Link>
             <Link href="/privacidade" className={`w-fit hover:text-urucum ${focusRing}`}>Privacidade</Link>
             <Link href="/termos" className={`w-fit hover:text-urucum ${focusRing}`}>Termos</Link>

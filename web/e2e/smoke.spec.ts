@@ -8,7 +8,6 @@ const SCREENS = [
   "/viajometro/destino/urubici",
   "/viajometro/destino/bonito/flutuacao",
   "/viajometro/comparar",
-  "/viajometro/passeios",
   "/privacidade",
   "/creditos",
   "/termos",
@@ -34,3 +33,10 @@ for (const path of ["/", "/planejador-inteligente", "/viajometro/joao-pessoa-pb"
     await expect(page).toHaveURL(/\/viajometro$/);
   });
 }
+
+test("the hidden tours screen leads home and nothing links to it", async ({ page }) => {
+  await page.goto("/viajometro/passeios");
+  await expect(page).toHaveURL(/\/viajometro$/);
+  await expect(page.locator('a[href="/viajometro/passeios"]')).toHaveCount(0);
+  expect(await (await page.request.get("/sitemap.xml")).text()).not.toContain("passeios");
+});
